@@ -260,7 +260,7 @@
       coords: "06°25'33\"N · 80°25'20\"E",
       idealNights: 1,
       image: './assets/images/sinharaja-rainforest.jpg',
-      imageAlt: 'Dense emerald rainforest canopy across Sinharaja Forest Reserve'
+      imageAlt: 'Cascading rainforest stream framed by moss-covered boulders and wild ferns in Sinharaja'
     },
     {
       id: 'kanneliya',
