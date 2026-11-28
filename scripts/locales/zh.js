@@ -48,7 +48,7 @@ window.SERENDIB_LOCALES['zh'] = {
         "highlands": "茶园火车",
         "south": "南部海岸",
         "wildlife": "野生动物",
-        "northeast": "东海岸与贾夫纳"
+        "northeast": "亭可马里与尼拉威利"
       },
       "paceOptions": {
         "classic-arc": "9天 · 经典环线",
@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['zh'] = {
       "titleEm": "热门目的地",
       "subcopy": "点击任一站查看最佳采光时段、风味美食或加入行程。",
       "filters": {
-        "all": "全部 (20)",
+        "all": "全部 21",
         "cultural": "文化三角",
         "highlands": "高山茶园",
         "south": "南岸海湾",
@@ -474,21 +474,38 @@ window.SERENDIB_LOCALES['zh'] = {
       "etiquette": "夜晚探访海龟产卵滩需持导游提供的暗红光手电。"
     },
     "trinco-jaffna": {
-      "name": "亭可马里与贾夫纳",
-      "region": "北与东岸",
-      "tagline": "夏日玻璃海、珊瑚岛礁与北方泰米尔文化",
+      "name": "亭可马里",
+      "region": "北部与东部",
+      "tagline": "深水天然良港与悬崖科内斯瓦拉姆神庙",
       "elevation": "海平面",
-      "driveFromColombo": "车程5小时30分",
-      "bestTime": "5–10月",
-      "daylightWindow": "06:00 与 17:30",
-      "summary": "每当西南迎来季风雨季，北方与东海岸便放晴迎来绝佳潜水季。",
+      "driveFromColombo": "5小时30分",
+      "bestTime": "5月–10月",
+      "daylightWindow": "06:00 & 17:30",
+      "summary": "东海岸历史名港，拥有悬崖上的科内斯瓦拉姆神庙、弗雷德里克堡以及乌普威利平静海湾。",
       "highlights": [
-        "鸽子岛珊瑚礁浮潜并沿开阔的尼拉韦利白沙晨步。",
-        "往北参拜贾夫纳纳卢尔神庙，赴代尔夫特岛寻野马。",
-        "6至9月在东岸阿鲁甘湾尽享稳定右跑道海浪冲浪。"
+        "登上斯瓦米岩悬崖探访俯瞰海湾的科内斯瓦拉姆神庙。",
+        "在弗雷德里克堡古墙草坪间偶遇悠闲梅花鹿。",
+        "在乌普威利与大理石海滩清澈平静的海水中畅游。"
       ],
-      "culinaryNote": "香料浓郁的贾夫纳螃蟹咖喱配棕榈根粉海鲜浓汤。",
-      "etiquette": "北方主要印度教神庙内男士常需依传统脱去上衣示敬。"
+      "culinaryNote": "东海岸香辣螃蟹咖喱与海滨碳烤鲜鱼。",
+      "etiquette": "进入科内斯瓦拉姆神庙需着装端庄并遮盖肩膝。"
+    },
+    "nilaveli": {
+      "name": "尼拉威利",
+      "region": "北部与东部",
+      "tagline": "绵延白沙滩与鸽子岛珊瑚礁",
+      "elevation": "海平面",
+      "driveFromColombo": "5小时45分",
+      "bestTime": "5月–9月",
+      "daylightWindow": "06:00–10:30",
+      "summary": "亭可马里北部的开阔白沙滩，是乘船前往鸽子岛海洋公园浮潜的绝佳出发点。",
+      "highlights": [
+        "乘快艇前往鸽子岛，在海龟和珊瑚礁旁浮潜。",
+        "漫步数公里人少景美的白色沙滩与传统渔船旁。",
+        "5至9月清晨乘船出海观蓝鲸与海豚。"
+      ],
+      "culinaryNote": "尼拉威利沙滩碳烤海蟹与香料鲜虾饭。",
+      "etiquette": "在鸽子岛浮潜时请勿触碰或踩踏活珊瑚。"
     },
     "kandy": {
       "name": "康提与佛牙寺",
@@ -717,7 +734,7 @@ window.SERENDIB_LOCALES['zh'] = {
         },
         "northeast": {
           "status": "阵雨",
-          "note": "东海多浪，贾夫纳大部晴干。"
+          "note": "东海多浪，尼拉威利大部晴干。"
         }
       }
     },
@@ -742,7 +759,7 @@ window.SERENDIB_LOCALES['zh'] = {
         },
         "northeast": {
           "status": "转晴",
-          "note": "贾夫纳干爽，亭可马里渐趋平静。"
+          "note": "尼拉威利干爽，亭可马里渐趋平静。"
         }
       }
     },
@@ -876,7 +893,7 @@ window.SERENDIB_LOCALES['zh'] = {
       "fullName": "8月",
       "headline": "康提佛牙节、纳卢尔庙会与夏晴",
       "summary": "兰卡最盛大宗教文化游行叠加三分之二国土的清朗晴天。",
-      "festival": "康提佛牙节大巡游 · 贾夫纳战车节",
+      "festival": "康提佛牙节大巡游 · 尼拉威利战车节",
       "verdicts": {
         "south": {
           "status": "局部好转",
@@ -1066,8 +1083,8 @@ window.SERENDIB_LOCALES['zh'] = {
       "duration": "10天 / 9晚",
       "season": "5–9月 · 暑假艳阳保证",
       "pace": "珊瑚礁 + 文化探索",
-      "routeLine": "阿努拉德普勒 → 贾夫纳 → 亭可马里 → 狮子岩",
-      "summary": "专为北半球暑假定制，追随晴空遍访泰米尔圣殿、珊瑚礁与古都遗址。",
+      "routeLine": "阿努拉德普勒 → 亭可马里 → 尼拉威利 → 狮子岩",
+      "summary": "专为5月至9月东海岸旱季打造，畅游亭可马里海港与尼拉威利清澈白沙滩。",
       "days": [
         {
           "day": "第1–2天",
@@ -1076,13 +1093,13 @@ window.SERENDIB_LOCALES['zh'] = {
         },
         {
           "day": "第3–5天",
-          "stop": "贾夫纳与代尔夫特",
-          "note": "扇椰林海岛、纳卢尔神庙与岛上野马群。"
+          "stop": "亭可马里",
+          "note": "游览科内斯瓦拉姆悬崖神庙与弗雷德里克堡。"
         },
         {
           "day": "第6–8天",
-          "stop": "亭可马里海湾",
-          "note": "鸽子岛礁盘浮潜与尼拉韦利朝霞渔船。"
+          "stop": "尼拉威利",
+          "note": "在尼拉威利海滩悠闲度假并乘船去鸽子岛浮潜。"
         },
         {
           "day": "第9–10天",

@@ -35,16 +35,26 @@
     {
       id: 'trinco-jaffna',
       number: '04',
-      sinhala: 'ත්‍රිකුණාමලය · யாழ்ப்பாணம்',
+      sinhala: 'ත්‍රිකුණාමලය',
       regionKey: 'northeast',
       coords: "08°34'16\"N · 81°14'00\"E",
-      idealNights: 3,
+      idealNights: 2,
       image: './assets/images/east-coast-trinco.jpg',
-      imageAlt: 'Clear shallow reef bay at Pigeon Island'
+      imageAlt: 'Clear shallow reef bay in Trincomalee'
+    },
+    {
+      id: 'nilaveli',
+      number: '05',
+      sinhala: 'නිලාවේලි',
+      regionKey: 'northeast',
+      coords: "08°41'45\"N · 81°11'15\"E",
+      idealNights: 2,
+      image: './assets/images/nilaveli-beach.jpg',
+      imageAlt: 'Traditional fishing boats along sunny Nilaveli beach'
     },
     {
       id: 'galle',
-      number: '05',
+      number: '06',
       sinhala: 'ගාල්ල කොටුව',
       regionKey: 'south',
       coords: "06°01'50\"N · 80°13'02\"E",
@@ -54,7 +64,7 @@
     },
     {
       id: 'mirissa',
-      number: '06',
+      number: '07',
       sinhala: 'මිරිස්ස · වැලිගම',
       regionKey: 'south',
       coords: "05°56'54\"N · 80°27'31\"E",
@@ -64,7 +74,7 @@
     },
     {
       id: 'nuwara-eliya',
-      number: '07',
+      number: '08',
       sinhala: 'හැටන් / නුවරඑළිය',
       regionKey: 'highlands',
       coords: "06°56'57\"N · 80°46'58\"E",
@@ -74,7 +84,7 @@
     },
     {
       id: 'yala',
-      number: '08',
+      number: '09',
       sinhala: 'යාල',
       regionKey: 'wildlife',
       coords: "06°22'20\"N · 81°31'05\"E",
@@ -84,7 +94,7 @@
     },
     {
       id: 'kumana',
-      number: '09',
+      number: '10',
       sinhala: 'කුමන',
       regionKey: 'wildlife',
       coords: "06°33'30\"N · 81°40'50\"E",
@@ -94,7 +104,7 @@
     },
     {
       id: 'udawalawe',
-      number: '10',
+      number: '11',
       sinhala: 'උඩවලව',
       regionKey: 'wildlife',
       coords: "06°26'18\"N · 80°53'18\"E",
@@ -104,7 +114,7 @@
     },
     {
       id: 'anuradhapura',
-      number: '11',
+      number: '12',
       sinhala: 'අනුරාධපුරය',
       regionKey: 'cultural',
       coords: "08°21'00\"N · 80°23'47\"E",
@@ -114,7 +124,7 @@
     },
     {
       id: 'dambulla',
-      number: '12',
+      number: '13',
       sinhala: 'දඹුල්ල',
       regionKey: 'cultural',
       coords: "07°51'24\"N · 80°38'57\"E",
@@ -124,7 +134,7 @@
     },
     {
       id: 'horton-plains',
-      number: '13',
+      number: '14',
       sinhala: 'හෝර්ටන් තැන්න',
       regionKey: 'highlands',
       coords: "06°48'09\"N · 80°48'09\"E",
@@ -134,7 +144,7 @@
     },
     {
       id: 'bentota',
-      number: '14',
+      number: '15',
       sinhala: 'බෙන්තොට / තංගල්ල',
       regionKey: 'south',
       coords: "06°25'16\"N · 79°59'45\"E",
@@ -144,7 +154,7 @@
     },
     {
       id: 'arugam-bay',
-      number: '15',
+      number: '16',
       sinhala: 'ආරුගම් බොක්ක',
       regionKey: 'northeast',
       coords: "06°50'25\"N · 81°49'50\"E",
@@ -154,7 +164,7 @@
     },
     {
       id: 'colombo',
-      number: '16',
+      number: '17',
       sinhala: 'කොළඹ',
       regionKey: 'south',
       coords: "06°55'37\"N · 79°51'40\"E",
@@ -164,7 +174,7 @@
     },
     {
       id: 'sri-pada',
-      number: '17',
+      number: '18',
       sinhala: 'ශ්‍රී පාදය',
       regionKey: 'highlands',
       coords: "06°48'34\"N · 80°29'59\"E",
@@ -174,7 +184,7 @@
     },
     {
       id: 'riverston',
-      number: '18',
+      number: '19',
       sinhala: 'රිවස්ටන්',
       regionKey: 'highlands',
       coords: "07°31'42\"N · 80°44'19\"E",
@@ -184,7 +194,7 @@
     },
     {
       id: 'pinnawala',
-      number: '19',
+      number: '20',
       sinhala: 'පින්නවල',
       regionKey: 'wildlife',
       coords: "07°18'04\"N · 80°23'13\"E",
@@ -194,7 +204,7 @@
     },
     {
       id: 'peradeniya',
-      number: '20',
+      number: '21',
       sinhala: 'පේරාදෙණිය උද්‍යානය',
       regionKey: 'cultural',
       coords: "07°16'16\"N · 80°35'48\"E",
@@ -224,7 +234,7 @@
   var ITINERARY_PRESETS = {
     'classic-arc': ['sigiriya', 'kandy', 'nuwara-eliya', 'ella', 'galle'],
     'wild-south': ['colombo', 'nuwara-eliya', 'yala', 'mirissa', 'bentota'],
-    'east-north-sun': ['anuradhapura', 'trinco-jaffna', 'arugam-bay', 'sigiriya']
+    'east-north-sun': ['anuradhapura', 'trinco-jaffna', 'nilaveli', 'sigiriya']
   };
 
   var START_HUBS = [
@@ -240,6 +250,7 @@
     kandy: { coords: [7.2906, 80.6337], rail: true, highland: true },
     ella: { coords: [6.8667, 81.0466], rail: true, highland: true },
     'trinco-jaffna': { coords: [8.5711, 81.2335], rail: true, highland: false },
+    nilaveli: { coords: [8.6958, 81.1875], rail: false, highland: false },
     galle: { coords: [6.0329, 80.2170], rail: true, highland: false },
     mirissa: { coords: [5.9483, 80.4716], rail: true, highland: false },
     'nuwara-eliya': { coords: [6.9497, 80.7891], rail: true, highland: true },
@@ -312,8 +323,12 @@
       { style: 'cafe', spot: 'River Pavilion Sunset Terrace', detail: 'Sri Lankan hoppers, jaggery sweets & tropical fruit' }
     ],
     'trinco-jaffna': [
-      { style: 'seafood', spot: 'Jaffna Crab Curry & Uppuveli Beach Shacks', detail: 'Bold roasted eastern curry spices & Pigeon Island catch' },
-      { style: 'street', spot: 'Odiyal Seafood Kool & Rio Ice Cream', detail: 'Signature northern palmyrah broth & local dessert shops' }
+      { style: 'seafood', spot: 'Uppuveli Beach & Harbour Seafood Grills', detail: 'Fresh line-caught red snapper, crab & eastern rice plates' },
+      { style: 'cafe', spot: 'Dutch Bay Veranda & Thambili Stalls', detail: 'Chilled king coconut & spiced Ceylon tea beside Fort Frederick' }
+    ],
+    nilaveli: [
+      { style: 'seafood', spot: 'Nilaveli Sandbar Crab & Prawn Grills', detail: 'Wood-fired lagoon mud crab & fresh reef catch along open white sands' },
+      { style: 'local', spot: 'Kuchchaveli Palm-Coast Rice & Curry', detail: 'Fragrant northern spiced village curries after Pigeon Island snorkelling' }
     ],
     'arugam-bay': [
       { style: 'seafood', spot: 'Main Point Flame-Grilled Surf-Coast Catch', detail: 'Line-caught seer fish & smoky sambol steps from the break' },

@@ -48,7 +48,7 @@ window.SERENDIB_LOCALES['en'] = {
         "highlands": "Tea & Rail",
         "south": "South Coast",
         "wildlife": "Wild Safaris",
-        "northeast": "East & Jaffna"
+        "northeast": "Trincomalee & Nilaveli"
       },
       "paceOptions": {
         "classic-arc": "9 Days · Classic Loop",
@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['en'] = {
       "titleEm": "the island",
       "subcopy": "Open any destination for drive times, dining notes, and season tips.",
       "filters": {
-        "all": "All 20",
+        "all": "All 21",
         "cultural": "Cultural",
         "highlands": "Highlands",
         "south": "South & West",
@@ -474,21 +474,38 @@ window.SERENDIB_LOCALES['en'] = {
       "etiquette": "Use red-filter torches only on turtle nesting beaches."
     },
     "trinco-jaffna": {
-      "name": "Trincomalee & Jaffna",
+      "name": "Trincomalee",
       "region": "North & East",
-      "tagline": "Dry summer beaches & northern temples",
+      "tagline": "Deep natural harbour, cliff temple & Dutch bay",
       "elevation": "Sea Level",
       "driveFromColombo": "5h 30m",
       "bestTime": "May–Oct",
       "daylightWindow": "06:00 Sunrise & 17:30",
-      "summary": "Sunny eastern bays and Tamil cultural towns when the southwest coast gets monsoon rain.",
+      "summary": "Historic eastern port town with Koneswaram cliff temple above deep blue bays and Uppuveli's curved sandy shoreline.",
       "highlights": [
-        "Snorkel Pigeon Island reefs and walk wide Nilaveli sands.",
-        "Explore Nallur Kovil and wild horses on Delft Island.",
-        "Catch clean right-hand waves at Arugam Bay (Jun–Sep)."
+        "Walk Swami Rock cliff at Koneswaram Temple overlooking Gokarna Bay.",
+        "Spot spotted deer roaming Fort Frederick's shaded sea-wall lawns.",
+        "Swim calm summer waters along Uppuveli and quiet Marble Beach."
       ],
-      "culinaryNote": "Jaffna spiced crab curry and palmyrah odiyal seafood broth.",
-      "etiquette": "Men often remove shirts inside major northern Hindu kovils."
+      "culinaryNote": "Fresh east-coast spiced crab curry and charred beachside snapper.",
+      "etiquette": "Remove hats and cover shoulders when entering Koneswaram Temple."
+    },
+    "nilaveli": {
+      "name": "Nilaveli",
+      "region": "North & East",
+      "tagline": "White sand bays & Pigeon Island reef",
+      "elevation": "Sea Level",
+      "driveFromColombo": "5h 45m",
+      "bestTime": "May–Sep",
+      "daylightWindow": "06:00–10:30 & 16:30",
+      "summary": "Wide palm-backed beach north of Trincomalee known for morning boat rides to Pigeon Island coral reef and calm turquoise swells.",
+      "highlights": [
+        "Take a short boat hop to Pigeon Island reef to snorkel among reef sharks and turtles.",
+        "Stroll kilometres of uncrowded white sand beside wooden outrigger fishing boats.",
+        "Head offshore early (May–Sep) to spot blue whales and spinner dolphins."
+      ],
+      "culinaryNote": "Wood-fired beachside lagoon crab and spiced prawn rice parcels.",
+      "etiquette": "Avoid touching or standing on live coral heads at Pigeon Island."
     },
     "kandy": {
       "name": "Kandy & Temple of the Tooth",
@@ -742,7 +759,7 @@ window.SERENDIB_LOCALES['en'] = {
         },
         "northeast": {
           "status": "Clearing Up",
-          "note": "Jaffna is already dry and Trinco waves start settling down."
+          "note": "Nilaveli starts warming up and Trinco waves start settling down."
         }
       }
     },
@@ -825,7 +842,7 @@ window.SERENDIB_LOCALES['en'] = {
       "short": "JUN",
       "fullName": "June",
       "headline": "Sunny beaches in Trinco & Arugam Bay",
-      "summary": "Stick to the Cultural Triangle, east coast beaches and Jaffna peninsula.",
+      "summary": "Stick to the Cultural Triangle, east coast beaches and Nilaveli.",
       "festival": "Poson Poya pilgrimage at Mihintale.",
       "verdicts": {
         "south": {
@@ -876,7 +893,7 @@ window.SERENDIB_LOCALES['en'] = {
       "fullName": "August",
       "headline": "Sunny dry summer & highland trails",
       "summary": "Peak summer window for families. Elephant herds gather by the hundreds around Minneriya.",
-      "festival": "Kandy Esala Perahera · Jaffna Nallur Festival.",
+      "festival": "Kandy Esala Perahera · Nilaveli Calm Season.",
       "verdicts": {
         "south": {
           "status": "Okay",
@@ -1066,8 +1083,8 @@ window.SERENDIB_LOCALES['en'] = {
       "duration": "10D / 09N",
       "season": "May–Sep · Dry Coast",
       "pace": "North & East",
-      "routeLine": "Anuradhapura → Jaffna → Trincomalee → Sigiriya",
-      "summary": "Built specifically for May to September when the southwest coast gets monsoon rain. Warm seas in Trinco and proper northern food up in Jaffna.",
+      "routeLine": "Anuradhapura → Trincomalee → Nilaveli → Sigiriya",
+      "summary": "Built specifically for May to September when the southwest coast gets monsoon rain. Warm harbour bays in Trincomalee and wide sandy beaches in Nilaveli.",
       "days": [
         {
           "day": "Day 1–2",
@@ -1076,13 +1093,13 @@ window.SERENDIB_LOCALES['en'] = {
         },
         {
           "day": "Day 3–5",
-          "stop": "Jaffna",
-          "note": "Try spicy Jaffna crab curry, visit Nallur Kovil and take the wooden boat over to Delft Island."
+          "stop": "Trincomalee",
+          "note": "Visit Koneswaram cliff temple, walk Fort Frederick walls and swim Uppuveli bay."
         },
         {
           "day": "Day 6–8",
-          "stop": "Trincomalee",
-          "note": "Three beach days on Nilaveli sand with a morning boat ride out to Pigeon Island reef."
+          "stop": "Nilaveli",
+          "note": "Three slow beach days on wide Nilaveli sand with a morning boat ride out to Pigeon Island reef."
         },
         {
           "day": "Day 9–10",

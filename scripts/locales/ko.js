@@ -48,7 +48,7 @@ window.SERENDIB_LOCALES['ko'] = {
         "highlands": "차밭·기차",
         "south": "남부 해안",
         "wildlife": "야생 사파리",
-        "northeast": "동부·자프나"
+        "northeast": "트링코말리 & 닐라웰리"
       },
       "paceOptions": {
         "classic-arc": "9일 · 클래식",
@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['ko'] = {
       "titleEm": "주요 여행지",
       "subcopy": "장소를 눌러 최적의 빛 시간, 현지 음식, 루트 저장을 확인하세요.",
       "filters": {
-        "all": "전체 (20)",
+        "all": "전체 21",
         "cultural": "문화유적",
         "highlands": "고원",
         "south": "남부",
@@ -474,21 +474,38 @@ window.SERENDIB_LOCALES['ko'] = {
       "etiquette": "밤바다 거북 산란 구역에선 적색 손전등만 사용하세요."
     },
     "trinco-jaffna": {
-      "name": "트링코말리 & 자프나",
-      "region": "북·동부",
-      "tagline": "여름에 빛나는 동부 바다와 북부 타밀 문화",
+      "name": "트링코말리",
+      "region": "북부 & 동부",
+      "tagline": "천연 항구와 절벽 위 코네스와람 사원",
       "elevation": "해수면",
-      "driveFromColombo": "차량 5시간 30분",
-      "bestTime": "5–10월",
+      "driveFromColombo": "5시간 30분",
+      "bestTime": "5월–10월",
       "daylightWindow": "06:00 & 17:30",
-      "summary": "남서부에 비가 내리는 여름, 북부와 동부는 구름 없이 맑고 잔잔합니다.",
+      "summary": "스와미 록 절벽 사원과 프레더릭 요새, 잔잔한 우푸웰리 해변이 어우러진 동부 항구 도시.",
       "highlights": [
-        "피전 아일랜드 스노클링과 넓은 닐라벨리 백사장 산책.",
-        "자프나 날루르 사원과 델프트 섬의 야생 조랑말 탐방.",
-        "6~9월 아루감 베이의 깔끔한 파도 서핑."
+        "만 전체가 내려다보이는 스와미 록의 코네스와람 사원 방문.",
+        "프레더릭 요새 성벽 잔디밭을 거니는 사슴 구경.",
+        "우푸웰리와 마블 비치의 맑고 잔잔한 여름 바다 수영."
       ],
-      "culinaryNote": "매콤한 자프나 크랩 커리와 팔미라 해산물 수프.",
-      "etiquette": "북부 주요 힌두 사원 내부에서는 남성이 상의를 탈의하는 것이 예의입니다."
+      "culinaryNote": "동해안 스타일 매콤한 게 커리와 갓 잡은 생선 구이.",
+      "etiquette": "코네스와람 사원 입장 시 단정한 복장을 갖추세요."
+    },
+    "nilaveli": {
+      "name": "닐라웰리",
+      "region": "북부 & 동부",
+      "tagline": "하얀 모래 해변과 피전 아일랜드 산호초",
+      "elevation": "해수면",
+      "driveFromColombo": "5시간 45분",
+      "bestTime": "5월–9월",
+      "daylightWindow": "06:00–10:30",
+      "summary": "트링코말리 북쪽에 길게 뻗은 백사장으로, 피전 아일랜드 산호초 스노클링 보트가 출발하는 곳입니다.",
+      "highlights": [
+        "보트를 타고 피전 아일랜드로 건너가 바다거북과 스노클링.",
+        "전통 고깃배가 정박한 한적한 닐라웰리 백사장 산책.",
+        "5~9월 이른 아침 대왕고래와 돌고래 관찰 투어."
+      ],
+      "culinaryNote": "해변 숯불 꽃게 구이와 매콤한 새우 라이스.",
+      "etiquette": "피전 아일랜드의 살아있는 산호초를 밟지 마세요."
     },
     "kandy": {
       "name": "캔디 & 불치사",
@@ -717,7 +734,7 @@ window.SERENDIB_LOCALES['ko'] = {
         },
         "northeast": {
           "status": "소나기",
-          "note": "동해안 파도 높음; 자프나는 대체로 맑음."
+          "note": "동해안 파도 높음; 닐라웰리는 대체로 맑음."
         }
       }
     },
@@ -742,7 +759,7 @@ window.SERENDIB_LOCALES['ko'] = {
         },
         "northeast": {
           "status": "맑아짐",
-          "note": "자프나 맑고 트링코 바다도 잔잔해짐."
+          "note": "닐라웰리 맑고 트링코 바다도 잔잔해짐."
         }
       }
     },
@@ -876,7 +893,7 @@ window.SERENDIB_LOCALES['ko'] = {
       "fullName": "8월",
       "headline": "캔디 에살라 페라헤라 & 날루르 축제",
       "summary": "스리랑카 최대 문화 축제와 북부·중부의 맑은 하늘.",
-      "festival": "캔디 에살라 페라헤라 · 자프나 날루르",
+      "festival": "캔디 에살라 페라헤라 · 닐라웰리 날루르",
       "verdicts": {
         "south": {
           "status": "맑은 틈",
@@ -892,7 +909,7 @@ window.SERENDIB_LOCALES['ko'] = {
         },
         "northeast": {
           "status": "전성기",
-          "note": "자프나 수레 축제와 고요한 트링코."
+          "note": "닐라웰리 수레 축제와 고요한 트링코."
         }
       }
     },
@@ -1066,8 +1083,8 @@ window.SERENDIB_LOCALES['ko'] = {
       "duration": "10일 / 09박",
       "season": "5–9월 · 여름 맑음 보장",
       "pace": "산호 & 타밀 문화",
-      "routeLine": "아누라다푸라 → 자프나 → 트링코 → 시기리야",
-      "summary": "여름에도 맑은 북부 사원과 투명한 동부 산호초, 고대 왕도를 만납니다.",
+      "routeLine": "아누라다푸라 → 트링코말리 → 닐라웰리 → 시기리야",
+      "summary": "5월~9월 동해안 건기에 맞춰 트링코말리와 닐라웰리의 잔잔한 바다를 즐기는 일정입니다.",
       "days": [
         {
           "day": "1–2일차",
@@ -1076,13 +1093,13 @@ window.SERENDIB_LOCALES['ko'] = {
         },
         {
           "day": "3–5일차",
-          "stop": "자프나 & 델프트",
-          "note": "팔미라 야자숲, 날루르 사원, 야생 조랑말."
+          "stop": "트링코말리",
+          "note": "코네스와람 절벽 사원과 프레더릭 요새 둘러보기."
         },
         {
           "day": "6–8일차",
-          "stop": "트링코말리",
-          "note": "피전 아일랜드 스노클링과 닐라벨리."
+          "stop": "닐라웰리",
+          "note": "닐라웰리 해변 휴양과 피전 아일랜드 스노클링 보트 투어."
         },
         {
           "day": "9–10일차",

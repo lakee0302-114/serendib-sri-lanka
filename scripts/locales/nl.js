@@ -48,7 +48,7 @@ window.SERENDIB_LOCALES['nl'] = {
         "highlands": "Thee & Trein",
         "south": "Zuidkust",
         "wildlife": "Safari’s",
-        "northeast": "Oost & Jaffna"
+        "northeast": "Trincomalee & Nilaveli"
       },
       "paceOptions": {
         "classic-arc": "9 Dagen · Klassiek",
@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['nl'] = {
       "titleEm": "Sri Lanka",
       "subcopy": "Tik op foto of titel voor beste tijd, keuken of opslaan.",
       "filters": {
-        "all": "Alles (20)",
+        "all": "Alle 21",
         "cultural": "Cultuur",
         "highlands": "Hoogland",
         "south": "Zuiden",
@@ -474,21 +474,38 @@ window.SERENDIB_LOCALES['nl'] = {
       "etiquette": "Gebruik op schildpaddenstranden uitsluitend rood licht."
     },
     "trinco-jaffna": {
-      "name": "Trincomalee & Jaffna",
+      "name": "Trincomalee",
       "region": "Noord & Oost",
-      "tagline": "Heldere oostbaaien, koraaleilanden en Tamil-cultuur",
+      "tagline": "Natuurlijke haven en kliftempel",
       "elevation": "Zeeniveau",
-      "driveFromColombo": "5u 30",
+      "driveFromColombo": "5u 30m",
       "bestTime": "Mei–Okt",
       "daylightWindow": "06:00 & 17:30",
-      "summary": "Als de zuidwestmoesson regent, stralen het noorden en oosten in droge zon.",
+      "summary": "Oostkust-havenstad bekend om de Koneswaram-tempel op Swami Rock, Fort Frederick en de baai van Uppuveli.",
       "highlights": [
-        "Snorkel bij Pigeon Island en wandel over Nilaveli.",
-        "Bezoek Nallur Kovil in Jaffna en de pony’s van Delft.",
-        "Surf strakke golven bij Arugam Bay (Jun–Sep)."
+        "Bezoek de Koneswaram-tempel hoog op de rots van Swami Rock.",
+        "Spot tamme herten rond de wallen van Fort Frederick.",
+        "Zwem in het rustige zomerwater van Uppuveli en Marble Beach."
       ],
-      "culinaryNote": "Pittige Jaffna-krabcurry en palmyrah-zeebouillon.",
-      "etiquette": "Mannen doen binnen grote hindoetempels vaak hun hemd uit."
+      "culinaryNote": "Kruidige krabcurry en vers gegrilde vis aan het strand.",
+      "etiquette": "Bedek schouders en knieën bij een bezoek aan Koneswaram."
+    },
+    "nilaveli": {
+      "name": "Nilaveli",
+      "region": "Noord & Oost",
+      "tagline": "Wit zandstrand en Pigeon Island rif",
+      "elevation": "Zeeniveau",
+      "driveFromColombo": "5u 45m",
+      "bestTime": "Mei–Sep",
+      "daylightWindow": "06:00–10:30",
+      "summary": "Breed wit zandstrand ten noorden van Trincomalee met bootjes naar het koraalrif van Pigeon Island.",
+      "highlights": [
+        "Vaar naar Pigeon Island om te snorkelen tussen zeeschildpadden.",
+        "Wandel over het uitgestrekte zand langs lokale vissersboten.",
+        "Maak een vroege boottocht voor walvissen en dolfijnen (mei–sep)."
+      ],
+      "culinaryNote": "Op houtvuur gegrilde krab en garnalen op het strand.",
+      "etiquette": "Raak geen levend koraal aan rond Pigeon Island."
     },
     "kandy": {
       "name": "Kandy & Tempel van de Tand",
@@ -717,7 +734,7 @@ window.SERENDIB_LOCALES['nl'] = {
         },
         "northeast": {
           "status": "Buien",
-          "note": "Ruwe oostzee; Jaffna meestal droog."
+          "note": "Ruwe oostzee; Nilaveli meestal droog."
         }
       }
     },
@@ -742,7 +759,7 @@ window.SERENDIB_LOCALES['nl'] = {
         },
         "northeast": {
           "status": "Opklarend",
-          "note": "Jaffna droog; Trinco komt tot rust."
+          "note": "Nilaveli droog; Trinco komt tot rust."
         }
       }
     },
@@ -876,7 +893,7 @@ window.SERENDIB_LOCALES['nl'] = {
       "fullName": "Augustus",
       "headline": "Kandy Esala Perahera & Nallur Festival",
       "summary": "Grote cultuurfeesten onder droge zomerse luchten.",
-      "festival": "Esala Perahera Kandy · Nallur Jaffna.",
+      "festival": "Esala Perahera Kandy · Nallur Nilaveli.",
       "verdicts": {
         "south": {
           "status": "Beter",
@@ -892,7 +909,7 @@ window.SERENDIB_LOCALES['nl'] = {
         },
         "northeast": {
           "status": "Hoogseizoen",
-          "note": "Tempelfeest in Jaffna & kalme baaien."
+          "note": "Tempelfeest in Nilaveli & kalme baaien."
         }
       }
     },
@@ -1066,8 +1083,8 @@ window.SERENDIB_LOCALES['nl'] = {
       "duration": "10D / 09N",
       "season": "Mei–Sep · Droge Zomer",
       "pace": "Rif & Cultuur",
-      "routeLine": "Anuradhapura → Jaffna → Trinco → Sigiriya",
-      "summary": "Volgt zomerzon langs Tamil-tempels, koraalriffen en koningssteden.",
+      "routeLine": "Anuradhapura → Trincomalee → Nilaveli → Sigiriya",
+      "summary": "Ideaal voor mei tot september met kalme zee en zon langs Trincomalee en Nilaveli.",
       "days": [
         {
           "day": "Dag 1–2",
@@ -1076,13 +1093,13 @@ window.SERENDIB_LOCALES['nl'] = {
         },
         {
           "day": "Dag 3–5",
-          "stop": "Jaffna & Delft",
-          "note": "Palmtuinen, Nallur-tempel en wilde pony’s."
+          "stop": "Trincomalee",
+          "note": "Koneswaram-tempel, Fort Frederick en de baai van Uppuveli."
         },
         {
           "day": "Dag 6–8",
-          "stop": "Trincomalee",
-          "note": "Snorkelen bij Pigeon Island en Nilaveli."
+          "stop": "Nilaveli",
+          "note": "Stranddagen in Nilaveli en snorkelen bij Pigeon Island."
         },
         {
           "day": "Dag 9–10",

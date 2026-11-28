@@ -48,7 +48,7 @@ window.SERENDIB_LOCALES['pt'] = {
         "highlands": "Chá & Comboio",
         "south": "Costa Sul",
         "wildlife": "Safáris",
-        "northeast": "Este & Jaffna"
+        "northeast": "Trincomalee e Nilaveli"
       },
       "paceOptions": {
         "classic-arc": "9 Dias · Clássico",
@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['pt'] = {
       "titleEm": "Sri Lanka",
       "subcopy": "Toque na foto ou título para horários, cozinha ou guardar paragem.",
       "filters": {
-        "all": "Todos (20)",
+        "all": "Todos (21)",
         "cultural": "Cultura",
         "highlands": "Montanhas",
         "south": "Sul",
@@ -474,21 +474,38 @@ window.SERENDIB_LOCALES['pt'] = {
       "etiquette": "Nas praias de tartarugas usar só lanternas de luz vermelha."
     },
     "trinco-jaffna": {
-      "name": "Trincomalee & Jaffna",
-      "region": "Norte & Este",
-      "tagline": "Baías calmas no este, recifes e cultura tâmil",
+      "name": "Trincomalee",
+      "region": "Norte e Este",
+      "tagline": "Porto natural e templo Koneswaram",
       "elevation": "Nível do mar",
-      "driveFromColombo": "5h 30",
+      "driveFromColombo": "5h 30m",
       "bestTime": "Mai–Out",
       "daylightWindow": "06:00 & 17:30",
-      "summary": "Enquanto chove no sudoeste, o norte e este brilham com céu seco.",
+      "summary": "Cidade portuária da costa leste com o templo Koneswaram no penhasco e a baía tranquila de Uppuveli.",
       "highlights": [
-        "Fazer snorkel em Pigeon Island e passear em Nilaveli.",
-        "Visitar o templo Nallur em Jaffna e os póneis de Delft.",
-        "Surfar direitas perfeitas em Arugam Bay (Jun–Set)."
+        "Visitar o templo Koneswaram sobre o oceano em Swami Rock.",
+        "Observar veados nos jardins históricos do Forte Frederick.",
+        "Nadar nas águas calmas de Uppuveli e Marble Beach."
       ],
-      "culinaryNote": "Caril picante de caranguejo ao estilo de Jaffna.",
-      "etiquette": "Nos grandes templos hindus do norte os homens tiram a camisa."
+      "culinaryNote": "Caril de caranguejo da costa leste e peixe grelhado fresco.",
+      "etiquette": "Cubra ombros e joelhos ao visitar o templo Koneswaram."
+    },
+    "nilaveli": {
+      "name": "Nilaveli",
+      "region": "Norte e Este",
+      "tagline": "Areia branca e recife da Ilha Pigeon",
+      "elevation": "Nível do mar",
+      "driveFromColombo": "5h 45m",
+      "bestTime": "Mai–Set",
+      "daylightWindow": "06:00–10:30",
+      "summary": "Longa praia de areia branca a norte de Trincomalee, com barcos diretos para o recife de Pigeon Island.",
+      "highlights": [
+        "Fazer snorkel em Pigeon Island entre tartarugas marinhas e corais.",
+        "Caminhar na areia branca junto aos barcos tradicionais de pesca.",
+        "Avistar baleias e golfinhos de manhã cedo entre maio e setembro."
+      ],
+      "culinaryNote": "Caranguejo e camarões grelhados na brasa à beira-mar.",
+      "etiquette": "Não pise nem toque nos corais vivos da Ilha Pigeon."
     },
     "kandy": {
       "name": "Kandy & Templo do Dente",
@@ -717,7 +734,7 @@ window.SERENDIB_LOCALES['pt'] = {
         },
         "northeast": {
           "status": "Aguaceiros",
-          "note": "Mar agitado a este; Jaffna seco."
+          "note": "Mar agitado a este; Nilaveli seco."
         }
       }
     },
@@ -742,7 +759,7 @@ window.SERENDIB_LOCALES['pt'] = {
         },
         "northeast": {
           "status": "A Melhorar",
-          "note": "Jaffna seco; Trinco a acalmar."
+          "note": "Nilaveli seco; Trinco a acalmar."
         }
       }
     },
@@ -876,7 +893,7 @@ window.SERENDIB_LOCALES['pt'] = {
       "fullName": "Agosto",
       "headline": "Esala Perahera de Kandy & Nallur",
       "summary": "Maiores festivais do país com tempo seco no norte e centro.",
-      "festival": "Esala Perahera Kandy · Nallur Jaffna.",
+      "festival": "Esala Perahera Kandy · Nallur Nilaveli.",
       "verdicts": {
         "south": {
           "status": "Abertas",
@@ -892,7 +909,7 @@ window.SERENDIB_LOCALES['pt'] = {
         },
         "northeast": {
           "status": "Pico",
-          "note": "Festa em Jaffna e lagoas calmas."
+          "note": "Festa em Nilaveli e lagoas calmas."
         }
       }
     },
@@ -1066,8 +1083,8 @@ window.SERENDIB_LOCALES['pt'] = {
       "duration": "10D / 09N",
       "season": "Mai–Set · Sol Garantido",
       "pace": "Recife & Cultura",
-      "routeLine": "Anuradhapura → Jaffna → Trinco → Sigiriya",
-      "summary": "Segue o sol de verão entre templos tâmeis, recifes e cidades antigas.",
+      "routeLine": "Anuradhapura → Trincomalee → Nilaveli → Sigiriya",
+      "summary": "Ideal entre maio e setembro para aproveitar mar calmo e sol em Trincomalee e Nilaveli.",
       "days": [
         {
           "day": "Dia 1–2",
@@ -1076,13 +1093,13 @@ window.SERENDIB_LOCALES['pt'] = {
         },
         {
           "day": "Dia 3–5",
-          "stop": "Jaffna & Delft",
-          "note": "Palmeirais, templo Nallur e póneis selvagens."
+          "stop": "Trincomalee",
+          "note": "Templo Koneswaram no penhasco e praia de Uppuveli."
         },
         {
           "day": "Dia 6–8",
-          "stop": "Trincomalee",
-          "note": "Snorkel em Pigeon Island e praias de Nilaveli."
+          "stop": "Nilaveli",
+          "note": "Dias na praia de Nilaveli e passeio de barco a Pigeon Island."
         },
         {
           "day": "Dia 9–10",

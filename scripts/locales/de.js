@@ -48,7 +48,7 @@ window.SERENDIB_LOCALES['de'] = {
         "highlands": "Tee & Zug",
         "south": "Südküste",
         "wildlife": "Safaris",
-        "northeast": "Ost & Jaffna"
+        "northeast": "Trincomalee & Nilaveli"
       },
       "paceOptions": {
         "classic-arc": "9 Tage · Klassik",
@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['de'] = {
       "titleEm": "Sri Lanka",
       "subcopy": "Tippen Sie auf Bild oder Titel für Zeiten, Küche und Planung.",
       "filters": {
-        "all": "Alle (20)",
+        "all": "Alle 21",
         "cultural": "Kultur",
         "highlands": "Hochland",
         "south": "Süden",
@@ -474,21 +474,38 @@ window.SERENDIB_LOCALES['de'] = {
       "etiquette": "Nachts am Schildkrötenstrand nur Rotlicht-Taschenlampen nutzen."
     },
     "trinco-jaffna": {
-      "name": "Trincomalee & Jaffna",
+      "name": "Trincomalee",
       "region": "Nord & Ost",
-      "tagline": "Glasklare Ostküste, Korallenriffe & tamilische Kultur",
+      "tagline": "Naturhafen, Felsentempel & ruhige Buchten",
       "elevation": "Meereshöhe",
-      "driveFromColombo": "5h 30",
+      "driveFromColombo": "5Std 30",
       "bestTime": "Mai–Okt",
       "daylightWindow": "06:00 & 17:30",
-      "summary": "Wenn im Südwesten Monsun herrscht, strahlt Sri Lankas Nordosten bei trockenem Wetter.",
+      "summary": "Historische Hafenstadt an der Ostküste mit dem Koneswaram-Tempel auf dem Swami-Felsen und Fort Frederick.",
       "highlights": [
-        "Schnorcheln vor Pigeon Island und ruhiges Nilaveli genießen.",
-        "Nallur-Kovil in Jaffna und wilde Ponys auf Delft besuchen.",
-        "Von Juni bis September an der Arugam Bay surfen."
+        "Den Koneswaram-Tempel hoch über der Bucht auf dem Swami Rock besuchen.",
+        "Axishirsche auf den Rasenflächen von Fort Frederick beobachten.",
+        "Am Strand von Uppuveli und in der Marble Beach schwimmen."
       ],
-      "culinaryNote": "Würziges Jaffna-Krabbencurry mit Palmyrah-Sud.",
-      "etiquette": "Männer legen in großen Hindutempeln oft das Hemd ab."
+      "culinaryNote": "Würziges Krabbencurry der Ostküste und fangfrischer Fisch.",
+      "etiquette": "Im Koneswaram-Tempel Schultern und Knie bedecken."
+    },
+    "nilaveli": {
+      "name": "Nilaveli",
+      "region": "Nord & Ost",
+      "tagline": "Weißer Sandstrand & Pigeon Island Riff",
+      "elevation": "Meereshöhe",
+      "driveFromColombo": "5Std 45",
+      "bestTime": "Mai–Sep",
+      "daylightWindow": "06:00–10:30",
+      "summary": "Weiter, ruhiger Sandstrand nördlich von Trincomalee mit Booten zum Korallenriff von Pigeon Island.",
+      "highlights": [
+        "Mit dem Boot nach Pigeon Island fahren und mit Schildkröten schnorcheln.",
+        "Am langen Strand entlang der bunten Fischerboote spazieren.",
+        "Im Sommer früh morgens zur Wal- und Delfinbeobachtung aufs Meer."
+      ],
+      "culinaryNote": "Frischer Strand-Grill mit Krabben und Garnelen in Nilaveli.",
+      "etiquette": "Lebende Korallen auf Pigeon Island nicht berühren."
     },
     "kandy": {
       "name": "Kandy & Zahntempel",
@@ -717,7 +734,7 @@ window.SERENDIB_LOCALES['de'] = {
         },
         "northeast": {
           "status": "Schauer",
-          "note": "Ostküste wellig; Jaffna meist trocken."
+          "note": "Ostküste wellig; Nilaveli meist trocken."
         }
       }
     },
@@ -742,7 +759,7 @@ window.SERENDIB_LOCALES['de'] = {
         },
         "northeast": {
           "status": "Aufklarend",
-          "note": "Jaffna sonnig; Trinco beruhigt sich."
+          "note": "Nilaveli sonnig; Trinco beruhigt sich."
         }
       }
     },
@@ -876,7 +893,7 @@ window.SERENDIB_LOCALES['de'] = {
       "fullName": "August",
       "headline": "Kandy Esala Perahera & Nallur-Fest",
       "summary": "Höhepunkt des Kulturkalenders bei trockenem Sommer im Norden.",
-      "festival": "Esala Perahera Kandy · Nallur Jaffna.",
+      "festival": "Esala Perahera Kandy · Nallur Nilaveli.",
       "verdicts": {
         "south": {
           "status": "Bessernd",
@@ -892,7 +909,7 @@ window.SERENDIB_LOCALES['de'] = {
         },
         "northeast": {
           "status": "Hauptsaison",
-          "note": "Tempelfeste in Jaffna & ruhige Ostbuchten."
+          "note": "Tempelfeste in Nilaveli & ruhige Ostbuchten."
         }
       }
     },
@@ -1066,8 +1083,8 @@ window.SERENDIB_LOCALES['de'] = {
       "duration": "10T / 09N",
       "season": "Mai–Sep · Sonnengarantie",
       "pace": "Riff & Kultur",
-      "routeLine": "Anuradhapura → Jaffna → Trinco → Sigiriya",
-      "summary": "Folgt der Sommersonne zu Hindutempeln, Riffen im Osten und Königsstädten.",
+      "routeLine": "Anuradhapura → Trincomalee → Nilaveli → Sigiriya",
+      "summary": "Ideal für Mai bis September, wenn die Ostküste rund um Trincomalee und Nilaveli sonnig und ruhig liegt.",
       "days": [
         {
           "day": "Tag 1–2",
@@ -1076,13 +1093,13 @@ window.SERENDIB_LOCALES['de'] = {
         },
         {
           "day": "Tag 3–5",
-          "stop": "Jaffna & Delft",
-          "note": "Palmeninseln, Nallur-Kovil und Wildpferde."
+          "stop": "Trincomalee",
+          "note": "Koneswaram-Tempel, Fort Frederick und Uppuveli-Bucht."
         },
         {
           "day": "Tag 6–8",
-          "stop": "Trincomalee",
-          "note": "Schnorcheln bei Pigeon Island und Nilaveli."
+          "stop": "Nilaveli",
+          "note": "Entspannte Tage am Strand von Nilaveli und Schnorcheln bei Pigeon Island."
         },
         {
           "day": "Tag 9–10",
