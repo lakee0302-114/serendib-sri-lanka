@@ -83,7 +83,7 @@
       "titleEm": "the island",
       "subcopy": "Open any destination for drive times, dining notes, and season tips.",
       "filters": {
-        "all": "All 23",
+        "all": "All 27",
         "cultural": "Cultural",
         "highlands": "Highlands",
         "south": "South & West",
@@ -628,9 +628,9 @@
       "etiquette": "Avoid calling or touching wildlife from open safari jeeps."
     },
     "arugam-bay": {
-      "name": "Arugam Bay & Passikudah",
+      "name": "Arugam Bay",
       "region": "North & East",
-      "tagline": "Surfing point breaks & Passikudah shallows",
+      "tagline": "Indian Ocean surf point breaks & sunrise coves",
       "elevation": "Sea Level",
       "driveFromColombo": "6h 30m",
       "bestTime": "May–Sep",
@@ -638,7 +638,7 @@
       "summary": "East coast surf village with relaxed guesthouses and calm reef bays nearby.",
       "highlights": [
         "Surf long right-hand waves at Main Point and Whiskey Point.",
-        "Wade or swim easily across Passikudah’s waist-deep bay.",
+        "Climb Elephant Rock headland at sunset above golden waves and empty beaches.",
         "Kayak quiet Pottuvil mangroves among kingfishers at sunrise."
       ],
       "culinaryNote": "East-coast fish rice & curry simmered with roasted coriander.",
@@ -745,6 +745,74 @@
       ],
       "culinaryNote": "Fresh high-elevation Ceylon estate tea on sunlit slopes followed by Belihuloya wood-fired village rice & curry.",
       "etiquette": "Use low gear and yield smoothly on steep hairpin curves; clouds roll in fast after mid-morning."
+    },
+    "panadura": {
+      "name": "Panadura",
+      "tagline": "Golden sunset coast, Bolgoda lake & Rankoth Viharaya",
+      "elevation": "Sea Level",
+      "driveFromColombo": "45m",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 & 17:30 Sunset",
+      "summary": "Laid-back western coastal town south of Colombo linking open palm beaches with tranquil Bolgoda Lagoon water sports and heritage temples.",
+      "highlights": [
+        "Watch golden sunsets unfold beside stilted fishing traps along Bolgoda Lagoon.",
+        "Stroll palm-fringed Panadura beach at dusk for breezy ocean walks and street snacks.",
+        "Visit historic Rankoth Viharaya, famed for 19th-century Sri Lankan murals and debates."
+      ],
+      "culinaryNote": "Fresh Bolgoda lagoon crab curry, evening isso wadei & chilled king coconut.",
+      "etiquette": "Cover shoulders and knees before stepping into Rankoth Viharaya shrines.",
+      "region": "South Coast"
+    },
+    "sinharaja": {
+      "name": "Sinharaja Rainforest",
+      "tagline": "UNESCO primary lowland rainforest & endemic birding",
+      "elevation": "450m Canopy",
+      "driveFromColombo": "3h 30m",
+      "bestTime": "Jan–Apr · Aug–Sep",
+      "daylightWindow": "06:00 – 11:30",
+      "summary": "Sri Lanka’s last viable primary tropical rainforest biosphere, alive with mixed feeding bird flocks, purple-faced langurs, and cascading forest streams.",
+      "highlights": [
+        "Track rare endemic birds including the Sri Lanka Blue Magpie alongside naturalists.",
+        "Hike quiet emerald canopy trails from Kudawa or Deniyaya to cascading waterfalls.",
+        "Spot moss-covered dipterocarp giants and jewel-bright endemic lizards."
+      ],
+      "culinaryNote": "Village red rice cooked in clay pots with local wild greens and kithul treacle.",
+      "etiquette": "Always hire an approved forest tracker, pack out litter, and wear leech socks.",
+      "region": "Wildlife"
+    },
+    "kanneliya": {
+      "name": "Kanneliya Rainforest",
+      "tagline": "Misty jungle trails, Anagimale Falls & giant lianas",
+      "elevation": "250m Jungle",
+      "driveFromColombo": "2h 45m",
+      "bestTime": "Jan–Apr · Aug–Sep",
+      "daylightWindow": "06:30 – 12:00",
+      "summary": "Lush UNESCO Man and Biosphere rainforest reserve inland from Galle, offering dramatic cloud-topped ridges, cool emerald pools, and towering giant lianas.",
+      "highlights": [
+        "Walk deep shade trails to Anagimale Falls and crystal forest pools.",
+        "Admire massive twisted liana vines and endemic freshwater fish in shaded streams.",
+        "Combine a crisp morning jungle trek with an afternoon coastal drive to Galle."
+      ],
+      "culinaryNote": "Warm lowland jackfruit curry, sambol & fresh cinnamon spice tea near Hiniduma.",
+      "etiquette": "Stay with your reserve guide along flagged woodland paths.",
+      "region": "Wildlife"
+    },
+    "matale": {
+      "name": "Matale",
+      "tagline": "Ancient Aluvihara cave temple, spice groves & Sembuwatta Lake",
+      "elevation": "364m Valley",
+      "driveFromColombo": "3h 45m",
+      "bestTime": "Jan–Apr · Jul–Sep",
+      "daylightWindow": "06:30 – 10:30 & 16:00",
+      "summary": "Aromatic hill gateway north of Kandy where Buddhist scriptures were first written on palm leaves at Aluvihara beside emerald lakes and spice estates.",
+      "highlights": [
+        "Explore the painted cave shrines of Aluvihara where the Pali Canon was inscribed.",
+        "Take in pine-framed mirror waters at hilltop Sembuwatta Lake.",
+        "Walk shaded nutmeg, pepper, clove, and Ceylon cinnamon gardens."
+      ],
+      "culinaryNote": "Fragrant spice-garden black-pepper curry, wild nutmeg pickles & honey pineapple.",
+      "etiquette": "Dress modestly for temple caves and remove shoes before entering shrine halls.",
+      "region": "Cultural"
     }
   },
   "months": {
@@ -852,7 +920,7 @@
       "short": "MAY",
       "fullName": "May",
       "headline": "Monsoon shifts west, east coast opens up",
-      "summary": "Time to switch coasts. Colombo and Galle turn windy and wet, while Trincomalee and Passikudah stay flat calm.",
+      "summary": "Time to switch coasts. Colombo and Galle turn windy and wet, while Trincomalee and Arugam Bay stay flat calm.",
       "festival": "Vesak Full Moon lantern festival.",
       "verdicts": {
         "south": {
@@ -886,7 +954,7 @@
         },
         "highlands": {
           "status": "Mixed",
-          "note": "Cool rain showers around Hatton, drier over near Ella."
+          "note": "Cool rain showers around Ceylon Green Garden, drier over near Ella."
         },
         "cultural": {
           "status": "Breezy & Dry",
@@ -894,7 +962,7 @@
         },
         "northeast": {
           "status": "Peak Sun",
-          "note": "Flat reef water for swimming at Passikudah."
+          "note": "Flat reef water for swimming at Nilaveli and Trincomalee."
         }
       }
     },
@@ -1036,7 +1104,7 @@
         },
         "highlands": {
           "status": "Crisp",
-          "note": "Cool morning air up in Hatton and Nuwara Eliya."
+          "note": "Cool morning air up in Ceylon Green Garden and Nuwara Eliya."
         },
         "cultural": {
           "status": "Mild",
@@ -1147,7 +1215,7 @@
   "fieldNotes": [
     {
       "question": "Which months actually get good weather?",
-      "answer": "Depends entirely on which coast you visit. December through April is dry and sunny down in Galle, Mirissa and up in the hills. From May to September the monsoon flips, so Trincomalee, Passikudah and Arugam Bay get flat blue water while Colombo sees rain."
+      "answer": "Depends entirely on which coast you visit. December through April is dry and sunny down in Galle, Mirissa and up in the hills. From May to September the monsoon flips, so Trincomalee, Nilaveli and Arugam Bay get flat blue water while Colombo sees rain."
     },
     {
       "question": "Should we take the train all the way from Colombo to Ella?",

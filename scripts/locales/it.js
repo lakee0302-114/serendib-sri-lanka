@@ -83,7 +83,7 @@
       "titleEm": "in Sri Lanka",
       "subcopy": "Tocca foto o titolo per luce migliore, cucina o per salvare la tappa.",
       "filters": {
-        "all": "Tutti (23)",
+        "all": "Tutti (27)",
         "cultural": "Cultura",
         "highlands": "Montagne",
         "south": "Sud",
@@ -628,9 +628,9 @@
       "etiquette": "Mai chiamare né toccare gli animali dalla jeep."
     },
     "arugam-bay": {
-      "name": "Arugam Bay & Passikudah",
+      "name": "Arugam Bay",
       "region": "Nord & Est",
-      "tagline": "Onde famose nell’Oceano Indiano e lagune cristalline",
+      "tagline": "Onde famose nell’Oceano Indiano e baie dorate",
       "elevation": "Livello mare",
       "driveFromColombo": "6h 30",
       "bestTime": "Mag–Set",
@@ -638,7 +638,7 @@
       "summary": "Rilassata costa est dal clima secco estivo perfetta per surf e bagni calmi.",
       "highlights": [
         "Surfare lunghe onde destre a Main Point e Whiskey Point.",
-        "Nuotare nella bassa e limpidissima laguna di Passikudah.",
+        "Salire su Elephant Rock al tramonto sopra le onde e la spiaggia sabbiosa.",
         "Pagaiare in kayak all’alba nella laguna di Pottuvil."
       ],
       "culinaryNote": "Riso e curry di pesce dell’est al coriandolo tostato.",
@@ -745,6 +745,74 @@
       ],
       "culinaryNote": "Tè Ceylon d’alta quota e cucina rurale cotta a legna vicino a Belihuloya.",
       "etiquette": "Procedere con prudenza sui tornanti ripidi; la nebbia sale rapidamente."
+    },
+    "panadura": {
+      "name": "Panadura",
+      "region": "Costa Sud",
+      "tagline": "Tramonti sul lago Bolgoda e costa tranquilla",
+      "elevation": "Livello mare",
+      "driveFromColombo": "45 min",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 & 17:30",
+      "summary": "Cittadina costiera rilassata a sud di Colombo tra lunghe spiagge e la calma laguna di Bolgoda.",
+      "highlights": [
+        "Ammirare il tramonto dorato sulle acque del lago di Bolgoda.",
+        "Passeggiare sulla spiaggia orlata di palme al crepuscolo.",
+        "Visitare il tempio Rankoth Viharaya e i suoi antichi affreschi."
+      ],
+      "culinaryNote": "Granchio della laguna di Bolgoda e noce di cocco reale fresca.",
+      "etiquette": "Coprire spalle e ginocchia nei luoghi sacri."
+    },
+    "sinharaja": {
+      "name": "Foresta di Sinharaja",
+      "region": "Natura",
+      "tagline": "Foresta pluviale primaria UNESCO e avifauna endemica",
+      "elevation": "450m Volta",
+      "driveFromColombo": "3h 30m",
+      "bestTime": "Gen–Apr · Ago–Set",
+      "daylightWindow": "06:00 – 11:30",
+      "summary": "Foresta pluviale primaria Patrimonio UNESCO ricca di specie endemiche e sentieri verdissimi.",
+      "highlights": [
+        "Osservare la gazza azzurra dello Sri Lanka con guida esperta.",
+        "Seguire i sentieri tra cascate e felci arboree da Kudawa.",
+        "Scoprire rettili e orchidee rare nel sottobosco."
+      ],
+      "culinaryNote": "Riso rosso in pentola di terracotta con sciroppo di kithul.",
+      "etiquette": "Affidarsi sempre a una guida autorizzata della riserva."
+    },
+    "kanneliya": {
+      "name": "Foresta di Kanneliya",
+      "region": "Natura",
+      "tagline": "Sentieri nella nebbia, cascate Anagimale e liane",
+      "elevation": "250m Foresta",
+      "driveFromColombo": "2h 45m",
+      "bestTime": "Gen–Apr · Ago–Set",
+      "daylightWindow": "06:30 – 12:00",
+      "summary": "Riserva della Biosfera UNESCO nell’entroterra di Galle, con fitte foreste e piscine naturali.",
+      "highlights": [
+        "Raggiungere le cascate Anagimale lungo freschi sentieri ombrosi.",
+        "Ammirare grandi liane intrecciate e ruscelli limpidi.",
+        "Abbinare l’escursione mattutina a un pomeriggio a Galle Fort."
+      ],
+      "culinaryNote": "Curry di jackfruit speziato e tè alla cannella di Ceylon.",
+      "etiquette": "Seguire sempre i percorsi tracciati insieme alla guida."
+    },
+    "matale": {
+      "name": "Matale",
+      "region": "Cultura",
+      "tagline": "Tempio rupestre Aluvihara, spezie e lago Sembuwatta",
+      "elevation": "364m Valle",
+      "driveFromColombo": "3h 45m",
+      "bestTime": "Gen–Apr · Lug–Set",
+      "daylightWindow": "06:30 – 10:30 & 16:00",
+      "summary": "Valle verde a nord di Kandy celebre per le grotte di Aluvihara, i giardini delle spezie e il lago Sembuwatta.",
+      "highlights": [
+        "Esplorare le grotte affrescate dello storico tempio Aluvihara.",
+        "Passeggiare lungo le acque smeraldo del lago Sembuwatta.",
+        "Scoprire coltivazioni di noce moscata, pepe e cannella."
+      ],
+      "culinaryNote": "Riso e curry aromatico dei giardini di spezie con ananas dolce.",
+      "etiquette": "Togliersi le scarpe all’ingresso delle grotte del tempio."
     }
   },
   "months": {

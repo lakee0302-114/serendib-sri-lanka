@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Tippen Sie auf Bild oder Titel für Zeiten, Küche und Planung.",
       "filters": {
-        "all": "Alle 23",
+        "all": "Alle 27",
         "cultural": "Kultur",
         "highlands": "Hochland",
         "south": "Süden",
@@ -628,9 +628,9 @@
       "etiquette": "Keine Tiere aus dem offenen Jeep heraus anlocken."
     },
     "arugam-bay": {
-      "name": "Arugam Bay & Passikudah",
+      "name": "Arugam Bay",
       "region": "Nord & Ost",
-      "tagline": "Weltklasse-Surfspots & ruhige türkise Lagunen",
+      "tagline": "Weltklasse-Surfspots & ruhige Küstenbuchten",
       "elevation": "Meereshöhe",
       "driveFromColombo": "6h 30",
       "bestTime": "Mai–Sep",
@@ -638,7 +638,7 @@
       "summary": "Entspannte Ostküste mit langen Surfwellen während der Südwest-Regenzeit.",
       "highlights": [
         "Lange Rechtswellen am Main Point und Whiskey Point surfen.",
-        "Im hüfttiefen klaren Wasser von Passikudah entspannen.",
+        "Zum Sonnenuntergang auf den Felsen Elephant Rock über der Bucht steigen.",
         "Im Morgenlicht durch die Pottuvil-Lagune paddeln."
       ],
       "culinaryNote": "Ostküsten-Fischcurry mit geröstetem Koriander.",
@@ -745,6 +745,74 @@
       ],
       "culinaryNote": "Frischer Hochland-Ceylon-Tee und deftiges Reis-&-Curry nahe Belihuloya.",
       "etiquette": "Auf den steilen Serpentinen langsam fahren; Nebel zieht vor Mittag auf."
+    },
+    "panadura": {
+      "name": "Panadura",
+      "region": "Südküste",
+      "tagline": "Sonnenuntergänge am Bolgoda-See & Palmenstrand",
+      "elevation": "Meereshöhe",
+      "driveFromColombo": "45 Min",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 & 17:30",
+      "summary": "Entspannter Küstenort südlich von Colombo zwischen offenem Sandstrand und der stillen Bolgoda-Lagune.",
+      "highlights": [
+        "Goldene Sonnenuntergänge über den Fischreusen des Bolgoda-Sees erleben.",
+        "Bei Abendbrise am palmengesäumten Strand von Panadura spazieren.",
+        "Den historischen Tempel Rankoth Viharaya mit Wandmalereien besuchen."
+      ],
+      "culinaryNote": "Frische Lagunenkrabbe aus Bolgoda und gekühlte Königskokosnuss.",
+      "etiquette": "Schultern und Knie beim Tempelbesuch bedecken."
+    },
+    "sinharaja": {
+      "name": "Sinharaja-Regenwald",
+      "region": "Wildnis",
+      "tagline": "UNESCO-Tieflandregenwald & endemische Vogelwelt",
+      "elevation": "450m Kronendach",
+      "driveFromColombo": "3h 30m",
+      "bestTime": "Jan–Apr · Aug–Sep",
+      "daylightWindow": "06:00 – 11:30",
+      "summary": "Sri Lankas bedeutendster ursprünglicher Tropenregenwald mit bunten Vogelzügen und kristallklaren Bächen.",
+      "highlights": [
+        "Mit einem Naturführer den seltenen Blauelster-Schwärmen folgen.",
+        "Auf kühlen Dschungelpfaden ab Kudawa zu Wasserfällen wandern.",
+        "Urwaldriesen und bunte endemische Agamen entdecken."
+      ],
+      "culinaryNote": "Dörfliches Reis-&-Curry aus dem Tontopf mit Kithul-Palmsirup.",
+      "etiquette": "Immer mit offiziellem Park-Guide wandern und Schutzsocken tragen."
+    },
+    "kanneliya": {
+      "name": "Kanneliya-Regenwald",
+      "region": "Wildnis",
+      "tagline": "Nebelwald-Pfade, Anagimale-Wasserfall & Lianen",
+      "elevation": "250m Wald",
+      "driveFromColombo": "2h 45m",
+      "bestTime": "Jan–Apr · Aug–Sep",
+      "daylightWindow": "06:30 – 12:00",
+      "summary": "Üppiges UNESCO-Biosphärenreservat im Hinterland von Galle mit Bergnebel und klaren Waldbächen.",
+      "highlights": [
+        "Durch schattigen Urwald zu den Anagimale-Fällen wandern.",
+        "Gewaltige Riesenlianen und endemische Bachfische bestaunen.",
+        "Perfekt als Vormittagstour vor einem Nachmittag in Galle Fort."
+      ],
+      "culinaryNote": "Aromatisches Jackfruit-Curry und Zimttee nahe Hiniduma.",
+      "etiquette": "Mit dem lokalen Ranger auf markierten Waldwegen bleiben."
+    },
+    "matale": {
+      "name": "Matale",
+      "region": "Kultur",
+      "tagline": "Höhlentempel Aluvihara, Gewürzgärten & Sembuwatta-See",
+      "elevation": "364m Tal",
+      "driveFromColombo": "3h 45m",
+      "bestTime": "Jan–Apr · Jul–Sep",
+      "daylightWindow": "06:30 – 10:30 & 16:00",
+      "summary": "Grüne Hügelstadt nördlich von Kandy, bekannt für Aluvihara, Zimt- und Pfefferplantagen sowie den Sembuwatta-See.",
+      "highlights": [
+        "Die historischen Felsenhöhlen des Aluvihara-Tempels besichtigen.",
+        "Am smaragdgrünen Sembuwatta-See unter hohen Kiefern spazieren.",
+        "Duftende Gewürzgärten mit Muskat, Nelken und Ceylon-Zimt erkunden."
+      ],
+      "culinaryNote": "Würziges Gewürz-Curry und süße Ananas aus dem Hochland.",
+      "etiquette": "Im Höhlentempel Schuhe ausziehen und dezente Kleidung tragen."
     }
   },
   "months": {

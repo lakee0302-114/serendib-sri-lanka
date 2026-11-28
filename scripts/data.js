@@ -231,6 +231,46 @@
       idealNights: 1,
       image: './assets/images/nonpareil-estate.jpg',
       imageAlt: 'Highland tea plantation slopes and winding estate track at Nonpareil Estate, Balangoda'
+    },
+    {
+      id: 'panadura',
+      number: '24',
+      sinhala: 'පානදුර',
+      regionKey: 'south',
+      coords: "06°42'48\"N · 79°54'09\"E",
+      idealNights: 1,
+      image: './assets/images/panadura-coast.jpg',
+      imageAlt: 'Golden sunset over Bolgoda lagoon waters and coconut palms near Panadura'
+    },
+    {
+      id: 'sinharaja',
+      number: '25',
+      sinhala: 'සිංහරාජ වනාන්තරය',
+      regionKey: 'wildlife',
+      coords: "06°25'33\"N · 80°25'20\"E",
+      idealNights: 1,
+      image: './assets/images/sinharaja-rainforest.jpg',
+      imageAlt: 'Dense emerald rainforest canopy across Sinharaja Forest Reserve'
+    },
+    {
+      id: 'kanneliya',
+      number: '26',
+      sinhala: 'කන්නෙලිය වනාන්තරය',
+      regionKey: 'wildlife',
+      coords: "06°14'56\"N · 80°20'05\"E",
+      idealNights: 1,
+      image: './assets/images/kanneliya-rainforest.jpg',
+      imageAlt: 'Mist and rainclouds rising over the green canopy of Kanneliya Rainforest'
+    },
+    {
+      id: 'matale',
+      number: '27',
+      sinhala: 'මාතලේ',
+      regionKey: 'cultural',
+      coords: "07°28'03\"N · 80°37'24\"E",
+      idealNights: 1,
+      image: './assets/images/matale-highlands.jpg',
+      imageAlt: 'Turquoise hill lake bordered by tall pine forest in Matale'
     }
   ];
 
@@ -288,7 +328,11 @@
     riverston: { coords: [7.5283, 80.7386], rail: false, highland: true },
     pinnawala: { coords: [7.3011, 80.3869], rail: true, highland: false },
     peradeniya: { coords: [7.2712, 80.5966], rail: true, highland: true },
-    nonpareil: { coords: [6.7395, 80.7686], rail: false, highland: true }
+    nonpareil: { coords: [6.7395, 80.7686], rail: false, highland: true },
+    panadura: { coords: [6.7132, 79.9026], rail: true, highland: false },
+    sinharaja: { coords: [6.4258, 80.4222], rail: false, highland: false },
+    kanneliya: { coords: [6.2489, 80.3347], rail: false, highland: false },
+    matale: { coords: [7.4675, 80.6234], rail: true, highland: false }
   };
 
   var DINING_GUIDE = {
@@ -384,6 +428,22 @@
     nonpareil: [
       { style: 'cafe', spot: 'Nagrak Ridge & Colonial Tea Veranda', detail: 'High-altitude estate Ceylon tea & hot toast overlooking southern mountain drops' },
       { style: 'local', spot: 'Belihuloya Riverside Village Kitchen', detail: 'Wood-fired red rice, hill-country jackfruit curry & kithul treacle curd' }
+    ],
+    panadura: [
+      { style: 'seafood', spot: 'Bolgoda Lagoon Waterfront Seafood Decks', detail: 'Chilled lagoon mud crab, pan-seared prawns & sunset lakeside tables' },
+      { style: 'street', spot: 'Panadura Coastal Walk Isso Wadei & Hoppers', detail: 'Crisp evening prawn fritters & warm Sri Lankan string hoppers by the sea breeze' }
+    ],
+    sinharaja: [
+      { style: 'local', spot: 'Kudawa Forest-Edge Clay-Pot Village Table', detail: 'Fragrant red rice, wild fern mallung & kithul jaggery served after rainforest treks' },
+      { style: 'cafe', spot: 'Rainforest Eco-Lodge Cinnamon Tea Veranda', detail: 'Freshly brewed lowland ginger tea overlooking misty emerald canopy ridges' }
+    ],
+    kanneliya: [
+      { style: 'local', spot: 'Hiniduma & Udugama Riverside Village Kitchen', detail: 'Authentic southern cinnamon-spiced curries & jakfruit plates near the forest gate' },
+      { style: 'cafe', spot: 'Tea-Slope Valley Café overlooking Kanneliya', detail: 'Fresh king coconut, wood-fired banana leaf parcels & sweet kithul buffalo curd' }
+    ],
+    matale: [
+      { style: 'local', spot: 'Matale Heritage Spice-Garden Rice & Curry', detail: 'Aromatic nutmeg, clove & black-pepper curries prepared inside shady spice groves' },
+      { style: 'street', spot: 'Knuckles-Foot Honey Pineapple & Tea Stalls', detail: 'Sun-ripened chili-salt pineapple slices & hot mountain ginger tea' }
     ]
   };
 

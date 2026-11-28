@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Toque na foto ou título para horários, cozinha ou guardar paragem.",
       "filters": {
-        "all": "Todos (23)",
+        "all": "Todos (27)",
         "cultural": "Cultura",
         "highlands": "Montanhas",
         "south": "Sul",
@@ -628,9 +628,9 @@
       "etiquette": "Nunca alimentar elefantes a partir da estrada fora das zonas seguras nem pedir ao motorista que se aproxime demais."
     },
     "arugam-bay": {
-      "name": "Arugam Bay & Passikudah",
+      "name": "Arugam Bay",
       "region": "Costa Leste",
-      "tagline": "Ondas longas no leste e lagoas cristalinas de águas rasas",
+      "tagline": "Ondas longas no leste e praias douradas ao amanhecer",
       "elevation": "Nível do mar",
       "driveFromColombo": "7h 00",
       "bestTime": "Mai–Out",
@@ -638,7 +638,7 @@
       "summary": "De maio a outubro a costa oriental oferece direitas perfeitas para surf e baías calmas para nadar.",
       "highlights": [
         "Surfar em Main Point ou Whiskey Point na luz dourada da manhã.",
-        "Fazer safari de barco pelas lagoas de mangais em Pottuvil com aves e elefantes.",
+        "Subir ao miradouro de Elephant Rock ao pôr do sol sobre a baía dourada.",
         "Nadar nas águas calmas e pouco profundas da baía de Passikudah."
       ],
       "culinaryNote": "Arroz com caril de peixe fresco da lagoa e hoppers estaladiços ao pôr do sol.",
@@ -745,6 +745,74 @@
       ],
       "culinaryNote": "Chá Ceylon de altitude e cozinha rural em fogão a lenha perto de Belihuloya.",
       "etiquette": "Conduzir com cautela nas curvas fechadas; o nevoeiro desce depressa."
+    },
+    "panadura": {
+      "name": "Panadura",
+      "region": "Costa Sul",
+      "tagline": "Pôr do sol no lago Bolgoda e costa tranquila",
+      "elevation": "Nível mar",
+      "driveFromColombo": "45 min",
+      "bestTime": "Nov–Abr",
+      "daylightWindow": "06:30 & 17:30",
+      "summary": "Cidade costeira descontraída a sul de Colombo que liga praias abertas à calma lagoa de Bolgoda.",
+      "highlights": [
+        "Observar o pôr do sol dourado nas águas serenas do lago de Bolgoda.",
+        "Caminhar ao entardecer pela praia sombreada por coqueiros.",
+        "Visitar os murais tradicionais do templo Rankoth Viharaya."
+      ],
+      "culinaryNote": "Caranguejo da lagoa de Bolgoda e água de coco-rei fresca.",
+      "etiquette": "Cubra ombros e joelhos ao visitar o templo."
+    },
+    "sinharaja": {
+      "name": "Floresta de Sinharaja",
+      "region": "Fauna",
+      "tagline": "Floresta tropical primária UNESCO e aves endémicas",
+      "elevation": "450m Copa",
+      "driveFromColombo": "3h 30m",
+      "bestTime": "Jan–Abr · Ago–Set",
+      "daylightWindow": "06:00 – 11:30",
+      "summary": "Reserva da Biosfera UNESCO e última grande floresta primária tropical da ilha, cheia de vida selvagem.",
+      "highlights": [
+        "Seguir aves raras como a pega-azul do Sri Lanka com guia local.",
+        "Caminhar por trilhos frescos de Kudawa até pequenas cascatas.",
+        "Observar répteis endémicos e árvores gigantes cobertas de musgo."
+      ],
+      "culinaryNote": "Arroz vermelho cozinhado em panela de barro com mel de kithul.",
+      "etiquette": "Contrate sempre um guia oficial e leve meias de proteção."
+    },
+    "kanneliya": {
+      "name": "Floresta de Kanneliya",
+      "region": "Fauna",
+      "tagline": "Trilhos nublados, queda de Anagimale e lianas gigantes",
+      "elevation": "250m Selva",
+      "driveFromColombo": "2h 45m",
+      "bestTime": "Jan–Abr · Ago–Set",
+      "daylightWindow": "06:30 – 12:00",
+      "summary": "Reserva de floresta húmida UNESCO perto de Galle, com riachos límpidos e encostas sempre verdes.",
+      "highlights": [
+        "Trilhar pela mata sombreada até às quedas de água de Anagimale.",
+        "Observar grandes lianas e peixes endémicos em riachos claros.",
+        "Combinar a manhã na floresta com a tarde em Galle Fort."
+      ],
+      "culinaryNote": "Caril aromático de jaca e chá quente de canela.",
+      "etiquette": "Permaneça nos trilhos marcados acompanhado pelo guia."
+    },
+    "matale": {
+      "name": "Matale",
+      "region": "Cultura",
+      "tagline": "Templo rupestre Aluvihara, especiarias e lago Sembuwatta",
+      "elevation": "364m Vale",
+      "driveFromColombo": "3h 45m",
+      "bestTime": "Jan–Abr · Jul–Set",
+      "daylightWindow": "06:30 – 10:30 & 16:00",
+      "summary": "Porta verdejante a norte de Kandy conhecida pelo templo das grutas de Aluvihara, especiarias e lago Sembuwatta.",
+      "highlights": [
+        "Visitar as grutas pintadas do histórico templo de Aluvihara.",
+        "Apreciar as águas esmeralda do lago Sembuwatta entre pinheiros.",
+        "Passear por jardins de noz-moscada, pimenta, cravinho e canela."
+      ],
+      "culinaryNote": "Arroz com caril aromático de especiarias frescas e ananás.",
+      "etiquette": "Descalce-se antes de entrar nas grutas sagradas."
     }
   },
   "months": {

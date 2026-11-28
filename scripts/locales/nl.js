@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Tik op foto of titel voor beste tijd, keuken of opslaan.",
       "filters": {
-        "all": "Alle 23",
+        "all": "Alle 27",
         "cultural": "Cultuur",
         "highlands": "Hoogland",
         "south": "Zuiden",
@@ -628,9 +628,9 @@
       "etiquette": "Roep of raak geen wilde dieren aan vanuit de open jeep."
     },
     "arugam-bay": {
-      "name": "Arugam Bay & Passikudah",
+      "name": "Arugam Bay",
       "region": "Noord & Oost",
-      "tagline": "Topgolven in de Indische Oceaan & stille lagunes",
+      "tagline": "Topgolven in de Indische Oceaan & zonsopgangbaaien",
       "elevation": "Zeeniveau",
       "driveFromColombo": "6u 30",
       "bestTime": "Mei–Sep",
@@ -638,7 +638,7 @@
       "summary": "Relaxte oostkust met perfecte golven tijdens het regenseizoen elders.",
       "highlights": [
         "Lange rechtse golven pakken bij Main Point en Whiskey Point.",
-        "Rustig zwemmen in de ondiepe lagune van Passikudah.",
+        "Beklim bij zonsondergang de rots Elephant Rock boven de gouden baai.",
         "In de vroege ochtend kajakken op de lagune van Pottuvil."
       ],
       "culinaryNote": "Viscurry aan de oostkust gestoofd met geroosterde koriander.",
@@ -745,6 +745,74 @@
       ],
       "culinaryNote": "Verse hoogland-Ceylonthee en traditionele currymaaltijden bij Belihuloya.",
       "etiquette": "Rijd rustig in de steile haarspeldbochten; wolken trekken snel op."
+    },
+    "panadura": {
+      "name": "Panadura",
+      "region": "Zuidkust",
+      "tagline": "Zonsondergang bij het Bolgoda-meer & rustig strand",
+      "elevation": "Zeeniveau",
+      "driveFromColombo": "45 min",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 & 17:30",
+      "summary": "Ontspannen kustplaats ten zuiden van Colombo waar palmstranden en de serene Bolgoda-lagune samenkomen.",
+      "highlights": [
+        "Bewonder gouden zonsondergangen boven de visvallen in het Bolgoda-meer.",
+        "Wandel in de schemering over het brede strand van Panadura.",
+        "Bezoek de historische muurschilderingen van Rankoth Viharaya."
+      ],
+      "culinaryNote": "Verse krab uit de Bolgoda-lagune en gekoelde koningskokosnoot.",
+      "etiquette": "Bedek schouders en knieën bij een bezoek aan de tempel."
+    },
+    "sinharaja": {
+      "name": "Sinharaja-regenwoud",
+      "region": "Natuur",
+      "tagline": "UNESCO-laaglandregenwoud & zeldzame vogels",
+      "elevation": "450m Bladerdak",
+      "driveFromColombo": "3u 30m",
+      "bestTime": "Jan–Apr · Aug–Sep",
+      "daylightWindow": "06:00 – 11:30",
+      "summary": "Het belangrijkste oerwoud van Sri Lanka met gemengde vogelgroepen, heldere bosbeekjes en oeroude bomen.",
+      "highlights": [
+        "Spot met een natuurgids de zeldzame Sri Lankaanse blauwe ekster.",
+        "Wandel vanaf Kudawa langs verborgen watervallen en varens.",
+        "Ontdek endemische hagedissen in het mosrijke oerwoud."
+      ],
+      "culinaryNote": "Rode rijst uit een aarden pot met kithul-palmsiroop.",
+      "etiquette": "Ga altijd op pad met een officiële gids en draag bloedzuigersokken."
+    },
+    "kanneliya": {
+      "name": "Kanneliya-regenwoud",
+      "region": "Natuur",
+      "tagline": "Mistige bospaden, Anagimale-waterval & reuzenlianen",
+      "elevation": "250m Woud",
+      "driveFromColombo": "2u 45m",
+      "bestTime": "Jan–Apr · Aug–Sep",
+      "daylightWindow": "06:30 – 12:00",
+      "summary": "Weelderig UNESCO-biosfeerreservaat ten noorden van Galle met mistige heuvelruggen en heldere poelen.",
+      "highlights": [
+        "Wandel onder dicht bladerdak naar de Anagimale-waterval.",
+        "Bewonder enorme lianen en kraakheldere bosstroompjes.",
+        "Ideale ochtendtocht voor een ontspannen middag in Galle Fort."
+      ],
+      "culinaryNote": "Kruidige jackfruitcurry en verse kaneelthee bij Hiniduma.",
+      "etiquette": "Blijf op de gemarkeerde bospaden met je gids."
+    },
+    "matale": {
+      "name": "Matale",
+      "region": "Cultuur",
+      "tagline": "Aluvihara-grottempel, kruidentuinen & Sembuwatta-meer",
+      "elevation": "364m Vallei",
+      "driveFromColombo": "3u 45m",
+      "bestTime": "Jan–Apr · Jul–Sep",
+      "daylightWindow": "06:30 – 10:30 & 16:00",
+      "summary": "Aromatische heuvelstad ten noorden van Kandy, bekend om Aluvihara, specerijen en het smaragdgroene Sembuwatta-meer.",
+      "highlights": [
+        "Bezoek de eeuwenoude beschilderde grotten van Aluvihara.",
+        "Geniet van het uitzicht over het door dennen omringde Sembuwatta-meer.",
+        "Wandel door geurige tuinen vol nootmuskaat, peper en kaneel."
+      ],
+      "culinaryNote": "Aromatische kruidencurry en zoete verse ananas.",
+      "etiquette": "Doe schoenen uit voordat je de grottempels binnengaat."
     }
   },
   "months": {
