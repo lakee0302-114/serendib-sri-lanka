@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Tik op foto of titel voor beste tijd, keuken of opslaan.",
       "filters": {
-        "all": "Alle 22",
+        "all": "Alle 23",
         "cultural": "Cultuur",
         "highlands": "Hoogland",
         "south": "Zuiden",
@@ -728,6 +728,23 @@
       ],
       "culinaryNote": "Gekoelde Ceylon-ijsthee en tropisch fruit langs de oever van de Mahaweli.",
       "etiquette": "Blijf op de aangelegde paden en raak geen zeldzame bloemen aan."
+    },
+    "nonpareil": {
+      "name": "Nonpareil Estate, Balangoda",
+      "region": "Hoogland",
+      "tagline": "Historische theeplantage uit 1880, Baker’s Bend & mistige toppen",
+      "elevation": "1.850m Bergkam",
+      "driveFromColombo": "4u 30m",
+      "bestTime": "Jan–Apr · Jul–Sep",
+      "daylightWindow": "06:15 – 10:30",
+      "summary": "Steile bergtheeplantage boven Belihuloya richting Nagrak en de zuidrand van Horton Plains.",
+      "highlights": [
+        "Geniet van het wijde uitzicht op Samanala Wewa vanaf de haarspeldbocht Baker’s Bend.",
+        "Bewonder de 40 meter hoge getrapte Nonpareil-waterval in de Hirikatu Oya.",
+        "Rijd vroeg per 4x4 naar Nagrak voordat de middagwolken binnendrijven."
+      ],
+      "culinaryNote": "Verse hoogland-Ceylonthee en traditionele currymaaltijden bij Belihuloya.",
+      "etiquette": "Rijd rustig in de steile haarspeldbochten; wolken trekken snel op."
     }
   },
   "months": {

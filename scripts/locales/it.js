@@ -83,7 +83,7 @@
       "titleEm": "in Sri Lanka",
       "subcopy": "Tocca foto o titolo per luce migliore, cucina o per salvare la tappa.",
       "filters": {
-        "all": "Tutti (22)",
+        "all": "Tutti (23)",
         "cultural": "Cultura",
         "highlands": "Montagne",
         "south": "Sud",
@@ -728,6 +728,23 @@
       ],
       "culinaryNote": "Tè freddo di Ceylon e frutta tropicale fresca lungo il fiume Mahaweli.",
       "etiquette": "Restare sui vialetti curati e non raccogliere fiori né spezie."
+    },
+    "nonpareil": {
+      "name": "Nonpareil Estate, Balangoda",
+      "region": "Montagne",
+      "tagline": "Storica tenuta del tè dal 1880, Baker’s Bend e crinali",
+      "elevation": "1.850m Crinale",
+      "driveFromColombo": "4h 30m",
+      "bestTime": "Gen–Apr · Lug–Set",
+      "daylightWindow": "06:15 – 10:30",
+      "summary": "Piantagione di tè d’alta quota sopra Belihuloya verso Nagrak e il margine meridionale di Horton Plains.",
+      "highlights": [
+        "Ammirare la vista aperta su Samanala Wewa dal tornante di Baker’s Bend.",
+        "Vedere le cascate di Nonpareil (40 m) formate dal torrente Hirikatu Oya.",
+        "Salire presto in 4x4 verso Nagrak prima che arrivino le nubi."
+      ],
+      "culinaryNote": "Tè Ceylon d’alta quota e cucina rurale cotta a legna vicino a Belihuloya.",
+      "etiquette": "Procedere con prudenza sui tornanti ripidi; la nebbia sale rapidamente."
     }
   },
   "months": {

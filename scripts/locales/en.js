@@ -83,7 +83,7 @@
       "titleEm": "the island",
       "subcopy": "Open any destination for drive times, dining notes, and season tips.",
       "filters": {
-        "all": "All 22",
+        "all": "All 23",
         "cultural": "Cultural",
         "highlands": "Highlands",
         "south": "South & West",
@@ -728,6 +728,23 @@
       ],
       "culinaryNote": "Chilled Ceylon iced tea and tropical fruit platters beside the Mahaweli river.",
       "etiquette": "Keep to manicured pathways and never pluck rare orchids or spice flora."
+    },
+    "nonpareil": {
+      "name": "Nonpareil Estate, Balangoda",
+      "region": "Highlands",
+      "tagline": "Historic 1880 tea estate, Baker’s Bend & misty ridges",
+      "elevation": "1,850m Ridge",
+      "driveFromColombo": "4h 30m",
+      "bestTime": "Jan–Apr · Jul–Sep",
+      "daylightWindow": "06:15 – 10:30",
+      "summary": "Steep high-altitude tea plantation climbing above Belihuloya toward Nagrak and the southern rim of Horton Plains, famed for hairpin bends and sweeping valley drops.",
+      "highlights": [
+        "Pause at Baker’s Bend hairpin viewpoint for open southern vistas down to Samanala Wewa.",
+        "Spot the 40m terraced cascade of Nonpareil Falls fed by the clear Hirikatu Oya stream.",
+        "Drive early by 4x4 or tuk-tuk toward misty Nagrak Bungalow before afternoon clouds settle."
+      ],
+      "culinaryNote": "Fresh high-elevation Ceylon estate tea on sunlit slopes followed by Belihuloya wood-fired village rice & curry.",
+      "etiquette": "Use low gear and yield smoothly on steep hairpin curves; clouds roll in fast after mid-morning."
     }
   },
   "months": {

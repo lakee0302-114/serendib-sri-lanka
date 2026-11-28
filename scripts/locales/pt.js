@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Toque na foto ou título para horários, cozinha ou guardar paragem.",
       "filters": {
-        "all": "Todos (22)",
+        "all": "Todos (23)",
         "cultural": "Cultura",
         "highlands": "Montanhas",
         "south": "Sul",
@@ -728,6 +728,23 @@
       ],
       "culinaryNote": "Chá gelado de Ceilão e frutas tropicais frescas junto ao rio Mahaweli.",
       "etiquette": "Caminhar pelos trilhos ajardinados sem colher flores ou plantas raras."
+    },
+    "nonpareil": {
+      "name": "Nonpareil Estate, Balangoda",
+      "region": "Terras Altas",
+      "tagline": "Propriedade histórica de chá de 1880, Baker’s Bend e cumes",
+      "elevation": "1.850m Cume",
+      "driveFromColombo": "4h 30m",
+      "bestTime": "Jan–Abr · Jul–Set",
+      "daylightWindow": "06:15 – 10:30",
+      "summary": "Plantação de chá de altitude acima de Belihuloya rumo a Nagrak e à escarpa sul de Horton Plains.",
+      "highlights": [
+        "Vislumbrar Samanala Wewa a partir do miradouro em ferradura de Baker’s Bend.",
+        "Observar as quedas de Nonpareil (40 m) no ribeiro de Hirikatu Oya.",
+        "Subir cedo em 4x4 até Nagrak antes da neblina da tarde."
+      ],
+      "culinaryNote": "Chá Ceylon de altitude e cozinha rural em fogão a lenha perto de Belihuloya.",
+      "etiquette": "Conduzir com cautela nas curvas fechadas; o nevoeiro desce depressa."
     }
   },
   "months": {

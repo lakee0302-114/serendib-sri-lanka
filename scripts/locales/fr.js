@@ -83,7 +83,7 @@
       "titleEm": "le Sri Lanka",
       "subcopy": "Touchez une étape pour la lumière idéale, la table ou votre circuit.",
       "filters": {
-        "all": "Tout (22)",
+        "all": "Tout (23)",
         "cultural": "Culture",
         "highlands": "Montagnes",
         "south": "Sud",
@@ -728,6 +728,23 @@
       ],
       "culinaryNote": "Thé glacé de Ceylan et assiette de fruits tropicaux près du fleuve.",
       "etiquette": "Rester sur les allées tracées sans cueillir fleurs ni plantes rares."
+    },
+    "nonpareil": {
+      "name": "Nonpareil Estate, Balangoda",
+      "region": "Montagnes",
+      "tagline": "Domaine de thé de 1880, Baker’s Bend & crêtes brumeuses",
+      "elevation": "1 850m Crête",
+      "driveFromColombo": "4h 30",
+      "bestTime": "Janv–Avr · Juil–Sept",
+      "daylightWindow": "06h15 – 10h30",
+      "summary": "Plantation de thé historique grimpant au-dessus de Belihuloya vers Nagrak et le bord sud des Plaines d’Horton.",
+      "highlights": [
+        "Admirer le panorama sur Samanala Wewa depuis le virage en épingle de Baker’s Bend.",
+        "Observer les cascades de Nonpareil (40 m) le long de la rivière Hirikatu Oya.",
+        "Monter tôt en 4x4 vers le bungalow de Nagrak avant l’arrivée des brumes."
+      ],
+      "culinaryNote": "Thé de haute altitude fraîchement infusé et riz-curry villageois à Belihuloya.",
+      "etiquette": "Restez prudent dans les lacets serrés de montagne ; le brouillard tombe vite."
     }
   },
   "months": {

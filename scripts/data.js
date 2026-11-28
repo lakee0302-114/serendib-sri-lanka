@@ -221,6 +221,16 @@
       idealNights: 1,
       image: './assets/images/peradeniya-garden.jpg',
       imageAlt: 'Glasshouse and lily pond at Peradeniya Botanical Gardens'
+    },
+    {
+      id: 'nonpareil',
+      number: '23',
+      sinhala: 'නන්පේරියල් වත්ත · බලංගොඩ',
+      regionKey: 'highlands',
+      coords: "06°44'22\"N · 80°46'07\"E",
+      idealNights: 1,
+      image: './assets/images/nonpareil-estate.jpg',
+      imageAlt: 'Highland tea plantation slopes and winding estate track at Nonpareil Estate, Balangoda'
     }
   ];
 
@@ -277,7 +287,8 @@
     'sri-pada': { coords: [6.8096, 80.4994], rail: true, highland: true },
     riverston: { coords: [7.5283, 80.7386], rail: false, highland: true },
     pinnawala: { coords: [7.3011, 80.3869], rail: true, highland: false },
-    peradeniya: { coords: [7.2712, 80.5966], rail: true, highland: true }
+    peradeniya: { coords: [7.2712, 80.5966], rail: true, highland: true },
+    nonpareil: { coords: [6.7395, 80.7686], rail: false, highland: true }
   };
 
   var DINING_GUIDE = {
@@ -369,6 +380,10 @@
     peradeniya: [
       { style: 'cafe', spot: 'Royal Garden Courtyard & Spice Tea Pavilion', detail: 'Chilled Ceylon iced tea, fresh tropical fruits & colonial veranda cakes beneath giant fig trees' },
       { style: 'local', spot: 'Mahaweli Riverbank Kandyan Rice & Curry', detail: 'Traditional clay-pot mountain curries & jackfruit mallung beside Peradeniya bridge' }
+    ],
+    nonpareil: [
+      { style: 'cafe', spot: 'Nagrak Ridge & Colonial Tea Veranda', detail: 'High-altitude estate Ceylon tea & hot toast overlooking southern mountain drops' },
+      { style: 'local', spot: 'Belihuloya Riverside Village Kitchen', detail: 'Wood-fired red rice, hill-country jackfruit curry & kithul treacle curd' }
     ]
   };
 
