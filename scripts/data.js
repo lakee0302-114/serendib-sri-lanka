@@ -75,7 +75,7 @@
     {
       id: 'mirissa',
       number: '08',
-      sinhala: 'මිරිස්ස · වැලිගම',
+      sinhala: 'මිරිස්ස',
       regionKey: 'south',
       coords: "05°56'54\"N · 80°27'31\"E",
       idealNights: 2,
@@ -83,8 +83,18 @@
       imageAlt: 'Mirissa sandy beach curve with palms'
     },
     {
-      id: 'nuwara-eliya',
+      id: 'weligama',
       number: '09',
+      sinhala: 'වැලිගම බොක්ක',
+      regionKey: 'south',
+      coords: "05°58'20\"N · 80°25'45\"E",
+      idealNights: 2,
+      image: './assets/images/weligama-bay.jpg',
+      imageAlt: 'Colorful painted outrigger fishing boats along gentle Weligama Bay'
+    },
+    {
+      id: 'nuwara-eliya',
+      number: '10',
       sinhala: 'සිලෝන් ග්‍රීන් ගාඩ්න්',
       regionKey: 'highlands',
       coords: "06°56'57\"N · 80°46'58\"E",
@@ -94,7 +104,7 @@
     },
     {
       id: 'yala',
-      number: '10',
+      number: '11',
       sinhala: 'යාල',
       regionKey: 'wildlife',
       coords: "06°22'20\"N · 81°31'05\"E",
@@ -104,7 +114,7 @@
     },
     {
       id: 'kumana',
-      number: '11',
+      number: '12',
       sinhala: 'කුමන',
       regionKey: 'wildlife',
       coords: "06°33'30\"N · 81°40'50\"E",
@@ -114,7 +124,7 @@
     },
     {
       id: 'udawalawe',
-      number: '12',
+      number: '13',
       sinhala: 'උඩවලව අලි සෆාරි · ඇත් අතුරු සෙවණ',
       regionKey: 'wildlife',
       coords: "06°26'18\"N · 80°53'18\"E",
@@ -124,7 +134,7 @@
     },
     {
       id: 'anuradhapura',
-      number: '13',
+      number: '14',
       sinhala: 'අනුරාධපුරය',
       regionKey: 'cultural',
       coords: "08°21'00\"N · 80°23'47\"E",
@@ -134,7 +144,7 @@
     },
     {
       id: 'dambulla',
-      number: '14',
+      number: '15',
       sinhala: 'දඹුල්ල',
       regionKey: 'cultural',
       coords: "07°51'24\"N · 80°38'57\"E",
@@ -144,7 +154,7 @@
     },
     {
       id: 'horton-plains',
-      number: '15',
+      number: '16',
       sinhala: 'හෝර්ටන් තැන්න',
       regionKey: 'highlands',
       coords: "06°48'09\"N · 80°48'09\"E",
@@ -154,7 +164,7 @@
     },
     {
       id: 'bentota',
-      number: '16',
+      number: '17',
       sinhala: 'බෙන්තොට / තංගල්ල',
       regionKey: 'south',
       coords: "06°25'16\"N · 79°59'45\"E",
@@ -164,7 +174,7 @@
     },
     {
       id: 'arugam-bay',
-      number: '17',
+      number: '18',
       sinhala: 'ආරුගම් බොක්ක',
       regionKey: 'northeast',
       coords: "06°50'25\"N · 81°49'50\"E",
@@ -174,7 +184,7 @@
     },
     {
       id: 'colombo',
-      number: '18',
+      number: '19',
       sinhala: 'කොළඹ',
       regionKey: 'south',
       coords: "06°55'37\"N · 79°51'40\"E",
@@ -184,7 +194,7 @@
     },
     {
       id: 'sri-pada',
-      number: '19',
+      number: '20',
       sinhala: 'ශ්‍රී පාදය',
       regionKey: 'highlands',
       coords: "06°48'34\"N · 80°29'59\"E",
@@ -194,7 +204,7 @@
     },
     {
       id: 'riverston',
-      number: '20',
+      number: '21',
       sinhala: 'රිවස්ටන්',
       regionKey: 'highlands',
       coords: "07°31'42\"N · 80°44'19\"E",
@@ -204,7 +214,7 @@
     },
     {
       id: 'pinnawala',
-      number: '21',
+      number: '22',
       sinhala: 'පින්නවල',
       regionKey: 'wildlife',
       coords: "07°18'04\"N · 80°23'13\"E",
@@ -214,7 +224,7 @@
     },
     {
       id: 'peradeniya',
-      number: '22',
+      number: '23',
       sinhala: 'පේරාදෙණිය උද්‍යානය',
       regionKey: 'cultural',
       coords: "07°16'16\"N · 80°35'48\"E",
@@ -224,7 +234,7 @@
     },
     {
       id: 'nonpareil',
-      number: '23',
+      number: '24',
       sinhala: 'නන්පේරියල් වත්ත · බලංගොඩ',
       regionKey: 'highlands',
       coords: "06°44'22\"N · 80°46'07\"E",
@@ -234,7 +244,7 @@
     },
     {
       id: 'panadura',
-      number: '24',
+      number: '25',
       sinhala: 'පානදුර',
       regionKey: 'south',
       coords: "06°42'48\"N · 79°54'09\"E",
@@ -244,7 +254,7 @@
     },
     {
       id: 'sinharaja',
-      number: '25',
+      number: '26',
       sinhala: 'සිංහරාජ වනාන්තරය',
       regionKey: 'wildlife',
       coords: "06°25'33\"N · 80°25'20\"E",
@@ -254,7 +264,7 @@
     },
     {
       id: 'kanneliya',
-      number: '26',
+      number: '27',
       sinhala: 'කන්නෙලිය වනාන්තරය',
       regionKey: 'wildlife',
       coords: "06°14'56\"N · 80°20'05\"E",
@@ -264,13 +274,33 @@
     },
     {
       id: 'matale',
-      number: '27',
+      number: '28',
       sinhala: 'මාතලේ',
       regionKey: 'cultural',
       coords: "07°28'03\"N · 80°37'24\"E",
       idealNights: 1,
       image: './assets/images/matale-highlands.jpg',
       imageAlt: 'Turquoise hill lake bordered by tall pine forest in Matale'
+    },
+    {
+      id: 'thalpe',
+      number: '29',
+      sinhala: 'තල්පේ',
+      regionKey: 'south',
+      coords: "05°59'44\"N · 80°17'10\"E",
+      idealNights: 2,
+      image: './assets/images/thalpe-beach.jpg',
+      imageAlt: 'Natural coral reef rock pools and coconut palms along Thalpe beach'
+    },
+    {
+      id: 'kitulgala',
+      number: '30',
+      sinhala: 'කිතුල්ගල රාෆ්ටිං',
+      regionKey: 'highlands',
+      coords: "06°59'50\"N · 80°24'40\"E",
+      idealNights: 1,
+      image: './assets/images/kitulgala-rafting.jpg',
+      imageAlt: 'White-water rafters navigating Kelani River rapids in Kitulgala'
     }
   ];
 
@@ -314,6 +344,7 @@
     galle: { coords: [6.0329, 80.2170], rail: true, highland: false },
     unawatuna: { coords: [6.0100, 80.2489], rail: false, highland: false },
     mirissa: { coords: [5.9483, 80.4716], rail: true, highland: false },
+    weligama: { coords: [5.9722, 80.4292], rail: true, highland: false },
     'nuwara-eliya': { coords: [6.9497, 80.7891], rail: true, highland: true },
     yala: { coords: [6.3722, 81.5181], rail: false, highland: false },
     kumana: { coords: [6.5583, 81.6806], rail: false, highland: false },
@@ -332,7 +363,9 @@
     panadura: { coords: [6.7132, 79.9026], rail: true, highland: false },
     sinharaja: { coords: [6.4258, 80.4222], rail: false, highland: false },
     kanneliya: { coords: [6.2489, 80.3347], rail: false, highland: false },
-    matale: { coords: [7.4675, 80.6234], rail: true, highland: false }
+    matale: { coords: [7.4675, 80.6234], rail: true, highland: false },
+    thalpe: { coords: [5.9955, 80.2862], rail: false, highland: false },
+    kitulgala: { coords: [6.9972, 80.4111], rail: false, highland: true }
   };
 
   var DINING_GUIDE = {
@@ -358,7 +391,11 @@
     ],
     mirissa: [
       { style: 'seafood', spot: 'Mirissa Candlelit Sand Seafood Grills', detail: 'Fresh red snapper, calamari & tiger prawns on the beach' },
-      { style: 'cafe', spot: 'Coconut Hill & Weligama Brunch Shacks', detail: 'Cold Ceylon king coconut & ocean-view smoothie bowls' }
+      { style: 'cafe', spot: 'Coconut Hill & Secret Beach Smoothie Cafés', detail: 'Cold Ceylon king coconut & ocean-view breakfast bowls' }
+    ],
+    weligama: [
+      { style: 'seafood', spot: 'Weligama Bay Grilled Yellowfin & Calamari', detail: 'Line-caught bay tuna grilled fresh beside colorful outrigger boats' },
+      { style: 'cafe', spot: 'Taprobane-View Surf Espresso & Smoothie Shacks', detail: 'Iced Ceylon lattes, tropical smoothie bowls & banana pancakes after morning surf' }
     ],
     'nuwara-eliya': [
       { style: 'cafe', spot: 'Grand Hotel Veranda High Tea', detail: 'Crisp upland Dimbula tea, scones & colonial lawns' },
@@ -444,6 +481,14 @@
     matale: [
       { style: 'local', spot: 'Matale Heritage Spice-Garden Rice & Curry', detail: 'Aromatic nutmeg, clove & black-pepper curries prepared inside shady spice groves' },
       { style: 'street', spot: 'Knuckles-Foot Honey Pineapple & Tea Stalls', detail: 'Sun-ripened chili-salt pineapple slices & hot mountain ginger tea' }
+    ],
+    thalpe: [
+      { style: 'seafood', spot: 'Thalpe Reef-Pool Ocean Veranda Grills', detail: 'Grilled lobster, garlic tiger prawns & lime snapper steps from the rock pools' },
+      { style: 'cafe', spot: 'Wijeya & Coastal Palm Wood-Fired Terrace', detail: 'Sunset tropical spritzers, wood-fired seafood pizza & chilled Ceylon tea' }
+    ],
+    kitulgala: [
+      { style: 'local', spot: 'Kelani Riverside Clay-Pot Curry Deck', detail: 'Steaming mountain village chicken curry, pol sambol & wild ferns after rafting rapids' },
+      { style: 'cafe', spot: 'Gorge Veranda Hot Ginger Tea & Kithul', detail: 'Hot Ceylon mountain tea with sweet palm treacle curd overlooking the rapids' }
     ]
   };
 

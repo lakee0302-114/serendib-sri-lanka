@@ -83,7 +83,7 @@
       "titleEm": "le Sri Lanka",
       "subcopy": "Touchez une étape pour la lumière idéale, la table ou votre circuit.",
       "filters": {
-        "all": "Tout (27)",
+        "all": "Tout (30)",
         "cultural": "Culture",
         "highlands": "Montagnes",
         "south": "Sud",
@@ -594,7 +594,7 @@
       "etiquette": "Zéro plastique jetable autorisé — contrôle à l’entrée."
     },
     "mirissa": {
-      "name": "Mirissa & Baie de Weligama",
+      "name": "Mirissa",
       "region": "Côte Sud",
       "tagline": "Colline aux cocotiers, surf doux et baleines bleues",
       "elevation": "Niveau mer",
@@ -813,6 +813,57 @@
       ],
       "culinaryNote": "Curry aux épices fraîchement récoltées et ananas de montagne.",
       "etiquette": "Retirez vos chaussures et couvrez vos épaules au temple d’Aluvihara."
+    },
+    "weligama": {
+      "name": "Baie de Weligama",
+      "tagline": "Vagues douces pour le surf, pirogues & île de Taprobane",
+      "elevation": "Niveau mer",
+      "driveFromColombo": "2h 10",
+      "bestTime": "Nov–Avr",
+      "daylightWindow": "06h30 – 09h30 & 16h30",
+      "summary": "Large baie en croissant réputée pour ses vagues idéales pour débuter le surf et ses bateaux colorés.",
+      "highlights": [
+        "Prendre des cours de surf sur de longues vagues douces à fond sableux.",
+        "Observer les pirogues traditionnelles et l’îlot Taprobane depuis le rivage.",
+        "Déguster un café glacé face aux surfeurs dans les cafés de plage."
+      ],
+      "culinaryNote": "Thon grillé frais du jour et noix de coco royale bien fraîche.",
+      "etiquette": "Respectez les zones de baignade et les priorités entre surfeurs.",
+      "region": "Côte Sud"
+    },
+    "thalpe": {
+      "name": "Thalpe",
+      "region": "Côte Sud",
+      "tagline": "Piscines naturelles de corail, plage & villas de charme",
+      "elevation": "Niveau mer",
+      "driveFromColombo": "2h 05",
+      "bestTime": "Nov–Avr",
+      "daylightWindow": "06h30 – 09h00 & 17h15",
+      "summary": "Ruban côtier chic au sud d’Unawatuna réputé pour ses vasques rocheuses de corail baignées d’eau chaude.",
+      "highlights": [
+        "Se baigner dans les piscines naturelles de corail à marée calme.",
+        "Observer les pêcheurs sur échasses à l’heure dorée toute proche.",
+        "Dîner en terrasse face à l’océan au milieu des cocotiers."
+      ],
+      "culinaryNote": "Gambas grillées et ceviches au citron vert face aux rochers.",
+      "etiquette": "Éviter de marcher sur les bords de corail vivant et suivre la marée."
+    },
+    "kitulgala": {
+      "name": "Kitulgala Rafting",
+      "region": "Montagnes",
+      "tagline": "Rapides de la rivière Kelani, gorges & canyoning",
+      "elevation": "65m Gorge",
+      "driveFromColombo": "2h 30",
+      "bestTime": "Toute l’année",
+      "daylightWindow": "08h30 – 15h30",
+      "summary": "Capitale du rafting en eaux vives du Sri Lanka sur la rivière Kelani entourée de forêt tropicale.",
+      "highlights": [
+        "Descendre sept rapides dynamiques de classe II–III sur la Kelani Ganga.",
+        "S’initier aux toboggans naturels et canyoning à Kataran Oya.",
+        "Observer les oiseaux forestiers le long des rives embrumées."
+      ],
+      "culinaryNote": "Riz et curry fumant servi au bord de la rivière après la descente.",
+      "etiquette": "Gardez casque et gilet de sauvetage bouclés à chaque rapide."
     }
   },
   "months": {

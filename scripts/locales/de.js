@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Tippen Sie auf Bild oder Titel für Zeiten, Küche und Planung.",
       "filters": {
-        "all": "Alle 27",
+        "all": "Alle 30",
         "cultural": "Kultur",
         "highlands": "Hochland",
         "south": "Süden",
@@ -594,7 +594,7 @@
       "etiquette": "Kein Einwegplastik — Taschenkontrolle am Eingang."
     },
     "mirissa": {
-      "name": "Mirissa & Weligama Bucht",
+      "name": "Mirissa",
       "region": "Süd & West",
       "tagline": "Palmenhügel, sanfte Surfwellen & Blauwale",
       "elevation": "Meereshöhe",
@@ -813,6 +813,57 @@
       ],
       "culinaryNote": "Würziges Gewürz-Curry und süße Ananas aus dem Hochland.",
       "etiquette": "Im Höhlentempel Schuhe ausziehen und dezente Kleidung tragen."
+    },
+    "weligama": {
+      "name": "Weligama Bay",
+      "tagline": "Sanfte Surfwellen, Auslegerboote & Taprobane Island",
+      "elevation": "Meereshöhe",
+      "driveFromColombo": "2h 10m",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 – 09:30 & 16:30",
+      "summary": "Weite Sandbucht bekannt für anfängerfreundliche Wellen, bunte Fischerboote und ruhiges Badewasser.",
+      "highlights": [
+        "Auf langen, sandigen Wellen entspanntes Longboard-Surfen lernen.",
+        "Entlang der bunten Outrigger-Fischerboote zur Insel Taprobane spazieren.",
+        "In sonnigen Strandcafés bei frischer Kokosnuss entspannen."
+      ],
+      "culinaryNote": "Frisch gegrillter Thunfisch aus der Bucht und Knoblauchgarnelen.",
+      "etiquette": "Auf Flaggenzonen für Schwimmer und Surfer achten.",
+      "region": "Südküste"
+    },
+    "thalpe": {
+      "name": "Thalpe",
+      "region": "Südküste",
+      "tagline": "Natürliche Korallenbecken, Palmenstrand & Boutique-Villen",
+      "elevation": "Meereshöhe",
+      "driveFromColombo": "2h 05m",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 – 09:00 & 17:15",
+      "summary": "Stilvoller Küstenstreifen südlich von Unawatuna, berühmt für seine ruhigen natürlichen Felsenpools im Riff.",
+      "highlights": [
+        "Bei milder Flut in den geschützten Korallen-Felsenpools baden.",
+        "Nahe gelegene Stelzenfischer im goldenen Abendlicht beobachten.",
+        "Abends direkt am goldenen Sand in kleinen Strandvillen speisen."
+      ],
+      "culinaryNote": "Gegrillte Riesengarnelen und frische Limetten-Ceviche am Meer.",
+      "etiquette": "Korallenkanten nicht betreten und auf den Tidenhub achten."
+    },
+    "kitulgala": {
+      "name": "Kitulgala Rafting",
+      "region": "Hochland",
+      "tagline": "Wildwasser auf dem Kelani-Fluss & Regenwald-Schluchten",
+      "elevation": "65m Schlucht",
+      "driveFromColombo": "2h 30m",
+      "bestTime": "Ganzjährig",
+      "daylightWindow": "08:30 – 15:30",
+      "summary": "Sri Lankas führendes Wildwasser-Rafting-Zentrum am Kelani-Fluss inmitten dichter Dschungelhügel.",
+      "highlights": [
+        "Sieben schwungvolle Stromschnellen der Klasse II–III auf dem Kelani befahren.",
+        "Canyoning und natürliche Felsrutschen im Kataran Oya testen.",
+        "Am nebligen Flussufer bunte Regenwaldvögel entdecken."
+      ],
+      "culinaryNote": "Warmes Reis-&-Curry direkt am Flussufer nach der Rafting-Tour.",
+      "etiquette": "Helm, Schwimmweste und festes Schuhwerk im Boot geschlossen halten."
     }
   },
   "months": {

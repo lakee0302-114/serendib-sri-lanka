@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Toca foto o título para ver horarios, comida o añadir a tu ruta.",
       "filters": {
-        "all": "Todos (27)",
+        "all": "Todos (30)",
         "cultural": "Cultura",
         "highlands": "Montañas",
         "south": "Sur",
@@ -594,7 +594,7 @@
       "etiquette": "Prohibido entrar plásticos desechables — revisan mochilas."
     },
     "mirissa": {
-      "name": "Mirissa y Bahía de Weligama",
+      "name": "Mirissa",
       "region": "Sur y Oeste",
       "tagline": "Colina de palmeras, surf suave y ballenas azules",
       "elevation": "Nivel mar",
@@ -813,6 +813,57 @@
       ],
       "culinaryNote": "Curry recién molido en jardín de especias y piña fresca.",
       "etiquette": "Descalzarse antes de entrar a las cuevas sagradas."
+    },
+    "weligama": {
+      "name": "Bahía de Weligama",
+      "tagline": "Olas suaves de surf, barcas coloridas e isla Taprobane",
+      "elevation": "Nivel mar",
+      "driveFromColombo": "2h 10m",
+      "bestTime": "Nov–Abr",
+      "daylightWindow": "06:30 – 09:30 & 16:30",
+      "summary": "Amplia bahía de arena famosa por sus olas nobles para surf y coloridas barcas pesqueras.",
+      "highlights": [
+        "Tomar clases de surf sobre olas largas y seguras de fondo arenoso.",
+        "Caminar entre barcas tradicionales de colores frente a la isla Taprobane.",
+        "Disfrutar de cafés luminosos junto al mar al caer la tarde."
+      ],
+      "culinaryNote": "Atún fresco a la parrilla y coco rey frío en la arena.",
+      "etiquette": "Respetar las zonas señalizadas para bañistas y surfistas.",
+      "region": "Costa Sur"
+    },
+    "thalpe": {
+      "name": "Thalpe",
+      "region": "Costa Sur",
+      "tagline": "Piscinas naturales de coral, palmeras y villas boutique",
+      "elevation": "Nivel mar",
+      "driveFromColombo": "2h 05m",
+      "bestTime": "Nov–Abr",
+      "daylightWindow": "06:30 – 09:00 & 17:15",
+      "summary": "Elegante franja costera al sur de Unawatuna famosa por sus pozas naturales excavadas en el arrecife.",
+      "highlights": [
+        "Sumergirse en las pozas tranquilas del arrecife durante marea suave.",
+        "Ver pescadores sobre zancos al atardecer en las rocas cercanas.",
+        "Cenar junto al mar bajo palmeras en terrazas boutique."
+      ],
+      "culinaryNote": "Langostinos a la parrilla y ceviche fresco frente al arrecife.",
+      "etiquette": "Cuidar el coral vivo y elegir momentos de marea tranquila."
+    },
+    "kitulgala": {
+      "name": "Rafting en Kitulgala",
+      "region": "Montañas",
+      "tagline": "Rápidos del río Kelani, selva y barranquismo",
+      "elevation": "65m Cañón",
+      "driveFromColombo": "2h 30m",
+      "bestTime": "Todo el año",
+      "daylightWindow": "08:30 – 15:30",
+      "summary": "Principal centro de rafting de aguas bravas de Sri Lanka sobre el río Kelani entre colinas selváticas.",
+      "highlights": [
+        "Navegar siete rápidos divertidos de grado II–III en el Kelani Ganga.",
+        "Probar saltos naturales y barranquismo en Kataran Oya.",
+        "Avistar aves tropicales en las orillas verdes tras bajar el río."
+      ],
+      "culinaryNote": "Arroz y curry caliente junto al río después de completar los rápidos.",
+      "etiquette": "Mantener casco, chaleco y calzado bien ajustados todo el recorrido."
     }
   },
   "months": {

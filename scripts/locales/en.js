@@ -83,7 +83,7 @@
       "titleEm": "the island",
       "subcopy": "Open any destination for drive times, dining notes, and season tips.",
       "filters": {
-        "all": "All 27",
+        "all": "All 30",
         "cultural": "Cultural",
         "highlands": "Highlands",
         "south": "South & West",
@@ -594,18 +594,18 @@
       "etiquette": "No single-use plastics allowed; rangers check bags at the gate."
     },
     "mirissa": {
-      "name": "Mirissa & Weligama Bay",
+      "name": "Mirissa",
       "region": "South & West",
-      "tagline": "Whale watching boats & beginner surf bay",
+      "tagline": "Blue whale headland, palm beaches & Coconut Tree Hill",
       "elevation": "Sea Level",
       "driveFromColombo": "2h 15m",
       "bestTime": "Nov–Apr",
       "daylightWindow": "06:30 & 17:30",
-      "summary": "Lively coastal stretch known for blue whale trips in winter and Weligama surf boards.",
+      "summary": "Sunny southern palm cove renowned for winter blue-whale cruises, sunrise walks on Coconut Tree Hill, and golden sand swimming.",
       "highlights": [
         "Spot blue whales and spinner dolphins offshore Dec–Mar.",
         "Walk Coconut Tree Hill at sunrise before midday crowds.",
-        "Take gentle beginner surf lessons on Weligama beach."
+        "Spend sunset hours relaxing beside Secret Beach cove and harbor cliffs."
       ],
       "culinaryNote": "Fresh beachside grilled red snapper with lime and pol roti.",
       "etiquette": "Pick eco-certified whale boats keeping fair distance."
@@ -813,6 +813,57 @@
       "culinaryNote": "Fragrant spice-garden black-pepper curry, wild nutmeg pickles & honey pineapple.",
       "etiquette": "Dress modestly for temple caves and remove shoes before entering shrine halls.",
       "region": "Cultural"
+    },
+    "weligama": {
+      "name": "Weligama Bay",
+      "tagline": "Gentle sandy surf breaks, outrigger boats & Taprobane Island",
+      "elevation": "Sea Level",
+      "driveFromColombo": "2h 10m",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 – 09:30 & 16:30",
+      "summary": "Wide horseshoe bay known across Sri Lanka for long forgiving waves, stilt fishermen along the headland, and calm shallow beach swimming.",
+      "highlights": [
+        "Take beginner or intermediate longboard surf lessons on rolling sandy swells.",
+        "Walk past colorful painted outrigger fishing boats and Taprobane islet at low tide.",
+        "Sip afternoon Ceylon coffee at sunlit coastal cafés overlooking the bay."
+      ],
+      "culinaryNote": "Fresh bay-caught grilled tuna steak, garlic butter prawns & king coconut.",
+      "etiquette": "Check surf flag zones with local instructors before paddling out.",
+      "region": "South Coast"
+    },
+    "thalpe": {
+      "name": "Thalpe",
+      "tagline": "Natural reef rock pools, palm beaches & boutique ocean villas",
+      "elevation": "Sea Level",
+      "driveFromColombo": "2h 05m",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 – 09:00 & 17:15",
+      "summary": "Chic southern palm strip between Unawatuna and Habaraduwa famous for hand-carved coral reef rock pools filled with warm ocean water at tide turn.",
+      "highlights": [
+        "Wade into Thalpe’s calm natural coral-reef rock pools during gentle morning tides.",
+        "Spot traditional stilt fishermen perched along neighboring reef shelves at golden hour.",
+        "Unwind at oceanfront boutique veranda restaurants steps from golden sand."
+      ],
+      "culinaryNote": "Chilled coconut-lime ceviche, grilled tiger prawns & passionfruit spritzers on reef terraces.",
+      "etiquette": "Time dips with mild low-to-mid tides and avoid standing barefoot on live coral edges.",
+      "region": "South Coast"
+    },
+    "kitulgala": {
+      "name": "Kitulgala Rafting",
+      "tagline": "Kelani River white-water rapids, rainforest gorges & canyoning",
+      "elevation": "65m River Gorge",
+      "driveFromColombo": "2h 30m",
+      "bestTime": "Year-round (Dec–Apr · Aug)",
+      "daylightWindow": "08:30 – 15:30",
+      "summary": "Sri Lanka’s premier white-water rafting hub along the lush Kelani River gorge, famous for Grade II–III rapids, emerald jungle canopy, and Bridge on the River Kwai filming history.",
+      "highlights": [
+        "Paddle seven lively Grade II–III white-water rapids along the sunlit Kelani Ganga.",
+        "Try cliff jumps, natural rock slides, and canyoning inside Kataran Oya streams.",
+        "Spot rare highland rainforest birds along misty riverbanks after morning runs."
+      ],
+      "culinaryNote": "Steaming Kelani riverside clay-pot chicken rice & curry served right after rafting.",
+      "etiquette": "Wear snug helmets, buckled life jackets, and secure water shoes throughout every rapid.",
+      "region": "Highlands"
     }
   },
   "months": {

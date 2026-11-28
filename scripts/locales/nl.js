@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Tik op foto of titel voor beste tijd, keuken of opslaan.",
       "filters": {
-        "all": "Alle 27",
+        "all": "Alle 30",
         "cultural": "Cultuur",
         "highlands": "Hoogland",
         "south": "Zuiden",
@@ -594,7 +594,7 @@
       "etiquette": "Geen wegwerpplastic toegestaan — tassen worden gecontroleerd."
     },
     "mirissa": {
-      "name": "Mirissa & Weligama Baai",
+      "name": "Mirissa",
       "region": "Zuid & West",
       "tagline": "Palmenheuvel, milde surf en blauwe vinvissen",
       "elevation": "Zeeniveau",
@@ -813,6 +813,57 @@
       ],
       "culinaryNote": "Aromatische kruidencurry en zoete verse ananas.",
       "etiquette": "Doe schoenen uit voordat je de grottempels binnengaat."
+    },
+    "weligama": {
+      "name": "Weligama Baai",
+      "tagline": "Zachte surfgolven, kleurrijke vissersboten & Taprobane",
+      "elevation": "Zeeniveau",
+      "driveFromColombo": "2u 10m",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 – 09:30 & 16:30",
+      "summary": "Brede zandbaai geliefd om lange rustige surfgolven, traditionele vissersboten en ontspannen strandcafés.",
+      "highlights": [
+        "Volg surflessen op de lange zachte golven boven een zandbodem.",
+        "Wandel langs kleurrijke uitleggerboten met uitzicht op eiland Taprobane.",
+        "Geniet in de middag van koude kokosnoot in de strandtentjes."
+      ],
+      "culinaryNote": "Vers gegrilde tonijnsteak uit de baai en knoflookgarnalen.",
+      "etiquette": "Houd rekening met aangegeven zwem- en surfzones.",
+      "region": "Zuidkust"
+    },
+    "thalpe": {
+      "name": "Thalpe",
+      "region": "Zuidkust",
+      "tagline": "Natuurlijke koraalpoelen, palmstrand & boetiekvilla’s",
+      "elevation": "Zeeniveau",
+      "driveFromColombo": "2u 05m",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 – 09:00 & 17:15",
+      "summary": "Stijlvol kustplaatsje ten zuiden van Unawatuna, geliefd om natuurlijke getijdenbaden in het koraalrif.",
+      "highlights": [
+        "Baden in het kalme zeewater van de natuurlijke koraalpoelen van Thalpe.",
+        "Traditionele paalvissers spotten bij nabije riffen rond zonsondergang.",
+        "Dineren op intieme strandterrassen direct aan het gouden zand."
+      ],
+      "culinaryNote": "Gegrilde tijgergarnalen en limoen-ceviche direct aan het rif.",
+      "etiquette": "Stap niet op levend koraal en kies het juiste getijdenmoment."
+    },
+    "kitulgala": {
+      "name": "Kitulgala Rafting",
+      "region": "Hoogland",
+      "tagline": "Wildwater op de Kelani-rivier, jungle & canyoning",
+      "elevation": "65m Kloof",
+      "driveFromColombo": "2u 30m",
+      "bestTime": "Hele jaar",
+      "daylightWindow": "08:30 – 15:30",
+      "summary": "Dé wildwater-raftingbestemming van Sri Lanka op de schilderachtige Kelani-rivier in groen regenwoud.",
+      "highlights": [
+        "Paddel door zeven levendige stroomversnellingen (klasse II–III) op de Kelani.",
+        "Beleef natuurlijke rotsglijbanen en canyoning bij Kataran Oya.",
+        "Spot zeldzame jungle-vogels langs de beboste rivieroevers."
+      ],
+      "culinaryNote": "Warme rijst & curry uit kleipotten direct aan het water na afloop.",
+      "etiquette": "Houd helm en zwemvest vastgesnoerd tijdens alle stroomversnellingen."
     }
   },
   "months": {
