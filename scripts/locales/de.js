@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Tippen Sie auf Bild oder Titel für Zeiten, Küche und Planung.",
       "filters": {
-        "all": "Alle 30",
+        "all": "Alle 32",
         "cultural": "Kultur",
         "highlands": "Hochland",
         "south": "Süden",
@@ -864,6 +864,40 @@
       ],
       "culinaryNote": "Warmes Reis-&-Curry direkt am Flussufer nach der Rafting-Tour.",
       "etiquette": "Helm, Schwimmweste und festes Schuhwerk im Boot geschlossen halten."
+    },
+    "ravana-ella": {
+      "name": "Ravana Ella",
+      "region": "Hochland",
+      "tagline": "25 m hoher Stufenwasserfall & Ravana-Höhle bei Ella",
+      "elevation": "1.000m Schlucht",
+      "driveFromColombo": "5h 30m",
+      "bestTime": "Nov–Apr · Jul–Sep",
+      "daylightWindow": "07:00 – 11:00",
+      "summary": "Berühmter dreistufiger Wasserfall südlich von Ella neben der sagenumwobenen Ravana-Höhle.",
+      "highlights": [
+        "Morgensonne auf dem schäumenden Wasser über dunklen Granitfelsen erleben.",
+        "Die steilen Waldtreppen zur historischen Ravana-Höhle hinaufsteigen.",
+        "Am Straßenrand gerösteten Mais und heißen Ingwertee probieren."
+      ],
+      "culinaryNote": "Heißer Hochland-Mais mit Chili-Limette und frischer Ingwertee.",
+      "etiquette": "Auf nassen bemoosten Felsen festes Schuhwerk tragen."
+    },
+    "devon-ella": {
+      "name": "Devon Ella",
+      "region": "Hochland",
+      "tagline": "97 m hoher Wasserfall inmitten smaragdgrüner Teeplantagen",
+      "elevation": "1.140m Teetal",
+      "driveFromColombo": "4h 15m",
+      "bestTime": "Jul–Nov · Jan–Apr",
+      "daylightWindow": "07:00 – 10:30",
+      "summary": "Spektakulärer 97-Meter-Wasserfall bei Talawakele, umgeben von gepflegten Dimbula-Teegärten.",
+      "highlights": [
+        "Vom Aussichtspunkt im Teegarten den freien Fall über 97 Meter bewundern.",
+        "Morgennebel über den grünen Teeterrassen rund um Dimbula beobachten.",
+        "Ideal mit St. Clair’s Falls auf der Fahrt ins Hochland verbinden."
+      ],
+      "culinaryNote": "Frischer Dimbula Orange Pekoe Tee mit Blick auf den Wasserfall.",
+      "etiquette": "Beim Halten am kurvigen Straßenrand auf vorbeifahrenden Verkehr achten."
     }
   },
   "months": {

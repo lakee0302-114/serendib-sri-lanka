@@ -83,7 +83,7 @@
       "titleEm": "in Sri Lanka",
       "subcopy": "Tocca foto o titolo per luce migliore, cucina o per salvare la tappa.",
       "filters": {
-        "all": "Tutti (30)",
+        "all": "Tutti (32)",
         "cultural": "Cultura",
         "highlands": "Montagne",
         "south": "Sud",
@@ -864,6 +864,40 @@
       ],
       "culinaryNote": "Riso e curry caldo servito in riva al fiume dopo l’avventura.",
       "etiquette": "Indossare sempre casco, giubbotto salvagente e calzature adatte."
+    },
+    "ravana-ella": {
+      "name": "Ravana Ella",
+      "region": "Montagne",
+      "tagline": "Cascata a tre salti di 25 m e grotta leggendaria",
+      "elevation": "1.000m Gola",
+      "driveFromColombo": "5h 30m",
+      "bestTime": "Nov–Apr · Lug–Set",
+      "daylightWindow": "07:00 – 11:00",
+      "summary": "Celebre cascata a gradoni che scende dalle pareti granitiche a sud di Ella vicino alla grotta di Ravana.",
+      "highlights": [
+        "Ammirare i giochi di luce del mattino sulla schiuma bianca tra le rocce.",
+        "Salire i gradini nella foresta fino alla storica grotta di Ravana.",
+        "Gustare pannocchie calde e tè allo zenzero lungo la strada panoramica."
+      ],
+      "culinaryNote": "Pannocchie arrostite con lime e peperoncino e tè allo zenzero.",
+      "etiquette": "Indossare scarpe adatte sulle rocce umide e scivolose."
+    },
+    "devon-ella": {
+      "name": "Devon Ella",
+      "region": "Montagne",
+      "tagline": "Cascata di 97 m tra le piantagioni di tè di Dimbula",
+      "elevation": "1.140m Valle",
+      "driveFromColombo": "4h 15m",
+      "bestTime": "Lug–Nov · Gen–Apr",
+      "daylightWindow": "07:00 – 10:30",
+      "summary": "Imponente cascata d’argento alta 97 metri incorniciata dalle colline di tè nei pressi di Talawakele.",
+      "highlights": [
+        "Osservare il salto di 97 metri dal belvedere tra i giardini del tè.",
+        "Vedere la nebbia del mattino scivolare sui pendii verdi di Dimbula.",
+        "Abbinare la sosta alle vicine St. Clair’s Falls lungo la strada montana."
+      ],
+      "culinaryNote": "Tè puro Dimbula Orange Pekoe sorseggiato con vista sulla cascata.",
+      "etiquette": "Prestare attenzione ai tornanti sostando sul ciglio stradale."
     }
   },
   "months": {

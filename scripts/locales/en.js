@@ -83,7 +83,7 @@
       "titleEm": "the island",
       "subcopy": "Open any destination for drive times, dining notes, and season tips.",
       "filters": {
-        "all": "All 30",
+        "all": "All 32",
         "cultural": "Cultural",
         "highlands": "Highlands",
         "south": "South & West",
@@ -863,6 +863,40 @@
       ],
       "culinaryNote": "Steaming Kelani riverside clay-pot chicken rice & curry served right after rafting.",
       "etiquette": "Wear snug helmets, buckled life jackets, and secure water shoes throughout every rapid.",
+      "region": "Highlands"
+    },
+    "ravana-ella": {
+      "name": "Ravana Ella",
+      "tagline": "25m terraced highland waterfall & Ravana Cave legend",
+      "elevation": "1,000m Gorge",
+      "driveFromColombo": "5h 30m",
+      "bestTime": "Nov–Apr · Jul–Sep",
+      "daylightWindow": "07:00 – 11:00 & 16:00",
+      "summary": "Iconic three-tier rocky cascade tumbling down misty granite cliffs 6km south of Ella beside the legendary cave of King Ravana.",
+      "highlights": [
+        "Watch morning sunlight hit frothy white water tumbling over dark terraced boulders.",
+        "Explore the steep forest stairway up to historic Ravana Ella Cave nearby.",
+        "Enjoy roadside sweet corn and cool mist before continuing toward Wellawaya or Ella."
+      ],
+      "culinaryNote": "Hot roasted highland corn with chili-lime salt & warm ginger tea by the roadside stalls.",
+      "etiquette": "Use sturdy footwear on slick mossy rocks and obey warning ropes during rainy surges.",
+      "region": "Highlands"
+    },
+    "devon-ella": {
+      "name": "Devon Ella",
+      "tagline": "97m “Veil of the Valley” waterfall framed by tea terraces",
+      "elevation": "1,140m Tea Gorge",
+      "driveFromColombo": "4h 15m",
+      "bestTime": "Jul–Nov · Jan–Apr",
+      "daylightWindow": "07:00 – 10:30 & 16:30",
+      "summary": "Dramatic 97-meter silver cascade plummeting down steep Kotmale river cliffs bordered by emerald Dimbula tea plantations near Talawakele.",
+      "highlights": [
+        "Pause at the tea-garden viewpoint above Talawakele for sweeping photos of the 97m drop.",
+        "Spot morning mist drifting between manicured Dimbula tea bushes beside Mlesna Castle.",
+        "Pair with a scenic Hatton–Talawakele mountain drive or St. Clair’s Falls detour."
+      ],
+      "culinaryNote": "Fresh single-origin Dimbula Orange Pekoe served with warm scones overlooking the falls.",
+      "etiquette": "Watch carefully along winding estate road shoulders when pulling over for photos.",
       "region": "Highlands"
     }
   },

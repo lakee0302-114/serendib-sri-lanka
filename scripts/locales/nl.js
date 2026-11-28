@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Tik op foto of titel voor beste tijd, keuken of opslaan.",
       "filters": {
-        "all": "Alle 30",
+        "all": "Alle 32",
         "cultural": "Cultuur",
         "highlands": "Hoogland",
         "south": "Zuiden",
@@ -864,6 +864,40 @@
       ],
       "culinaryNote": "Warme rijst & curry uit kleipotten direct aan het water na afloop.",
       "etiquette": "Houd helm en zwemvest vastgesnoerd tijdens alle stroomversnellingen."
+    },
+    "ravana-ella": {
+      "name": "Ravana Ella",
+      "region": "Hoogland",
+      "tagline": "25 m getrapte waterval & grot bij Ella",
+      "elevation": "1.000m Kloof",
+      "driveFromColombo": "5u 30m",
+      "bestTime": "Nov–Apr · Jul–Sep",
+      "daylightWindow": "07:00 – 11:00",
+      "summary": "Iconische drielagige waterval langs steile granietwanden ten zuiden van Ella bij de historische Ravana-grot.",
+      "highlights": [
+        "Zie het ochtendlicht op het witte water langs donkere rotsen schijnen.",
+        "Beklim de bostrappen naar de hooggelegen Ravana Ella-grot.",
+        "Proef geroosterde maïs en verse gemberthee langs het uitzichtpunt."
+      ],
+      "culinaryNote": "Warme gegrilde maïskolf met chili-limoen en hete gemberthee.",
+      "etiquette": "Draag schoenen met grip op gladde bemoste rotsen."
+    },
+    "devon-ella": {
+      "name": "Devon Ella",
+      "region": "Hoogland",
+      "tagline": "97 m waterval omringd door smaragdgroene theevelden",
+      "elevation": "1.140m Vallei",
+      "driveFromColombo": "4u 15m",
+      "bestTime": "Jul–Nov · Jan–Apr",
+      "daylightWindow": "07:00 – 10:30",
+      "summary": "Indrukwekkende 97 meter hoge waterval bij Talawakele te midden van weelderige Dimbula-theeplantages.",
+      "highlights": [
+        "Bewonder vanaf het theeterras de hele val van 97 meter in één oogopslag.",
+        "Zie ochtendnevel over de strak gesnoeide theestruiken trekken.",
+        "Ideaal te combineren met St. Clair’s Falls op weg naar het hoogland."
+      ],
+      "culinaryNote": "Verse single-origin Dimbula-thee met scones met uitzicht op de waterval.",
+      "etiquette": "Let goed op verkeer langs de bochtige bergweg bij de uitkijkplek."
     }
   },
   "months": {

@@ -301,6 +301,26 @@
       idealNights: 1,
       image: './assets/images/kitulgala-rafting.jpg',
       imageAlt: 'White-water rafters navigating Kelani River rapids in Kitulgala'
+    },
+    {
+      id: 'ravana-ella',
+      number: '31',
+      sinhala: 'රාවණා ඇල්ල',
+      regionKey: 'highlands',
+      coords: "06°50'27\"N · 81°03'16\"E",
+      idealNights: 1,
+      image: './assets/images/ravana-ella.jpg',
+      imageAlt: 'Tiered granite cascade of Ravana Falls tumbling into mossy mountain pools near Ella'
+    },
+    {
+      id: 'devon-ella',
+      number: '32',
+      sinhala: 'ඩෙවොන් ඇල්ල',
+      regionKey: 'highlands',
+      coords: "06°57'05\"N · 80°37'48\"E",
+      idealNights: 1,
+      image: './assets/images/devon-ella.jpg',
+      imageAlt: 'Tall silver cascade of Devon Falls framed by green tea slopes near Talawakele'
     }
   ];
 
@@ -365,7 +385,9 @@
     kanneliya: { coords: [6.2489, 80.3347], rail: false, highland: false },
     matale: { coords: [7.4675, 80.6234], rail: true, highland: false },
     thalpe: { coords: [5.9955, 80.2862], rail: false, highland: false },
-    kitulgala: { coords: [6.9972, 80.4111], rail: false, highland: true }
+    kitulgala: { coords: [6.9972, 80.4111], rail: false, highland: true },
+    'ravana-ella': { coords: [6.8408, 81.0544], rail: false, highland: true },
+    'devon-ella': { coords: [6.9515, 80.6301], rail: false, highland: true }
   };
 
   var DINING_GUIDE = {
@@ -489,6 +511,14 @@
     kitulgala: [
       { style: 'local', spot: 'Kelani Riverside Clay-Pot Curry Deck', detail: 'Steaming mountain village chicken curry, pol sambol & wild ferns after rafting rapids' },
       { style: 'cafe', spot: 'Gorge Veranda Hot Ginger Tea & Kithul', detail: 'Hot Ceylon mountain tea with sweet palm treacle curd overlooking the rapids' }
+    ],
+    'ravana-ella': [
+      { style: 'street', spot: 'Ravana Gorge Steamed Corn & Ginger Tea', detail: 'Roasted highland corn dusted with chili-lime salt & steaming ginger tea beside the cascade' },
+      { style: 'local', spot: 'Wellawaya Pass Clay-Pot Village Table', detail: 'Hearty hill-to-lowland rice & curry stops along the Ella valley descent' }
+    ],
+    'devon-ella': [
+      { style: 'cafe', spot: 'Talawakele & Mlesna Falls-View Tea Lounge', detail: 'Single-origin Dimbula Orange Pekoe, warm butter scones & cascade views' },
+      { style: 'local', spot: 'Kotmale Tea-Ridge Planter Kitchen', detail: 'Spiced estate chicken curry, pol roti & warming cardamom mountain broth' }
     ]
   };
 

@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Toca foto o título para ver horarios, comida o añadir a tu ruta.",
       "filters": {
-        "all": "Todos (30)",
+        "all": "Todos (32)",
         "cultural": "Cultura",
         "highlands": "Montañas",
         "south": "Sur",
@@ -864,6 +864,40 @@
       ],
       "culinaryNote": "Arroz y curry caliente junto al río después de completar los rápidos.",
       "etiquette": "Mantener casco, chaleco y calzado bien ajustados todo el recorrido."
+    },
+    "ravana-ella": {
+      "name": "Ravana Ella",
+      "region": "Montañas",
+      "tagline": "Cascada escalonada de 25 m y cueva legendaria",
+      "elevation": "1.000m Garganta",
+      "driveFromColombo": "5h 30m",
+      "bestTime": "Nov–Abr · Jul–Sep",
+      "daylightWindow": "07:00 – 11:00",
+      "summary": "Icónica cascada de tres niveles que cae por acantilados de granito al sur de Ella junto a la cueva de Ravana.",
+      "highlights": [
+        "Ver caer el sol de la mañana sobre la espuma blanca y rocas oscuras.",
+        "Subir las escalinatas entre árboles hasta la cueva histórica de Ravana.",
+        "Probar maíz asado y té caliente de jengibre en los puestos cercanos."
+      ],
+      "culinaryNote": "Maíz caliente con lima y chile junto a té fresco de jengibre.",
+      "etiquette": "Usar calzado firme sobre rocas húmedas y respetar las cuerdas de aviso."
+    },
+    "devon-ella": {
+      "name": "Devon Ella",
+      "region": "Montañas",
+      "tagline": "Cascada de 97 m rodeada de plantaciones de té",
+      "elevation": "1.140m Valle",
+      "driveFromColombo": "4h 15m",
+      "bestTime": "Jul–Nov · Ene–Abr",
+      "daylightWindow": "07:00 – 10:30",
+      "summary": "Espectacular salto plateado de 97 metros entre laderas cubiertas de té en la zona de Talawakele y Dimbula.",
+      "highlights": [
+        "Disfrutar la panorámica completa desde el mirador entre jardines de té.",
+        "Observar la bruma matinal flotando sobre las colinas de Dimbula.",
+        "Combinar el trayecto con St. Clair’s Falls camino de las montañas."
+      ],
+      "culinaryNote": "Té Ceylon de Dimbula recién servido frente al paisaje de la cascada.",
+      "etiquette": "Estacionar con precaución en los arcenes estrechos de montaña."
     }
   },
   "months": {

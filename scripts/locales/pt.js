@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Toque na foto ou título para horários, cozinha ou guardar paragem.",
       "filters": {
-        "all": "Todos (30)",
+        "all": "Todos (32)",
         "cultural": "Cultura",
         "highlands": "Montanhas",
         "south": "Sul",
@@ -864,6 +864,40 @@
       ],
       "culinaryNote": "Arroz com caril servido à beira-rio logo após o rafting.",
       "etiquette": "Mantenha capacete, colete e calçado fechados durante toda a descida."
+    },
+    "ravana-ella": {
+      "name": "Ravana Ella",
+      "region": "Montanhas",
+      "tagline": "Cascata em degraus de 25 m e gruta histórica",
+      "elevation": "1.000m Desfiladeiro",
+      "driveFromColombo": "5h 30m",
+      "bestTime": "Nov–Abr · Jul–Set",
+      "daylightWindow": "07:00 – 11:00",
+      "summary": "Icónica cascata de três níveis a descer rochedos graníticos a sul de Ella junto à gruta lendária de Ravana.",
+      "highlights": [
+        "Ver o sol matinal iluminar a espuma branca sobre rochas escuras.",
+        "Subir a escadaria na mata até à antiga Gruta de Ravana Ella.",
+        "Provar milho assado quente e chá de gengibre nos quiosques locais."
+      ],
+      "culinaryNote": "Milho assado com lima e picante acompanhado de chá quente de gengibre.",
+      "etiquette": "Use calçado seguro nas pedras húmidas e respeite as cordas de aviso."
+    },
+    "devon-ella": {
+      "name": "Devon Ella",
+      "region": "Montanhas",
+      "tagline": "Cascata de 97 m rodeada por encostas de chá",
+      "elevation": "1.140m Vale",
+      "driveFromColombo": "4h 15m",
+      "bestTime": "Jul–Nov · Jan–Abr",
+      "daylightWindow": "07:00 – 10:30",
+      "summary": "Majestosa queda d’água prateada de 97 metros perto de Talawakele emoldurada por plantações verdes de Dimbula.",
+      "highlights": [
+        "Admirar a queda vertiginosa a partir do miradouro entre jardins de chá.",
+        "Observar a neblina da manhã deslizar sobre as colinas de Dimbula.",
+        "Combinar facilmente com as vizinhas quedas de St. Clair na viagem serrana."
+      ],
+      "culinaryNote": "Chá Ceylon de origem única de Dimbula servido diante da cascata.",
+      "etiquette": "Tenha cuidado ao parar nas curvas estreitas da estrada de montanha."
     }
   },
   "months": {

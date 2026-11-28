@@ -83,7 +83,7 @@
       "titleEm": "le Sri Lanka",
       "subcopy": "Touchez une étape pour la lumière idéale, la table ou votre circuit.",
       "filters": {
-        "all": "Tout (30)",
+        "all": "Tout (32)",
         "cultural": "Culture",
         "highlands": "Montagnes",
         "south": "Sud",
@@ -864,6 +864,40 @@
       ],
       "culinaryNote": "Riz et curry fumant servi au bord de la rivière après la descente.",
       "etiquette": "Gardez casque et gilet de sauvetage bouclés à chaque rapide."
+    },
+    "ravana-ella": {
+      "name": "Ravana Ella",
+      "region": "Montagnes",
+      "tagline": "Cascade étagée de 25 m & légende de la grotte de Ravana",
+      "elevation": "1 000m Gorge",
+      "driveFromColombo": "5h 30",
+      "bestTime": "Nov–Avr · Juil–Sept",
+      "daylightWindow": "07h00 – 11h00",
+      "summary": "Cascade emblématique à trois paliers dévalant les falaises granitiques au sud d’Ella près de la grotte de Ravana.",
+      "highlights": [
+        "Admirer la lumière matinale sur les rochers noirs ruisselants d’écume blanche.",
+        "Monter l’escalier forestier jusqu’à l’historique grotte de Ravana Ella.",
+        "Savourer un maïs grillé chaud avant de poursuivre vers Ella."
+      ],
+      "culinaryNote": "Maïs grillé aux épices et thé chaud au gingembre au bord de la route.",
+      "etiquette": "Attention aux rochers glissants et aux crues soudaines après la pluie."
+    },
+    "devon-ella": {
+      "name": "Devon Ella",
+      "region": "Montagnes",
+      "tagline": "Cascade de 97 m au cœur des plantations de thé",
+      "elevation": "1 140m Vallée",
+      "driveFromColombo": "4h 15",
+      "bestTime": "Juil–Nov · Janv–Avr",
+      "daylightWindow": "07h00 – 10h30",
+      "summary": "Majestueuse chute argentée de 97 mètres plongeant au milieu des champs de thé émeraude près de Talawakele.",
+      "highlights": [
+        "Contempler le grand voile blanc depuis le belvédère au milieu des théiers.",
+        "Observer les brumes matinales glisser sur les collines de Dimbula.",
+        "Combiner facilement avec St. Clair’s Falls sur la route des collines."
+      ],
+      "culinaryNote": "Thé noir de Dimbula servi face à la cascade panoramique.",
+      "etiquette": "Soyez prudent sur le bas-côté de la route sinueuse de montagne."
     }
   },
   "months": {
