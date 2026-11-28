@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Tik op foto of titel voor beste tijd, keuken of opslaan.",
       "filters": {
-        "all": "Alle 32",
+        "all": "Alle 34",
         "cultural": "Cultuur",
         "highlands": "Hoogland",
         "south": "Zuiden",
@@ -473,23 +473,6 @@
       ],
       "culinaryNote": "Gouden Dimbula Orange Pekoe met kardemomkoekjes.",
       "etiquette": "Neem een trui mee (12 °C ’s nachts); vraag toestemming voor foto’s."
-    },
-    "bentota": {
-      "name": "Bentota & Tangalle",
-      "region": "Zuidkust",
-      "tagline": "Bawa-architectuur, rivieren en stille baaien",
-      "elevation": "Zeeniveau",
-      "driveFromColombo": "1u 30",
-      "bestTime": "Nov–Apr",
-      "daylightWindow": "07:00 & 17:15",
-      "summary": "Tropisch modernisme dat naadloos overgaat in kalme lagunes en palmstranden.",
-      "highlights": [
-        "Bezoek Geoffrey Bawa’s tuinlandgoed Lunuganga.",
-        "Spot blauwe vinvissen voor Mirissa (Dec–Mrt).",
-        "Geniet van verlaten baaien bij Goyambokka en Rekawa."
-      ],
-      "culinaryNote": "Lagunekrab gestoofd met zwarte peper en pandanblad.",
-      "etiquette": "Gebruik op schildpaddenstranden uitsluitend rood licht."
     },
     "trinco-jaffna": {
       "name": "Trincomalee",
@@ -898,6 +881,57 @@
       ],
       "culinaryNote": "Verse single-origin Dimbula-thee met scones met uitzicht op de waterval.",
       "etiquette": "Let goed op verkeer langs de bochtige bergweg bij de uitkijkplek."
+    },
+    "rekawa-turtle": {
+      "name": "Rekawa Schildpaddenstrand",
+      "region": "Zuidkust",
+      "tagline": "Beschermd nachtelijk broedstrand voor zeeschildpadden",
+      "elevation": "Zeeniveau",
+      "driveFromColombo": "3u 30m",
+      "bestTime": "Jan–Jul",
+      "daylightWindow": "19:30 – 23:00",
+      "summary": "Lokaal beschermd kustreservaat nabij Tangalle waar wilde zeeschildpadden ’s nachts aan land komen om eieren te leggen.",
+      "highlights": [
+        "Kijk in stilte met lokale gidsen toe bij wilde nestelende zeeschildpadden.",
+        "Wandel overdag langs de kalme Rekawa-lagune en uitgestrekte palmkusten.",
+        "Steun kleinschalig natuurbehoud tijdens de roodlicht-avondtocht."
+      ],
+      "culinaryNote": "Kruidige lagunegarnalencurry en verse koningskokosnoot.",
+      "etiquette": "Gebruik nooit camerafilters met flits of wit zaklamplicht."
+    },
+    "ambewela": {
+      "name": "Ambewela",
+      "region": "Hoogland",
+      "tagline": "Groene bergweiden, zuivelboerderijen & windmolens",
+      "elevation": "1.849m Hoogvlakte",
+      "driveFromColombo": "5u 15m",
+      "bestTime": "Jan–Apr · Aug",
+      "daylightWindow": "06:30 – 11:00",
+      "summary": "Fris groen plateau bijgenaamd “Klein Nieuw-Zeeland” door de glooiende weiden, melkvee en hooglandwind.",
+      "highlights": [
+        "Wandel over open groene heuvels bij Ambewela en New Zealand Farm.",
+        "Proef verse bergmelk, warme kaastoast en verse aardbeien.",
+        "Zie nevel flarden langs de markante windturbines drijven."
+      ],
+      "culinaryNote": "Verse boerderijyoghurt, aardbeienroom en bergkaas-tosti’s.",
+      "etiquette": "Neem een warm windjack mee voor het frisse klimaat op hoogte."
+    },
+    "hakgala": {
+      "name": "Botanische Tuin Hakgala",
+      "region": "Hoogland",
+      "tagline": "Historische bergtuin uit 1861 met rozentuinen & varens",
+      "elevation": "1.745m Helling",
+      "driveFromColombo": "5u 00m",
+      "bestTime": "Feb–Mei · Aug–Sep",
+      "daylightWindow": "07:30 – 11:30",
+      "summary": "Op één na oudste botanische tuin van Sri Lanka onder de steile Hakgala-rotswand vol bloemenperken.",
+      "highlights": [
+        "Dwaal langs bloeiende bloemenborders, rozen en orchideeënkassen.",
+        "Spot bergapen hoog in de oude cipressen en cederbomen.",
+        "Geniet van vergezichten over de Uva-valleien onder Hakgala Rock."
+      ],
+      "culinaryNote": "Geurige Nuwara Eliya-thee met scones en bergaardbeienjam.",
+      "etiquette": "Blijf op de paden, pluk geen bloemen en voer geen apen."
     }
   },
   "months": {
@@ -960,7 +994,7 @@
       "verdicts": {
         "south": {
           "status": "Zonnig",
-          "note": "Warm zeewater van Bentota tot Tangalle."
+          "note": "Warm zeewater van Mirissa tot Tangalle."
         },
         "highlands": {
           "status": "Zonnig",
@@ -1155,7 +1189,7 @@
       "short": "NOV",
       "fullName": "November",
       "headline": "Zon Keert Terug naar Zuid & West",
-      "summary": "Galle en Bentota klaren op terwijl het noordoosten natter wordt.",
+      "summary": "Galle en Mirissa klaren op terwijl het noordoosten natter wordt.",
       "festival": "Il Poya · Trekvogels in Bundala.",
       "verdicts": {
         "south": {
@@ -1240,7 +1274,7 @@
       "duration": "11D / 10N",
       "season": "Jan–Apr · Design & Natuur",
       "pace": "Rustige Luxe",
-      "routeLine": "Colombo → Ceylon Green Garden → Yala → Tangalle → Galle",
+      "routeLine": "Colombo → Ceylon Green Garden → Yala → Rekawa → Galle",
       "summary": "Combineert Bawa-design met bergwandelingen, privésafari’s en lege baaien.",
       "days": [
         {
@@ -1260,7 +1294,7 @@
         },
         {
           "day": "Dag 8–11",
-          "stop": "Tangalle & Galle",
+          "stop": "Rekawa & Galle",
           "note": "Verlaten baaien en sfeervolle fort-panden."
         }
       ]

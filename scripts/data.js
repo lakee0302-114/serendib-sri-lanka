@@ -163,14 +163,14 @@
       imageAlt: 'Misty highland plateau, stream, and golden grasslands at Horton Plains'
     },
     {
-      id: 'bentota',
+      id: 'rekawa-turtle',
       number: '17',
-      sinhala: 'බෙන්තොට / තංගල්ල',
+      sinhala: 'රැකව කැස්බෑ නැරඹුම',
       regionKey: 'south',
-      coords: "06°25'16\"N · 79°59'45\"E",
-      idealNights: 3,
-      image: './assets/images/bawa-villa-coast.jpg',
-      imageAlt: 'Bentota beach sand and palms at sunset'
+      coords: "06°02'33\"N · 80°50'25\"E",
+      idealNights: 1,
+      image: './assets/images/rekawa-turtle.jpg',
+      imageAlt: 'Wild green sea turtle resting on sunlit sandy shoreline at Rekawa Turtle Watch beach'
     },
     {
       id: 'arugam-bay',
@@ -321,6 +321,26 @@
       idealNights: 1,
       image: './assets/images/devon-ella.jpg',
       imageAlt: 'Tall silver cascade of Devon Falls framed by green tea slopes near Talawakele'
+    },
+    {
+      id: 'ambewela',
+      number: '33',
+      sinhala: 'අඹේවෙල',
+      regionKey: 'highlands',
+      coords: "06°53'53\"N · 80°48'08\"E",
+      idealNights: 1,
+      image: './assets/images/ambewela-pastures.jpg',
+      imageAlt: 'Rolling green pastures and wind turbine ridges across Ambewela in the highlands'
+    },
+    {
+      id: 'hakgala',
+      number: '34',
+      sinhala: 'හක්ගල උද්භිද උද්‍යානය',
+      regionKey: 'highlands',
+      coords: "06°55'38\"N · 80°49'12\"E",
+      idealNights: 1,
+      image: './assets/images/hakgala-garden.jpg',
+      imageAlt: 'Sunlit blooming flower beds beside pathways at Hakgala Botanical Garden'
     }
   ];
 
@@ -343,7 +363,7 @@
 
   var ITINERARY_PRESETS = {
     'classic-arc': ['sigiriya', 'kandy', 'nuwara-eliya', 'ella', 'galle'],
-    'wild-south': ['colombo', 'nuwara-eliya', 'yala', 'mirissa', 'bentota'],
+    'wild-south': ['colombo', 'nuwara-eliya', 'yala', 'mirissa', 'rekawa-turtle'],
     'east-north-sun': ['anuradhapura', 'trinco-jaffna', 'nilaveli', 'sigiriya']
   };
 
@@ -372,7 +392,7 @@
     anuradhapura: { coords: [8.3114, 80.4037], rail: true, highland: false },
     dambulla: { coords: [7.8606, 80.6517], rail: false, highland: false },
     'horton-plains': { coords: [6.8025, 80.8025], rail: true, highland: true },
-    bentota: { coords: [6.4211, 79.9958], rail: true, highland: false },
+    'rekawa-turtle': { coords: [6.0425, 80.8403], rail: false, highland: false },
     'arugam-bay': { coords: [6.8403, 81.8306], rail: false, highland: false },
     colombo: { coords: [6.9271, 79.8612], rail: true, highland: false },
     'sri-pada': { coords: [6.8096, 80.4994], rail: true, highland: true },
@@ -387,7 +407,9 @@
     thalpe: { coords: [5.9955, 80.2862], rail: false, highland: false },
     kitulgala: { coords: [6.9972, 80.4111], rail: false, highland: true },
     'ravana-ella': { coords: [6.8408, 81.0544], rail: false, highland: true },
-    'devon-ella': { coords: [6.9515, 80.6301], rail: false, highland: true }
+    'devon-ella': { coords: [6.9515, 80.6301], rail: false, highland: true },
+    ambewela: { coords: [6.8981, 80.8022], rail: true, highland: true },
+    hakgala: { coords: [6.9274, 80.8201], rail: false, highland: true }
   };
 
   var DINING_GUIDE = {
@@ -447,9 +469,9 @@
       { style: 'street', spot: 'Ohiya / Park Gate Dawn Ginger Tea', detail: 'Steaming sweet ginger tea & hot toast at 2,100m chill' },
       { style: 'cafe', spot: 'Ambewela Upland Dairy Creamery', detail: 'Fresh mountain cheeses, hot chocolate & strawberry bowls' }
     ],
-    bentota: [
-      { style: 'seafood', spot: 'Bentota Lagoon Mud Crab & Tiger Prawns', detail: 'Fresh lagoon-to-pan pepper crab overlooking mangroves' },
-      { style: 'cafe', spot: 'River Pavilion Sunset Terrace', detail: 'Sri Lankan hoppers, jaggery sweets & tropical fruit' }
+    'rekawa-turtle': [
+      { style: 'seafood', spot: 'Tangalle Bay & Rekawa Lagoon Prawn Grills', detail: 'Fresh southern lagoon mud crab & garlic-chilli tiger prawns before dusk walks' },
+      { style: 'local', spot: 'Rekawa Coastal Coconut & Curd Pavilion', detail: 'Chilled king coconut, buffalo curd with kithul treacle & warm hoppers' }
     ],
     'trinco-jaffna': [
       { style: 'seafood', spot: 'Uppuveli Beach & Harbour Seafood Grills', detail: 'Fresh line-caught red snapper, crab & eastern rice plates' },
@@ -519,6 +541,14 @@
     'devon-ella': [
       { style: 'cafe', spot: 'Talawakele & Mlesna Falls-View Tea Lounge', detail: 'Single-origin Dimbula Orange Pekoe, warm butter scones & cascade views' },
       { style: 'local', spot: 'Kotmale Tea-Ridge Planter Kitchen', detail: 'Spiced estate chicken curry, pol roti & warming cardamom mountain broth' }
+    ],
+    ambewela: [
+      { style: 'cafe', spot: 'Ambewela Dairy Milk-Bar & Cheese Toast', detail: 'Warm grilled alpine cheddar toast, hot farm cocoa & fresh strawberries' },
+      { style: 'local', spot: 'Pattipola Station Highland Vegetable Broth', detail: 'Hot steamed root vegetables, roast paan & upland spiced curry in misty hills' }
+    ],
+    hakgala: [
+      { style: 'cafe', spot: 'Hakgala Rose-Terrace High Tea & Scones', detail: 'Single-estate Nuwara Eliya Pekoe with whipped cream & mountain strawberry preserve' },
+      { style: 'local', spot: 'Seetha Eliya Mountain Carrot & Leek Curries', detail: 'Fresh upcountry garden greens, warm kiribath & pepper curry across the valley' }
     ]
   };
 

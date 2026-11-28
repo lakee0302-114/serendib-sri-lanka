@@ -83,7 +83,7 @@
       "titleEm": "in Sri Lanka",
       "subcopy": "Tocca foto o titolo per luce migliore, cucina o per salvare la tappa.",
       "filters": {
-        "all": "Tutti (32)",
+        "all": "Tutti (34)",
         "cultural": "Cultura",
         "highlands": "Montagne",
         "south": "Sud",
@@ -473,23 +473,6 @@
       ],
       "culinaryNote": "Tè dorato Dimbula con frollini al cardamomo.",
       "etiquette": "Portare un maglione per le sere a 12 °C; chiedere prima foto."
-    },
-    "bentota": {
-      "name": "Bentota & Tangalle",
-      "region": "Costa Sud",
-      "tagline": "Modernismo di Bawa, fiumi e baie calme",
-      "elevation": "Livello mare",
-      "driveFromColombo": "1h 30",
-      "bestTime": "Nov–Apr",
-      "daylightWindow": "07:00 e 17:15",
-      "summary": "Architettura tropicale aperta direttamente su palmeti e insenature serene.",
-      "highlights": [
-        "Visitare al mattino i giardini Lunuganga di Bawa.",
-        "Avvistare balenottere azzurre al largo di Mirissa (Dic–Mar).",
-        "Sostare sulle calme baie di Goyambokka e Rekawa."
-      ],
-      "culinaryNote": "Granchio di laguna con pepe nero e foglie di pandan.",
-      "etiquette": "Sulle spiagge di tartarughe usare solo luci rosse."
     },
     "trinco-jaffna": {
       "name": "Trincomalee",
@@ -898,6 +881,57 @@
       ],
       "culinaryNote": "Tè puro Dimbula Orange Pekoe sorseggiato con vista sulla cascata.",
       "etiquette": "Prestare attenzione ai tornanti sostando sul ciglio stradale."
+    },
+    "rekawa-turtle": {
+      "name": "Rekawa Turtle Watch",
+      "region": "Costa Sud",
+      "tagline": "Spiaggia protetta di nidificazione notturna delle tartarughe",
+      "elevation": "Livello mare",
+      "driveFromColombo": "3h 30m",
+      "bestTime": "Gen–Lug",
+      "daylightWindow": "19:30 – 23:00",
+      "summary": "Santuario costiero gestito dalla comunità vicino Tangalle dove cinque specie di tartarughe depongono le uova di notte.",
+      "highlights": [
+        "Osservare in silenzio con le guide locali le tartarughe sulla sabbia.",
+        "Passeggiare di giorno lungo la laguna di Rekawa e le palme.",
+        "Sostenere la tutela dei nidi seguendo le regole a luce rossa."
+      ],
+      "culinaryNote": "Curry di gamberoni della laguna e noce di cocco fresca.",
+      "etiquette": "Vietato usare flash, torce bianche o toccare le tartarughe."
+    },
+    "ambewela": {
+      "name": "Ambewela",
+      "region": "Montagne",
+      "tagline": "Verdi pascoli alpini, fattorie e crinali ventosi",
+      "elevation": "1.849m Altopiano",
+      "driveFromColombo": "5h 15m",
+      "bestTime": "Gen–Apr · Ago",
+      "daylightWindow": "06:30 – 11:00",
+      "summary": "Altopiano verdeggiante chiamato “Piccola Nuova Zelanda” per le distese erbose e gli allevamenti d’alta quota.",
+      "highlights": [
+        "Camminare sui prati verdi tra Ambewela e New Zealand Farm.",
+        "Assaggiare latte fresco di montagna, formaggi e fragole dolci.",
+        "Ammirare le pale eoliche tra la nebbia salendo da Horton Plains."
+      ],
+      "culinaryNote": "Yogurt e cagliata fresca di fattoria con fragole di montagna.",
+      "etiquette": "Portare una giacca antivento per le brezze fresche dell’altopiano."
+    },
+    "hakgala": {
+      "name": "Giardino Botanico di Hakgala",
+      "region": "Montagne",
+      "tagline": "Storico parco montano del 1861 sotto la roccia Hakgala",
+      "elevation": "1.745m Pendio",
+      "driveFromColombo": "5h 00m",
+      "bestTime": "Feb–Mag · Ago–Set",
+      "daylightWindow": "07:30 – 11:30",
+      "summary": "Secondo giardino botanico più antico dell’isola sotto l’imponente parete di Hakgala, noto per rose e felci arboree.",
+      "highlights": [
+        "Passeggiare tra aiuole fiorite, roseti profumati e serre di orchidee.",
+        "Avvistare le scimmie endemiche tra i grandi cipressi secolari.",
+        "Godere del panorama sulla valle di Uva ai piedi della roccia."
+      ],
+      "culinaryNote": "Tè pregiato di Nuwara Eliya con scones caldi e confettura di fragole.",
+      "etiquette": "Rimanere sui sentieri senza cogliere fiori o nutrire le scimmie."
     }
   },
   "months": {
@@ -960,7 +994,7 @@
       "verdicts": {
         "south": {
           "status": "Sole Pieno",
-          "note": "Acque calde da Bentota a Tangalle."
+          "note": "Acque calde da Mirissa a Tangalle."
         },
         "highlands": {
           "status": "Soleggiato",
@@ -1155,7 +1189,7 @@
       "short": "NOV",
       "fullName": "Novembre",
       "headline": "Risveglio Soleggiato di Sud & Ovest",
-      "summary": "Torna il sole a Galle e Bentota mentre piove a nord-est.",
+      "summary": "Torna il sole a Galle e Mirissa mentre piove a nord-est.",
       "festival": "Il Poya · Uccelli migratori a Bundala.",
       "verdicts": {
         "south": {
@@ -1240,7 +1274,7 @@
       "duration": "11G / 10N",
       "season": "Gen–Apr · Design & Natura",
       "pace": "Lusso Lento",
-      "routeLine": "Colombo → Ceylon Green Garden → Yala → Tangalle → Galle",
+      "routeLine": "Colombo → Ceylon Green Garden → Yala → Rekawa → Galle",
       "summary": "Unisce architettura di Bawa a sentieri di montagna, safari privati e baie solitarie.",
       "days": [
         {
@@ -1260,7 +1294,7 @@
         },
         {
           "day": "Giorno 8–11",
-          "stop": "Tangalle & Galle",
+          "stop": "Rekawa & Galle",
           "note": "Cale deserte e dimore storiche restaurate."
         }
       ]

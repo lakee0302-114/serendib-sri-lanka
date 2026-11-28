@@ -83,7 +83,7 @@
       "titleEm": "the island",
       "subcopy": "Open any destination for drive times, dining notes, and season tips.",
       "filters": {
-        "all": "All 32",
+        "all": "All 34",
         "cultural": "Cultural",
         "highlands": "Highlands",
         "south": "South & West",
@@ -473,23 +473,6 @@
       ],
       "culinaryNote": "Golden Dimbula Orange Pekoe with crisp cardamom shortbread.",
       "etiquette": "Pack a warm sweater for 12°C nights; ask before portraits."
-    },
-    "bentota": {
-      "name": "Bentota & Tangalle",
-      "region": "South Coast",
-      "tagline": "Wide sandy beach & calm lagoon rivers",
-      "elevation": "Sea Level",
-      "driveFromColombo": "1h 30m",
-      "bestTime": "Nov–Apr",
-      "daylightWindow": "07:00 & 17:15 Sunset",
-      "summary": "Closest beach resort south of Colombo along the expressway, good for quiet villa stays.",
-      "highlights": [
-        "Book a morning garden walk through Bawa’s Lunuganga estate.",
-        "Watch blue whales off Dondra Head or Mirissa (Dec–Mar).",
-        "Unwind along empty crescent bays at Goyambokka and Rekawa."
-      ],
-      "culinaryNote": "Lagoon mud crab simmered with black pepper and pandan.",
-      "etiquette": "Use red-filter torches only on turtle nesting beaches."
     },
     "trinco-jaffna": {
       "name": "Trincomalee",
@@ -898,6 +881,57 @@
       "culinaryNote": "Fresh single-origin Dimbula Orange Pekoe served with warm scones overlooking the falls.",
       "etiquette": "Watch carefully along winding estate road shoulders when pulling over for photos.",
       "region": "Highlands"
+    },
+    "rekawa-turtle": {
+      "name": "Rekawa Turtle Watch",
+      "tagline": "Protected night sea-turtle nesting beach near Tangalle",
+      "elevation": "Sea Level",
+      "driveFromColombo": "3h 30m",
+      "bestTime": "Jan–Jul (Peak Apr–Jul)",
+      "daylightWindow": "19:30 – 23:00 Night Watch",
+      "summary": "Community-protected coastal sanctuary near Tangalle where wild Green, Hawksbill, Olive Ridley, Loggerhead, and Leatherback turtles come ashore at night to nest.",
+      "highlights": [
+        "Join quiet community rangers after dusk to witness wild sea turtles laying eggs safely.",
+        "Walk sunlit Rekawa lagoon fringes and sweeping wild coconut beaches by day.",
+        "Learn coastal conservation ethics with red-light-only guides who guard nests cleanly."
+      ],
+      "culinaryNote": "Fresh southern lagoon prawn curry, pol sambol & chilled king coconut beside Tangalle bay.",
+      "etiquette": "Never use phone flashes, white torches, or touch nesting mothers and hatchlings.",
+      "region": "South Coast"
+    },
+    "ambewela": {
+      "name": "Ambewela",
+      "tagline": "Rolling green alpine pastures, misty dairy farms & wind ridges",
+      "elevation": "1,849m Plateau",
+      "driveFromColombo": "5h 15m",
+      "bestTime": "Jan–Apr · Aug",
+      "daylightWindow": "06:30 – 11:00",
+      "summary": "Breezy emerald plateau often called Sri Lanka’s “Little New Zealand,” famous for grazing Friesian herds, open green pastures, and highland wind turbines.",
+      "highlights": [
+        "Stroll crisp emerald pastures at Ambewela and New Zealand Farm beneath highland winds.",
+        "Sample fresh highland cow’s milk, warm cheese toast, and mountain strawberries.",
+        "Catch morning mountain mists drifting across the hills on the way from Horton Plains."
+      ],
+      "culinaryNote": "Rich fresh Ambewela farm curd, strawberry cream & warm mountain cheese sandwiches.",
+      "etiquette": "Give grazing cattle wide space and carry a warm windbreaker for cool mountain gusts.",
+      "region": "Highlands"
+    },
+    "hakgala": {
+      "name": "Hakgala Botanical Garden",
+      "tagline": "Historic 1861 hill garden beneath Hakgala Rock, roses & ferns",
+      "elevation": "1,745m Slope",
+      "driveFromColombo": "5h 00m",
+      "bestTime": "Feb–May · Aug–Sep",
+      "daylightWindow": "07:30 – 11:30 & 15:30",
+      "summary": "Sri Lanka’s second-oldest botanical garden perched beneath towering Hakgala cliff face, famed for vibrant spring rose beds, giant tree ferns, and cool mountain cedar groves.",
+      "highlights": [
+        "Walk terraced blooming flower borders, fragrant rose gardens, and rare orchid glasshouses.",
+        "Spot endemic Bear Monkeys swinging through ancient cloud-forest cypresses above.",
+        "Enjoy sweeping views across Uva valley ranges framed beneath sheer Hakgala Rock."
+      ],
+      "culinaryNote": "Warm buttered scones with highland strawberry jam and single-estate Nuwara Eliya tea.",
+      "etiquette": "Stick to manicured stone paths and avoid picking blossoms or feeding troop monkeys.",
+      "region": "Highlands"
     }
   },
   "months": {
@@ -910,7 +944,7 @@
       "verdicts": {
         "south": {
           "status": "Dry & Sunny",
-          "note": "Ocean stays flat for swimming right from Bentota down to Tangalle."
+          "note": "Ocean stays flat for swimming right from Unawatuna down to Mirissa."
         },
         "highlands": {
           "status": "Chilly Nights",
@@ -1185,7 +1219,7 @@
       "verdicts": {
         "south": {
           "status": "Sunny",
-          "note": "Blue skies down in Mirissa, Tangalle and Galle Fort."
+          "note": "Blue skies down in Mirissa, Weligama and Galle Fort."
         },
         "highlands": {
           "status": "Crisp",
@@ -1240,7 +1274,7 @@
       "duration": "11D / 10N",
       "season": "Jan–Apr · Wildlife & Villas",
       "pace": "Unrushed",
-      "routeLine": "Colombo → Ceylon Green Garden → Yala → Tangalle → Galle",
+      "routeLine": "Colombo → Ceylon Green Garden → Yala → Rekawa → Galle",
       "summary": "Skips the long northern drive and focuses on bungalow stays in tea country, early jeep drives in Yala and quiet bays along the south coast.",
       "days": [
         {
@@ -1260,8 +1294,8 @@
         },
         {
           "day": "Day 8–11",
-          "stop": "Tangalle & Galle",
-          "note": "Empty coconut beaches near Tangalle first, then boutique cafés inside Galle Fort before catching the airport expressway."
+          "stop": "Rekawa & Galle",
+          "note": "Night turtle nesting watch at Rekawa beach first, then boutique cafés inside Galle Fort before catching the airport expressway."
         }
       ]
     },

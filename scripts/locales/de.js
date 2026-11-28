@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Tippen Sie auf Bild oder Titel für Zeiten, Küche und Planung.",
       "filters": {
-        "all": "Alle 32",
+        "all": "Alle 34",
         "cultural": "Kultur",
         "highlands": "Hochland",
         "south": "Süden",
@@ -473,23 +473,6 @@
       ],
       "culinaryNote": "Goldener Dimbula Orange Pekoe mit Kardamomgebäck.",
       "etiquette": "Abends 12 °C — Pullover mitnehmen; vor Fotos stets fragen."
-    },
-    "bentota": {
-      "name": "Bentota & Tangalle",
-      "region": "Südküste",
-      "tagline": "Bawa-Moderne, Lagunenflüsse & stille Halbmondbuchten",
-      "elevation": "Meereshöhe",
-      "driveFromColombo": "1h 30",
-      "bestTime": "Nov–Apr",
-      "daylightWindow": "07:00 & 17:15",
-      "summary": "Offene Gartenarchitektur direkt an ruhigen Palmenbuchten und Flüssen.",
-      "highlights": [
-        "Geoffrey Bawas Lebenswerk Lunuganga morgens besichtigen.",
-        "Blauwale vor Mirissa und Dondra Head beobachten (Dez–Mär).",
-        "Ruhige Tage an den Buchten von Goyambokka und Rekawa verbringen."
-      ],
-      "culinaryNote": "Lagunenkrabbe geschmort mit schwarzem Pfeffer und Pandan.",
-      "etiquette": "Nachts am Schildkrötenstrand nur Rotlicht-Taschenlampen nutzen."
     },
     "trinco-jaffna": {
       "name": "Trincomalee",
@@ -898,6 +881,57 @@
       ],
       "culinaryNote": "Frischer Dimbula Orange Pekoe Tee mit Blick auf den Wasserfall.",
       "etiquette": "Beim Halten am kurvigen Straßenrand auf vorbeifahrenden Verkehr achten."
+    },
+    "rekawa-turtle": {
+      "name": "Rekawa Turtle Watch",
+      "region": "Südküste",
+      "tagline": "Geschützter nächtlicher Niststrand für Meeresschildkröten",
+      "elevation": "Meereshöhe",
+      "driveFromColombo": "3h 30m",
+      "bestTime": "Jan–Jul",
+      "daylightWindow": "19:30 – 23:00",
+      "summary": "Natürliches Küstenschutzprojekt bei Tangalle, an dem nachts fünf wilde Meeresschildkrötenarten zur Eiablage kommen.",
+      "highlights": [
+        "Mit örtlichen Rangern still die nächtliche Eiablage am Strand miterleben.",
+        "Tagsüber durch die ruhige Lagune und weite Kokoshaine von Rekawa schlendern.",
+        "Mit Rotlicht-Führungen den aktiven Küstenschutz vor Ort unterstützen."
+      ],
+      "culinaryNote": "Frisches Lagunen-Garnelencurry und gekühlte Königskokosnuss.",
+      "etiquette": "Niemals Blitzlicht, weiße Taschenlampen oder Berühren einsetzen."
+    },
+    "ambewela": {
+      "name": "Ambewela",
+      "region": "Hochland",
+      "tagline": "Grüne Hochlandweiden, Milchfarmen & Windräder im Nebel",
+      "elevation": "1.849m Plateau",
+      "driveFromColombo": "5h 15m",
+      "bestTime": "Jan–Apr · Aug",
+      "daylightWindow": "06:30 – 11:00",
+      "summary": "Weites smaragdgrünes Bergplateau („Klein-Neuseeland“) bekannt für saftige Weiden, Käseherstellung und Höhenwind.",
+      "highlights": [
+        "Über die grünen Hügel der Ambewela- und New-Zealand-Farm spazieren.",
+        "Frische Bergmilch, Käsetoast und süße Erdbeeren direkt vor Ort probieren.",
+        "Die markanten Windräder im treibenden Bergnebel fotografieren."
+      ],
+      "culinaryNote": "Frischer Naturjoghurt vom Hof mit Erdbeeren und warmem Käsebrot.",
+      "etiquette": "Eine winddichte Jacke für kühle Bergbrisen einpacken."
+    },
+    "hakgala": {
+      "name": "Botanischer Garten Hakgala",
+      "region": "Hochland",
+      "tagline": "Historischer Berggarten (1861) unter dem Hakgala-Felsen",
+      "elevation": "1.745m Hang",
+      "driveFromColombo": "5h 00m",
+      "bestTime": "Feb–Mai · Aug–Sep",
+      "daylightWindow": "07:30 – 11:30",
+      "summary": "Zweitältester botanischer Garten Sri Lankas unterhalb des Hakgala-Massivs mit Rosenbeeten und Baumfarnen.",
+      "highlights": [
+        "Durch farbenfrohe Blumenbeete, Rosengärten und Orchideenhäuser schlendern.",
+        "Seltene Hochland-Languren hoch in den alten Zypressen beobachten.",
+        "Weitblick über die Uva-Berge genießen."
+      ],
+      "culinaryNote": "Hochland-Tee mit frischen Scones und hausgemachter Erdbeerkonfitüre.",
+      "etiquette": "Auf Wegen bleiben, keine Blüten pflücken und Affen nicht füttern."
     }
   },
   "months": {
@@ -960,7 +994,7 @@
       "verdicts": {
         "south": {
           "status": "Sonne",
-          "note": "Warmes Meer von Bentota bis Tangalle."
+          "note": "Warmes Meer von Mirissa bis Tangalle."
         },
         "highlands": {
           "status": "Sonnig",
@@ -1155,7 +1189,7 @@
       "short": "NOV",
       "fullName": "November",
       "headline": "Süd- und Westküste Erwachen",
-      "summary": "Galle und Bentota werden sonnig, während im Osten Regenzeit einsetzt.",
+      "summary": "Galle und Mirissa werden sonnig, während im Osten Regenzeit einsetzt.",
       "festival": "Il Poya · Zugvögel in Bundala.",
       "verdicts": {
         "south": {
@@ -1240,7 +1274,7 @@
       "duration": "11T / 10N",
       "season": "Jan–Apr · Design & Natur",
       "pace": "Ruhiger Luxus",
-      "routeLine": "Colombo → Ceylon Green Garden → Yala → Tangalle → Galle",
+      "routeLine": "Colombo → Ceylon Green Garden → Yala → Rekawa → Galle",
       "summary": "Kombiniert Bawas Baukunst mit Bergpfaden, privaten Safaris und ruhigen Stränden.",
       "days": [
         {
@@ -1260,7 +1294,7 @@
         },
         {
           "day": "Tag 8–11",
-          "stop": "Tangalle & Galle",
+          "stop": "Rekawa & Galle",
           "note": "Einsame Buchten und Boutique-Stadthäuser."
         }
       ]
