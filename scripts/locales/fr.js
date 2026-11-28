@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['fr'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["fr"] = {
   "meta": {
     "code": "fr",
     "label": "French",
@@ -457,7 +458,7 @@ window.SERENDIB_LOCALES['fr'] = {
       "etiquette": "Couper le moteur au bord de l’eau et ne jamais déranger les nids."
     },
     "nuwara-eliya": {
-      "name": "Hatton & Plateaux du Thé",
+      "name": "Ceylon Green Garden",
       "region": "Montagnes",
       "tagline": "Vallées d’émeraude, bungalows historiques et grand thé",
       "elevation": "1 868 m",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['fr'] = {
       "duration": "09J / 08N",
       "season": "Déc–Avr · Premier Voyage",
       "pace": "Train + Chauffeur Privé",
-      "routeLine": "Sigiriya → Kandy → Hatton → Ella → Fort de Galle",
+      "routeLine": "Sigiriya → Kandy → Ceylon Green Garden → Ella → Fort de Galle",
       "summary": "Relie citadelles royales, trains du thé et remparts du sud sans précipitation.",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['fr'] = {
         },
         {
           "day": "Jour 5–6",
-          "stop": "Hatton & Ella",
+          "stop": "Ceylon Green Garden & Ella",
           "note": "Nuit en plantation et train panoramique vers Ella."
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['fr'] = {
       "duration": "11J / 10N",
       "season": "Jan–Avr · Architecture & Faune",
       "pace": "Luxe Posé",
-      "routeLine": "Colombo → Hatton → Yala → Tangalle → Galle",
+      "routeLine": "Colombo → Ceylon Green Garden → Yala → Tangalle → Galle",
       "summary": "Unit l’architecture de Bawa aux hauts plateaux, safaris privés et anses désertes.",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['fr'] = {
         },
         {
           "day": "Jour 2–4",
-          "stop": "Hatton",
+          "stop": "Ceylon Green Garden",
           "note": "Sentiers dans le thé entre anciens bungalows coloniaux."
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['fr'] = {
     }
   ]
 };
+})();

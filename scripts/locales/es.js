@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['es'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["es"] = {
   "meta": {
     "code": "es",
     "label": "Spanish",
@@ -457,7 +458,7 @@ window.SERENDIB_LOCALES['es'] = {
       "etiquette": "Mantener silencio en el 4x4 y respetar las zonas de nidificación."
     },
     "nuwara-eliya": {
-      "name": "Hatton y Tierras del Té",
+      "name": "Ceylon Green Garden",
       "region": "Montañas",
       "tagline": "Valles esmeralda, bungalows y aire de altura",
       "elevation": "1.868 m",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['es'] = {
       "duration": "09D / 08N",
       "season": "Dic–Abr · Primer Viaje",
       "pace": "Tren + Chofer",
-      "routeLine": "Sigiriya → Kandy → Hatton → Ella → Fuerte de Galle",
+      "routeLine": "Sigiriya → Kandy → Ceylon Green Garden → Ella → Fuerte de Galle",
       "summary": "Conecta ciudadelas reales, trenes entre té y murallas del sur con calma.",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['es'] = {
         },
         {
           "day": "Día 5–6",
-          "stop": "Hatton y Ella",
+          "stop": "Ceylon Green Garden y Ella",
           "note": "Hacienda de té y tren panorámico a Nine Arches."
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['es'] = {
       "duration": "11D / 10N",
       "season": "Ene–Abr · Diseño y Fauna",
       "pace": "Lujo Relajado",
-      "routeLine": "Colombo → Hatton → Yala → Tangalle → Galle",
+      "routeLine": "Colombo → Ceylon Green Garden → Yala → Tangalle → Galle",
       "summary": "Une arquitectura de Bawa con rutas de montaña, safaris y calas solitarias.",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['es'] = {
         },
         {
           "day": "Día 2–4",
-          "stop": "Hatton",
+          "stop": "Ceylon Green Garden",
           "note": "Senderos entre antiguos bungalows coloniales."
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['es'] = {
     }
   ]
 };
+})();

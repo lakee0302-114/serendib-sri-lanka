@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['zh'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["zh"] = {
   "meta": {
     "code": "zh",
     "label": "Chinese",
@@ -457,7 +458,7 @@ window.SERENDIB_LOCALES['zh'] = {
       "etiquette": "水边熄火静观，使用望远镜赏鸟切勿惊扰鸟巢。"
     },
     "nuwara-eliya": {
-      "name": "哈顿与高山茶区",
+      "name": "锡兰绿园 (Ceylon Green Garden)",
       "region": "高山茶园",
       "tagline": "翡翠茶谷、殖民茶园木屋与清晨薄雾",
       "elevation": "1,868米",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['zh'] = {
       "duration": "9天 / 8晚",
       "season": "12–4月 · 初访首选",
       "pace": "高山火车 + 专车向导",
-      "routeLine": "狮子岩 → 康提 → 哈顿 → 埃拉 → 加勒古城",
+      "routeLine": "狮子岩 → 康提 → 锡兰绿园 → 埃拉 → 加勒古城",
       "summary": "稳健串联空中王宫、翡翠茶山铁道与南部海防石城，不赶路。",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['zh'] = {
         },
         {
           "day": "第5–6天",
-          "stop": "哈顿与埃拉",
+          "stop": "锡兰绿园与埃拉",
           "note": "百年茶园庄园下榻加3小时精华铁道跨九孔桥。"
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['zh'] = {
       "duration": "11天 / 10晚",
       "season": "1–4月 · 设计与野趣",
       "pace": "慢奢节奏",
-      "routeLine": "科伦坡 → 哈顿 → 雅拉 → 坦加勒 → 加勒",
+      "routeLine": "科伦坡 → 锡兰绿园 → 雅拉 → 坦加勒 → 加勒",
       "summary": "融合巴瓦热带建筑、高地徒步、私家猎豹游与幽静南岸海滩。",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['zh'] = {
         },
         {
           "day": "第2–4天",
-          "stop": "哈顿茶山步道",
+          "stop": "锡兰绿园",
           "note": "连住高地庄园并在山脊瀑布间轻徒步。"
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['zh'] = {
     }
   ]
 };
+})();

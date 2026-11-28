@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['ru'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["ru"] = {
   "meta": {
     "code": "ru",
     "label": "Russian",
@@ -457,7 +458,7 @@ window.SERENDIB_LOCALES['ru'] = {
       "etiquette": "Глушите мотор у воды и не тревожьте прибрежные гнёзда."
     },
     "nuwara-eliya": {
-      "name": "Хаттон и Чайные холмы",
+      "name": "Цейлон Грин Гарден",
       "region": "Горы",
       "tagline": "Изумрудные долины и старинные бунгало",
       "elevation": "1 868 м",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['ru'] = {
       "duration": "09Д / 08Н",
       "season": "Дек–Апр · Первый раз",
       "pace": "Поезд + Водитель",
-      "routeLine": "Сигирия → Канди → Хаттон → Элла → Форт Галле",
+      "routeLine": "Сигирия → Канди → Цейлон Грин Гарден → Элла → Форт Галле",
       "summary": "Объединяет скальные дворцы, горные поезда и форт Галле без суеты.",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['ru'] = {
         },
         {
           "day": "День 5–6",
-          "stop": "Хаттон и Элла",
+          "stop": "Цейлон Грин Гарден и Элла",
           "note": "Чайное поместье и 3-часовой поезд по Девяти аркам."
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['ru'] = {
       "duration": "11Д / 10Н",
       "season": "Янв–Апр · Дизайн и сафари",
       "pace": "Неспешный люкс",
-      "routeLine": "Коломбо → Хаттон → Яла → Тангалле → Галле",
+      "routeLine": "Коломбо → Цейлон Грин Гарден → Яла → Тангалле → Галле",
       "summary": "Соединяет архитектуру Бавы с горами, сафари на леопардов и тихими пляжами.",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['ru'] = {
         },
         {
           "day": "День 2–4",
-          "stop": "Хаттон",
+          "stop": "Цейлон Грин Гарден",
           "note": "Пешие прогулки между старинными чайными бунгало."
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['ru'] = {
     }
   ]
 };
+})();

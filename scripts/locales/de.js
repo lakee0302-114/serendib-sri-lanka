@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['de'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["de"] = {
   "meta": {
     "code": "de",
     "label": "German",
@@ -457,7 +458,7 @@ window.SERENDIB_LOCALES['de'] = {
       "etiquette": "Im leisen Jeep bleiben und Nistplätze am Wasser nicht stören."
     },
     "nuwara-eliya": {
-      "name": "Hatton & Teehochland",
+      "name": "Ceylon Green Garden",
       "region": "Hochland",
       "tagline": "Smaragdgrüne Täler, Pflanzervillen & reine Bergluft",
       "elevation": "1.868 m",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['de'] = {
       "duration": "09T / 08N",
       "season": "Dez–Apr · Erste Reise",
       "pace": "Zug + Privatchauffeur",
-      "routeLine": "Sigiriya → Kandy → Hatton → Ella → Galle Fort",
+      "routeLine": "Sigiriya → Kandy → Ceylon Green Garden → Ella → Galle Fort",
       "summary": "Verbindet Felsenfestungen, grüne Bahnstrecken und die historische Südküste.",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['de'] = {
         },
         {
           "day": "Tag 5–6",
-          "stop": "Hatton & Ella",
+          "stop": "Ceylon Green Garden & Ella",
           "note": "Teegut und 3-Stunden-Zugfahrt über Nine Arches."
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['de'] = {
       "duration": "11T / 10N",
       "season": "Jan–Apr · Design & Natur",
       "pace": "Ruhiger Luxus",
-      "routeLine": "Colombo → Hatton → Yala → Tangalle → Galle",
+      "routeLine": "Colombo → Ceylon Green Garden → Yala → Tangalle → Galle",
       "summary": "Kombiniert Bawas Baukunst mit Bergpfaden, privaten Safaris und ruhigen Stränden.",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['de'] = {
         },
         {
           "day": "Tag 2–4",
-          "stop": "Hatton",
+          "stop": "Ceylon Green Garden",
           "note": "Wanderungen zwischen kolonialen Tee-Bungalows."
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['de'] = {
     }
   ]
 };
+})();

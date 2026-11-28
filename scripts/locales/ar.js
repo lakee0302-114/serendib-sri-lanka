@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['ar'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["ar"] = {
   "meta": {
     "code": "ar",
     "label": "Arabic",
@@ -457,7 +458,7 @@ window.SERENDIB_LOCALES['ar'] = {
       "etiquette": "التزم بالهدوء التام داخل الجيب ولا تقترب من الأعشاش المائية."
     },
     "nuwara-eliya": {
-      "name": "هاتون ومرتفعات الشاي",
+      "name": "سيلون غرين غاردن",
       "region": "المرتفعات",
       "tagline": "وديان زمردية وبيوت المزارع وسط السحاب",
       "elevation": "1,868 م",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['ar'] = {
       "duration": "9 أيام / 8 ليالٍ",
       "season": "ديسمبر–أبريل · للزيارة الأولى",
       "pace": "قطار + سائق خاص",
-      "routeLine": "سيجيريا ← كاندي ← هاتون ← إيلا ← قلعة غالي",
+      "routeLine": "سيجيريا ← كاندي ← سيلون غرين غاردن ← إيلا ← قلعة غالي",
       "summary": "يربط القلاع الصخرية وقطار المرتفعات بأسوار الجنوب بهدوء تام.",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['ar'] = {
         },
         {
           "day": "اليوم 5–6",
-          "stop": "هاتون وإيلا",
+          "stop": "سيلون غرين غاردن وإيلا",
           "note": "إقامة بمزارع الشاي وقطار الجبال لثلاث ساعات."
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['ar'] = {
       "duration": "11 يوماً / 10 ليالٍ",
       "season": "يناير–أبريل · تصميم وطبيعة",
       "pace": "فخامة هادئة",
-      "routeLine": "كولومبو ← هاتون ← يالا ← تانغالي ← غالي",
+      "routeLine": "كولومبو ← سيلون غرين غاردن ← يالا ← تانغالي ← غالي",
       "summary": "يمزج عمارة باوا مع مشي الجبال وسفاري الفهود والخلجان الخالية.",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['ar'] = {
         },
         {
           "day": "اليوم 2–4",
-          "stop": "هاتون",
+          "stop": "سيلون غرين غاردن",
           "note": "جولات مشي بين أكواخ الشاي التراثية."
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['ar'] = {
     }
   ]
 };
+})();

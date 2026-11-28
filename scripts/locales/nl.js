@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['nl'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["nl"] = {
   "meta": {
     "code": "nl",
     "label": "Dutch",
@@ -457,7 +458,7 @@ window.SERENDIB_LOCALES['nl'] = {
       "etiquette": "Blijf stil in de open jeep en verstoor nooit waternesten."
     },
     "nuwara-eliya": {
-      "name": "Hatton & Theeheuvels",
+      "name": "Ceylon Green Garden",
       "region": "Hoogland",
       "tagline": "Smaragdgroene valleien en oude plantersbungalows",
       "elevation": "1.868 m",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['nl'] = {
       "duration": "09D / 08N",
       "season": "Dec–Apr · Eerste Keer",
       "pace": "Trein + Chauffeur",
-      "routeLine": "Sigiriya → Kandy → Hatton → Ella → Galle Fort",
+      "routeLine": "Sigiriya → Kandy → Ceylon Green Garden → Ella → Galle Fort",
       "summary": "Verbindt oude rotspaleizen, bergtreinen en zuidelijke forten in rust.",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['nl'] = {
         },
         {
           "day": "Dag 5–6",
-          "stop": "Hatton & Ella",
+          "stop": "Ceylon Green Garden & Ella",
           "note": "Theeplantage en 3u bergtrein over Nine Arches."
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['nl'] = {
       "duration": "11D / 10N",
       "season": "Jan–Apr · Design & Natuur",
       "pace": "Rustige Luxe",
-      "routeLine": "Colombo → Hatton → Yala → Tangalle → Galle",
+      "routeLine": "Colombo → Ceylon Green Garden → Yala → Tangalle → Galle",
       "summary": "Combineert Bawa-design met bergwandelingen, privésafari’s en lege baaien.",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['nl'] = {
         },
         {
           "day": "Dag 2–4",
-          "stop": "Hatton",
+          "stop": "Ceylon Green Garden",
           "note": "Wandelen tussen historische plantersbungalows."
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['nl'] = {
     }
   ]
 };
+})();

@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['it'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["it"] = {
   "meta": {
     "code": "it",
     "label": "Italian",
@@ -457,7 +458,7 @@ window.SERENDIB_LOCALES['it'] = {
       "etiquette": "Restare in silenzio in jeep e non disturbare mai i nidi sull’acqua."
     },
     "nuwara-eliya": {
-      "name": "Hatton & Monti del Tè",
+      "name": "Ceylon Green Garden",
       "region": "Montagne",
       "tagline": "Valli smeraldo, bungalow storici e aria pura",
       "elevation": "1.868 m",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['it'] = {
       "duration": "09G / 08N",
       "season": "Dic–Apr · Primo Viaggio",
       "pace": "Treno + Autista",
-      "routeLine": "Sigiriya → Kandy → Hatton → Ella → Forte di Galle",
+      "routeLine": "Sigiriya → Kandy → Ceylon Green Garden → Ella → Forte di Galle",
       "summary": "Unisce cittadelle reali, treni tra le colline e i bastioni del sud.",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['it'] = {
         },
         {
           "day": "Giorno 5–6",
-          "stop": "Hatton & Ella",
+          "stop": "Ceylon Green Garden & Ella",
           "note": "Tenuta di tè e treno di 3h su Nine Arches."
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['it'] = {
       "duration": "11G / 10N",
       "season": "Gen–Apr · Design & Natura",
       "pace": "Lusso Lento",
-      "routeLine": "Colombo → Hatton → Yala → Tangalle → Galle",
+      "routeLine": "Colombo → Ceylon Green Garden → Yala → Tangalle → Galle",
       "summary": "Unisce architettura di Bawa a sentieri di montagna, safari privati e baie solitarie.",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['it'] = {
         },
         {
           "day": "Giorno 2–4",
-          "stop": "Hatton",
+          "stop": "Ceylon Green Garden",
           "note": "Camminate fra storici bungalow di piantagione."
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['it'] = {
     }
   ]
 };
+})();

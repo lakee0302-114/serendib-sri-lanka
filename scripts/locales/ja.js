@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['ja'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["ja"] = {
   "meta": {
     "code": "ja",
     "label": "Japanese",
@@ -457,7 +458,7 @@ window.SERENDIB_LOCALES['ja'] = {
       "etiquette": "エンジンを止めて静かに観察し、水辺の営巣地に近づかない。"
     },
     "nuwara-eliya": {
-      "name": "ハットン＆紅茶高原",
+      "name": "セイロン・グリーン・ガーデン",
       "region": "高原",
       "tagline": "翡翠色の茶畑、歴史ある茶園バンガロー",
       "elevation": "1,868m",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['ja'] = {
       "duration": "9日間 / 8泊",
       "season": "12–4月・初めてに最適",
       "pace": "鉄道＋専用車",
-      "routeLine": "シーギリヤ → キャンディ → ハットン → エッラ → ゴール旧市街",
+      "routeLine": "シーギリヤ → キャンディ → セイロン・グリーン・ガーデン → エッラ → ゴール旧市街",
       "summary": "王宮岩山、高原鉄道、南海岸の要塞を無理なくつなぐ定番ルート。",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['ja'] = {
         },
         {
           "day": "5–6日目",
-          "stop": "ハットン＆エッラ",
+          "stop": "セイロン・グリーン・ガーデン＆エッラ",
           "note": "茶園滞在と9連橋を渡る3時間の絶景列車。"
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['ja'] = {
       "duration": "11日間 / 10泊",
       "season": "1–4月・建築と自然",
       "pace": "ゆったり上質旅",
-      "routeLine": "コロンボ → ハットン → ヤーラ → タンガッレ → ゴール",
+      "routeLine": "コロンボ → セイロン・グリーン・ガーデン → ヤーラ → タンガッレ → ゴール",
       "summary": "バワ建築、茶畑トレッキング、専用サファリ、人影少ないビーチを結ぶ。",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['ja'] = {
         },
         {
           "day": "2–4日目",
-          "stop": "ハットン",
+          "stop": "セイロン・グリーン・ガーデン",
           "note": "歴史ある茶園バンガローを歩く稜線旅。"
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['ja'] = {
     }
   ]
 };
+})();

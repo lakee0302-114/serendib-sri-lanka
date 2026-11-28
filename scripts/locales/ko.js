@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['ko'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["ko"] = {
   "meta": {
     "code": "ko",
     "label": "Korean",
@@ -457,7 +458,7 @@ window.SERENDIB_LOCALES['ko'] = {
       "etiquette": "물가 둥지 근처에서는 차량 시동을 끄고 조용히 쌍안경으로 관찰하세요."
     },
     "nuwara-eliya": {
-      "name": "하튼 & 홍차 고원",
+      "name": "실론 그린 가든",
       "region": "고원",
       "tagline": "에메랄드 차 계곡과 고풍스러운 플랜터 저택",
       "elevation": "1,868m",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['ko'] = {
       "duration": "09일 / 08박",
       "season": "12–4월 · 첫 방문 추천",
       "pace": "기차 + 전용 기사",
-      "routeLine": "시기리야 → 캔디 → 하튼 → 엘라 → 갈레 요새",
+      "routeLine": "시기리야 → 캔디 → 실론 그린 가든 → 엘라 → 갈레 요새",
       "summary": "바위 요새, 차밭 산악 열차, 남부 해안 요새를 여유롭게 잇습니다.",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['ko'] = {
         },
         {
           "day": "5–6일차",
-          "stop": "하튼 & 엘라",
+          "stop": "실론 그린 가든 & 엘라",
           "note": "차 농장 숙박 및 나인 아치 3시간 기차."
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['ko'] = {
       "duration": "11일 / 10박",
       "season": "1–4월 · 디자인 & 야생",
       "pace": "슬로우 럭셔리",
-      "routeLine": "콜롬보 → 하튼 → 얄라 → 탕갈레 → 갈레",
+      "routeLine": "콜롬보 → 실론 그린 가든 → 얄라 → 탕갈레 → 갈레",
       "summary": "바와의 건축 미학과 산악 트레킹, 프라이빗 사파리, 한적한 만을 엮습니다.",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['ko'] = {
         },
         {
           "day": "2–4일차",
-          "stop": "하튼",
+          "stop": "실론 그린 가든",
           "note": "백 년 된 차 농장 방갈로 사이의 능선 걷기."
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['ko'] = {
     }
   ]
 };
+})();

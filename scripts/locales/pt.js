@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['pt'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["pt"] = {
   "meta": {
     "code": "pt",
     "label": "Portuguese",
@@ -457,7 +458,7 @@ window.SERENDIB_LOCALES['pt'] = {
       "etiquette": "Desligar o motor junto à água e respeitar sempre os ninhos."
     },
     "nuwara-eliya": {
-      "name": "Hatton & Terras do Chá",
+      "name": "Ceylon Green Garden",
       "region": "Montanhas",
       "tagline": "Vales esmeralda, bungalows e ar fresco de serra",
       "elevation": "1.868 m",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['pt'] = {
       "duration": "09D / 08N",
       "season": "Dez–Abr · Primeira Viagem",
       "pace": "Comboio + Motorista",
-      "routeLine": "Sigiriya → Kandy → Hatton → Ella → Forte de Galle",
+      "routeLine": "Sigiriya → Kandy → Ceylon Green Garden → Ella → Forte de Galle",
       "summary": "Liga cidadelas reais, comboios na serra e muralhas do sul sem pressa.",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['pt'] = {
         },
         {
           "day": "Dia 5–6",
-          "stop": "Hatton & Ella",
+          "stop": "Ceylon Green Garden & Ella",
           "note": "Quinta de chá e comboio panorâmico por Nine Arches."
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['pt'] = {
       "duration": "11D / 10N",
       "season": "Jan–Abr · Design & Fauna",
       "pace": "Luxo Sereno",
-      "routeLine": "Colombo → Hatton → Yala → Tangalle → Galle",
+      "routeLine": "Colombo → Ceylon Green Garden → Yala → Tangalle → Galle",
       "summary": "Une arquitetura de Bawa a trilhos, safáris privados e baías isoladas.",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['pt'] = {
         },
         {
           "day": "Dia 2–4",
-          "stop": "Hatton",
+          "stop": "Ceylon Green Garden",
           "note": "Caminhadas entre antigos bungalows de chá."
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['pt'] = {
     }
   ]
 };
+})();

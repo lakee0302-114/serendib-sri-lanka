@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['en'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["en"] = {
   "meta": {
     "code": "en",
     "label": "English",
@@ -457,9 +458,9 @@ window.SERENDIB_LOCALES['en'] = {
       "etiquette": "Keep binoculars steady from silent jeeps; never disturb waterside nests."
     },
     "nuwara-eliya": {
-      "name": "Hatton & Tea Hills",
+      "name": "Ceylon Green Garden",
       "region": "Highlands",
-      "tagline": "Cool tea estates & old colonial bungalows",
+      "tagline": "Emerald tea terraces, spice gardens & misty bungalows",
       "elevation": "1,868m",
       "driveFromColombo": "4h 30m",
       "bestTime": "Jan–Apr · Aug",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['en'] = {
       "duration": "09D / 08N",
       "season": "Dec–Apr · Best First Trip",
       "pace": "Car + Hill Train",
-      "routeLine": "Sigiriya → Kandy → Nuwara Eliya → Ella → Galle Fort",
+      "routeLine": "Sigiriya → Kandy → Ceylon Green Garden → Ella → Galle Fort",
       "summary": "Our most requested first-timer loop. Starts in the Cultural Triangle while you still have energy for rock climbs, then cools down in the tea country before ending on a calm beach.",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['en'] = {
         },
         {
           "day": "Day 5–6",
-          "stop": "Hatton & Ella",
+          "stop": "Ceylon Green Garden & Ella",
           "note": "Your driver takes the bags straight by road so you can sit light on the 3-hour mountain train from Nanu Oya into Ella."
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['en'] = {
       "duration": "11D / 10N",
       "season": "Jan–Apr · Wildlife & Villas",
       "pace": "Unrushed",
-      "routeLine": "Colombo → Hatton → Yala → Tangalle → Galle",
+      "routeLine": "Colombo → Ceylon Green Garden → Yala → Tangalle → Galle",
       "summary": "Skips the long northern drive and focuses on bungalow stays in tea country, early jeep drives in Yala and quiet bays along the south coast.",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['en'] = {
         },
         {
           "day": "Day 2–4",
-          "stop": "Hatton",
+          "stop": "Ceylon Green Garden",
           "note": "Three nights in an old tea estate bungalow. Easy morning walks above Castlereagh reservoir."
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['en'] = {
     }
   ]
 };
+})();

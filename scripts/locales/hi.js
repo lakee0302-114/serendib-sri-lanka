@@ -1,5 +1,6 @@
-window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
-window.SERENDIB_LOCALES['hi'] = {
+(function () {
+  window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
+  window.SERENDIB_LOCALES["hi"] = {
   "meta": {
     "code": "hi",
     "label": "Hindi",
@@ -457,7 +458,7 @@ window.SERENDIB_LOCALES['hi'] = {
       "etiquette": "जीप का इंजन बंद कर शांति से पक्षी देखें; घोंसलों के पास न जाएं।"
     },
     "nuwara-eliya": {
-      "name": "हैटॉन और चाय पहाड़ियाँ",
+      "name": "सीलोन ग्रीन गार्डन",
       "region": "पहाड़",
       "tagline": "हरी-भरी घाटियाँ, पुराने बंगले और ताज़ी पर्वतीय हवा",
       "elevation": "1,868 मी",
@@ -1038,7 +1039,7 @@ window.SERENDIB_LOCALES['hi'] = {
       "duration": "09दि / 08रा",
       "season": "दिस–अप्रै · पहली यात्रा",
       "pace": "रेल + निजी ड्राइवर",
-      "routeLine": "सिगिरिया → कैंडी → हैटॉन → एला → गॉल फोर्ट",
+      "routeLine": "सिगिरिया → कैंडी → सीलोन ग्रीन गार्डन → एला → गॉल फोर्ट",
       "summary": "पाषाण किले, पर्वतीय चाय रेल और दक्षिणी तटों को सहजता से जोड़ता है।",
       "days": [
         {
@@ -1053,7 +1054,7 @@ window.SERENDIB_LOCALES['hi'] = {
         },
         {
           "day": "दिन 5–6",
-          "stop": "हैटॉन व एला",
+          "stop": "सीलोन ग्रीन गार्डन व एला",
           "note": "टी एस्टेट स्टे और 3 घंटे की सुंदर पर्वतीय ट्रेन।"
         },
         {
@@ -1069,7 +1070,7 @@ window.SERENDIB_LOCALES['hi'] = {
       "duration": "11दि / 10रा",
       "season": "जन–अप्रै · डिज़ाइन व वन्य",
       "pace": "धीमी विलासिता",
-      "routeLine": "कोलंबो → हैटॉन → याला → तंगाल्ले → गॉल",
+      "routeLine": "कोलंबो → सीलोन ग्रीन गार्डन → याला → तंगाल्ले → गॉल",
       "summary": "बावा वास्तुकला को पहाड़ी पगडंडियों, निजी सफारी व सुनसान खाड़ियों से मिलाता है।",
       "days": [
         {
@@ -1079,7 +1080,7 @@ window.SERENDIB_LOCALES['hi'] = {
         },
         {
           "day": "दिन 2–4",
-          "stop": "हैटॉन",
+          "stop": "सीलोन ग्रीन गार्डन",
           "note": "सदियों पुराने टी बंगलों के बीच ट्रेकिंग।"
         },
         {
@@ -1149,3 +1150,4 @@ window.SERENDIB_LOCALES['hi'] = {
     }
   ]
 };
+})();

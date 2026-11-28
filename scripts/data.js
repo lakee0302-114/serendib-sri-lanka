@@ -85,12 +85,12 @@
     {
       id: 'nuwara-eliya',
       number: '09',
-      sinhala: 'හැටන් / නුවරඑළිය',
+      sinhala: 'සිලෝන් ග්‍රීන් ගාඩ්න්',
       regionKey: 'highlands',
       coords: "06°56'57\"N · 80°46'58\"E",
       idealNights: 2,
       image: './assets/images/tea-highlands.jpg',
-      imageAlt: 'Tea plantation terraces across highland hills'
+      imageAlt: 'Lush green tea terraces at Ceylon Green Garden in the highlands'
     },
     {
       id: 'yala',
