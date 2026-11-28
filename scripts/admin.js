@@ -56,7 +56,7 @@
     var isDark = state.theme === 'dark';
     document.documentElement.setAttribute('data-theme', state.theme);
     if (dom.metaThemeColor) {
-      dom.metaThemeColor.setAttribute('content', isDark ? '#07151D' : '#FFFFFF');
+      dom.metaThemeColor.setAttribute('content', isDark ? '#131A18' : '#F7F5F0');
     }
     if (dom.themeIcon) dom.themeIcon.innerHTML = isDark ? SVG_ICONS.sun : SVG_ICONS.moon;
     if (dom.themeLabel) dom.themeLabel.textContent = isDark ? 'Light' : 'Dark';

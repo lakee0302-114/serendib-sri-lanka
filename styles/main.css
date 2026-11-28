@@ -732,7 +732,7 @@
     inset: 0;
     z-index: 0;
     overflow: hidden;
-    background-color: #07151D;
+    background-color: #131A18;
   }
 
   .hero__slide {
@@ -1496,9 +1496,9 @@
     flex-shrink: 0;
   }
 
-  .legend-dot--optimal { background-color: #F4A933; }
-  .legend-dot--good { background-color: #18A999; }
-  .legend-dot--caution { background-color: #607D8B; }
+  .legend-dot--optimal { background-color: #C99A4E; }
+  .legend-dot--good { background-color: #4B8B7B; }
+  .legend-dot--caution { background-color: #7A8D87; }
 
   .compass-readout__headline {
     font-family: var(--font-display);
@@ -1561,33 +1561,33 @@
   }
 
   .verdict-pill--optimal {
-    background-color: #FEF3C7;
-    color: #854D0E;
+    background-color: #F4EAD5;
+    color: #7A5622;
   }
 
   .verdict-pill--good {
-    background-color: #DCFCE7;
-    color: #166534;
+    background-color: #E2EFEA;
+    color: #265B4D;
   }
 
   .verdict-pill--caution {
-    background-color: #E2E8F0;
-    color: #334155;
+    background-color: #E6ECE9;
+    color: #475852;
   }
 
   [data-theme="dark"] .verdict-pill--optimal {
-    background-color: rgba(224, 186, 111, 0.2);
-    color: #F2D28B;
+    background-color: rgba(212, 167, 106, 0.2);
+    color: #E6C48F;
   }
 
   [data-theme="dark"] .verdict-pill--good {
-    background-color: rgba(94, 180, 141, 0.2);
-    color: #9EE2C0;
+    background-color: rgba(118, 179, 165, 0.2);
+    color: #A7D4C9;
   }
 
   [data-theme="dark"] .verdict-pill--caution {
-    background-color: rgba(148, 163, 184, 0.2);
-    color: #CBD5E1;
+    background-color: rgba(138, 150, 143, 0.22);
+    color: #C6D0CA;
   }
 
   .verdict-card__note {

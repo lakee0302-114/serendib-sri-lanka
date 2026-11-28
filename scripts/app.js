@@ -330,7 +330,7 @@
     var isDark = state.theme === 'dark';
     document.documentElement.setAttribute('data-theme', state.theme);
     if (dom.metaThemeColor) {
-      dom.metaThemeColor.setAttribute('content', isDark ? '#07151D' : '#FFFFFF');
+      dom.metaThemeColor.setAttribute('content', isDark ? '#131A18' : '#F7F5F0');
     }
 
     dom.themeIcon.innerHTML = isDark ? SVG_ICONS.sun : SVG_ICONS.moon;
@@ -2977,6 +2977,27 @@
     initAccount();
     initReveals();
     switchLanguage(state.lang, false);
+
+    var cookieBanner = document.getElementById('cookie-banner');
+    var cookieBtn = document.getElementById('cookie-accept');
+    if (cookieBanner) {
+      var accepted = false;
+      try { accepted = localStorage.getItem('cookie_ok') === '1'; } catch (e) {}
+      if (accepted) {
+        cookieBanner.style.display = 'none';
+        cookieBanner.hidden = true;
+      } else {
+        cookieBanner.hidden = false;
+        cookieBanner.style.display = 'flex';
+      }
+      if (cookieBtn) {
+        cookieBtn.addEventListener('click', function () {
+          try { localStorage.setItem('cookie_ok', '1'); } catch (e) {}
+          cookieBanner.style.display = 'none';
+          cookieBanner.hidden = true;
+        });
+      }
+    }
 
     if (window.SERENDIB_FIREBASE && typeof window.SERENDIB_FIREBASE.loadCatalogOverrides === 'function') {
       window.SERENDIB_FIREBASE.loadCatalogOverrides().then(function (overrides) {

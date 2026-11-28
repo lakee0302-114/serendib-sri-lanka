@@ -11,25 +11,25 @@
 }
 
 :root {
-  --glass-bg-scrolled: var(--bg-header-scrolled, rgba(255, 255, 255, 0.92));
-  --accent-soft-amber: rgba(0, 119, 182, 0.12);
-  --status-optimal: #0F9D8A;
-  --status-optimal-soft: rgba(15, 157, 138, 0.14);
-  --status-good: #0077B6;
-  --status-good-soft: rgba(0, 119, 182, 0.12);
-  --status-caution: #DC2626;
-  --status-caution-soft: rgba(220, 38, 38, 0.12);
+  --glass-bg-scrolled: var(--bg-header-scrolled, rgba(247, 245, 240, 0.94));
+  --accent-soft-amber: rgba(47, 110, 98, 0.11);
+  --status-optimal: #2F6E62;
+  --status-optimal-soft: rgba(47, 110, 98, 0.12);
+  --status-good: #4B7D72;
+  --status-good-soft: rgba(75, 125, 114, 0.12);
+  --status-caution: #B8423A;
+  --status-caution-soft: rgba(184, 66, 58, 0.11);
 }
 
 [data-theme="dark"] {
-  --glass-bg-scrolled: var(--bg-header-scrolled, rgba(7, 21, 29, 0.92));
-  --accent-soft-amber: rgba(38, 176, 232, 0.16);
-  --status-optimal: #2DD4BF;
-  --status-optimal-soft: rgba(45, 212, 191, 0.18);
-  --status-good: #38BDF8;
-  --status-good-soft: rgba(56, 189, 248, 0.18);
-  --status-caution: #F87171;
-  --status-caution-soft: rgba(248, 113, 113, 0.18);
+  --glass-bg-scrolled: var(--bg-header-scrolled, rgba(19, 26, 24, 0.93));
+  --accent-soft-amber: rgba(118, 179, 165, 0.14);
+  --status-optimal: #76B3A5;
+  --status-optimal-soft: rgba(118, 179, 165, 0.16);
+  --status-good: #6BA89B;
+  --status-good-soft: rgba(107, 168, 155, 0.16);
+  --status-caution: #E08A80;
+  --status-caution-soft: rgba(224, 138, 128, 0.16);
 }
 
 html,
