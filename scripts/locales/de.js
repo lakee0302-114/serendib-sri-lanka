@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Tippen Sie auf Bild oder Titel für Zeiten, Küche und Planung.",
       "filters": {
-        "all": "Alle 34",
+        "all": "Alle 35",
         "cultural": "Kultur",
         "highlands": "Hochland",
         "south": "Süden",
@@ -932,6 +932,23 @@
       ],
       "culinaryNote": "Hochland-Tee mit frischen Scones und hausgemachter Erdbeerkonfitüre.",
       "etiquette": "Auf Wegen bleiben, keine Blüten pflücken und Affen nicht füttern."
+    },
+    "hiriketiya": {
+      "name": "Hiriketiya",
+      "tagline": "Hufeisenförmige Surfbucht, Palmenhänge & Klippen-Cafés",
+      "elevation": "Meereshöhe",
+      "driveFromColombo": "2h 50m",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 – 10:00 & 16:30",
+      "summary": "Geschützte hufeisenförmige Palmenbucht nahe Dikwella mit sanften Surfwellen und entspannten Strandcafés.",
+      "highlights": [
+        "In der ruhigen Bucht auf anfängerfreundlichen Wellen oder Riffbreaks surfen.",
+        "Unter Palmen morgens frischen Kaffee mit Blick auf die Bucht genießen.",
+        "Zum Sonnenuntergang zur nahen Sandbank Blue Beach Island in Nilwella gehen."
+      ],
+      "culinaryNote": "Frischer Grillfisch, Smoothie Bowls und Holzofenpizza direkt an der Bucht.",
+      "etiquette": "In der engen Bucht Rücksicht auf Surfanfänger und Schwimmer nehmen.",
+      "region": "Südküste"
     }
   },
   "months": {

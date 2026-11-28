@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Toca foto o título para ver horarios, comida o añadir a tu ruta.",
       "filters": {
-        "all": "Todos (34)",
+        "all": "Todos (35)",
         "cultural": "Cultura",
         "highlands": "Montañas",
         "south": "Sur",
@@ -932,6 +932,23 @@
       ],
       "culinaryNote": "Té de Nuwara Eliya acompañado de bollos tibios y mermelada de fresa.",
       "etiquette": "No pisar el césped ni cortar flores ni alimentar a los monos."
+    },
+    "hiriketiya": {
+      "name": "Hiriketiya",
+      "tagline": "Caleta en herradura para surf, palmeras y cafés frente al mar",
+      "elevation": "Nivel mar",
+      "driveFromColombo": "2h 50m",
+      "bestTime": "Nov–Abr",
+      "daylightWindow": "06:30 – 10:00 & 16:30",
+      "summary": "Abriga bahía en herradura junto a Dikwella famosa por su ambiente relajado, olas nobles y cafés entre cocoteros.",
+      "highlights": [
+        "Tomar olas suaves dentro de la bahía o en la punta izquierda protegida.",
+        "Disfrutar un desayuno frente al mar en los cafés sombreados de la caleta.",
+        "Visitar al atardecer la cercana lengua de arena de Blue Beach Island."
+      ],
+      "culinaryNote": "Pescado fresco a la parrilla, bowls de fruta y pizza artesanal junto a la arena.",
+      "etiquette": "Dejar espacio amable a principiantes y bañistas dentro de la bahía.",
+      "region": "Costa Sur"
     }
   },
   "months": {

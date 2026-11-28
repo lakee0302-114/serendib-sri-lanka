@@ -341,6 +341,16 @@
       idealNights: 1,
       image: './assets/images/hakgala-garden.jpg',
       imageAlt: 'Sunlit blooming flower beds beside pathways at Hakgala Botanical Garden'
+    },
+    {
+      id: 'hiriketiya',
+      number: '35',
+      sinhala: 'හිරිකැටිය',
+      regionKey: 'south',
+      coords: "05°58'16\"N · 80°42'56\"E",
+      idealNights: 2,
+      image: './assets/images/hiriketiya-bay.jpg',
+      imageAlt: 'Palm-fringed turquoise horseshoe bay of Hiriketiya near Dikwella'
     }
   ];
 
@@ -409,7 +419,8 @@
     'ravana-ella': { coords: [6.8408, 81.0544], rail: false, highland: true },
     'devon-ella': { coords: [6.9515, 80.6301], rail: false, highland: true },
     ambewela: { coords: [6.8981, 80.8022], rail: true, highland: true },
-    hakgala: { coords: [6.9274, 80.8201], rail: false, highland: true }
+    hakgala: { coords: [6.9274, 80.8201], rail: false, highland: true },
+    hiriketiya: { coords: [5.9712, 80.7156], rail: false, highland: false }
   };
 
   var DINING_GUIDE = {
@@ -549,6 +560,10 @@
     hakgala: [
       { style: 'cafe', spot: 'Hakgala Rose-Terrace High Tea & Scones', detail: 'Single-estate Nuwara Eliya Pekoe with whipped cream & mountain strawberry preserve' },
       { style: 'local', spot: 'Seetha Eliya Mountain Carrot & Leek Curries', detail: 'Fresh upcountry garden greens, warm kiribath & pepper curry across the valley' }
+    ],
+    hiriketiya: [
+      { style: 'cafe', spot: 'Malu Pokuna & Cliffside Cove Espresso Shacks', detail: 'Iced oat flat whites, tropical acai bowls & wood-fired sourdough beneath swaying palms' },
+      { style: 'seafood', spot: 'Horseshoe Bay Lantern-Lit Mahi-Mahi Grills', detail: 'Line-caught mahi-mahi & calamari grilled barefoot right on the bay sands' }
     ]
   };
 

@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Tik op foto of titel voor beste tijd, keuken of opslaan.",
       "filters": {
-        "all": "Alle 34",
+        "all": "Alle 35",
         "cultural": "Cultuur",
         "highlands": "Hoogland",
         "south": "Zuiden",
@@ -932,6 +932,23 @@
       ],
       "culinaryNote": "Geurige Nuwara Eliya-thee met scones en bergaardbeienjam.",
       "etiquette": "Blijf op de paden, pluk geen bloemen en voer geen apen."
+    },
+    "hiriketiya": {
+      "name": "Hiriketiya",
+      "tagline": "Hoefijzervormige surfbaai, palmenhellingen & klifcafés",
+      "elevation": "Zeeniveau",
+      "driveFromColombo": "2u 50m",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 – 10:00 & 16:30",
+      "summary": "Beschutte hoefijzerbaai naast Dikwella, populair vanwege zachte surfgolven, palmbomen en gezellige strandtenten.",
+      "highlights": [
+        "Surf op rustige golven midden in de beschutte baai of aan de zijkant.",
+        "Drink ’s ochtends koffie in de schaduw van palmbomen met uitzicht op zee.",
+        "Bezoek bij zonsondergang de nabijgelegen zandbank Blue Beach Island."
+      ],
+      "culinaryNote": "Vers gegrilde vis, houtovenpizza en koude smoothie bowls aan het strand.",
+      "etiquette": "Geef beginnende surfers voldoende ruimte in de compacte baai.",
+      "region": "Zuidkust"
     }
   },
   "months": {

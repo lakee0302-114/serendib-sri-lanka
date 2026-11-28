@@ -83,7 +83,7 @@
       "titleEm": "Sri Lanka",
       "subcopy": "Toque na foto ou título para horários, cozinha ou guardar paragem.",
       "filters": {
-        "all": "Todos (34)",
+        "all": "Todos (35)",
         "cultural": "Cultura",
         "highlands": "Montanhas",
         "south": "Sul",
@@ -932,6 +932,23 @@
       ],
       "culinaryNote": "Chá fino de Nuwara Eliya com scones e compota de morango.",
       "etiquette": "Caminhe apenas pelos trilhos sem colher flores nem alimentar macacos."
+    },
+    "hiriketiya": {
+      "name": "Hiriketiya",
+      "tagline": "Enseada em ferradura para surf, coqueiros e cafés na falésia",
+      "elevation": "Nível mar",
+      "driveFromColombo": "2h 50m",
+      "bestTime": "Nov–Abr",
+      "daylightWindow": "06:30 – 10:00 & 16:30",
+      "summary": "Pequena baía protegida junto a Dikwella famosa pelo surf descontraído, águas azul-turquesa e cafés acolhedores.",
+      "highlights": [
+        "Surfar ondas suaves na parte abrigada da enseada em ferradura.",
+        "Tomar café pela manhã nas esplanadas sombreadas sob os coqueiros.",
+        "Conhecer ao entardecer o banco de areia de Blue Beach Island em Nilwella."
+      ],
+      "culinaryNote": "Peixe fresco grelhado, pizza artesanal e taças de fruta junto à praia.",
+      "etiquette": "Respeitar os iniciantes e banhistas na pequena enseada.",
+      "region": "Costa Sul"
     }
   },
   "months": {

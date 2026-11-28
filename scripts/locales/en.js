@@ -83,7 +83,7 @@
       "titleEm": "the island",
       "subcopy": "Open any destination for drive times, dining notes, and season tips.",
       "filters": {
-        "all": "All 34",
+        "all": "All 35",
         "cultural": "Cultural",
         "highlands": "Highlands",
         "south": "South & West",
@@ -932,6 +932,23 @@
       "culinaryNote": "Warm buttered scones with highland strawberry jam and single-estate Nuwara Eliya tea.",
       "etiquette": "Stick to manicured stone paths and avoid picking blossoms or feeding troop monkeys.",
       "region": "Highlands"
+    },
+    "hiriketiya": {
+      "name": "Hiriketiya",
+      "tagline": "Horseshoe surf cove, coconut slopes & cliffside cafés",
+      "elevation": "Sea Level",
+      "driveFromColombo": "2h 50m",
+      "bestTime": "Nov–Apr (Year-round Cove)",
+      "daylightWindow": "06:30 – 10:00 & 16:30",
+      "summary": "Sheltered emerald horseshoe bay tucked beside Dikwella, prized by surfers, cliffside café lovers, and laid-back southern beachgoers.",
+      "highlights": [
+        "Catch gentle rolling right-hand breaks or beginner reef waves inside the sheltered cove.",
+        "Drink morning espresso overlooking surfers from shady palm-deck cafés along the bay.",
+        "Walk or paddle out to nearby Nilwella Blue Beach Island tombolo sandbar at dusk."
+      ],
+      "culinaryNote": "Wood-fired sourdough pizza, smoothie bowls & line-caught grilled mahi-mahi beside the cove.",
+      "etiquette": "Keep the narrow horseshoe bay welcoming by giving beginners plenty of room on inside peaks.",
+      "region": "South Coast"
     }
   },
   "months": {

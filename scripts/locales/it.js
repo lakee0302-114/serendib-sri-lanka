@@ -83,7 +83,7 @@
       "titleEm": "in Sri Lanka",
       "subcopy": "Tocca foto o titolo per luce migliore, cucina o per salvare la tappa.",
       "filters": {
-        "all": "Tutti (34)",
+        "all": "Tutti (35)",
         "cultural": "Cultura",
         "highlands": "Montagne",
         "south": "Sud",
@@ -932,6 +932,23 @@
       ],
       "culinaryNote": "Tè pregiato di Nuwara Eliya con scones caldi e confettura di fragole.",
       "etiquette": "Rimanere sui sentieri senza cogliere fiori o nutrire le scimmie."
+    },
+    "hiriketiya": {
+      "name": "Hiriketiya",
+      "tagline": "Baia a ferro di cavallo per il surf, palme e caffè vista mare",
+      "elevation": "Livello mare",
+      "driveFromColombo": "2h 50m",
+      "bestTime": "Nov–Apr",
+      "daylightWindow": "06:30 – 10:00 & 16:30",
+      "summary": "Raccolta baia a mezzaluna accanto a Dikwella, amata per le onde dolci da surf, i caffè sulle rocce e le palme.",
+      "highlights": [
+        "Surfare su onde regolari e riparate direttamente dentro la piccola baia.",
+        "Ordinare un caffè mattutino sulle terrazze ombreggiate tra i palmizi.",
+        "Raggiungere al tramonto la vicina lingua di sabbia di Blue Beach Island."
+      ],
+      "culinaryNote": "Pescato del giorno alla griglia, smoothie bowl e caffè vista oceano.",
+      "etiquette": "Rispettare gli spazi di principianti e bagnanti nella piccola baia.",
+      "region": "Costa Sud"
     }
   },
   "months": {

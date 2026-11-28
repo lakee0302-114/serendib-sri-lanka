@@ -83,7 +83,7 @@
       "titleEm": "le Sri Lanka",
       "subcopy": "Touchez une étape pour la lumière idéale, la table ou votre circuit.",
       "filters": {
-        "all": "Tout (34)",
+        "all": "Tout (35)",
         "cultural": "Culture",
         "highlands": "Montagnes",
         "south": "Sud",
@@ -932,6 +932,23 @@
       ],
       "culinaryNote": "Thé fin de Nuwara Eliya servi avec scones et confiture de fraises.",
       "etiquette": "Restez sur les allées tracées sans cueillir de fleurs ni nourrir les singes."
+    },
+    "hiriketiya": {
+      "name": "Hiriketiya",
+      "tagline": "Crique en fer à cheval, surf & cafés sous les cocotiers",
+      "elevation": "Niveau mer",
+      "driveFromColombo": "2h 50",
+      "bestTime": "Nov–Avr",
+      "daylightWindow": "06h30 – 10h00 & 16h30",
+      "summary": "Baie secrète en fer à cheval à côté de Dikwella, prisée pour ses vagues accessibles, ses cafés perchés et ses cocotiers.",
+      "highlights": [
+        "Surfer des vagues douces ou des droites régulières à l’abri dans la crique.",
+        "Savourer un café matinal face aux vagues depuis les terrasses sous les palmiers.",
+        "Découvrir le banc de sable voisin de Blue Beach Island à Nilwella."
+      ],
+      "culinaryNote": "Poisson grillé du jour, bowls tropicaux et café glacé face à la baie.",
+      "etiquette": "Respecter l’espace des débutants dans cette crique étroite et conviviale.",
+      "region": "Côte Sud"
     }
   },
   "months": {
