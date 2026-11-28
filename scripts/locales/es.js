@@ -577,7 +577,7 @@
       "etiquette": "Dejar el calzado en custodia al pie de la terraza superior."
     },
     "horton-plains": {
-      "name": "Horton Plains y World’s End",
+      "name": "Horton Plains",
       "region": "Montañas",
       "tagline": "Bosque nublado que cae 880 m en picado al sur",
       "elevation": "2.100 m",

@@ -577,7 +577,7 @@
       "etiquette": "Lasciare le scarpe all’ingresso della terrazza superiore."
     },
     "horton-plains": {
-      "name": "Horton Plains & World’s End",
+      "name": "Horton Plains",
       "region": "Montagne",
       "tagline": "Altopiano nebbioso a picco su uno strapiombo di 880 m",
       "elevation": "2.100 m",

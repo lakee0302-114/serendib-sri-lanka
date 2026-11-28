@@ -577,7 +577,7 @@
       "etiquette": "Geef schoenen af bij de bewaker op het bovenste terras."
     },
     "horton-plains": {
-      "name": "Horton Plains & World’s End",
+      "name": "Horton Plains",
       "region": "Hoogland",
       "tagline": "Nevelwoud op 2.100 m eindigend bij een afgrond",
       "elevation": "2.100 m",

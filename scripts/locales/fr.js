@@ -577,7 +577,7 @@
       "etiquette": "Laisser vos chaussures à l’entrée de la terrasse haute."
     },
     "horton-plains": {
-      "name": "Plaines d’Horton & World’s End",
+      "name": "Plaines d’Horton",
       "region": "Montagnes",
       "tagline": "Forêt de nuages s’achevant sur une falaise de 880 m",
       "elevation": "2 100 m",

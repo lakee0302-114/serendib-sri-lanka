@@ -577,9 +577,9 @@
       "etiquette": "Leave shoes with attendants at the terrace entrance."
     },
     "horton-plains": {
-      "name": "Horton Plains & World’s End",
+      "name": "Horton Plains",
       "region": "Highlands",
-      "tagline": "Cloud forest walk out to World's End drop",
+      "tagline": "Cloud forest & golden montane grasslands",
       "elevation": "2,100m",
       "driveFromColombo": "5h 30m",
       "bestTime": "Jan–Apr · Aug",

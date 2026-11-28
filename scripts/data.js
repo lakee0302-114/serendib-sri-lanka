@@ -150,7 +150,7 @@
       coords: "06°48'09\"N · 80°48'09\"E",
       idealNights: 1,
       image: './assets/images/horton-plains.jpg',
-      imageAlt: 'Highland waterfall over mossy rocks at Horton Plains'
+      imageAlt: 'Misty highland plateau, stream, and golden grasslands at Horton Plains'
     },
     {
       id: 'bentota',

@@ -577,7 +577,7 @@
       "etiquette": "Schuhe oben an der Tempelterrasse abgeben."
     },
     "horton-plains": {
-      "name": "Horton Plains & World’s End",
+      "name": "Horton Plains",
       "region": "Hochland",
       "tagline": "Nebelwald-Hochebene vor 880 m tiefem Steilabfall",
       "elevation": "2.100 m",

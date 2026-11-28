@@ -577,7 +577,7 @@
       "etiquette": "Não dar as costas às estátuas de Buda ao tirar fotografias."
     },
     "horton-plains": {
-      "name": "Horton Plains & World's End",
+      "name": "Horton Plains",
       "region": "Terras Altas",
       "tagline": "Planalto nebuloso até ao precipício do Fim do Mundo",
       "elevation": "2.100 m",
