@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['es'] = {
       "titleEm": "Sri Lanka",
       "subcopy": "Toca foto o título para ver horarios, comida o añadir a tu ruta.",
       "filters": {
-        "all": "Todos (21)",
+        "all": "Todos (22)",
         "cultural": "Cultura",
         "highlands": "Montañas",
         "south": "Sur",
@@ -389,7 +389,7 @@ window.SERENDIB_LOCALES['es'] = {
       "etiquette": "Precaución en puertas abiertas del tren cerca de túneles."
     },
     "galle": {
-      "name": "Fuerte de Galle y Unawatuna",
+      "name": "Fuerte de Galle",
       "region": "Costa Sur",
       "tagline": "Murallas de coral doradas al caer la tarde",
       "elevation": "Nivel mar",
@@ -404,6 +404,23 @@ window.SERENDIB_LOCALES['es'] = {
       ],
       "culinaryNote": "Atún ambul thiyal al tamarindo negro con hoppers.",
       "etiquette": "Barrio residencial — vestir con respeto fuera de la playa."
+    },
+    "unawatuna": {
+      "name": "Unawatuna",
+      "region": "Costa Sur",
+      "tagline": "Bahía turquesa tranquila y cocoteros",
+      "elevation": "Nivel del mar",
+      "driveFromColombo": "2h 10m",
+      "bestTime": "Dic–Abr",
+      "daylightWindow": "06:30–10:30",
+      "summary": "Playa en media luna al sur de Galle protegida por un arrecife exterior ideal para nadar con calma y cenar en la arena.",
+      "highlights": [
+        "Nadar en las aguas tranquilas y turquesas protegidas por el arrecife.",
+        "Caminar por el sendero de Rumassala hasta la cala escondida de Jungle Beach.",
+        "Ver el atardecer sobre la bahía desde la Pagoda de la Paz."
+      ],
+      "culinaryNote": "Pargo rojo a la parrilla frente al mar y agua de coco fresca.",
+      "etiquette": "Cúbrete al caminar por el pueblo o acercarte al templo de Rumassala."
     },
     "yala": {
       "name": "Parque Nacional Yala",

@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['ko'] = {
       "titleEm": "주요 여행지",
       "subcopy": "장소를 눌러 최적의 빛 시간, 현지 음식, 루트 저장을 확인하세요.",
       "filters": {
-        "all": "전체 21",
+        "all": "전체 22",
         "cultural": "문화유적",
         "highlands": "고원",
         "south": "남부",
@@ -389,7 +389,7 @@ window.SERENDIB_LOCALES['ko'] = {
       "etiquette": "터널 근처에서는 열린 기차 문 밖으로 몸을 내밀지 마세요."
     },
     "galle": {
-      "name": "갈레 요새 & 우나와투나",
+      "name": "갈레 포트",
       "region": "남부 해안",
       "tagline": "노을빛에 물드는 산호석 성벽과 등대",
       "elevation": "해수면",
@@ -404,6 +404,23 @@ window.SERENDIB_LOCALES['ko'] = {
       ],
       "culinaryNote": "검은 타마린드 암불 티얄 생선 커리와 에그 호퍼.",
       "etiquette": "실제 주민 주거지이므로 해변 밖에서는 단정한 복장 착용."
+    },
+    "unawatuna": {
+      "name": "우나와투나",
+      "region": "남부 해안",
+      "tagline": "아늑한 반달 해변과 잔잔한 에메랄드 만",
+      "elevation": "해수면",
+      "driveFromColombo": "2시간 10분",
+      "bestTime": "12월–4월",
+      "daylightWindow": "06:30–10:30",
+      "summary": "갈레 남쪽 산호초가 파도를 막아주어 사계절 수영과 해변 식사를 편하게 즐기는 아름다운 만입니다.",
+      "highlights": [
+        "산호초가 지켜주는 잔잔한 우나와투나 베이에서 여유로운 수영.",
+        "루마살라 숲길을 걸어 아늑한 정글 비치(Jungle Beach) 방문.",
+        "평화의 탑(Peace Pagoda) 계단에서 갈레 만의 석양 감상."
+      ],
+      "culinaryNote": "모래사장 위 바비큐 도미 구이와 시원한 킹 코코넛.",
+      "etiquette": "해변 밖 마을이나 사원 근처에서는 겉옷을 걸쳐 주세요."
     },
     "yala": {
       "name": "얄라 국립공원",

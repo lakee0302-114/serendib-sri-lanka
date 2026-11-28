@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['en'] = {
       "titleEm": "the island",
       "subcopy": "Open any destination for drive times, dining notes, and season tips.",
       "filters": {
-        "all": "All 21",
+        "all": "All 22",
         "cultural": "Cultural",
         "highlands": "Highlands",
         "south": "South & West",
@@ -389,21 +389,38 @@ window.SERENDIB_LOCALES['en'] = {
       "etiquette": "Keep inside open train doorways near tunnels and clear of tracks."
     },
     "galle": {
-      "name": "Galle Fort & Unawatuna",
+      "name": "Galle Fort",
       "region": "South Coast",
-      "tagline": "Dutch fort walls & calm coastal beaches",
+      "tagline": "1600s Dutch sea fort & cobbled lanes",
       "elevation": "Sea Level",
       "driveFromColombo": "2h Expressway",
       "bestTime": "Dec–Apr",
       "daylightWindow": "16:45 – 18:30",
-      "summary": "Walkable walled town from the 1600s filled with old courtyards, cafes, and rampart paths.",
+      "summary": "Walkable walled coastal town from the 1600s filled with old courtyards, cafes, and ocean rampart paths.",
       "highlights": [
         "Walk ramparts clockwise from Flag Rock past the Lighthouse.",
         "Browse Pedlar Street courtyards for ceramics and Ceylon maps.",
-        "Head east to Habaraduwa or Ahangama reefs before 8 AM."
+        "Visit the Dutch Reformed Church and National Maritime Museum inside the fort."
       ],
       "culinaryNote": "Black pepper ambul thiyal tuna with crisp egg hoppers.",
       "etiquette": "People live inside Galle Fort, so cover up when walking away from the beach."
+    },
+    "unawatuna": {
+      "name": "Unawatuna",
+      "region": "South Coast",
+      "tagline": "Horseshoe palm bay & calm swimming cove",
+      "elevation": "Sea Level",
+      "driveFromColombo": "2h 10m",
+      "bestTime": "Dec–Apr",
+      "daylightWindow": "06:30–10:30 & 17:00",
+      "summary": "Curved turquoise beach bay south of Galle sheltered by an outer reef for easy year-round wading, snorkelling, and sunset dinners on sand.",
+      "highlights": [
+        "Swim calm reef-protected turquoise water right along main Unawatuna bay.",
+        "Walk the jungle trail over Rumassala headland to secluded Jungle Beach.",
+        "Watch evening waves from the white steps of the Japanese Peace Pagoda."
+      ],
+      "culinaryNote": "Beachside grilled whole red snapper and chilled king coconut under swaying palms.",
+      "etiquette": "Cover swimwear when walking village lanes or up to the Rumassala temple."
     },
     "yala": {
       "name": "Yala National Park",

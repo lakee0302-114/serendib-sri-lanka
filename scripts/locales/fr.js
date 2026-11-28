@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['fr'] = {
       "titleEm": "le Sri Lanka",
       "subcopy": "Touchez une étape pour la lumière idéale, la table ou votre circuit.",
       "filters": {
-        "all": "Tout (21)",
+        "all": "Tout (22)",
         "cultural": "Culture",
         "highlands": "Montagnes",
         "south": "Sud",
@@ -389,7 +389,7 @@ window.SERENDIB_LOCALES['fr'] = {
       "etiquette": "Prudence aux portes ouvertes du train près des tunnels."
     },
     "galle": {
-      "name": "Fort de Galle & Unawatuna",
+      "name": "Fort de Galle",
       "region": "Côte Sud",
       "tagline": "Remparts en pierre corallienne dorés au soleil couchant",
       "elevation": "Niveau mer",
@@ -404,6 +404,23 @@ window.SERENDIB_LOCALES['fr'] = {
       ],
       "culinaryNote": "Thon mariné ambul thiyal au tamarin noir et hoppers frais.",
       "etiquette": "Quartier habité : tenue respectueuse hors des plages."
+    },
+    "unawatuna": {
+      "name": "Unawatuna",
+      "region": "Côte Sud",
+      "tagline": "Anse turquoise abritée et cocotiers",
+      "elevation": "Niveau mer",
+      "driveFromColombo": "2h 10",
+      "bestTime": "Déc–Avr",
+      "daylightWindow": "06:30–10:30",
+      "summary": "Baie en croissant au sud de Galle protégée par une barrière corallienne, idéale pour se baigner et dîner les pieds dans le sable.",
+      "highlights": [
+        "Nager dans les eaux calmes et claires protégées par le récif d'Unawatuna.",
+        "Rejoindre la petite crique cachée de Jungle Beach par le sentier de Rumassala.",
+        "Admirer la baie au coucher du soleil depuis la Pagode de la Paix."
+      ],
+      "culinaryNote": "Vivaneau grillé sur le sable et noix de coco fraîche.",
+      "etiquette": "Couvrez-vous les épaules en quittant la plage vers le temple."
     },
     "yala": {
       "name": "Parc National de Yala",

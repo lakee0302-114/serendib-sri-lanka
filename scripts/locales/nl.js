@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['nl'] = {
       "titleEm": "Sri Lanka",
       "subcopy": "Tik op foto of titel voor beste tijd, keuken of opslaan.",
       "filters": {
-        "all": "Alle 21",
+        "all": "Alle 22",
         "cultural": "Cultuur",
         "highlands": "Hoogland",
         "south": "Zuiden",
@@ -389,7 +389,7 @@ window.SERENDIB_LOCALES['nl'] = {
       "etiquette": "Blijf veilig binnen open treindeuren nabij tunnels."
     },
     "galle": {
-      "name": "Galle Fort & Unawatuna",
+      "name": "Galle Fort",
       "region": "Zuidkust",
       "tagline": "Koraalstenen wallen verwarmd door avondlicht",
       "elevation": "Zeeniveau",
@@ -404,6 +404,23 @@ window.SERENDIB_LOCALES['nl'] = {
       ],
       "culinaryNote": "Gekruide ambul thiyal-tonijn en krokante egg hoppers.",
       "etiquette": "Woonwijk — draag gepaste kleding buiten de stranden."
+    },
+    "unawatuna": {
+      "name": "Unawatuna",
+      "region": "Zuidkust",
+      "tagline": "Halfronde palmenbaai & rustig water",
+      "elevation": "Zeeniveau",
+      "driveFromColombo": "2u 10m",
+      "bestTime": "Dec–Apr",
+      "daylightWindow": "06:30–10:30",
+      "summary": "Beschutte baai ten zuiden van Galle waar het koraalrif zorgt voor rustig zwemwater en sfeervolle strandrestaurants.",
+      "highlights": [
+        "Zwemmen in het rustige, door een rif beschermde water van Unawatuna Bay.",
+        "Wandel over de groene heuvel van Rumassala naar de baai van Jungle Beach.",
+        "Zonsondergang kijken bij de witte Japanse Vredespagode."
+      ],
+      "culinaryNote": "Vers gegrilde red snapper op het strand en gekoelde koningskokosnoot.",
+      "etiquette": "Draag bedekkende kleding buiten het strand en bij tempels."
     },
     "yala": {
       "name": "Nationaal Park Yala",

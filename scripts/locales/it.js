@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['it'] = {
       "titleEm": "in Sri Lanka",
       "subcopy": "Tocca foto o titolo per luce migliore, cucina o per salvare la tappa.",
       "filters": {
-        "all": "Tutti (21)",
+        "all": "Tutti (22)",
         "cultural": "Cultura",
         "highlands": "Montagne",
         "south": "Sud",
@@ -389,7 +389,7 @@ window.SERENDIB_LOCALES['it'] = {
       "etiquette": "Attenzione alle porte aperte vicino alle gallerie."
     },
     "galle": {
-      "name": "Forte di Galle & Unawatuna",
+      "name": "Forte di Galle",
       "region": "Costa Sud",
       "tagline": "Bastioni in pietra corallina nella luce dorata",
       "elevation": "Livello mare",
@@ -404,6 +404,23 @@ window.SERENDIB_LOCALES['it'] = {
       ],
       "culinaryNote": "Tonno ambul thiyal al tamarindo nero e hoppers.",
       "etiquette": "Quartiere abitato — abbigliamento sobrio fuori dalla spiaggia."
+    },
+    "unawatuna": {
+      "name": "Unawatuna",
+      "region": "Costa Sud",
+      "tagline": "Baia a mezzaluna e acque calme",
+      "elevation": "Livello mare",
+      "driveFromColombo": "2h 10m",
+      "bestTime": "Dic–Apr",
+      "daylightWindow": "06:30–10:30",
+      "summary": "Baia sabbiosa a sud di Galle protetta dalla barriera corallina, perfetta per nuotare in acque calme e cenare in riva al mare.",
+      "highlights": [
+        "Nuotare nelle calme acque turchesi protette dal reef di Unawatuna.",
+        "Scoprire la piccola cala di Jungle Beach attraverso il sentiero di Rumassala.",
+        "Ammirare il tramonto sulla baia dalla Pagoda della Pace."
+      ],
+      "culinaryNote": "Dentice rosso alla griglia sulla sabbia e noce di cocco fresca.",
+      "etiquette": "Indossare abiti coprenti lontano dalla spiaggia e vicino al tempio."
     },
     "yala": {
       "name": "Parco Nazionale Yala",

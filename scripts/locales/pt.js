@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['pt'] = {
       "titleEm": "Sri Lanka",
       "subcopy": "Toque na foto ou título para horários, cozinha ou guardar paragem.",
       "filters": {
-        "all": "Todos (21)",
+        "all": "Todos (22)",
         "cultural": "Cultura",
         "highlands": "Montanhas",
         "south": "Sul",
@@ -389,7 +389,7 @@ window.SERENDIB_LOCALES['pt'] = {
       "etiquette": "Cuidado às portas abertas do comboio perto de túneis."
     },
     "galle": {
-      "name": "Forte de Galle & Unawatuna",
+      "name": "Forte de Galle",
       "region": "Costa Sul",
       "tagline": "Muralhas de coral aquecidas pela luz da tarde",
       "elevation": "Nível do mar",
@@ -404,6 +404,23 @@ window.SERENDIB_LOCALES['pt'] = {
       ],
       "culinaryNote": "Atum ambul thiyal ao tamarindo negro com hoppers.",
       "etiquette": "Bairro habitado — vestir com respeito fora da praia."
+    },
+    "unawatuna": {
+      "name": "Unawatuna",
+      "region": "Costa Sul",
+      "tagline": "Baía turquesa tranquila e coqueirais",
+      "elevation": "Nível do mar",
+      "driveFromColombo": "2h 10m",
+      "bestTime": "Dez–Abr",
+      "daylightWindow": "06:30–10:30",
+      "summary": "Praia em ferradura ao sul de Galle protegida por recifes, ideal para nadar com segurança e jantar na areia.",
+      "highlights": [
+        "Nadar nas águas calmas e transparentes da baía principal de Unawatuna.",
+        "Seguir a trilha de Rumassala até a enseada tranquila de Jungle Beach.",
+        "Ver o pôr do sol sobre o oceano no Pagode da Paz Japonês."
+      ],
+      "culinaryNote": "Pargo grelhado na brasa à beira-mar e água de coco gelada.",
+      "etiquette": "Vista algo sobre o traje de banho ao caminhar pelo vilarejo."
     },
     "yala": {
       "name": "Parque Nacional de Yala",

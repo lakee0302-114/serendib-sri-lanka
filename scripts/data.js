@@ -63,8 +63,18 @@
       imageAlt: 'Galle Fort lighthouse and outer sea walls'
     },
     {
-      id: 'mirissa',
+      id: 'unawatuna',
       number: '07',
+      sinhala: 'උණවටුන',
+      regionKey: 'south',
+      coords: "06°00'36\"N · 80°14'56\"E",
+      idealNights: 2,
+      image: './assets/images/unawatuna-beach.jpg',
+      imageAlt: 'Colorful fishing boats and coconut palms on Unawatuna beach bay'
+    },
+    {
+      id: 'mirissa',
+      number: '08',
       sinhala: 'මිරිස්ස · වැලිගම',
       regionKey: 'south',
       coords: "05°56'54\"N · 80°27'31\"E",
@@ -74,7 +84,7 @@
     },
     {
       id: 'nuwara-eliya',
-      number: '08',
+      number: '09',
       sinhala: 'හැටන් / නුවරඑළිය',
       regionKey: 'highlands',
       coords: "06°56'57\"N · 80°46'58\"E",
@@ -84,7 +94,7 @@
     },
     {
       id: 'yala',
-      number: '09',
+      number: '10',
       sinhala: 'යාල',
       regionKey: 'wildlife',
       coords: "06°22'20\"N · 81°31'05\"E",
@@ -94,7 +104,7 @@
     },
     {
       id: 'kumana',
-      number: '10',
+      number: '11',
       sinhala: 'කුමන',
       regionKey: 'wildlife',
       coords: "06°33'30\"N · 81°40'50\"E",
@@ -104,7 +114,7 @@
     },
     {
       id: 'udawalawe',
-      number: '11',
+      number: '12',
       sinhala: 'උඩවලව',
       regionKey: 'wildlife',
       coords: "06°26'18\"N · 80°53'18\"E",
@@ -114,7 +124,7 @@
     },
     {
       id: 'anuradhapura',
-      number: '12',
+      number: '13',
       sinhala: 'අනුරාධපුරය',
       regionKey: 'cultural',
       coords: "08°21'00\"N · 80°23'47\"E",
@@ -124,7 +134,7 @@
     },
     {
       id: 'dambulla',
-      number: '13',
+      number: '14',
       sinhala: 'දඹුල්ල',
       regionKey: 'cultural',
       coords: "07°51'24\"N · 80°38'57\"E",
@@ -134,7 +144,7 @@
     },
     {
       id: 'horton-plains',
-      number: '14',
+      number: '15',
       sinhala: 'හෝර්ටන් තැන්න',
       regionKey: 'highlands',
       coords: "06°48'09\"N · 80°48'09\"E",
@@ -144,7 +154,7 @@
     },
     {
       id: 'bentota',
-      number: '15',
+      number: '16',
       sinhala: 'බෙන්තොට / තංගල්ල',
       regionKey: 'south',
       coords: "06°25'16\"N · 79°59'45\"E",
@@ -154,7 +164,7 @@
     },
     {
       id: 'arugam-bay',
-      number: '16',
+      number: '17',
       sinhala: 'ආරුගම් බොක්ක',
       regionKey: 'northeast',
       coords: "06°50'25\"N · 81°49'50\"E",
@@ -164,7 +174,7 @@
     },
     {
       id: 'colombo',
-      number: '17',
+      number: '18',
       sinhala: 'කොළඹ',
       regionKey: 'south',
       coords: "06°55'37\"N · 79°51'40\"E",
@@ -174,7 +184,7 @@
     },
     {
       id: 'sri-pada',
-      number: '18',
+      number: '19',
       sinhala: 'ශ්‍රී පාදය',
       regionKey: 'highlands',
       coords: "06°48'34\"N · 80°29'59\"E",
@@ -184,7 +194,7 @@
     },
     {
       id: 'riverston',
-      number: '19',
+      number: '20',
       sinhala: 'රිවස්ටන්',
       regionKey: 'highlands',
       coords: "07°31'42\"N · 80°44'19\"E",
@@ -194,7 +204,7 @@
     },
     {
       id: 'pinnawala',
-      number: '20',
+      number: '21',
       sinhala: 'පින්නවල',
       regionKey: 'wildlife',
       coords: "07°18'04\"N · 80°23'13\"E",
@@ -204,7 +214,7 @@
     },
     {
       id: 'peradeniya',
-      number: '21',
+      number: '22',
       sinhala: 'පේරාදෙණිය උද්‍යානය',
       regionKey: 'cultural',
       coords: "07°16'16\"N · 80°35'48\"E",
@@ -252,6 +262,7 @@
     'trinco-jaffna': { coords: [8.5711, 81.2335], rail: true, highland: false },
     nilaveli: { coords: [8.6958, 81.1875], rail: false, highland: false },
     galle: { coords: [6.0329, 80.2170], rail: true, highland: false },
+    unawatuna: { coords: [6.0100, 80.2489], rail: false, highland: false },
     mirissa: { coords: [5.9483, 80.4716], rail: true, highland: false },
     'nuwara-eliya': { coords: [6.9497, 80.7891], rail: true, highland: true },
     yala: { coords: [6.3722, 81.5181], rail: false, highland: false },
@@ -285,6 +296,10 @@
     galle: [
       { style: 'seafood', spot: 'Fort Bastion Sea-Breeze Grills', detail: 'Black-pepper ambul thiyal tuna & crisp egg hoppers' },
       { style: 'cafe', spot: "Pedlar's Inn Courtyard & Cafés", detail: 'Historic Fort cobblestones, cinnamon gelato & espresso' }
+    ],
+    unawatuna: [
+      { style: 'seafood', spot: 'Unawatuna Horseshoe Bay Beach Grills', detail: 'Whole red snapper, calamari & buttered garlic prawns served right beside calm surf' },
+      { style: 'cafe', spot: 'Jungle Beach & Thalpe Terrace Smoothie Bowls', detail: 'Chilled king coconut, wood-fired flatbreads & morning coffee under swaying palms' }
     ],
     mirissa: [
       { style: 'seafood', spot: 'Mirissa Candlelit Sand Seafood Grills', detail: 'Fresh red snapper, calamari & tiger prawns on the beach' },

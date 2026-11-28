@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['de'] = {
       "titleEm": "Sri Lanka",
       "subcopy": "Tippen Sie auf Bild oder Titel für Zeiten, Küche und Planung.",
       "filters": {
-        "all": "Alle 21",
+        "all": "Alle 22",
         "cultural": "Kultur",
         "highlands": "Hochland",
         "south": "Süden",
@@ -389,7 +389,7 @@ window.SERENDIB_LOCALES['de'] = {
       "etiquette": "An offenen Zugtüren vor Tunneln vorsichtig bleiben."
     },
     "galle": {
-      "name": "Galle Fort & Unawatuna",
+      "name": "Galle Fort",
       "region": "Südküste",
       "tagline": "Korallenstein-Bastionen im warmen Abendlicht",
       "elevation": "Meereshöhe",
@@ -404,6 +404,23 @@ window.SERENDIB_LOCALES['de'] = {
       ],
       "culinaryNote": "Schwarzer Pfeffertunfish (Ambul Thiyal) und knusprige Hopper.",
       "etiquette": "Das Fort ist bewohnt — abseits der Strände dezent kleiden."
+    },
+    "unawatuna": {
+      "name": "Unawatuna",
+      "region": "Südküste",
+      "tagline": "Geschützte Palmenbucht & ruhiger Strand",
+      "elevation": "Meereshöhe",
+      "driveFromColombo": "2Std 10",
+      "bestTime": "Dez–Apr",
+      "daylightWindow": "06:30–10:30",
+      "summary": "Halbmondförmige Bucht südlich von Galle mit schützendem Riff für entspanntes Schwimmen und Strandrestaurants.",
+      "highlights": [
+        "Im ruhigen, riffgeschützten Wasser der Hauptbucht von Unawatuna schwimmen.",
+        "Durch das Küstenwäldchen von Rumassala zum ruhigen Jungle Beach wandern.",
+        "Sonnenuntergang von der weißen japanischen Friedenspagode über Galle genießen."
+      ],
+      "culinaryNote": "Gegrillter Red Snapper direkt am Sandstrand und kühle King Coconut.",
+      "etiquette": "Abseits des Strandes sowie am Tempel bedeckende Kleidung tragen."
     },
     "yala": {
       "name": "Yala-Nationalpark",

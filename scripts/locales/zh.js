@@ -82,7 +82,7 @@ window.SERENDIB_LOCALES['zh'] = {
       "titleEm": "热门目的地",
       "subcopy": "点击任一站查看最佳采光时段、风味美食或加入行程。",
       "filters": {
-        "all": "全部 21",
+        "all": "全部 22",
         "cultural": "文化三角",
         "highlands": "高山茶园",
         "south": "南岸海湾",
@@ -389,7 +389,7 @@ window.SERENDIB_LOCALES['zh'] = {
       "etiquette": "经过隧道时切勿探身出敞开的火车门，并远离铁轨。"
     },
     "galle": {
-      "name": "加勒古城与乌纳瓦图纳",
+      "name": "加勒古堡",
       "region": "南岸海湾",
       "tagline": "海风与落日染暖的百年珊瑚石城墙",
       "elevation": "海平面",
@@ -404,6 +404,23 @@ window.SERENDIB_LOCALES['zh'] = {
       ],
       "culinaryNote": "黑酸角慢炖金枪鱼咖喱配酥脆鸡蛋碗糕。",
       "etiquette": "城内为当地居民社区，离开沙滩请穿着得体。"
+    },
+    "unawatuna": {
+      "name": "乌纳瓦图纳",
+      "region": "南部海岸",
+      "tagline": "半月形椰林海湾与平静浮潜海滩",
+      "elevation": "海平面",
+      "driveFromColombo": "2小时10分",
+      "bestTime": "12月–4月",
+      "daylightWindow": "06:30–10:30",
+      "summary": "加勒南侧受天然珊瑚礁保护的月牙形海湾，风平浪静，最适合轻松游泳、浮潜与沙滩日落晚餐。",
+      "highlights": [
+        "在珊瑚礁环抱的乌纳瓦图纳主海湾平缓碧波中安心畅游。",
+        "穿过鲁马萨拉林间小径前往清幽的丛林海滩（Jungle Beach）。",
+        "傍晚登上日本和平塔洁白台阶俯瞰加勒海湾日落。"
+      ],
+      "culinaryNote": "沙滩海鲜烧烤整条红鲷鱼与冰镇黄金椰汁。",
+      "etiquette": "离开沙滩前往村街或寺庙附近时请加穿外衣遮盖泳装。"
     },
     "yala": {
       "name": "雅拉国家公园",
