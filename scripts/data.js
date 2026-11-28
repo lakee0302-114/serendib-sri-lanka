@@ -115,12 +115,12 @@
     {
       id: 'udawalawe',
       number: '12',
-      sinhala: 'උඩවලව',
+      sinhala: 'උඩවලව අලි සෆාරි · ඇත් අතුරු සෙවණ',
       regionKey: 'wildlife',
       coords: "06°26'18\"N · 80°53'18\"E",
       idealNights: 1,
       image: './assets/images/udawalawe-stride.jpg',
-      imageAlt: 'Elephants walking through Udawalawe grasslands'
+      imageAlt: 'Wild Asian elephants during an Udawalawe Elephant Safari'
     },
     {
       id: 'anuradhapura',

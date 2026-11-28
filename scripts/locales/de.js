@@ -611,7 +611,7 @@
       "etiquette": "Zertifizierte, tierfreundliche Wal-Touren wählen."
     },
     "udawalawe": {
-      "name": "Udawalawe-Nationalpark",
+      "name": "Udawalawe Elefanten-Safari / Transit Home",
       "region": "Wildnis",
       "tagline": "Offene Savannen voller wilder Elefantenherden",
       "elevation": "118 m",

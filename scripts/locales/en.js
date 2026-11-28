@@ -611,7 +611,7 @@
       "etiquette": "Pick eco-certified whale boats keeping fair distance."
     },
     "udawalawe": {
-      "name": "Udawalawe National Park",
+      "name": "Udawalawe Elephant Safari / Transit Home",
       "region": "Wildlife",
       "tagline": "Open grasslands with wild elephant herds",
       "elevation": "118m",

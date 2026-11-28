@@ -611,7 +611,7 @@
       "etiquette": "Escolher apenas operadores que mantenham distância regulamentar das baleias e não façam perseguição."
     },
     "udawalawe": {
-      "name": "Parque Nacional de Udawalawe",
+      "name": "Safari de elefantes de Udawalawe / Transit Home",
       "region": "Planícies do Sul",
       "tagline": "Grandes manadas de elefantes livres junto à albufeira",
       "elevation": "100 m",

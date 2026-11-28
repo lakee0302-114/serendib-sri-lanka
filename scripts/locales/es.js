@@ -611,7 +611,7 @@
       "etiquette": "Elegir embarcaciones eco-certificadas que respeten distancia."
     },
     "udawalawe": {
-      "name": "Parque Nacional Udawalawe",
+      "name": "Safari de elefantes de Udawalawe / Centro de Tránsito",
       "region": "Fauna",
       "tagline": "Sabanas abiertas repletas de manadas de elefantes",
       "elevation": "118 m",

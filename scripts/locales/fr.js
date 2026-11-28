@@ -611,7 +611,7 @@
       "etiquette": "Choisir des sorties cétacés éthiques à distance respectueuse."
     },
     "udawalawe": {
-      "name": "Parc National d’Udawalawe",
+      "name": "Safari éléphants d’Udawalawe / Orphelinat",
       "region": "Faune",
       "tagline": "Savanes dorées peuplées de troupeaux d’éléphants",
       "elevation": "118 m",

@@ -611,7 +611,7 @@
       "etiquette": "Scegliere barche eco-certificate rispettose delle balene."
     },
     "udawalawe": {
-      "name": "Parco Nazionale Udawalawe",
+      "name": "Safari elefanti di Udawalawe / Transit Home",
       "region": "Natura",
       "tagline": "Pianure aperte popolate da branchi di elefanti",
       "elevation": "118 m",

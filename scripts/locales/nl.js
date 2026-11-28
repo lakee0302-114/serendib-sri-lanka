@@ -611,7 +611,7 @@
       "etiquette": "Kies ecologische walvisboten op veilige afstand."
     },
     "udawalawe": {
-      "name": "Udawalawe Nationaal Park",
+      "name": "Udawalawe Olifantensafari / Transit Home",
       "region": "Natuur",
       "tagline": "Open savannevlakten vol wilde olifantenkuddes",
       "elevation": "118 m",
