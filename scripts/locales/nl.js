@@ -355,7 +355,7 @@ window.SERENDIB_LOCALES['nl'] = {
   },
   "destinations": {
     "sigiriya": {
-      "name": "Sigiriya & Pidurangala",
+      "name": "Rotsfort Sigiriya",
       "region": "Cultuur",
       "tagline": "Vijfde-eeuwse rotsburcht boven koninklijke tuinen",
       "elevation": "349 m",
@@ -364,12 +364,12 @@ window.SERENDIB_LOCALES['nl'] = {
       "daylightWindow": "06:00 – 08:30",
       "summary": "Koning Kashyapa’s rotspaleis troont op een vulkaanrots omringd door watertuinen.",
       "highlights": [
-        "Beklim Pidurangala om 05:45 voor zonsopgang boven Sigiriya.",
+        "Beklim de Leeuwenrots om 06:30 via de koninklijke watertuinen.",
         "Bezoek Spiegelwand en fonteinen vóór 09:00.",
         "Fiets langs dijkwegen bij Kandalama bij schemer."
       ],
       "culinaryNote": "Rode rijst uit kleipot met lotuswortelcurry en kokossambol.",
-      "etiquette": "Bedek schouders en knieën bij de grottempel van Pidurangala."
+      "etiquette": "Neem voldoende water mee en draag stevige schoenen op de steile trappen."
     },
     "ella": {
       "name": "Ella & Demodara",
@@ -1010,7 +1010,7 @@ window.SERENDIB_LOCALES['nl'] = {
         {
           "day": "Dag 1–2",
           "stop": "Sigiriya & Dambulla",
-          "note": "Zonsopgang vanaf Pidurangala en grottempel."
+          "note": "Vroege beklimming van Sigiriya en bezoek aan de rotstempel van Dambulla."
         },
         {
           "day": "Dag 3–4",

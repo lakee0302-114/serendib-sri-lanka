@@ -355,7 +355,7 @@ window.SERENDIB_LOCALES['fr'] = {
   },
   "destinations": {
     "sigiriya": {
-      "name": "Sigiriya & Pidurangala",
+      "name": "Forteresse de Sigiriya",
       "region": "Culture",
       "tagline": "Citadelle royale du Ve siècle sur un rocher volcanique",
       "elevation": "349 m",
@@ -364,12 +364,12 @@ window.SERENDIB_LOCALES['fr'] = {
       "daylightWindow": "06:00 – 08:30",
       "summary": "Palais perché du roi Kashyapa entouré de jardins d’eau royaux et de fresques antiques.",
       "highlights": [
-        "Gravir Pidurangala à 05h45 face au lever de soleil sur Sigiriya.",
+        "Gravir le Rocher du Lion dès 06h30 à travers les jardins d'eau royaux.",
         "Visiter les bassins et le Mur des Miroirs avant 09h00.",
         "Pédaler le long des digues calmes de Kandalama au crépuscule."
       ],
       "culinaryNote": "Riz rouge en pot de terre avec curry de racines de lotus.",
-      "etiquette": "Couvrir épaules et genoux dans le temple rupestre de Pidurangala."
+      "etiquette": "Emportez de l'eau, portez de bonnes chaussures pour les escaliers et restez respectueux."
     },
     "ella": {
       "name": "Ella & Demodara",
@@ -1010,7 +1010,7 @@ window.SERENDIB_LOCALES['fr'] = {
         {
           "day": "Jour 1–2",
           "stop": "Sigiriya & Dambulla",
-          "note": "Lever du soleil à Pidurangala et grottes sacrées."
+          "note": "Ascension matinale du rocher de Sigiriya et grottes sacrées de Dambulla."
         },
         {
           "day": "Jour 3–4",

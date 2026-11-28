@@ -355,7 +355,7 @@ window.SERENDIB_LOCALES['en'] = {
   },
   "destinations": {
     "sigiriya": {
-      "name": "Sigiriya & Pidurangala",
+      "name": "Sigiriya Rock Fortress",
       "region": "Cultural",
       "tagline": "Ancient rock fortress and water gardens",
       "elevation": "349m",
@@ -364,12 +364,12 @@ window.SERENDIB_LOCALES['en'] = {
       "daylightWindow": "06:00 – 08:30",
       "summary": "King Kashyapa's 5th-century rock fortress rises straight above surrounding jungle lakes.",
       "highlights": [
-        "Climb Pidurangala at 05:45 for sunrise over Lion Rock.",
+        "Climb Lion Rock at 06:30 past the Royal Water Gardens and ancient boulder terraces.",
         "Explore Mirror Wall frescoes and water pools before 09:00.",
         "Cycle quiet bund roads beside Kandalama and Sigiriya tanks."
       ],
       "culinaryNote": "Clay-pot red rice with lotus-root curry and fresh coconut sambol.",
-      "etiquette": "Cover shoulders and knees inside Pidurangala cave temple."
+      "etiquette": "Carry drinking water, wear grippy shoes on the steep stairs, and dress modestly near shrines."
     },
     "ella": {
       "name": "Ella & Demodara",
@@ -1010,7 +1010,7 @@ window.SERENDIB_LOCALES['en'] = {
         {
           "day": "Day 1–2",
           "stop": "Sigiriya & Dambulla",
-          "note": "Go up Pidurangala early before noon heat hits. We usually stop at Dambulla cave temple on day two as we drive down toward Kandy."
+          "note": "Climb Sigiriya Rock Fortress early before noon heat hits. We usually stop at Dambulla cave temple on day two as we drive down toward Kandy."
         },
         {
           "day": "Day 3–4",

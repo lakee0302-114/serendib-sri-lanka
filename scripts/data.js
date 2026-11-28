@@ -10,7 +10,7 @@
       coords: "07°57'25\"N · 80°45'35\"E",
       idealNights: 2,
       image: './assets/images/sigiriya-pidurangala.jpg',
-      imageAlt: 'Sigiriya rock fortress seen from Pidurangala'
+      imageAlt: 'Sigiriya Rock Fortress rising above green forest'
     },
     {
       id: 'kandy',

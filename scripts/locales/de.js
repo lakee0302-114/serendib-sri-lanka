@@ -355,7 +355,7 @@ window.SERENDIB_LOCALES['de'] = {
   },
   "destinations": {
     "sigiriya": {
-      "name": "Sigiriya & Pidurangala",
+      "name": "Felsenfestung Sigiriya",
       "region": "Kultur",
       "tagline": "Felsenfestung aus dem 5. Jahrhundert über Lotusteichen",
       "elevation": "349 m",
@@ -364,12 +364,12 @@ window.SERENDIB_LOCALES['de'] = {
       "daylightWindow": "06:00 – 08:30",
       "summary": "König Kashyapas Himmelspalast thront auf Granit inmitten symmetrischer Wassergärten.",
       "highlights": [
-        "Um 05:45 den Pidurangala für den Sonnenaufgang über Sigiriya besteigen.",
+        "Um 06:30 durch die königlichen Wassergärten auf den Löwenfelsen steigen.",
         "Spiegelwand-Fresken und Wasserbecken vor 09:00 erkunden.",
         "Abends am Kandalama-See entlang ruhiger Dämme Rad fahren."
       ],
       "culinaryNote": "Roter Reis aus dem Tontopf mit Lotuswurzel-Curry.",
-      "etiquette": "Schultern und Knie im Höhlentempel von Pidurangala bedecken."
+      "etiquette": "Ausreichend Wasser mitnehmen und festes Schuhwerk auf den Stufen tragen."
     },
     "ella": {
       "name": "Ella & Demodara",
@@ -1010,7 +1010,7 @@ window.SERENDIB_LOCALES['de'] = {
         {
           "day": "Tag 1–2",
           "stop": "Sigiriya & Dambulla",
-          "note": "Sonnenaufgang auf dem Pidurangala und Höhlentempel."
+          "note": "Morgendlicher Aufstieg auf den Sigiriya-Felsen und Höhlentempel Dambulla."
         },
         {
           "day": "Tag 3–4",

@@ -355,7 +355,7 @@ window.SERENDIB_LOCALES['it'] = {
   },
   "destinations": {
     "sigiriya": {
-      "name": "Sigiriya & Pidurangala",
+      "name": "Fortezza di Sigiriya",
       "region": "Cultura",
       "tagline": "Cittadella del V secolo sopra giardini d’acqua",
       "elevation": "349 m",
@@ -364,12 +364,12 @@ window.SERENDIB_LOCALES['it'] = {
       "daylightWindow": "06:00 – 08:30",
       "summary": "Palazzo regale sulla cima granitica circondato da fontane e affreschi antichi.",
       "highlights": [
-        "Salire a Pidurangala alle 05:45 per l’alba su Sigiriya.",
+        "Salire la Rocca del Leone alle 06:30 attraversando i giardini d'acqua reali.",
         "Visitare i giardini reali prima delle 09:00.",
         "Pedalare al tramonto lungo i bacini di Kandalama."
       ],
       "culinaryNote": "Riso rosso in terracotta con curry di radice di loto.",
-      "etiquette": "Coprire spalle e ginocchia nel tempio rupestre."
+      "etiquette": "Porta acqua con te e scarpe comode per i gradini ripidi della rocca."
     },
     "ella": {
       "name": "Ella & Demodara",
@@ -1010,7 +1010,7 @@ window.SERENDIB_LOCALES['it'] = {
         {
           "day": "Giorno 1–2",
           "stop": "Sigiriya & Dambulla",
-          "note": "Alba da Pidurangala e grotte sacre dipinte."
+          "note": "Salita mattutina alla Fortezza di Sigiriya e grotte sacre di Dambulla."
         },
         {
           "day": "Giorno 3–4",
