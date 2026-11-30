@@ -169,7 +169,19 @@
       "briefSuffix": "foi guardado.",
       "launchBtn": "Abrir Planeador de Viagem"
     },
+    "entry": {
+      "heading": "Antes de voar: visto e entrada",
+      "etaRule": "Precisa de uma ETA (autorização eletrónica de viagem) aprovada antes de chegar. Alguns titulares de passaportes diplomáticos ou oficiais estão isentos.",
+      "freeRule": "Desde {date}, os cidadãos de 40 países obtêm gratuitamente uma ETA turística de 30 dias. Continua a ser necessário pedi-la.",
+      "passport": "O passaporte deve ser válido pelo menos 6 meses a contar da data de chegada.",
+      "ticket": "Tenha um bilhete de regresso confirmado e dinheiro suficiente para a estadia.",
+      "countries": "Ver os 40 países",
+      "official": "Pedir no site oficial: eta.gov.lk",
+      "checked": "Verificado em {date}. As regras podem mudar; confirme no site oficial."
+    },
     "planner": {
+      "presetHeading": "Comece com uma viagem pronta",
+      "presetHint": "Escolha uma e altere-a depois, ou escolha os seus locais no passo 2.",
       "sendIntro": "Indique o seu nome e e-mail e carregue no botão abaixo. Neste site não é cobrado qualquer pagamento.",
       "nextStepsHeading": "O que acontece a seguir",
       "nextStep1": "Envia-nos o seu plano: locais, datas e contactos.",
@@ -1373,7 +1385,7 @@
     },
     {
       "question": "Preciso de visto ETA antes de viajar?",
-      "answer": "Sim, peça o visto eletrónico em eta.gov.lk com passaporte válido por 6 meses."
+      "answer": "Peça a ETA (autorização eletrónica de viagem) online antes de voar. Desde 25 de maio de 2026, os cidadãos de 40 países obtêm gratuitamente uma ETA turística de 30 dias, mas têm de a pedir na mesma. O passaporte deve ser válido pelo menos 6 meses a contar da chegada. Regras atuais em eta.gov.lk."
     },
     {
       "question": "Carro com motorista, comboio ou tuk-tuk?",

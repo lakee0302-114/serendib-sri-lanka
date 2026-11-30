@@ -169,7 +169,19 @@
       "briefSuffix": "is opgeslagen.",
       "launchBtn": "Open Reisplanner"
     },
+    "entry": {
+      "heading": "Vóór vertrek: visum en inreis",
+      "etaRule": "U hebt vóór aankomst een goedgekeurde ETA (elektronische reistoestemming) nodig. Sommige houders van een diplomatiek of dienstpaspoort zijn vrijgesteld.",
+      "freeRule": "Sinds {date} krijgen burgers van 40 landen gratis een toeristen-ETA van 30 dagen. Aanvragen blijft verplicht.",
+      "passport": "Uw paspoort moet vanaf de aankomstdatum nog minstens 6 maanden geldig zijn.",
+      "ticket": "Zorg voor een bevestigd retourticket en voldoende geld voor uw verblijf.",
+      "countries": "Bekijk de 40 landen",
+      "official": "Aanvragen via de officiële site: eta.gov.lk",
+      "checked": "Gecontroleerd op {date}. Regels kunnen veranderen; controleer de officiële site."
+    },
     "planner": {
+      "presetHeading": "Begin met een kant-en-klare reis",
+      "presetHint": "Kies er een en pas die later aan, of kies in stap 2 uw eigen plaatsen.",
       "sendIntro": "Vul uw naam en e-mailadres in en klik op de knop hieronder. Op deze website wordt niets betaald.",
       "nextStepsHeading": "Wat gebeurt er daarna",
       "nextStep1": "U stuurt ons uw plan: plaatsen, data en contactgegevens.",
@@ -1373,7 +1385,7 @@
     },
     {
       "question": "Heb ik een ETA-visum nodig voor aankomst?",
-      "answer": "Ja, vraag vooraf een ETA aan via eta.gov.lk met een 6 maanden geldig paspoort."
+      "answer": "Vraag vóór vertrek online een ETA (elektronische reistoestemming) aan. Sinds 25 mei 2026 krijgen burgers van 40 landen gratis een toeristen-ETA van 30 dagen, maar aanvragen blijft verplicht. Uw paspoort moet vanaf aankomst nog minstens 6 maanden geldig zijn. Actuele regels: eta.gov.lk."
     },
     {
       "question": "Privéchauffeur, trein of tuk-tuk?",

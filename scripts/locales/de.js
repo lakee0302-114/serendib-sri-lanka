@@ -169,7 +169,19 @@
       "briefSuffix": "wurde gespeichert.",
       "launchBtn": "Reiseplaner öffnen"
     },
+    "entry": {
+      "heading": "Vor dem Flug: Visum und Einreise",
+      "etaRule": "Vor der Ankunft brauchen Sie eine genehmigte ETA (elektronische Reisegenehmigung). Ausgenommen sind einige Inhaber von Diplomaten- und Dienstpässen.",
+      "freeRule": "Seit dem {date} erhalten Staatsangehörige von 40 Ländern eine 30-tägige Touristen-ETA kostenlos. Der Antrag ist trotzdem nötig.",
+      "passport": "Ihr Reisepass muss ab dem Ankunftstag mindestens 6 Monate gültig sein.",
+      "ticket": "Halten Sie ein bestätigtes Rückflugticket und ausreichend Geld für den Aufenthalt bereit.",
+      "countries": "Die 40 Länder anzeigen",
+      "official": "Auf der offiziellen Seite beantragen: eta.gov.lk",
+      "checked": "Geprüft am {date}. Regeln können sich ändern, bitte auf der offiziellen Seite bestätigen."
+    },
     "planner": {
+      "presetHeading": "Mit einer fertigen Reise starten",
+      "presetHint": "Wählen Sie eine aus und ändern Sie sie später, oder stellen Sie in Schritt 2 eigene Orte zusammen.",
       "sendIntro": "Geben Sie Namen und E-Mail-Adresse ein und klicken Sie unten auf den Button. Auf dieser Website wird nichts bezahlt.",
       "nextStepsHeading": "So geht es weiter",
       "nextStep1": "Sie senden uns Ihren Plan: Orte, Daten und Kontaktangaben.",
@@ -1373,7 +1385,7 @@
     },
     {
       "question": "Brauche ich vorab ein ETA-Visum?",
-      "answer": "Ja, beantragen Sie das elektronische Visum vor Abflug über eta.gov.lk (Reisepass 6 Monate gültig)."
+      "answer": "Beantragen Sie vor dem Abflug online eine ETA (elektronische Reisegenehmigung). Seit dem 25. Mai 2026 erhalten Staatsangehörige von 40 Ländern eine 30-tägige Touristen-ETA kostenlos, müssen sie aber trotzdem beantragen. Der Reisepass muss ab Ankunft mindestens 6 Monate gültig sein. Aktuelle Regeln: eta.gov.lk."
     },
     {
       "question": "Privater Fahrer, Zug oder Tuk-Tuk?",

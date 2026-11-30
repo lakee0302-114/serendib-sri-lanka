@@ -169,7 +169,19 @@
       "briefSuffix": "ha sido guardado.",
       "launchBtn": "Abrir Planificador"
     },
+    "entry": {
+      "heading": "Antes de volar: visado y entrada",
+      "etaRule": "Necesitas una ETA (autorización electrónica de viaje) aprobada antes de llegar. Algunos titulares de pasaportes diplomáticos u oficiales están exentos.",
+      "freeRule": "Desde el {date}, los ciudadanos de 40 países obtienen gratis una ETA turística de 30 días. Aun así hay que solicitarla.",
+      "passport": "Tu pasaporte debe tener al menos 6 meses de validez desde la fecha de llegada.",
+      "ticket": "Lleva un billete de vuelta confirmado y dinero suficiente para la estancia.",
+      "countries": "Ver los 40 países",
+      "official": "Solicítala en la web oficial: eta.gov.lk",
+      "checked": "Comprobado el {date}. Las normas pueden cambiar; confírmalas en la web oficial."
+    },
     "planner": {
+      "presetHeading": "Empieza con un viaje ya preparado",
+      "presetHint": "Elige uno y cámbialo después, o escoge tus lugares en el paso 2.",
       "sendIntro": "Añade tu nombre y correo electrónico y pulsa el botón de abajo. En esta web no se cobra ningún pago.",
       "nextStepsHeading": "Qué pasa después",
       "nextStep1": "Nos envías tu plan: lugares, fechas y datos de contacto.",
@@ -1373,7 +1385,7 @@
     },
     {
       "question": "¿Necesito visado ETA previo?",
-      "answer": "Sí, solicita la autorización ETA online en eta.gov.lk con pasaporte vigente 6 meses."
+      "answer": "Solicita la ETA (autorización electrónica de viaje) por internet antes de volar. Desde el 25 de mayo de 2026, los ciudadanos de 40 países obtienen gratis una ETA turística de 30 días, pero igualmente deben solicitarla. El pasaporte debe tener al menos 6 meses de validez desde la llegada. Consulta las normas en eta.gov.lk."
     },
     {
       "question": "¿Chofer privado, tren o tuk-tuk?",

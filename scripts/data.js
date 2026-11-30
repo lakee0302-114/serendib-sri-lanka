@@ -384,6 +384,15 @@
     'east-north-sun': { anuradhapura: 2, 'trinco-jaffna': 3, nilaveli: 3, sigiriya: 1 }
   };
 
+  // Entry rules as published on eta.gov.lk. Re-check the official site before changing checkedOn.
+  var ENTRY_RULES = {
+    officialUrl: 'https://eta.gov.lk/slvisa/visainfo/center.jsp?locale=en_US',
+    freeFrom: '2026-05-25',
+    checkedOn: '2026-11-30',
+    freeCountries: ['AU', 'AT', 'BH', 'BY', 'BE', 'CA', 'CN', 'CZ', 'DK', 'FI', 'FR', 'DE', 'IN', 'ID', 'IR', 'IL', 'IT', 'JP', 'KZ', 'KW',
+      'MY', 'NP', 'NL', 'NZ', 'NO', 'OM', 'PK', 'PL', 'QA', 'RU', 'SA', 'KR', 'ES', 'SE', 'CH', 'TH', 'TR', 'AE', 'GB', 'US']
+  };
+
   var START_HUBS = [
     { id: 'cmbAirport', coords: [7.1808, 79.8841], rail: false, highland: false },
     { id: 'colombo', coords: [6.9271, 79.8612], rail: true, highland: false },
@@ -617,6 +626,7 @@
     MONTH_CODES: MONTH_CODES,
     ITINERARY_PRESETS: ITINERARY_PRESETS,
     ITINERARY_NIGHTS: ITINERARY_NIGHTS,
+    ENTRY_RULES: ENTRY_RULES,
     START_HUBS: START_HUBS,
     DEST_GEO: DEST_GEO,
     DINING_GUIDE: DINING_GUIDE,

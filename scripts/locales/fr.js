@@ -169,7 +169,19 @@
       "briefSuffix": "est enregistré.",
       "launchBtn": "Ouvrir le Planificateur"
     },
+    "entry": {
+      "heading": "Avant le départ : visa et entrée",
+      "etaRule": "Une ETA (autorisation de voyage électronique) approuvée est nécessaire avant l’arrivée. Certains titulaires de passeports diplomatiques ou officiels en sont dispensés.",
+      "freeRule": "Depuis le {date}, les ressortissants de 40 pays obtiennent gratuitement une ETA touristique de 30 jours. La demande reste obligatoire.",
+      "passport": "Votre passeport doit être valable au moins 6 mois à compter de la date d’arrivée.",
+      "ticket": "Prévoyez un billet de retour confirmé et des fonds suffisants pour le séjour.",
+      "countries": "Voir les 40 pays",
+      "official": "Faire la demande sur le site officiel : eta.gov.lk",
+      "checked": "Vérifié le {date}. Les règles peuvent changer : confirmez sur le site officiel."
+    },
     "planner": {
+      "presetHeading": "Partir d’un voyage tout prêt",
+      "presetHint": "Choisissez-en un et modifiez-le ensuite, ou sélectionnez vos étapes à l’étape 2.",
       "sendIntro": "Indiquez votre nom et votre e-mail, puis appuyez sur le bouton ci-dessous. Aucun paiement n’est effectué sur ce site.",
       "nextStepsHeading": "Et ensuite ?",
       "nextStep1": "Vous nous envoyez votre plan : lieux, dates et coordonnées.",
@@ -1373,7 +1385,7 @@
     },
     {
       "question": "Faut-il un visa ETA avant d’arriver ?",
-      "answer": "Oui, demandez l’autorisation ETA en ligne sur eta.gov.lk avec un passeport valable six mois."
+      "answer": "Demandez une ETA (autorisation de voyage électronique) en ligne avant le départ. Depuis le 25 mai 2026, les ressortissants de 40 pays obtiennent gratuitement une ETA touristique de 30 jours, mais la demande reste obligatoire. Le passeport doit être valable au moins 6 mois à compter de l’arrivée. Règles à jour sur eta.gov.lk."
     },
     {
       "question": "Voiture avec chauffeur, train ou tuk-tuk ?",

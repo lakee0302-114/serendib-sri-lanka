@@ -169,7 +169,19 @@
       "briefSuffix": "è stato salvato.",
       "launchBtn": "Apri il Pianificatore"
     },
+    "entry": {
+      "heading": "Prima di partire: visto e ingresso",
+      "etaRule": "Serve un’ETA (autorizzazione di viaggio elettronica) approvata prima dell’arrivo. Alcuni titolari di passaporto diplomatico o di servizio sono esenti.",
+      "freeRule": "Dal {date} i cittadini di 40 Paesi ottengono gratuitamente un’ETA turistica di 30 giorni. La richiesta resta necessaria.",
+      "passport": "Il passaporto deve essere valido almeno 6 mesi dalla data di arrivo.",
+      "ticket": "Porta un biglietto di ritorno confermato e denaro sufficiente per il soggiorno.",
+      "countries": "Vedi i 40 Paesi",
+      "official": "Richiedila sul sito ufficiale: eta.gov.lk",
+      "checked": "Verificato il {date}. Le regole possono cambiare: conferma sul sito ufficiale."
+    },
     "planner": {
+      "presetHeading": "Parti da un viaggio già pronto",
+      "presetHint": "Scegline uno e modificalo in seguito, oppure seleziona le tappe al passo 2.",
       "sendIntro": "Inserisci nome ed e-mail, poi premi il pulsante qui sotto. Su questo sito non viene richiesto alcun pagamento.",
       "nextStepsHeading": "Cosa succede dopo",
       "nextStep1": "Ci invii il tuo piano: luoghi, date e contatti.",
@@ -1373,7 +1385,7 @@
     },
     {
       "question": "Serve il visto ETA prima di partire?",
-      "answer": "Sì, richiedi l’ETA online su eta.gov.lk con passaporto valido almeno 6 mesi."
+      "answer": "Richiedi online l’ETA (autorizzazione di viaggio elettronica) prima di partire. Dal 25 maggio 2026 i cittadini di 40 Paesi ottengono gratuitamente un’ETA turistica di 30 giorni, ma devono comunque richiederla. Il passaporto deve essere valido almeno 6 mesi dall’arrivo. Regole aggiornate su eta.gov.lk."
     },
     {
       "question": "Auto con autista, treno o tuk-tuk?",

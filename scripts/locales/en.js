@@ -169,7 +169,19 @@
       "briefSuffix": "is saved.",
       "launchBtn": "Open Trip Planner"
     },
+    "entry": {
+      "heading": "Before you fly: visa and entry",
+      "etaRule": "You need an approved ETA (Electronic Travel Authorization) before you arrive. A few diplomatic and official passport holders are exempt.",
+      "freeRule": "Since {date}, citizens of 40 countries get a 30-day tourist ETA free of charge. You still have to apply.",
+      "passport": "Your passport must be valid for at least 6 months from your arrival date.",
+      "ticket": "Have a confirmed return ticket and enough money for your stay.",
+      "countries": "See the 40 countries",
+      "official": "Apply on the official site: eta.gov.lk",
+      "checked": "Checked on {date}. Rules can change, so confirm on the official site."
+    },
     "planner": {
+      "presetHeading": "Start with a ready-made trip",
+      "presetHint": "Choose one and change it later, or pick your own places in step 2.",
       "sendIntro": "Add your name and email, then press the button below. No payment is taken on this website.",
       "nextStepsHeading": "What happens next",
       "nextStep1": "You send us your plan: places, dates and contact details.",
@@ -1373,7 +1385,7 @@
     },
     {
       "question": "How do Sri Lanka tourist visas work right now?",
-      "answer": "Easy enough to sort at home. Apply online at eta.gov.lk a few days before your flight, and double-check your passport still has at least six months left on it."
+      "answer": "Apply for an ETA (Electronic Travel Authorization) online before you fly. Since 25 May 2026, citizens of 40 countries get a 30-day tourist ETA free of charge, but they still need to apply. Your passport must be valid for at least 6 months from arrival. Check the current rules on eta.gov.lk."
     },
     {
       "question": "Should we hire a car with driver or use buses and trains?",

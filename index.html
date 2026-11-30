@@ -431,6 +431,10 @@
             <span data-i18n="fieldNotes.titleStart">Travel answers</span>
             <em data-i18n="fieldNotes.titleEm">from Colombo</em>
           </h2>
+          <div class="entry-info">
+            <h3 class="entry-info__title" data-i18n="entry.heading">Before you fly: visa and entry</h3>
+            <div data-entry-info></div>
+          </div>
         </div>
 
         <div class="accordion-list" id="accordion-list"></div>
@@ -600,6 +604,17 @@
         <div class="planner-stage" id="planner-stage">
           <!-- Step 1: Status, Start Hub, Dates, Travelers, Stay, Transport & Food Taste -->
           <div class="planner-step-pane" id="planner-pane-1">
+            <div class="planner-block">
+              <h3 class="planner-label" data-i18n="planner.presetHeading">Start with a ready-made trip</h3>
+              <p class="planner-hint" data-i18n="planner.presetHint">Choose one and change it later, or pick your own places in step 2.</p>
+              <div class="stay-grid" id="planner-ready-grid"></div>
+            </div>
+
+            <details class="entry-info entry-info--planner">
+              <summary data-i18n="entry.heading">Before you fly: visa and entry</summary>
+              <div data-entry-info></div>
+            </details>
+
             <div class="planner-context-grid">
               <div class="planner-block" style="margin-bottom:0;">
                 <h3 class="planner-label" data-i18n="planner.statusHeading" style="margin-bottom:0.55rem;">Your Arrival Status</h3>

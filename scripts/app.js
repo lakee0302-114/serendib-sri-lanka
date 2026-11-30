@@ -483,6 +483,7 @@
       }
 
       renderFooterContact();
+      renderEntryInfo();
       renderFinderSelects();
       renderAtlasFilterRail();
       renderMonthButtons();
@@ -1224,6 +1225,70 @@
     box.hidden = !anchors;
   }
 
+  function formatIsoDate(iso) {
+    var ms = parseIsoDateUtc(iso);
+    try {
+      return new Intl.DateTimeFormat(state.lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(ms);
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  function getCountryNames(codes) {
+    try {
+      var names = new Intl.DisplayNames([state.lang], { type: 'region' });
+      var collator = new Intl.Collator(state.lang);
+      return codes.map(function (c) { return names.of(c); }).sort(collator.compare);
+    } catch (e) {
+      return codes;
+    }
+  }
+
+  function renderEntryInfo() {
+    var rules = data.ENTRY_RULES;
+    var t = state.locale.ui.entry;
+    var countries = getCountryNames(rules.freeCountries);
+    var html =
+      '<ul class="entry-info__list">' +
+      '<li>' + escapeHtml(t.etaRule) + '</li>' +
+      '<li>' + escapeHtml(t.freeRule.replace('{date}', formatIsoDate(rules.freeFrom))) + '</li>' +
+      '<li>' + escapeHtml(t.passport) + '</li>' +
+      '<li>' + escapeHtml(t.ticket) + '</li>' +
+      '</ul>' +
+      '<details class="entry-info__countries"><summary>' + escapeHtml(t.countries) + '</summary>' +
+      '<p>' + escapeHtml(countries.join(' · ')) + '</p></details>' +
+      '<a class="entry-info__link" href="' + rules.officialUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t.official) + '</a>' +
+      '<p class="entry-info__checked">' + escapeHtml(t.checked.replace('{date}', formatIsoDate(rules.checkedOn))) + '</p>';
+    document.querySelectorAll('[data-entry-info]').forEach(function (box) {
+      box.innerHTML = html;
+    });
+  }
+
+  function renderReadyTrips() {
+    var grid = document.getElementById('planner-ready-grid');
+    if (!grid) return;
+    var current = state.savedStopIds.join(',');
+    grid.innerHTML = Object.keys(state.locale.itineraries).map(function (key) {
+      var route = state.locale.itineraries[key];
+      var active = current === (ITINERARY_PRESETS[key] || []).join(',');
+      return '<button type="button" class="stay-card ' + (active ? 'is-active' : '') + '" data-pln-ready="' + key + '" aria-pressed="' + active + '">' +
+        '<span class="stay-card__title">' + escapeHtml(route.title) + '</span>' +
+        '<span class="stay-card__sub">' + escapeHtml(route.season) + '</span>' +
+        '<span class="stay-card__sub">' + escapeHtml(route.routeLine) + '</span>' +
+        '</button>';
+    }).join('');
+    grid.querySelectorAll('[data-pln-ready]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.dataset.plnReady;
+        applyItineraryPreset(key);
+        syncRouteUI();
+        showToast(state.locale.ui.toasts.loadedRoute.replace('{title}', state.locale.itineraries[key].title));
+        var again = grid.querySelector('[data-pln-ready="' + key + '"]');
+        if (again) again.focus({ preventScroll: true });
+      });
+    });
+  }
+
   function getLocalIsoDate() {
     var d = new Date();
     return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -1459,6 +1524,8 @@
   }
 
   function renderPlannerStep1(p, r, stops, recNights) {
+    renderReadyTrips();
+
     if (dom.plannerStatusPills) {
       var statuses = [
         { id: 'before', label: p.statusBefore },
