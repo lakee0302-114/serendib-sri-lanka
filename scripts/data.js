@@ -340,7 +340,7 @@
       coords: "06°55'38\"N · 80°49'12\"E",
       idealNights: 1,
       image: './assets/images/hakgala-garden.jpg',
-      imageAlt: 'Sunlit blooming flower beds beside pathways at Hakgala Botanical Garden'
+      imageAlt: 'Colourful mixed flower beds and feathery grasses at Hakgala Botanical Garden'
     },
     {
       id: 'hiriketiya',
