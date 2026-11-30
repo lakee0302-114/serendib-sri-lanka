@@ -14,12 +14,10 @@
     projectId: 'serendib-sri-lanka',
     storageBucket: 'serendib-sri-lanka.firebasestorage.app',
     messagingSenderId: '501618747136',
-    appId: '1:501618747136:web:e5f86a02f076ac15dff5e5',
-    measurementId: 'G-XF4CXBQ6G2'
+    appId: '1:501618747136:web:e5f86a02f076ac15dff5e5'
   });
 
   var ALLOWED_MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-  var analyticsInstance = null;
 
   function cleanText(val, maxLen, keepNewlines) {
     var str = String(val == null ? '' : val);
@@ -61,9 +59,6 @@
     try {
       if (!window.firebase.apps || !window.firebase.apps.length) {
         window.firebase.initializeApp(FIREBASE_CONFIG);
-      }
-      if (window.location.protocol.indexOf('http') === 0 && typeof window.firebase.analytics === 'function') {
-        analyticsInstance = window.firebase.analytics();
       }
     } catch (e) {
       // Non-blocking: REST fallback remains active
@@ -146,7 +141,6 @@
     });
 
     return persistPromise.then(function () {
-      logEvent('inquiry_submitted', { month: record.month, lang: record.lang, stops_count: record.stops.length });
       return { synced: true, refCode: cleanRef };
     });
   }
@@ -405,13 +399,6 @@
     });
   }
 
-  function logEvent(eventName, params) {
-    if (!analyticsInstance) return;
-    try {
-      analyticsInstance.logEvent(cleanText(eventName, 40, false), params || {});
-    } catch (e) {}
-  }
-
   initFirebase();
 
   window.SERENDIB_FIREBASE = Object.freeze({
@@ -430,7 +417,6 @@
     loadUserTrips: loadUserTrips,
     deleteUserTrip: deleteUserTrip,
     loadUserProfile: loadUserProfile,
-    updateCustomerProfile: updateCustomerProfile,
-    logEvent: logEvent
+    updateCustomerProfile: updateCustomerProfile
   });
 })();
