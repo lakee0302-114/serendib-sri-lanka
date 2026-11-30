@@ -300,7 +300,7 @@
       coords: "06°59'50\"N · 80°24'40\"E",
       idealNights: 1,
       image: './assets/images/kitulgala-rafting.jpg',
-      imageAlt: 'Blue rafting boat framed by tropical coconut palms along the rushing Kitulgala river bend'
+      imageAlt: 'Team paddling a red raft through white-water rapids beside the forest at Kitulgala'
     },
     {
       id: 'ravana-ella',
