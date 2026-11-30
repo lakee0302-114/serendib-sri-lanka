@@ -2173,11 +2173,12 @@
 
   @media (min-width: 920px) {
     .planner-workspace {
-      grid-template-columns: 1.45fr 0.85fr;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
     }
   }
 
   .planner-stage {
+    container-type: inline-size;
     overflow-y: auto;
     padding: 1.15rem 1.2rem 1.65rem;
     overscroll-behavior: contain;
@@ -2230,9 +2231,9 @@
     gap: 0.42rem;
   }
 
-  @media (min-width: 640px) {
+  @container (min-width: 600px) {
     .planner-month-pills {
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
     }
   }
 
@@ -2611,23 +2612,23 @@
   /* Step 1: Arrival Date, Departure Date, Travelers, Stay Collection & Transport */
   .planner-steppers {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
     margin-bottom: 1.35rem;
   }
 
-  @media (min-width: 560px) {
+  @container (min-width: 440px) {
     .planner-steppers {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .planner-steppers > .stepper-card:last-child {
       grid-column: 1 / -1;
     }
   }
 
-  @media (min-width: 720px) {
+  @container (min-width: 660px) {
     .planner-steppers {
-      grid-template-columns: 1.15fr 1.15fr 0.9fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 0.9fr);
     }
     .planner-steppers > .stepper-card:last-child {
       grid-column: auto;
@@ -3088,6 +3089,144 @@
     flex-shrink: 0;
   }
 
+  /* Keep the planner footer buttons reachable while a dialog is open */
+  body.drawer-open #cookie-banner {
+    display: none !important;
+  }
+
+  /* Component display rules must not override the hidden attribute */
+  .planner-overlay [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 599px) {
+    .planner-footer {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+    .planner-footer__meta {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .planner-footer__meta > :first-child {
+      white-space: nowrap;
+    }
+    .planner-footer__actions #planner-next-btn {
+      flex: 1;
+      min-width: 0;
+      white-space: normal;
+    }
+  }
+
+  .planner-send-intro {
+    margin-bottom: 0.9rem;
+  }
+
+  .planner-send-intro h3 {
+    margin: 0 0 0.3rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.25;
+  }
+
+  .planner-send-intro p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+
+  .planner-next-steps {
+    margin-top: 1.1rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    background-color: var(--bg-limestone);
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+  }
+
+  .planner-next-steps h4 {
+    margin: 0 0 0.45rem;
+    font-size: 0.9rem;
+    color: var(--ink-primary);
+  }
+
+  .planner-next-steps ol {
+    margin: 0;
+    padding-inline-start: 1.2rem;
+    list-style: decimal;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .planner-contact {
+    margin-top: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+  }
+
+  .planner-contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  #planner-next-steps + .planner-auth-hint {
+    margin-top: 0.9rem;
+  }
+
+  #planner-mobile-review {
+    margin-top: 1.1rem;
+  }
+
+  .planner-notice {
+    grid-column: 1 / -1;
+    margin: 0 0 0.65rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--accent-terracotta);
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: var(--ink-primary);
+  }
+
+  .confirmed-card__badge {
+    color: var(--accent-tea);
+  }
+
+  .confirmed-card--failed {
+    border-inline-start-color: #B3452F;
+  }
+
+  .confirmed-card--failed .confirmed-card__badge {
+    color: #B3452F;
+  }
+
+  [data-theme="dark"] .confirmed-card--failed .confirmed-card__badge {
+    color: #F0A08C;
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.55rem;
+  }
+
+  .footer-contact[hidden] {
+    display: none;
+  }
+
+  .footer-contact__link {
+    color: var(--ink-on-dark);
+    font-size: 0.9rem;
+    text-decoration: underline;
+  }
+
   .quick-tags {
     display: flex;
     flex-wrap: wrap;
@@ -3186,6 +3325,13 @@
     }
     .planner-stage {
       overflow: visible !important;
+    }
+    .planner-send-intro,
+    #planner-form,
+    #planner-next-steps,
+    #planner-auth-hint,
+    .day-review-actions {
+      display: none !important;
     }
   }
 

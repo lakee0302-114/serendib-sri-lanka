@@ -14,6 +14,7 @@
 
   var STORAGE_KEYS = {
     route: 'serendib_saved_route_v1',
+    nights: 'serendib_route_nights_v1',
     theme: 'serendib_theme_v1',
     lang: 'serendib_lang_v1'
   };
@@ -23,13 +24,16 @@
     sun: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
   };
 
+  var SEND_TIMEOUT_MS = 15000;
+  var CURRENT_MONTH = MONTH_CODES[new Date().getMonth()];
+
   var state = {
     lang: getInitialLang(),
     theme: document.documentElement.getAttribute('data-theme') || 'light',
     locale: null,
     activeRegion: 'all',
     atlasExpanded: false,
-    activeMonth: 'FEB',
+    activeMonth: CURRENT_MONTH,
     activeItineraryId: 'classic-arc',
     savedStopIds: loadSavedStops(),
     activeDossierId: null,
@@ -39,7 +43,7 @@
       step: 1,
       status: 'before',
       startHub: 'cmbAirport',
-      month: 'FEB',
+      month: CURRENT_MONTH,
       arrivalDate: '',
       departureDate: '',
       travelers: 2,
@@ -48,7 +52,8 @@
       foodPrefs: [],
       interests: [],
       modalRegion: 'all',
-      nightsByStop: {},
+      nightsByStop: loadSavedNights(),
+      sending: false,
       customStay: '',
       customTransport: '',
       foodOtherEnabled: false,
@@ -110,9 +115,9 @@
     var validIds = DESTINATIONS_META.map(function (d) { return d.id; });
     try {
       var raw = localStorage.getItem(STORAGE_KEYS.route);
-      if (!raw) return ['sigiriya', 'ella', 'galle'];
+      if (!raw) return [];
       var parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return ['sigiriya', 'ella', 'galle'];
+      if (!Array.isArray(parsed)) return [];
       var seen = {};
       var cleaned = [];
       for (var i = 0; i < parsed.length && cleaned.length < validIds.length; i++) {
@@ -124,8 +129,35 @@
       }
       return cleaned;
     } catch (e) {
-      return ['sigiriya', 'ella', 'galle'];
+      return [];
     }
+  }
+
+  function loadSavedNights() {
+    var clean = {};
+    try {
+      var parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.nights) || '{}');
+      DESTINATIONS_META.forEach(function (d) {
+        var v = parsed && parsed[d.id];
+        if (typeof v === 'number' && v >= 1 && v <= 14) clean[d.id] = Math.round(v);
+      });
+    } catch (e) {}
+    return clean;
+  }
+
+  function persistNights() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.nights, JSON.stringify(state.planner.nightsByStop));
+    } catch (e) {}
+  }
+
+  function applyItineraryPreset(key) {
+    var preset = ITINERARY_PRESETS[key];
+    if (!preset) return;
+    state.savedStopIds = preset.slice();
+    state.planner.nightsByStop = Object.assign({}, data.ITINERARY_NIGHTS[key]);
+    persistSavedStops();
+    persistNights();
   }
 
   function persistSavedStops() {
@@ -450,6 +482,7 @@
         }).join('');
       }
 
+      renderFooterContact();
       renderFinderSelects();
       renderAtlasFilterRail();
       renderMonthButtons();
@@ -724,7 +757,7 @@
     renderDestinations();
 
     var savedObjects = getSavedStopObjects();
-    var nights = savedObjects.reduce(function (sum, d) { return sum + d.idealNights; }, 0);
+    var nights = savedObjects.reduce(function (sum, d) { return sum + getStopNights(d); }, 0);
     var c = state.locale.ui.contact;
     var r = state.locale.ui.routeSheet;
 
@@ -788,7 +821,7 @@
   }
 
   function setActiveMonth(monthCode) {
-    state.activeMonth = MONTH_CODES.indexOf(monthCode) !== -1 ? monthCode : 'FEB';
+    state.activeMonth = MONTH_CODES.indexOf(monthCode) !== -1 ? monthCode : CURRENT_MONTH;
     renderMonthButtons();
 
     var levels = MONSOON_LEVELS[state.activeMonth];
@@ -882,8 +915,7 @@
       '<div class="timeline-list">' + daysHtml + '</div>';
 
     document.getElementById('adopt-itinerary-btn').addEventListener('click', function () {
-      state.savedStopIds = (ITINERARY_PRESETS[state.activeItineraryId] || ['sigiriya', 'ella', 'galle']).slice();
-      persistSavedStops();
+      applyItineraryPreset(state.activeItineraryId);
       syncRouteUI();
       showToast(state.locale.ui.toasts.loadedRoute.replace('{title}', active.title));
       openPlannerModal(1);
@@ -1123,13 +1155,78 @@
 
   function getRecommendedNights() {
     var stops = getSavedStopObjects();
-    if (!stops.length) return 8;
+    if (!stops.length) return 0;
     return stops.reduce(function (sum, d) { return sum + getStopNights(d); }, 0);
   }
 
   function getActivePlannerNights() {
     var dateNights = getCalculatedDateNights();
     return dateNights !== null ? dateNights : getRecommendedNights();
+  }
+
+  function formatNights(nights) {
+    if (!nights && getCalculatedDateNights() === null) return state.locale.ui.planner.dateAny;
+    return nights + state.locale.ui.atlas.nightsUnit;
+  }
+
+  function getNightsMismatchText() {
+    var dateNights = getCalculatedDateNights();
+    var placeNights = getRecommendedNights();
+    if (dateNights === null || !placeNights || dateNights === placeNights) return '';
+    return state.locale.ui.planner.nightsMismatch
+      .replace('{dates}', String(dateNights))
+      .replace('{places}', String(placeNights));
+  }
+
+  function buildNightsNoticeHtml() {
+    var text = getNightsMismatchText();
+    return text ? '<p class="planner-notice" role="status">' + escapeHtml(text) + '</p>' : '';
+  }
+
+  function getContactLinks() {
+    var cfg = window.SERENDIB_CONTACT || {};
+    var p = state.locale.ui.planner;
+    var links = [];
+    var email = String(cfg.email || '').trim();
+    var whatsapp = String(cfg.whatsapp || '').replace(/\D/g, '');
+    if (whatsapp) links.push({ href: 'https://wa.me/' + whatsapp, label: p.whatsappBtn, external: true });
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) links.push({ href: 'mailto:' + email, label: p.emailUsBtn });
+    return links;
+  }
+
+  function buildContactAnchors(className) {
+    return getContactLinks().map(function (link) {
+      return '<a class="' + className + '" href="' + escapeHtml(link.href) + '"' +
+        (link.external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + escapeHtml(link.label) + '</a>';
+    }).join('');
+  }
+
+  function buildContactHtml() {
+    var anchors = buildContactAnchors('btn btn--outline');
+    if (!anchors) return '';
+    return '<div class="planner-contact"><strong>' + escapeHtml(state.locale.ui.planner.contactHeading) + '</strong>' +
+      '<div class="planner-contact__links">' + anchors + '</div></div>';
+  }
+
+  function buildNextStepsHtml() {
+    var p = state.locale.ui.planner;
+    return '<div class="planner-next-steps">' +
+      '<h4>' + escapeHtml(p.nextStepsHeading) + '</h4>' +
+      '<ol><li>' + escapeHtml(p.nextStep1) + '</li><li>' + escapeHtml(p.nextStep2) + '</li><li>' + escapeHtml(p.nextStep3) + '</li></ol>' +
+      '</div>';
+  }
+
+  function renderFooterContact() {
+    var box = document.getElementById('footer-contact');
+    if (!box) return;
+    var anchors = buildContactAnchors('footer-contact__link');
+    box.innerHTML = anchors;
+    box.hidden = !anchors;
+  }
+
+  function getLocalIsoDate() {
+    var d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
 
   function moveStopOrder(index, delta) {
@@ -1151,7 +1248,8 @@
     var current = getStopNights(found);
     var nextVal = Math.min(7, Math.max(1, current + delta));
     state.planner.nightsByStop[stopId] = nextVal;
-    renderPlannerModal();
+    persistNights();
+    syncRouteUI();
   }
 
   function formatDurationMins(totalMins) {
@@ -1288,7 +1386,7 @@
       'SERENDIB SRI LANKA — DAY-BY-DAY TRIP BLUEPRINT' + (refCode ? ' (' + refCode + ')' : ''),
       statusLabel + ' · ' + p.startHubLabel + ': ' + hubLabel,
       'Month: ' + m.fullName + ' (' + m.headline + ')' + (dateParts.length ? ' · ' + dateParts.join(' · ') : ''),
-      'Guests & Stay: ' + state.planner.travelers + ' ' + p.summaryMetaTravelers + ' · ' + nights + ' ' + p.summaryMetaNights + ' · ' + stayTitle,
+      'Guests & Stay: ' + state.planner.travelers + ' ' + p.summaryMetaTravelers + ' · ' + p.summaryMetaNights + ': ' + formatNights(nights) + ' · ' + stayTitle,
       'Travel Mode: ' + transLabel + (schedule.totalTransitMins ? ' (Total transit ~' + formatDurationMins(schedule.totalTransitMins) + ')' : '')
     ];
 
@@ -1317,7 +1415,8 @@
     state.planner.open = true;
     state.planner.confirmed = null;
     state.planner.step = startStep || 1;
-    state.planner.month = state.activeMonth;
+    var arrivalMs = parseIsoDateUtc(state.planner.arrivalDate);
+    state.planner.month = arrivalMs === null ? state.activeMonth : MONTH_CODES[new Date(arrivalMs).getUTCMonth()];
 
     if (dom.toast) {
       dom.toast.classList.remove('is-shown');
@@ -1405,6 +1504,11 @@
     dom.plannerMonthPills.querySelectorAll('[data-pln-month]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.planner.month = btn.dataset.plnMonth;
+        var pickedMs = parseIsoDateUtc(state.planner.arrivalDate);
+        if (pickedMs !== null && MONTH_CODES[new Date(pickedMs).getUTCMonth()] !== state.planner.month) {
+          state.planner.arrivalDate = '';
+          state.planner.departureDate = '';
+        }
         setActiveMonth(state.planner.month);
         renderPlannerModal();
       });
@@ -1420,7 +1524,7 @@
       }
     }
 
-    var todayIso = new Date().toISOString().slice(0, 10);
+    var todayIso = getLocalIsoDate();
     if (dom.plannerDateInput) {
       dom.plannerDateInput.min = todayIso;
       dom.plannerDateInput.value = state.planner.arrivalDate || '';
@@ -1562,8 +1666,7 @@
 
     dom.plannerPresets.querySelectorAll('[data-pln-preset]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.savedStopIds = (ITINERARY_PRESETS[btn.dataset.plnPreset] || ['sigiriya', 'ella', 'galle']).slice();
-        persistSavedStops();
+        applyItineraryPreset(btn.dataset.plnPreset);
         syncRouteUI();
         renderPlannerModal();
       });
@@ -1622,7 +1725,7 @@
 
     if (dom.plannerRouteBuilder && dom.plannerRouteCards) {
       dom.plannerRouteBuilder.hidden = !schedule.items.length;
-      dom.plannerRouteCards.innerHTML = schedule.items.map(function (entry, idx) {
+      dom.plannerRouteCards.innerHTML = buildNightsNoticeHtml() + schedule.items.map(function (entry, idx) {
         var totalStops = schedule.items.length;
         return (
           (entry.legText ? '<div class="route-leg-connector">&#10132; ' + p.transferLabel + ': ' + entry.legText + '</div>' : '') +
@@ -1698,13 +1801,17 @@
       '<div class="day-review-head">' +
       '<div>' +
       '<span class="mono-label" style="color:var(--accent-terracotta); display:block;">' + p.reviewHeading + '</span>' +
-      '<strong style="font-size:0.88rem;">' + statusLabel + ' (' + hubLabel + ') · ' + monthObj.fullName + ' · ' + datesSummary + ' · ' + state.planner.travelers + ' ' + p.summaryMetaTravelers + ' · ' + activeNights + nightsUnit + '</strong>' +
+      '<strong style="font-size:0.88rem;">' + statusLabel + ' (' + hubLabel + ') · ' + monthObj.fullName + ' · ' + datesSummary + ' · ' + state.planner.travelers + ' ' + p.summaryMetaTravelers + ' · ' + p.summaryMetaNights + ': ' + formatNights(activeNights) + '</strong>' +
       '</div>' +
       '<div class="day-review-actions">' +
       '<button type="button" class="btn btn--outline" id="pln-review-copy">' + p.copySummaryBtn + '</button>' +
       '<button type="button" class="btn btn--outline" id="pln-review-print">' + p.printBtn + '</button>' +
       '</div></div>' +
+      buildNightsNoticeHtml() +
       '<div class="day-review-list">' + daysHtml + '</div>';
+
+    var nextStepsBox = document.getElementById('planner-next-steps');
+    if (nextStepsBox) nextStepsBox.innerHTML = buildNextStepsHtml() + buildContactHtml();
 
     var copyBtn = document.getElementById('pln-review-copy');
     if (copyBtn) {
@@ -1751,7 +1858,7 @@
     var statusLabel = state.planner.status === 'in_island' ? p.statusInIsland : p.statusBefore;
     var hubLabel = (p.hubs && p.hubs[state.planner.startHub]) || 'Colombo';
 
-    dom.plannerAsideCount.textContent = stops.length + ' ' + r.stopsLabel + ' · ' + activeNights + nightsUnit;
+    dom.plannerAsideCount.textContent = stops.length + ' ' + r.stopsLabel + ' · ' + formatNights(activeNights);
     if (dom.plannerAsideTransit) {
       dom.plannerAsideTransit.textContent = schedule.totalTransitMins
         ? (p.transferLabel + ': ~' + formatDurationMins(schedule.totalTransitMins) + ' · ' + transLabel)
@@ -1765,8 +1872,10 @@
       '<div><span>' + p.dateLabel + '</span><strong>' + arrivalDisplay + '</strong></div>' +
       '<div><span>' + p.departureDateLabel + '</span><strong>' + departureDisplay + '</strong></div>' +
       '<div><span>' + p.summaryMetaTravelers + '</span><strong>' + state.planner.travelers + '</strong></div>' +
-      '<div><span>' + p.summaryMetaNights + '</span><strong>' + activeNights + nightsUnit + '</strong></div>' +
+      '<div><span>' + p.summaryMetaNights + '</span><strong>' + formatNights(activeNights) + '</strong></div>' +
       '<div style="grid-column:1 / -1;"><span>' + statusLabel + ' · ' + p.startHubLabel + '</span><strong>' + escapeHtml(hubLabel + ' · ' + stayTitle) + '</strong></div>';
+
+    dom.plannerAsideSpecs.insertAdjacentHTML('beforeend', buildNightsNoticeHtml());
 
     if (!schedule.items.length) {
       dom.plannerAsideStops.innerHTML = '<p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">' + p.summaryNoStops + '</p>';
@@ -1842,17 +1951,20 @@
     renderPlannerAside(p, r, stops, monthObj, arrivalDisplay, departureDisplay, activeNights, schedule);
 
     dom.plannerStepMeta.textContent = p.stepCounter.replace('{step}', String(state.planner.step));
-    dom.plannerMobileSummary.textContent = stops.length + ' ' + r.stopsLabel + ' · ' + activeNights + nightsUnit + ' · ' + monthObj.short;
+    dom.plannerMobileSummary.textContent = stops.length + ' ' + r.stopsLabel + ' · ' + formatNights(activeNights) + ' · ' + monthObj.short;
     dom.plannerBackBtn.hidden = state.planner.step === 1;
-    dom.plannerNextLabel.textContent = state.planner.step === 3 ? p.submitBtn : p.nextBtn;
+    var busy = state.planner.sending && state.planner.step === 3;
+    dom.plannerNextBtn.disabled = busy;
+    dom.plannerNextLabel.textContent = busy ? p.submittingBtn : (state.planner.step === 3 ? p.submitBtn : p.nextBtn);
 
     if (state.planner.confirmed) {
       var conf = state.planner.confirmed;
+      var sent = conf.sent;
       var safeName = escapeHtml(conf.name);
       var safeRef = escapeHtml(conf.refCode);
-      var safeBadge = escapeHtml(p.confirmedBadge);
-      var safeHeading = escapeHtml(p.confirmedHeading).replace('{name}', safeName);
-      var safeSub = escapeHtml(p.confirmedSub).replace('{ref}', safeRef);
+      var safeBadge = escapeHtml(sent ? p.confirmedBadge : p.failedBadge);
+      var safeHeading = escapeHtml(sent ? p.confirmedHeading : p.failedHeading).replace('{name}', safeName);
+      var safeSub = escapeHtml(sent ? p.confirmedSub : p.failedSub).replace('{ref}', safeRef);
       var safeMonth = escapeHtml(monthObj.fullName);
       var safeDates = (state.planner.arrivalDate || state.planner.departureDate)
         ? ' (' + escapeHtml(arrivalDisplay) + ' → ' + escapeHtml(departureDisplay) + ')'
@@ -1863,26 +1975,28 @@
       var acc = state.locale.ui.account || {};
 
       dom.plannerConfirmed.innerHTML =
-        '<div class="confirmed-card">' +
-        '<span class="mono-label" style="color:var(--accent-tea);">' + safeBadge + ' · ' + safeRef +
-        (conf.cloudSynced ? ' [FIREBASE SYNCED]' : '') + '</span>' +
+        '<div class="confirmed-card' + (sent ? '' : ' confirmed-card--failed') + '" role="' + (sent ? 'status' : 'alert') + '">' +
+        '<span class="mono-label confirmed-card__badge">' + safeBadge + (sent ? ' · ' + safeRef : '') + '</span>' +
         '<h3 class="display-serif" style="margin:0.45rem 0 0.35rem; font-size:clamp(1.45rem, 1.2rem + 0.9vw, 1.95rem);">' +
         safeHeading + '</h3>' +
         '<p style="margin:0; color:var(--ink-secondary); font-size:0.92rem;">' + safeSub + '</p>' +
+        (sent ? buildNextStepsHtml() : '') +
         '<div class="confirmed-meta-grid">' +
         '<div><span>' + escapeHtml(p.monthHeading) + '</span><strong>' + safeMonth + safeDates + '</strong></div>' +
-        '<div><span>' + escapeHtml(p.summaryMetaTravelers) + ' &amp; ' + escapeHtml(p.summaryMetaNights) + '</span><strong>' + Number(state.planner.travelers) + ' · ' + Number(activeNights) + escapeHtml(nightsUnit) + '</strong></div>' +
+        '<div><span>' + escapeHtml(p.summaryMetaTravelers) + ' &amp; ' + escapeHtml(p.summaryMetaNights) + '</span><strong>' + Number(state.planner.travelers) + ' · ' + escapeHtml(formatNights(activeNights)) + '</strong></div>' +
         '<div><span>' + escapeHtml(p.summaryMetaStay) + '</span><strong>' + safeStay + '</strong></div>' +
         '<div><span>' + escapeHtml(p.transportHeading) + '</span><strong>' + safeTransport + '</strong></div>' +
         '<div style="grid-column:1 / -1;"><span>' + escapeHtml(p.summaryStops) + '</span><strong>' + safeRouteLine + '</strong></div>' +
         '</div>' +
         '<div style="display:flex; flex-wrap:wrap; gap:0.6rem;">' +
-        '<button type="button" class="btn btn--primary" id="pln-copy-confirmed">' + escapeHtml(p.copySummaryBtn) + '</button>' +
+        (sent ? '' : '<button type="button" class="btn btn--primary" id="pln-retry"' + (state.planner.sending ? ' disabled' : '') + '>' + escapeHtml(state.planner.sending ? p.submittingBtn : p.retryBtn) + '</button>') +
+        '<button type="button" class="btn ' + (sent ? 'btn--primary' : 'btn--outline') + '" id="pln-copy-confirmed">' + escapeHtml(p.copySummaryBtn) + '</button>' +
         '<button type="button" class="btn btn--outline" id="pln-print-confirmed">' + escapeHtml(p.printBtn) + '</button>' +
-        '<button type="button" class="btn btn--outline" id="pln-edit-confirmed">' + escapeHtml(p.editBtn) + '</button>' +
+        '<button type="button" class="btn btn--outline" id="pln-edit-confirmed">' + escapeHtml(sent ? p.editBtn : p.backToFormBtn) + '</button>' +
         (conf.userTripSaved ? '<button type="button" class="btn btn--outline" id="pln-view-mytrips">' + escapeHtml(acc.viewInMyTripsBtn || 'View in My Trips') + '</button>' : '') +
         '<button type="button" class="btn btn--outline" id="pln-done-confirmed">' + escapeHtml(p.doneBtn) + '</button>' +
         '</div>' +
+        buildContactHtml() +
         (!conf.userTripSaved && conf.snapshot
           ? '<div class="confirmed-save-cta"><p>' + escapeHtml(acc.savePendingBanner || 'Sign in or create a free account to save this trip and open it anytime.') + '</p>' +
             '<button type="button" class="btn btn--primary" id="pln-save-account-btn">' + escapeHtml(acc.savePendingBtn || 'Sign In / Save to My Trips') + '</button></div>'
@@ -1902,7 +2016,9 @@
         }
       });
       document.getElementById('pln-print-confirmed').addEventListener('click', function () { window.print(); });
-      document.getElementById('pln-edit-confirmed').addEventListener('click', function () { setPlannerStep(1); });
+      document.getElementById('pln-edit-confirmed').addEventListener('click', function () { setPlannerStep(sent ? 1 : 3); });
+      var retryBtn = document.getElementById('pln-retry');
+      if (retryBtn) retryBtn.addEventListener('click', submitPlannerBrief);
       document.getElementById('pln-done-confirmed').addEventListener('click', closePlannerModal);
       var myTripsBtn = document.getElementById('pln-view-mytrips');
       if (myTripsBtn) {
@@ -1924,6 +2040,7 @@
   function submitPlannerBrief() {
     var nameInput = document.getElementById('pln-name');
     var emailInput = document.getElementById('pln-email');
+    if (state.planner.sending) return;
     if (dom.plannerForm && !dom.plannerForm.reportValidity()) return;
 
     var name = (nameInput ? nameInput.value : '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 120);
@@ -1978,7 +2095,7 @@
       startHub: state.planner.startHub,
       arrivalDate: state.planner.arrivalDate,
       departureDate: state.planner.departureDate,
-      guests: state.planner.travelers + ' guests · ' + activeNights + ' nights',
+      guests: state.planner.travelers + ' guests · ' + (activeNights ? activeNights + ' nights' : 'length flexible'),
       travelers: state.planner.travelers,
       nights: activeNights,
       stayTier: stayTierVal,
@@ -2002,48 +2119,56 @@
       createdAt: createdAt
     };
 
-    dom.plannerNextBtn.disabled = true;
-    dom.plannerNextLabel.textContent = p.submittingBtn;
+    state.planner.sending = true;
+    renderPlannerModal();
 
-    var finish = function (cloudSynced, userTripSaved) {
-      dom.plannerNextBtn.disabled = false;
+    var finish = function (sent, userTripSaved) {
+      state.planner.sending = false;
       state.planner.confirmed = {
         refCode: refCode,
         name: name,
-        cloudSynced: cloudSynced,
+        sent: sent,
         userTripSaved: userTripSaved,
         snapshot: tripSnapshot
       };
       renderPlannerModal();
-      showToast(state.locale.ui.toasts.compiled.replace('{ref}', refCode));
+      var stage = document.getElementById('planner-stage');
+      if (stage) stage.scrollTop = 0;
+      if (!sent && !state.planner.open) showToast(p.failedHeading);
     };
 
     var fb = window.SERENDIB_FIREBASE;
-    if (fb && typeof fb.saveInquiry === 'function') {
-      fb.saveInquiry(tripSnapshot).then(function () {
-        if (state.account.user && typeof fb.saveUserTrip === 'function') {
-          return fb.saveUserTrip(tripSnapshot).then(function () {
-            loadAccountTrips();
-            finish(true, true);
-          }).catch(function () {
-            finish(true, false);
-          });
-        }
-        finish(true, false);
+    var send = fb && typeof fb.saveInquiry === 'function'
+      ? withTimeout(fb.saveInquiry(tripSnapshot), SEND_TIMEOUT_MS)
+      : Promise.reject(new Error('Enquiry service unavailable'));
+
+    // A copy in the visitor's account is a convenience; only the enquiry counts as "sent".
+    var saveCopy = function () {
+      if (!state.account.user || !fb || typeof fb.saveUserTrip !== 'function') return Promise.resolve(false);
+      return withTimeout(fb.saveUserTrip(tripSnapshot), SEND_TIMEOUT_MS).then(function () {
+        loadAccountTrips();
+        return true;
       }).catch(function () {
-        if (state.account.user && typeof fb.saveUserTrip === 'function') {
-          return fb.saveUserTrip(tripSnapshot).then(function () {
-            loadAccountTrips();
-            finish(false, true);
-          }).catch(function () {
-            finish(false, false);
-          });
-        }
-        finish(false, false);
+        return false;
       });
-    } else {
-      finish(false, false);
-    }
+    };
+
+    send.then(function () { return true; }, function () { return false; }).then(function (sent) {
+      return saveCopy().then(function (saved) { finish(sent, saved); });
+    });
+  }
+
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { reject(new Error('Timed out')); }, ms);
+      promise.then(function (value) {
+        clearTimeout(timer);
+        resolve(value);
+      }, function (err) {
+        clearTimeout(timer);
+        reject(err);
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -2070,7 +2195,7 @@
     });
 
     if (dom.plannerDateInput) {
-      dom.plannerDateInput.min = new Date().toISOString().slice(0, 10);
+      dom.plannerDateInput.min = getLocalIsoDate();
       dom.plannerDateInput.addEventListener('change', function () {
         state.planner.arrivalDate = dom.plannerDateInput.value;
         if (state.planner.arrivalDate) {
@@ -2089,7 +2214,7 @@
     }
 
     if (dom.plannerDepartureInput) {
-      dom.plannerDepartureInput.min = state.planner.arrivalDate || new Date().toISOString().slice(0, 10);
+      dom.plannerDepartureInput.min = state.planner.arrivalDate || getLocalIsoDate();
       dom.plannerDepartureInput.addEventListener('change', function () {
         var val = dom.plannerDepartureInput.value;
         if (state.planner.arrivalDate && val && val < state.planner.arrivalDate) {
@@ -2583,7 +2708,7 @@
       '</div>' +
       '<div class="trip-detail-hero">' +
       '<span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.25rem;">' + escapeHtml(monthObj.fullName) + ' · ' + escapeHtml(monthObj.headline) + '</span>' +
-      '<h3 class="display-serif" style="margin:0 0 0.5rem; font-size:clamp(1.35rem, 1.1rem + 0.8vw, 1.8rem);">' + escapeHtml(trip.nights || 0) + ' ' + escapeHtml(p.summaryMetaNights) + ' · ' + escapeHtml((trip.stops || []).join(' → ') || 'Sri Lanka Journey') + '</h3>' +
+      '<h3 class="display-serif" style="margin:0 0 0.5rem; font-size:clamp(1.35rem, 1.1rem + 0.8vw, 1.8rem);">' + (trip.nights ? escapeHtml(trip.nights) + ' ' + escapeHtml(p.summaryMetaNights) + ' · ' : '') + escapeHtml((trip.stops || []).join(' → ') || 'Sri Lanka Journey') + '</h3>' +
       '<div class="confirmed-meta-grid">' +
       '<div><span>' + escapeHtml(p.dateLabel) + '</span><strong>' + escapeHtml(dateRange) + '</strong></div>' +
       '<div><span>' + escapeHtml(p.summaryMetaTravelers) + '</span><strong>' + escapeHtml(trip.travelers || 2) + '</strong></div>' +

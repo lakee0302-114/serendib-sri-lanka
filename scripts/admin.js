@@ -424,7 +424,7 @@
       '',
       'Thank you for your Serendib Sri Lanka inquiry (' + item.refCode + ') for ' + item.month + '.',
       'Proposed route: ' + stopsLine,
-      item.nights != null ? 'Duration: ' + item.nights + ' nights / ' + (item.travelers || 2) + ' guests' : '',
+      item.nights > 0 ? 'Duration: ' + item.nights + ' nights / ' + (item.travelers || 2) + ' guests' : '',
       quoteVal ? 'Estimated package guide: USD ' + Number(quoteVal).toLocaleString('en-US') : '',
       '',
       'Warm regards,',

@@ -512,6 +512,7 @@
             <li><a href="#contact" data-open-planner data-i18n="nav.planJourney">Plan Trip</a></li>
             <li><span style="color:var(--ink-on-dark-muted); font-size:0.88rem;" data-i18n="footer.deskNote">Colombo · Galle · Kandy</span></li>
           </ul>
+          <div class="footer-contact" id="footer-contact" hidden></div>
         </div>
       </div>
 
@@ -694,10 +695,10 @@
 
           <!-- Step 3: Day-by-Day Blueprint Review + Cloud Save / Concierge Form -->
           <div class="planner-step-pane" id="planner-pane-3" hidden>
-            <div class="planner-day-review" id="planner-mobile-review"></div>
-
-            <h3 class="planner-label" data-i18n="planner.saveConciergeHeading" style="margin:1.25rem 0 0.75rem;">Save Cloud Copy &amp; Request Local Support (Optional)</h3>
-            <div class="planner-auth-hint" id="planner-auth-hint" hidden></div>
+            <div class="planner-send-intro">
+              <h3 data-i18n="planner.saveConciergeHeading">Send your trip request</h3>
+              <p data-i18n="planner.sendIntro">Add your name and email, then press the button below. No payment is taken on this website.</p>
+            </div>
             <form id="planner-form" class="planner-form">
               <div class="form-group">
                 <label for="pln-name" data-i18n="planner.nameLabel">Full Name</label>
@@ -719,6 +720,9 @@
                 <textarea id="pln-notes" name="notes" maxlength="1000" data-i18n-placeholder="planner.notesPlaceholder" placeholder="Honeymoon suites, wildlife focus, dietary notes..."></textarea>
               </div>
             </form>
+            <div id="planner-next-steps"></div>
+            <div class="planner-auth-hint" id="planner-auth-hint" hidden></div>
+            <div class="planner-day-review" id="planner-mobile-review"></div>
           </div>
 
           <!-- Confirmed Blueprint View -->
@@ -899,6 +903,7 @@
     </button>
   </div>
 
+  <script defer src="./scripts/contact.js"></script>
   <script defer src="./scripts/data.js"></script>
   <script defer src="./scripts/locales/index.js"></script>
   <script defer src="./scripts/locales/en.js"></script>

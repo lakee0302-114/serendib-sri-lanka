@@ -373,8 +373,15 @@
 
   var ITINERARY_PRESETS = {
     'classic-arc': ['sigiriya', 'kandy', 'nuwara-eliya', 'ella', 'galle'],
-    'wild-south': ['colombo', 'nuwara-eliya', 'yala', 'mirissa', 'rekawa-turtle'],
+    'wild-south': ['colombo', 'nuwara-eliya', 'yala', 'rekawa-turtle', 'galle'],
     'east-north-sun': ['anuradhapura', 'trinco-jaffna', 'nilaveli', 'sigiriya']
+  };
+
+  // Nights per stop, so each preset adds up to the length shown in its title.
+  var ITINERARY_NIGHTS = {
+    'classic-arc': { sigiriya: 2, kandy: 2, 'nuwara-eliya': 1, ella: 1, galle: 2 },
+    'wild-south': { colombo: 1, 'nuwara-eliya': 3, yala: 3, 'rekawa-turtle': 1, galle: 2 },
+    'east-north-sun': { anuradhapura: 2, 'trinco-jaffna': 3, nilaveli: 3, sigiriya: 1 }
   };
 
   var START_HUBS = [
@@ -609,6 +616,7 @@
     MONSOON_LEVELS: MONSOON_LEVELS,
     MONTH_CODES: MONTH_CODES,
     ITINERARY_PRESETS: ITINERARY_PRESETS,
+    ITINERARY_NIGHTS: ITINERARY_NIGHTS,
     START_HUBS: START_HUBS,
     DEST_GEO: DEST_GEO,
     DINING_GUIDE: DINING_GUIDE,
