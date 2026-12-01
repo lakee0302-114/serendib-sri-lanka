@@ -8,6 +8,7 @@
   var LOCALES = window.SERENDIB_LOCALES || {};
 
   var DESTINATIONS_META = data.DESTINATIONS_META;
+  var DEST_GEO = data.DEST_GEO || {};
   var MONSOON_LEVELS = data.MONSOON_LEVELS;
   var MONTH_CODES = data.MONTH_CODES;
   var ITINERARY_PRESETS = data.ITINERARY_PRESETS;
@@ -971,6 +972,26 @@
     }, 360);
   }
 
+  function getDestMapUrls(dest) {
+    var geo = DEST_GEO[dest.id];
+    var label = (dest.name || dest.id) + ', Sri Lanka';
+    if (geo && Array.isArray(geo.coords) && geo.coords.length === 2) {
+      var lat = geo.coords[0];
+      var lng = geo.coords[1];
+      return {
+        embedUrl: 'https://maps.google.com/maps?q=' + lat + ',' + lng + '&z=13&output=embed',
+        googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng,
+        appleUrl: 'https://maps.apple.com/?ll=' + lat + ',' + lng + '&q=' + encodeURIComponent(label)
+      };
+    }
+    var q = encodeURIComponent(label);
+    return {
+      embedUrl: 'https://maps.google.com/maps?q=' + q + '&z=13&output=embed',
+      googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + q,
+      appleUrl: 'https://maps.apple.com/?q=' + q
+    };
+  }
+
   function openDossierSheet(destId) {
     var all = getMergedDestinations(true);
     var dest = null;
@@ -999,7 +1020,28 @@
       '<div style="padding-top:0.9rem; border-top:1px solid var(--hairline);">' +
       '<p style="margin:0 0 0.65rem; font-size:0.92rem;"><strong>' + d.atTable + '</strong> ' + dest.culinaryNote + '</p>' +
       '<p style="margin:0; font-size:0.92rem; color:var(--ink-secondary);"><strong>' + d.etiquette + '</strong> ' + dest.etiquette + '</p>' +
-      '</div>';
+      '</div>' +
+      (function () {
+        var maps = getDestMapUrls(dest);
+        var mapTitle = escapeHtml(dest.name) + ' — Google Maps';
+        var pinSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+        var compassSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>';
+        return (
+          '<div class="dossier-map">' +
+          '<div class="dossier-map__header">' +
+          '<h3 class="mono-label" style="color:var(--accent-terracotta); margin:0;">' + (d.locationHeading || 'MAP LOCATION') + '</h3>' +
+          '<span class="mono-label" style="color:var(--ink-muted);">' + escapeHtml(dest.coords || '') + '</span>' +
+          '</div>' +
+          '<div class="dossier-map__frame">' +
+          '<iframe title="' + mapTitle + '" src="' + maps.embedUrl + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' +
+          '</div>' +
+          '<div class="dossier-map__actions">' +
+          '<a class="dossier-map__btn" href="' + maps.googleUrl + '" target="_blank" rel="noopener noreferrer">' + pinSvg + '<span>' + (d.openGoogleMaps || 'Google Maps') + '</span></a>' +
+          '<a class="dossier-map__btn" href="' + maps.appleUrl + '" target="_blank" rel="noopener noreferrer">' + compassSvg + '<span>' + (d.openAppleMaps || 'Apple Maps') + '</span></a>' +
+          '</div>' +
+          '</div>'
+        );
+      })();
 
     updateDossierFooter(destId);
 

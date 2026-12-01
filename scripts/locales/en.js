@@ -350,6 +350,9 @@
       "highlightsHeading": "HIGHLIGHTS",
       "atTable": "Table:",
       "etiquette": "Etiquette:",
+      "locationHeading": "MAP LOCATION",
+      "openGoogleMaps": "Google Maps",
+      "openAppleMaps": "Apple Maps",
       "nightsRec": "NIGHTS REC.",
       "addBtn": "+ Add to Route",
       "removeBtn": "✓ Saved (Remove)"
