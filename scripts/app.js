@@ -978,16 +978,15 @@
     if (geo && Array.isArray(geo.coords) && geo.coords.length === 2) {
       var lat = geo.coords[0];
       var lng = geo.coords[1];
-      var bbox = (lng - 0.035).toFixed(4) + ',' + (lat - 0.025).toFixed(4) + ',' + (lng + 0.035).toFixed(4) + ',' + (lat + 0.025).toFixed(4);
       return {
-        embedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=' + encodeURIComponent(bbox) + '&layer=mapnik&marker=' + lat + ',' + lng,
+        embedUrl: 'https://www.google.com/maps?q=' + lat + ',' + lng + '&z=13&output=embed',
         googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng,
         appleUrl: 'https://maps.apple.com/?ll=' + lat + ',' + lng + '&q=' + encodeURIComponent(label)
       };
     }
     var q = encodeURIComponent(label);
     return {
-      embedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=79.5,5.8,82.0,9.9&layer=mapnik',
+      embedUrl: 'https://www.google.com/maps?q=' + q + '&z=13&output=embed',
       googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + q,
       appleUrl: 'https://maps.apple.com/?q=' + q
     };
