@@ -403,7 +403,7 @@
 
   var DEST_GEO = {
     sigiriya: { coords: [7.9570, 80.7603], rail: false, highland: false },
-    kandy: { coords: [7.2906, 80.6337], rail: true, highland: true },
+    kandy: { coords: [7.2936, 80.6413], rail: true, highland: true },
     ella: { coords: [6.8667, 81.0466], rail: true, highland: true },
     'trinco-jaffna': { coords: [8.5711, 81.2335], rail: true, highland: false },
     nilaveli: { coords: [8.6958, 81.1875], rail: false, highland: false },
