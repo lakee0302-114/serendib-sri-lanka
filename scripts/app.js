@@ -2799,7 +2799,7 @@
         var sBtn = document.getElementById('pln-step3-signin-btn');
         if (sBtn) {
           sBtn.addEventListener('click', function () {
-            openAccountModal(null);
+            window.location.href = './profile.html';
           });
         }
       }
@@ -3032,15 +3032,14 @@
       var myTripsBtn = document.getElementById('pln-view-mytrips');
       if (myTripsBtn) {
         myTripsBtn.addEventListener('click', function () {
-          closePlannerModal();
-          openAccountModal(null, conf.refCode);
+          window.location.href = './profile.html?trip=' + encodeURIComponent(conf.refCode || '');
         });
       }
       var saveAccBtn = document.getElementById('pln-save-account-btn');
       if (saveAccBtn) {
         saveAccBtn.addEventListener('click', function () {
-          closePlannerModal();
-          openAccountModal(conf.snapshot);
+          try { sessionStorage.setItem('serendib_pending_trip_v1', JSON.stringify(conf.snapshot)); } catch (e) {}
+          window.location.href = './profile.html?save=1';
         });
       }
     }
@@ -4113,13 +4112,12 @@
 
     if (dom.accountTrigger) {
       dom.accountTrigger.addEventListener('click', function () {
-        openAccountModal(null);
+        window.location.href = './profile.html';
       });
     }
     if (dom.mobileAccountTrigger) {
-      dom.mobileAccountTrigger.addEventListener('click', function (e) {
-        e.preventDefault();
-        openAccountModal(null);
+      dom.mobileAccountTrigger.addEventListener('click', function () {
+        if (dom.mobileNav) dom.mobileNav.classList.remove('is-open');
       });
     }
     if (dom.closeAccountBtn) dom.closeAccountBtn.addEventListener('click', closeAccountModal);
@@ -4330,6 +4328,25 @@
     initAccount();
     initReveals();
     switchLanguage(state.lang, false);
+
+    if (window.location && window.location.hash === '#account') {
+      window.location.replace('./profile.html');
+      return;
+    }
+    try {
+      var urlParams = new URLSearchParams(window.location.search || '');
+      if (urlParams.get('editTrip') === '1') {
+        var rawEdit = sessionStorage.getItem('serendib_edit_trip_v1');
+        if (rawEdit) {
+          sessionStorage.removeItem('serendib_edit_trip_v1');
+          loadTripIntoPlanner(JSON.parse(rawEdit));
+        }
+      } else if (urlParams.get('plan') === '1') {
+        setTimeout(function () { openPlannerModal(1); }, 120);
+      } else if (urlParams.get('place')) {
+        setTimeout(function () { openDossierSheet(urlParams.get('place')); }, 120);
+      }
+    } catch (e) {}
 
     var cookieBanner = document.getElementById('cookie-banner');
     var cookieBtn = document.getElementById('cookie-accept');
