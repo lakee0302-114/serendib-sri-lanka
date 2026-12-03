@@ -441,145 +441,145 @@
 
   var DINING_GUIDE = {
     sigiriya: [
-      { style: 'local', spot: 'Kamatha Village Rice & Curry · Habarana', detail: 'Heirloom clay-pot feast cooked over open wood fires' },
-      { style: 'cafe', spot: 'Priyamali Gedara Treehouse Lunch', detail: 'Lakeside lotus-root curries & fresh tropical fruits' }
+      { style: 'local', spot: 'Priyamali Gedara', detail: 'Famous lakeside treehouse serving traditional clay-pot rice & curry' },
+      { style: 'cafe', spot: 'Rastarant Sigiriya', detail: 'Traveler-favorite garden spot for fresh smoothies, roti & Sri Lankan curries' }
     ],
     kandy: [
-      { style: 'local', spot: 'Hela Bojun Traditional Kitchen', detail: 'Women-run heritage stalls with fresh milk-rice & sweets' },
-      { style: 'cafe', spot: 'Empire Café Veranda', detail: 'Colonial courtyard spot beside the Sacred Temple' }
+      { style: 'cafe', spot: 'Empire Cafe Kandy', detail: 'Colonial veranda café beside Sri Dalada Maligawa with great coffee & curries' },
+      { style: 'local', spot: 'Hela Bojun Hala Kandy', detail: 'Authentic women-run kitchen for hot hoppers, kurakkan roti & milk-rice' }
     ],
     ella: [
-      { style: 'street', spot: 'Ella Town Courtyards & Kurakkan Roti', detail: 'Wood-fired millet roti, kottu & scenic rail-view cafés' },
-      { style: 'cafe', spot: 'Halpewatte Tea Tasting Terrace', detail: 'High-grown Ceylon Orange Pekoe over mountain mist' }
+      { style: 'cafe', spot: 'Cafe Chill Ella', detail: "Ella's most popular two-story traveler hangout for burgers, curries & cocktails" },
+      { style: 'local', spot: 'Matey Hut Ella', detail: 'Beloved tiny local kitchen famous for fresh wood-fired rice & curry' }
     ],
     galle: [
-      { style: 'seafood', spot: 'Fort Bastion Sea-Breeze Grills', detail: 'Black-pepper ambul thiyal tuna & crisp egg hoppers' },
-      { style: 'cafe', spot: "Pedlar's Inn Courtyard & Cafés", detail: 'Historic Fort cobblestones, cinnamon gelato & espresso' }
+      { style: 'cafe', spot: "Pedlar's Inn Cafe", detail: 'Historic Galle Fort courtyard café for espresso, gelato & brunch' },
+      { style: 'seafood', spot: 'A Minute by Tuk Tuk Galle', detail: 'Ocean-view seafood & cocktails inside the Old Dutch Hospital' }
     ],
     unawatuna: [
-      { style: 'seafood', spot: 'Unawatuna Horseshoe Bay Beach Grills', detail: 'Whole red snapper, calamari & buttered garlic prawns served right beside calm surf' },
-      { style: 'cafe', spot: 'Jungle Beach & Thalpe Terrace Smoothie Bowls', detail: 'Chilled king coconut, wood-fired flatbreads & morning coffee under swaying palms' }
+      { style: 'seafood', spot: 'Kingfisher Unawatuna', detail: 'Iconic beachfront restaurant for grilled snapper, prawns & sunset drinks' },
+      { style: 'cafe', spot: "SkinnyTom's Deli", detail: 'Popular Australian-style café for smoothie bowls, sourdough & specialty coffee' }
     ],
     mirissa: [
-      { style: 'seafood', spot: 'Mirissa Candlelit Sand Seafood Grills', detail: 'Fresh red snapper, calamari & tiger prawns on the beach' },
-      { style: 'cafe', spot: 'Coconut Hill & Secret Beach Smoothie Cafés', detail: 'Cold Ceylon king coconut & ocean-view breakfast bowls' }
+      { style: 'cafe', spot: 'Shady Lane Mirissa', detail: 'Famous palm-shaded brunch café for smoothie bowls, iced lattes & avo toast' },
+      { style: 'seafood', spot: 'Zephyr Restaurant & Bar', detail: 'Stylish beachfront dining for grilled catch-of-the-day & cocktails' }
     ],
     weligama: [
-      { style: 'seafood', spot: 'Weligama Bay Grilled Yellowfin & Calamari', detail: 'Line-caught bay tuna grilled fresh beside colorful outrigger boats' },
-      { style: 'cafe', spot: 'Taprobane-View Surf Espresso & Smoothie Shacks', detail: 'Iced Ceylon lattes, tropical smoothie bowls & banana pancakes after morning surf' }
+      { style: 'cafe', spot: 'Ceylon Sliders', detail: 'Iconic rooftop surf café overlooking Weligama Bay for brunch & espresso' },
+      { style: 'cafe', spot: 'Nomad Cafe & Boutique', detail: 'Traveler-favorite tropical café for smoothie bowls, tacos & cold brew' }
     ],
     'nuwara-eliya': [
-      { style: 'cafe', spot: 'Grand Hotel Veranda High Tea', detail: 'Crisp upland Dimbula tea, scones & colonial lawns' },
-      { style: 'local', spot: 'Planter Bungalow Fireside Dinner', detail: 'Warm pepper broth, roast paan & upland spice curries' }
+      { style: 'local', spot: 'Grand Indian Nuwara Eliya', detail: 'Renowned North Indian & tandoori restaurant at The Grand Hotel' },
+      { style: 'cafe', spot: 'Cafe Nuga Nuwara Eliya', detail: 'Cozy highland café for Ceylon tea, hot chocolate & wood-fired dishes' }
     ],
     yala: [
-      { style: 'local', spot: 'Tissamaharama Clay-Pot Curd & Honey', detail: 'Chilled lake-side buffalo curd with wild forest honey' },
-      { style: 'seafood', spot: 'Safari Campfire & Dune Barbeque', detail: 'Open-fire coastal seafood served beneath southern stars' }
+      { style: 'local', spot: 'Refresh Restaurant Tissamaharama', detail: 'Well-loved local spot in Tissa for fresh rice & curry and buffalo curd' },
+      { style: 'seafood', spot: 'The Flavors Tissamaharama', detail: 'Popular traveler restaurant for grilled seafood, kottu & Sri Lankan platters' }
     ],
     kumana: [
-      { style: 'local', spot: 'Okanda & Kudumbigala Lagoon Rice Parcels', detail: 'Traditional red rice & village vegetable curries after birding dawn drives' },
-      { style: 'seafood', spot: 'Panama Coastal Bay Fresh Grill', detail: 'Line-caught eastern lagoon barramundi & lime sambol near Arugam' }
+      { style: 'cafe', spot: 'Salty Swamis Cafe & Surf Shop', detail: 'Iconic surf café for specialty coffee, smoothie bowls & coastal lunches' },
+      { style: 'seafood', spot: 'Hideaway Resort Restaurant', detail: 'Beloved garden restaurant in Arugam Bay for seafood & wood-fired pizza' }
     ],
     udawalawe: [
-      { style: 'street', spot: 'Park-Gate Hot Hoppers & Thambili', detail: 'Early-morning egg hoppers & sweet king coconut stops' },
-      { style: 'local', spot: 'Reservoir Bank Rice & Jackfruit Curry', detail: 'Hearty rustic southern village buffet near safari exit' }
+      { style: 'local', spot: 'Machan Udawalawe', detail: 'Popular stop near the park for Sri Lankan rice & curry and cold drinks' },
+      { style: 'local', spot: 'The Countryside Udawalawe', detail: 'Traveler-favorite family kitchen for fresh clay-pot curries after safaris' }
     ],
     anuradhapura: [
-      { style: 'local', spot: 'Nuwara Wewa Lotus-Leaf Lunch', detail: 'Traditional red rice & lotus-seed curry near sacred stupas' },
-      { style: 'street', spot: 'Morning Kurakkan & Mung Kiribath Stalls', detail: 'Authentic dry-zone temple town snacks & herbal porridge' }
+      { style: 'local', spot: 'Casserole Restaurant Anuradhapura', detail: 'Top-rated local restaurant for authentic rice & curry and kottu' },
+      { style: 'cafe', spot: 'Palhena Restaurant Anuradhapura', detail: 'Relaxed garden dining spot loved by visitors exploring the Sacred City' }
     ],
     dambulla: [
-      { style: 'street', spot: 'Matale Chili-Salt Pineapple & Spice Market', detail: 'Sun-ripened highland mango, jackfruit & roasted cashews' },
-      { style: 'local', spot: 'Cliffside Vegetable & Tamarind Curry Table', detail: 'Bright home-style rice & pickled brinjal moju' }
+      { style: 'local', spot: 'Mango Mango Dambulla', detail: 'Clean, traveler-friendly restaurant for Sri Lankan curries & fresh juices' },
+      { style: 'cafe', spot: 'Bentota Bake House Dambulla', detail: 'Classic Sri Lankan bakery & café for short eats, pastries & Ceylon tea' }
     ],
     'horton-plains': [
-      { style: 'street', spot: 'Ohiya / Park Gate Dawn Ginger Tea', detail: 'Steaming sweet ginger tea & hot toast at 2,100m chill' },
-      { style: 'cafe', spot: 'Ambewela Upland Dairy Creamery', detail: 'Fresh mountain cheeses, hot chocolate & strawberry bowls' }
+      { style: 'local', spot: 'Hill Safari Restaurant Ohiya', detail: 'Warm mountain restaurant near Ohiya for hot ginger tea & rice and curry' },
+      { style: 'cafe', spot: 'Highland Milk Bar Ambewela', detail: 'Famous highland dairy stop for fresh milk, cheese toast & strawberries' }
     ],
     'rekawa-turtle': [
-      { style: 'seafood', spot: 'Tangalle Bay & Rekawa Lagoon Prawn Grills', detail: 'Fresh southern lagoon mud crab & garlic-chilli tiger prawns before dusk walks' },
-      { style: 'local', spot: 'Rekawa Coastal Coconut & Curd Pavilion', detail: 'Chilled king coconut, buffalo curd with kithul treacle & warm hoppers' }
+      { style: 'seafood', spot: 'Cactus Lounge Restaurant Tangalle', detail: 'Oceanfront favorite near Rekawa for grilled seafood & sunset drinks' },
+      { style: 'cafe', spot: 'Break Point Tangalle', detail: 'Laid-back coastal café for fresh seafood, smoothie bowls & coffee' }
     ],
     'trinco-jaffna': [
-      { style: 'seafood', spot: 'Uppuveli Beach & Harbour Seafood Grills', detail: 'Fresh line-caught red snapper, crab & eastern rice plates' },
-      { style: 'cafe', spot: 'Dutch Bay Veranda & Thambili Stalls', detail: 'Chilled king coconut & spiced Ceylon tea beside Fort Frederick' }
+      { style: 'seafood', spot: "Fernando's Beach Bar", detail: 'Iconic Uppuveli beachfront bar for grilled fish, cocktails & sunset vibes' },
+      { style: 'cafe', spot: 'Cafe on the 18th', detail: 'Top-rated Uppuveli café for breakfast, specialty coffee & seafood' }
     ],
     nilaveli: [
-      { style: 'seafood', spot: 'Nilaveli Sandbar Crab & Prawn Grills', detail: 'Wood-fired lagoon mud crab & fresh reef catch along open white sands' },
-      { style: 'local', spot: 'Kuchchaveli Palm-Coast Rice & Curry', detail: 'Fragrant northern spiced village curries after Pigeon Island snorkelling' }
+      { style: 'seafood', spot: 'Bambini Restaurant Nilaveli', detail: 'Popular beachfront restaurant near Nilaveli for fresh crab & grilled prawns' },
+      { style: 'seafood', spot: "Fernando's Beach Bar", detail: 'Lively Uppuveli beach dining & drinks a short tuk-tuk ride south' }
     ],
     'arugam-bay': [
-      { style: 'seafood', spot: 'Main Point Flame-Grilled Surf-Coast Catch', detail: 'Line-caught seer fish & smoky sambol steps from the break' },
-      { style: 'cafe', spot: 'Sandy Lane Surfer Espresso & Fruit Bowls', detail: 'Laid-back morning smoothie cafés & wood-fired flatbreads' }
+      { style: 'cafe', spot: 'Salty Swamis Cafe & Surf Shop', detail: "Arugam Bay's #1 surfer café for espresso, smoothie bowls & brunch" },
+      { style: 'seafood', spot: 'Hideaway Resort Restaurant', detail: 'Famous palm-garden restaurant for fresh seafood & wood-fired pizza' }
     ],
     colombo: [
-      { style: 'seafood', spot: 'Ministry of Crab (Dutch Hospital)', detail: 'Iconic garlic-pepper Sri Lankan lagoon crab in heritage square' },
-      { style: 'cafe', spot: "The Gallery Café (Geoffrey Bawa's Studio)", detail: 'Architectural candlelit courtyard & black-pork / kithul desserts' },
-      { style: 'street', spot: 'Galle Face Green Sunset Kottu & Isso Wadei', detail: 'Sizzling beach-promenade prawn fritters & ocean-breeze street food' }
+      { style: 'seafood', spot: 'Ministry of Crab', detail: 'World-famous lagoon crab restaurant in Colombo Old Dutch Hospital' },
+      { style: 'cafe', spot: 'The Gallery Cafe', detail: "Geoffrey Bawa's iconic candlelit courtyard restaurant & bar in Colombo 03" },
+      { style: 'local', spot: "Upali's by Nawaloka", detail: 'Renowned Colombo restaurant for authentic Sri Lankan rice & curry' }
     ],
     'sri-pada': [
-      { style: 'street', spot: 'Candlelit Trailside Ginger Tea & Vadai Stalls', detail: 'Hot sweet mountain tea & crispy lentil fritters on pilgrim steps' },
-      { style: 'local', spot: 'Nallathanniya Morning Kiribath', detail: 'Spiced onion sambol & hot milk-rice after dawn descent' }
+      { style: 'local', spot: 'Wathsala Inn Restaurant Nallathanniya', detail: 'Trailhead restaurant for hot tea, rotti & rice before/after climbing' },
+      { style: 'local', spot: 'Hugging Clouds Restaurant Nallathanniya', detail: 'Scenic mountain-view dining spot right at the Adam’s Peak base' }
     ],
     riverston: [
-      { style: 'local', spot: 'Illukkumbura & Pitawala Village Kitchen', detail: 'Wood-fired red rice, brinjal moju & highland spice curries after misty trails' },
-      { style: 'cafe', spot: 'Riverston Gap Tea & Ginger Veranda', detail: 'Hot sweet Ceylon tea overlooking cloud-swept Matale valleys' }
+      { style: 'local', spot: 'Riverston Nature Hut Restaurant', detail: 'Hillside local spot serving hot Ceylon tea & village rice and curry' },
+      { style: 'local', spot: 'Sirilak Restaurant Rattota', detail: 'Popular stop along the Rattota-Riverston road for fresh local meals' }
     ],
     pinnawala: [
-      { style: 'local', spot: 'Maha Oya Riverside Veranda Rice & Curry', detail: 'Open-air river deck overlooking bathing elephants with clay-pot curries' },
-      { style: 'cafe', spot: 'Rambukkana Spice & King Coconut Pavilion', detail: 'Chilled thambili, fresh jaggery sweets & sunlit river breeze' }
+      { style: 'local', spot: 'Hotel Elephant Bay Restaurant', detail: 'Maha Oya riverside dining deck overlooking bathing elephants' },
+      { style: 'cafe', spot: 'Cafe Pinnalanda', detail: 'Open-air riverfront restaurant right beside the Pinnawala elephant bath' }
     ],
     peradeniya: [
-      { style: 'cafe', spot: 'Royal Garden Courtyard & Spice Tea Pavilion', detail: 'Chilled Ceylon iced tea, fresh tropical fruits & colonial veranda cakes beneath giant fig trees' },
-      { style: 'local', spot: 'Mahaweli Riverbank Kandyan Rice & Curry', detail: 'Traditional clay-pot mountain curries & jackfruit mallung beside Peradeniya bridge' }
+      { style: 'cafe', spot: 'Garden Cafe Peradeniya', detail: 'Cozy café right outside the Royal Botanic Gardens for coffee & snacks' },
+      { style: 'local', spot: 'Oak Ray Regency Restaurant', detail: 'Spacious riverside dining near Peradeniya for Sri Lankan buffet & curries' }
     ],
     nonpareil: [
-      { style: 'cafe', spot: 'Nagrak Ridge & Colonial Tea Veranda', detail: 'High-altitude estate Ceylon tea & hot toast overlooking southern mountain drops' },
-      { style: 'local', spot: 'Belihuloya Riverside Village Kitchen', detail: 'Wood-fired red rice, hill-country jackfruit curry & kithul treacle curd' }
+      { style: 'local', spot: 'River Garden Resort Restaurant Belihuloya', detail: 'Riverside dining in Belihuloya for traditional highland rice & curry' },
+      { style: 'cafe', spot: 'The Glenrock Belihuloya', detail: 'Scenic valley-view dining & fresh Ceylon tea near Nonpareil' }
     ],
     panadura: [
-      { style: 'seafood', spot: 'Bolgoda Lagoon Waterfront Seafood Decks', detail: 'Chilled lagoon mud crab, pan-seared prawns & sunset lakeside tables' },
-      { style: 'street', spot: 'Panadura Coastal Walk Isso Wadei & Hoppers', detail: 'Crisp evening prawn fritters & warm Sri Lankan string hoppers by the sea breeze' }
+      { style: 'seafood', spot: 'Barracuda Sea Food Panadura', detail: 'Famous beachfront restaurant for grilled seafood, crab & sunset views' },
+      { style: 'local', spot: 'Steam Boat Restaurant Panadura', detail: 'Long-standing coastal favorite for Sri Lankan & Chinese dishes' }
     ],
     sinharaja: [
-      { style: 'local', spot: 'Kudawa Forest-Edge Clay-Pot Village Table', detail: 'Fragrant red rice, wild fern mallung & kithul jaggery served after rainforest treks' },
-      { style: 'cafe', spot: 'Rainforest Eco-Lodge Cinnamon Tea Veranda', detail: 'Freshly brewed lowland ginger tea overlooking misty emerald canopy ridges' }
+      { style: 'local', spot: 'Blue Magpie Lodge Restaurant Kudawa', detail: 'Forest-edge lodge kitchen serving hot home-cooked rice & curry' },
+      { style: 'local', spot: 'Rainforest Edge Restaurant', detail: 'Scenic hillside dining near Kudawa entrance after rainforest treks' }
     ],
     kanneliya: [
-      { style: 'local', spot: 'Hiniduma & Udugama Riverside Village Kitchen', detail: 'Authentic southern cinnamon-spiced curries & jakfruit plates near the forest gate' },
-      { style: 'cafe', spot: 'Tea-Slope Valley Café overlooking Kanneliya', detail: 'Fresh king coconut, wood-fired banana leaf parcels & sweet kithul buffalo curd' }
+      { style: 'local', spot: 'Kanneliya Forest Resort Restaurant', detail: 'Local kitchen near the reserve entrance for village rice & curry' },
+      { style: 'local', spot: 'Udugama Rest House', detail: 'Traditional rest house serving hot tea & southern curries nearby' }
     ],
     matale: [
-      { style: 'local', spot: 'Matale Heritage Spice-Garden Rice & Curry', detail: 'Aromatic nutmeg, clove & black-pepper curries prepared inside shady spice groves' },
-      { style: 'street', spot: 'Knuckles-Foot Honey Pineapple & Tea Stalls', detail: 'Sun-ripened chili-salt pineapple slices & hot mountain ginger tea' }
+      { style: 'local', spot: 'Viharahena Restaurant Matale', detail: 'Popular Matale spot for fragrant spice-country rice & curry' },
+      { style: 'local', spot: 'Ranweli Spice Garden Restaurant', detail: 'Garden dining amid nutmeg & clove trees with spice-infused lunch' }
     ],
     thalpe: [
-      { style: 'seafood', spot: 'Thalpe Reef-Pool Ocean Veranda Grills', detail: 'Grilled lobster, garlic tiger prawns & lime snapper steps from the rock pools' },
-      { style: 'cafe', spot: 'Wijeya & Coastal Palm Wood-Fired Terrace', detail: 'Sunset tropical spritzers, wood-fired seafood pizza & chilled Ceylon tea' }
+      { style: 'seafood', spot: 'Wijaya Beach Restaurant', detail: 'Iconic Thalpe beachfront restaurant for wood-fired pizza & seafood' },
+      { style: 'cafe', spot: 'Owl and the Pussycat Restaurant', detail: 'Vibrant oceanfront dining on Thalpe reef for cocktails & coastal plates' }
     ],
     kitulgala: [
-      { style: 'local', spot: 'Kelani Riverside Clay-Pot Curry Deck', detail: 'Steaming mountain village chicken curry, pol sambol & wild ferns after rafting rapids' },
-      { style: 'cafe', spot: 'Gorge Veranda Hot Ginger Tea & Kithul', detail: 'Hot Ceylon mountain tea with sweet palm treacle curd overlooking the rapids' }
+      { style: 'local', spot: 'Kitulgala Rest House Restaurant', detail: 'Historic Kelani riverside veranda famous for traditional curry lunches' },
+      { style: 'cafe', spot: "Rafter's Retreat Restaurant", detail: 'Riverside deck beside the rapids for hot ginger tea & post-rafting meals' }
     ],
     'ravana-ella': [
-      { style: 'street', spot: 'Ravana Gorge Steamed Corn & Ginger Tea', detail: 'Roasted highland corn dusted with chili-lime salt & steaming ginger tea beside the cascade' },
-      { style: 'local', spot: 'Wellawaya Pass Clay-Pot Village Table', detail: 'Hearty hill-to-lowland rice & curry stops along the Ella valley descent' }
+      { style: 'cafe', spot: 'Ravana Pool Club', detail: 'Famous cliffside infinity-pool club & restaurant overlooking Ella' },
+      { style: 'cafe', spot: 'Cafe Chill Ella', detail: 'Ella town’s top-rated traveler hangout just 10 minutes uphill' }
     ],
     'devon-ella': [
-      { style: 'cafe', spot: 'Talawakele & Mlesna Falls-View Tea Lounge', detail: 'Single-origin Dimbula Orange Pekoe, warm butter scones & cascade views' },
-      { style: 'local', spot: 'Kotmale Tea-Ridge Planter Kitchen', detail: 'Spiced estate chicken curry, pol roti & warming cardamom mountain broth' }
+      { style: 'cafe', spot: 'Mlesna Tea Castle St. Clair', detail: 'Iconic stone-castle tea lounge overlooking the St. Clair & Devon valley' },
+      { style: 'local', spot: 'Devon View Restaurant', detail: 'Roadside viewpoint restaurant facing Devon Falls for tea & hot snacks' }
     ],
     ambewela: [
-      { style: 'cafe', spot: 'Ambewela Dairy Milk-Bar & Cheese Toast', detail: 'Warm grilled alpine cheddar toast, hot farm cocoa & fresh strawberries' },
-      { style: 'local', spot: 'Pattipola Station Highland Vegetable Broth', detail: 'Hot steamed root vegetables, roast paan & upland spiced curry in misty hills' }
+      { style: 'cafe', spot: 'Highland Milk Bar Ambewela', detail: 'Famous dairy bar for fresh milk, grilled cheese & local yogurt' },
+      { style: 'cafe', spot: 'Ambewela Farm Cafe', detail: 'Cool-climate café at New Zealand Farm for hot drinks & snacks' }
     ],
     hakgala: [
-      { style: 'cafe', spot: 'Hakgala Rose-Terrace High Tea & Scones', detail: 'Single-estate Nuwara Eliya Pekoe with whipped cream & mountain strawberry preserve' },
-      { style: 'local', spot: 'Seetha Eliya Mountain Carrot & Leek Curries', detail: 'Fresh upcountry garden greens, warm kiribath & pepper curry across the valley' }
+      { style: 'cafe', spot: 'Cafe Nuga Nuwara Eliya', detail: 'Popular highland café 15 minutes from Hakgala for coffee & warm meals' },
+      { style: 'local', spot: 'Seetha Eliya Tea & Snack Bar', detail: 'Cozy roadside stop near Hakgala Garden for hot Ceylon tea & roti' }
     ],
     hiriketiya: [
-      { style: 'cafe', spot: 'Malu Pokuna & Cliffside Cove Espresso Shacks', detail: 'Iced oat flat whites, tropical acai bowls & wood-fired sourdough beneath swaying palms' },
-      { style: 'seafood', spot: 'Horseshoe Bay Lantern-Lit Mahi-Mahi Grills', detail: 'Line-caught mahi-mahi & calamari grilled barefoot right on the bay sands' }
+      { style: 'seafood', spot: 'Smoke & Bitters', detail: "Asia's 50 Best acclaimed smokehouse & cocktail bar by Hiriketiya" },
+      { style: 'cafe', spot: 'Dots Bay House', detail: 'Iconic beachfront café & restaurant right on Hiriketiya horseshoe bay' }
     ]
   };
 
