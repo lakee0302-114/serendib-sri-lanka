@@ -4494,6 +4494,115 @@
     color: var(--accent-terracotta);
   }
 
+  /* Planner Hotel Star Rating & Per-Stop Hotel Picker */
+  .planner-hotel-star-wrap {
+    margin-top: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    background-color: var(--bg-sandstone);
+    border: 1px solid var(--hairline);
+  }
+
+  .planner-hotel-star-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .stop-hotel-picker {
+    margin-top: 0.75rem;
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--hairline-strong);
+  }
+
+  .stop-hotel-picker__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.45rem;
+  }
+
+  .stop-hotel-picker__picked {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--accent-tea);
+  }
+
+  .stop-hotel-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .stop-hotel-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.34rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    background-color: var(--bg-cream);
+    color: var(--ink-primary);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 160ms var(--ease-standard), background-color 160ms var(--ease-standard), color 160ms var(--ease-standard);
+  }
+
+  .stop-hotel-chip:hover {
+    border-color: var(--accent-tea);
+  }
+
+  .stop-hotel-chip.is-picked {
+    background-color: var(--bg-forest);
+    border-color: var(--bg-forest);
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] .stop-hotel-chip.is-picked {
+    background-color: var(--accent-terracotta);
+    border-color: var(--accent-terracotta);
+  }
+
+  .stop-hotel-chip__star {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--accent-brass);
+  }
+
+  .stop-hotel-chip.is-picked .stop-hotel-chip__star {
+    color: #f3d299;
+  }
+
+  .stop-hotel-book-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.85rem;
+    margin-top: 0.55rem;
+    padding: 0.48rem 0.7rem;
+    border-radius: 8px;
+    background-color: var(--bg-sandstone);
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+  }
+
+  .stop-hotel-book-bar a,
+  .day-review-hotel a {
+    font-weight: 600;
+    color: var(--accent-tea);
+    text-decoration: none;
+  }
+
+  .stop-hotel-book-bar a:hover,
+  .day-review-hotel a:hover {
+    color: var(--accent-terracotta);
+    text-decoration: underline;
+  }
+
   .trip-day-card.is-clickable,
   .day-review-row.is-clickable {
     cursor: pointer;

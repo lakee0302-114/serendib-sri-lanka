@@ -52,7 +52,9 @@
       arrivalDate: '',
       departureDate: '',
       travelers: 2,
-      stayTier: 'boutique',
+      stayTier: 'hotels',
+      hotelStar: 'all',
+      hotelByStop: {},
       transport: 'chauffeur',
       foodPrefs: [],
       interests: [],
@@ -254,6 +256,8 @@
     plannerHubOtherWrap: document.getElementById('planner-hub-other-wrap'),
     plannerHubOtherInput: document.getElementById('pln-hub-other-input'),
     plannerStayGrid: document.getElementById('planner-stay-grid'),
+    plannerHotelStarWrap: document.getElementById('planner-hotel-star-wrap'),
+    plannerHotelStarPills: document.getElementById('planner-hotel-star-pills'),
     plannerStayOtherWrap: document.getElementById('planner-stay-other-wrap'),
     plannerStayOtherInput: document.getElementById('pln-stay-other-input'),
     plannerTransportPills: document.getElementById('planner-transport-pills'),
@@ -1700,6 +1704,10 @@
     if (state.planner.stayTier === 'other') {
       return state.planner.customStay.trim() || (p.otherOption || 'Other');
     }
+    if (state.planner.stayTier === 'hotels') {
+      var starLabel = state.planner.hotelStar === 'all' ? '3★–5★' : (state.planner.hotelStar + '★');
+      return 'Hotels (' + starLabel + ')';
+    }
     return (p.stays[state.planner.stayTier] || p.stays.boutique).title;
   }
 
@@ -2144,11 +2152,13 @@
     }
     renderDateSuggestions(dateNights);
 
-    var stayOrder = ['boutique', 'teaSanctuary', 'honest', 'other'];
+    var stayOrder = ['hotels', 'boutique', 'teaSanctuary', 'honest', 'other'];
     dom.plannerStayGrid.innerHTML = stayOrder.map(function (key) {
       var item = key === 'other'
         ? { title: p.otherOption || 'Other', sub: p.otherStaySub || 'Type your custom stay preference' }
-        : p.stays[key];
+        : (key === 'hotels'
+          ? (p.stays.hotels || { title: 'Hotels (3\u2605 / 4\u2605 / 5\u2605)', sub: 'Curated 3, 4 & 5-star hotels near each place' })
+          : p.stays[key]);
       var active = state.planner.stayTier === key;
       return (
         '<button type="button" class="stay-card ' + (active ? 'is-active' : '') + '" data-pln-stay="' + key + '" aria-pressed="' + active + '">' +
@@ -2157,6 +2167,27 @@
         '</button>'
       );
     }).join('');
+    if (dom.plannerHotelStarWrap && dom.plannerHotelStarPills) {
+      dom.plannerHotelStarWrap.hidden = state.planner.stayTier !== 'hotels';
+      if (state.planner.stayTier === 'hotels') {
+        var starOpts = [
+          { id: 'all', label: 'All (3\u2605\u20135\u2605)' },
+          { id: '5', label: '\u2605 5-Star' },
+          { id: '4', label: '\u2605 4-Star' },
+          { id: '3', label: '\u2605 3-Star' }
+        ];
+        dom.plannerHotelStarPills.innerHTML = starOpts.map(function (opt) {
+          var isAct = state.planner.hotelStar === opt.id;
+          return '<button type="button" class="hub-pill ' + (isAct ? 'is-active' : '') + '" data-pln-hotel-star="' + opt.id + '" aria-pressed="' + isAct + '">' + opt.label + '</button>';
+        }).join('');
+        dom.plannerHotelStarPills.querySelectorAll('[data-pln-hotel-star]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.planner.hotelStar = btn.dataset.plnHotelStar;
+            renderPlannerModal();
+          });
+        });
+      }
+    }
     if (dom.plannerStayOtherWrap && dom.plannerStayOtherInput) {
       dom.plannerStayOtherWrap.hidden = state.planner.stayTier !== 'other';
       dom.plannerStayOtherInput.value = state.planner.customStay || '';
@@ -2337,6 +2368,43 @@
       dom.plannerRouteBuilder.hidden = !schedule.items.length;
       dom.plannerRouteCards.innerHTML = buildNightsNoticeHtml() + schedule.items.map(function (entry, idx) {
         var totalStops = schedule.items.length;
+        var hotelGroup = typeof data.getHotelsForDestination === 'function'
+          ? data.getHotelsForDestination(entry.stop.id)
+          : { fiveStar: [], fourStar: [], threeStar: [] };
+        var starFilter = state.planner.stayTier === 'hotels' ? state.planner.hotelStar : 'all';
+        var hotelChoices = [];
+        var addH = function (arr, s) {
+          if (starFilter !== 'all' && starFilter !== String(s)) return;
+          (arr || []).forEach(function (h) { hotelChoices.push({ name: h.name, stars: s, note: h.note }); });
+        };
+        addH(hotelGroup.fiveStar, 5);
+        addH(hotelGroup.fourStar, 4);
+        addH(hotelGroup.threeStar, 3);
+        var pickedHotel = state.planner.hotelByStop[entry.stop.id] || '';
+        var pickedUrls = pickedHotel ? getHotelMapUrls(pickedHotel, entry.stop) : null;
+        var hotelPickerHtml = hotelChoices.length
+          ? '<div class="stop-hotel-picker">' +
+            '<div class="stop-hotel-picker__head">' +
+            '<span class="mono-label" style="color:var(--accent-tea);">CHOOSE HOTEL NEAR ' + escapeHtml(entry.stop.name.toUpperCase()) + (starFilter !== 'all' ? ' (' + starFilter + '\u2605)' : '') + '</span>' +
+            (pickedHotel ? '<span class="stop-hotel-picker__picked">\u2713 ' + escapeHtml(pickedHotel) + '</span>' : '') +
+            '</div>' +
+            '<div class="stop-hotel-chips">' +
+            hotelChoices.map(function (hc) {
+              var isSel = pickedHotel === hc.name;
+              return '<button type="button" class="stop-hotel-chip ' + (isSel ? 'is-picked' : '') + '" data-stop-hotel-id="' + escapeHtml(entry.stop.id) + '" data-stop-hotel-name="' + escapeHtml(hc.name) + '" title="' + escapeHtml(hc.note) + '">' +
+                '<span class="stop-hotel-chip__star">' + hc.stars + '\u2605</span> ' + escapeHtml(hc.name) +
+                '</button>';
+            }).join('') +
+            '</div>' +
+            (pickedUrls
+              ? '<div class="stop-hotel-book-bar">' +
+                '<span>Book <strong>' + escapeHtml(pickedHotel) + '</strong>:</span>' +
+                '<a href="' + pickedUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com &rarr;</a>' +
+                '<a href="' + pickedUrls.agodaUrl + '" target="_blank" rel="noopener noreferrer">Agoda &rarr;</a>' +
+                '</div>'
+              : '') +
+            '</div>'
+          : '';
         return (
           (entry.legText ? '<div class="route-leg-connector">&#10132; ' + p.transferLabel + ': ' + entry.legText + '</div>' : '') +
           '<article class="itinerary-stop-card">' +
@@ -2365,9 +2433,24 @@
           '<strong>' + entry.dining.spot + '</strong>' +
           '<span>' + entry.dining.detail + '</span>' +
           '</div>' +
-          '</div></article>'
+          '</div>' +
+          hotelPickerHtml +
+          '</article>'
         );
       }).join('');
+
+      dom.plannerRouteCards.querySelectorAll('[data-stop-hotel-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var sid = btn.dataset.stopHotelId;
+          var hName = btn.dataset.stopHotelName;
+          if (state.planner.hotelByStop[sid] === hName) {
+            delete state.planner.hotelByStop[sid];
+          } else {
+            state.planner.hotelByStop[sid] = hName;
+          }
+          renderPlannerModal();
+        });
+      });
 
       dom.plannerRouteCards.querySelectorAll('[data-pln-nights]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -2392,6 +2475,8 @@
 
     var daysHtml = schedule.items.length
       ? schedule.items.map(function (entry) {
+          var chosenHotel = state.planner.hotelByStop[entry.stop.id] || '';
+          var hUrls = chosenHotel ? getHotelMapUrls(chosenHotel, entry.stop) : null;
           return (
             '<div class="day-review-row is-clickable" data-open-stop="' + escapeHtml(entry.stop.id) + '" role="button" tabindex="0">' +
             '<div class="day-review-row__head">' +
@@ -2402,6 +2487,7 @@
             (entry.legText ? '<div><strong>' + p.transferLabel + ':</strong> ' + entry.legText + '</div>' : '') +
             '<div><strong>' + p.seeLabel + ':</strong> ' + entry.stop.highlights[0] + '</div>' +
             '<div><strong>' + p.eatLabel + ':</strong> ' + entry.dining.spot + ' — ' + entry.dining.detail + '</div>' +
+            (chosenHotel && hUrls ? '<div class="day-review-hotel"><strong>Hotel:</strong> ' + escapeHtml(chosenHotel) + ' · <a href="' + hUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com</a> · <a href="' + hUrls.agodaUrl + '" target="_blank" rel="noopener noreferrer">Agoda</a></div>' : '') +
             '</div></div>'
           );
         }).join('')
@@ -2437,7 +2523,10 @@
       printBtn.addEventListener('click', function () { triggerPlannerPrint(null); });
     }
     dom.plannerMobileReview.querySelectorAll('[data-open-stop]').forEach(function (card) {
-      card.addEventListener('click', function () { openDossierSheet(card.dataset.openStop); });
+      card.addEventListener('click', function (e) {
+        if (e.target && e.target.closest('a')) return;
+        openDossierSheet(card.dataset.openStop);
+      });
       card.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -2755,7 +2844,8 @@
         legText: entry.legText || '',
         highlight: (entry.stop.highlights && entry.stop.highlights[0]) || '',
         diningSpot: entry.dining ? entry.dining.spot : '',
-        diningDetail: entry.dining ? entry.dining.detail : ''
+        diningDetail: entry.dining ? entry.dining.detail : '',
+        hotelName: state.planner.hotelByStop[entry.stop.id] || ''
       };
     });
 
@@ -2779,6 +2869,8 @@
       stayTier: stayTierVal,
       stayDisplay: stayDisplay,
       customStay: state.planner.customStay,
+      hotelStar: state.planner.hotelStar,
+      hotelByStop: Object.assign({}, state.planner.hotelByStop),
       transport: transportVal,
       transportDisplay: transportDisplay,
       customTransport: state.planner.customTransport,
@@ -3484,6 +3576,9 @@
     state.planner.travelers = Math.min(12, Math.max(1, Number(trip.travelers) || 2));
     state.planner.nightsByStop = trip.perStopNights && typeof trip.perStopNights === 'object' ? Object.assign({}, trip.perStopNights) : {};
 
+    state.planner.hotelStar = trip.hotelStar || 'all';
+    state.planner.hotelByStop = trip.hotelByStop && typeof trip.hotelByStop === 'object' ? Object.assign({}, trip.hotelByStop) : {};
+
     if (String(trip.stayTier || '').indexOf('Other:') === 0 || trip.stayTier === 'other' || trip.customStay) {
       state.planner.stayTier = 'other';
       state.planner.customStay = trip.customStay || String(trip.stayTier || '').replace(/^Other:\s*/, '');
@@ -3556,6 +3651,10 @@
             (entry.legText ? '<div><strong>' + escapeHtml(p.transferLabel) + ':</strong> ' + escapeHtml(entry.legText) + '</div>' : '') +
             (entry.highlight ? '<div><strong>' + escapeHtml(p.seeLabel) + ':</strong> ' + escapeHtml(entry.highlight) + '</div>' : '') +
             (entry.diningSpot ? '<div><strong>' + escapeHtml(p.eatLabel) + ':</strong> ' + escapeHtml(entry.diningSpot) + (entry.diningDetail ? ' — ' + escapeHtml(entry.diningDetail) : '') + '</div>' : '') +
+            (entry.hotelName ? (function () {
+              var hu = getHotelMapUrls(entry.hotelName, { id: entry.stopId, name: entry.stopName });
+              return '<div class="day-review-hotel"><strong>Hotel:</strong> ' + escapeHtml(entry.hotelName) + ' · <a href="' + hu.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com</a> · <a href="' + hu.agodaUrl + '" target="_blank" rel="noopener noreferrer">Agoda</a></div>';
+            })() : '') +
             '</div></div></article>'
           );
         }).join('')
@@ -3601,7 +3700,10 @@
     });
     document.getElementById('acc-detail-print').addEventListener('click', function () { triggerSavedTripPrint(trip); });
     dom.accountDetailPane.querySelectorAll('[data-open-stop]').forEach(function (card) {
-      card.addEventListener('click', function () { openDossierSheet(card.dataset.openStop); });
+      card.addEventListener('click', function (e) {
+        if (e.target && e.target.closest('a')) return;
+        openDossierSheet(card.dataset.openStop);
+      });
       card.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();

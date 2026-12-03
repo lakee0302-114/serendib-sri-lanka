@@ -225,6 +225,10 @@
       "nightsAutoHint": "Suggested length: {nights} nights",
       "stayHeading": "Where would you like to stay?",
       "stays": {
+        "hotels": {
+          "title": "Hotels (3★ / 4★ / 5★)",
+          "sub": "Curated 3, 4 & 5-star hotels near each place"
+        },
         "boutique": {
           "title": "Luxury Villas",
           "sub": "Private pools & coastal villas"
