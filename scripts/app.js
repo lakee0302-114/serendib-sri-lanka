@@ -761,6 +761,7 @@
         });
       };
       pushList(group.fiveStar, 5);
+      pushList(group.fourStar, 4);
       pushList(group.threeStar, 3);
     });
 
@@ -769,8 +770,8 @@
 
     dom.hotelsGrid.innerHTML = visible.map(function (item) {
       var urls = getHotelMapUrls(item.hotel.name, item.dest);
-      var starCls = item.stars === 5 ? 'hotel-star-badge--5' : 'hotel-star-badge--3';
-      var starLabel = item.stars === 5 ? '\u2605 5-Star Luxury' : '\u2605 3-Star Comfort';
+      var starCls = item.stars === 5 ? 'hotel-star-badge--5' : (item.stars === 4 ? 'hotel-star-badge--4' : 'hotel-star-badge--3');
+      var starLabel = item.stars === 5 ? '\u2605 5-Star Luxury' : (item.stars === 4 ? '\u2605 4-Star Boutique' : '\u2605 3-Star Comfort');
       return (
         '<article class="hotel-card">' +
         '<div class="hotel-card__top">' +
@@ -1191,9 +1192,10 @@
             }).join('') +
             '</div>';
         };
-        var hotelsHtml = (hotelGroup.fiveStar.length || hotelGroup.threeStar.length)
+        var hotelsHtml = (hotelGroup.fiveStar.length || (hotelGroup.fourStar && hotelGroup.fourStar.length) || hotelGroup.threeStar.length)
           ? '<div class="dossier-hotels-box">' +
             renderHotelGroup(hotelGroup.fiveStar, '\u2605 5-Star Hotels', 'hotel-star-badge--5') +
+            renderHotelGroup(hotelGroup.fourStar, '\u2605 4-Star Hotels', 'hotel-star-badge--4') +
             renderHotelGroup(hotelGroup.threeStar, '\u2605 3-Star Hotels', 'hotel-star-badge--3') +
             '</div>'
           : '';

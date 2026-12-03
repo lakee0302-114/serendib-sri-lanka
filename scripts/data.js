@@ -626,6 +626,10 @@
         { name: 'Water Garden Sigiriya', note: 'Private pool villas facing Sigiriya Rock across water gardens' },
         { name: 'Aliya Resort & Spa', note: 'Infinity pool overlooking Sigiriya & Pidurangala ridges' }
       ],
+      fourStar: [
+        { name: 'Jetwing Vil Uyana', note: 'Elevated wetland & paddy-field eco dwellings near Sigiriya' },
+        { name: 'Camellia Resort & Spa', note: 'Spacious chalets & pool 10 minutes from the Lion Rock' }
+      ],
       threeStar: [
         { name: 'Hotel Sigiriya', note: 'Eco-lodge beside the fortress & bird sanctuary' },
         { name: 'Sigiriya Village', note: 'Cottage-style retreat set in lush tropical gardens' }
@@ -635,6 +639,10 @@
       fiveStar: [
         { name: 'Theva Residency', note: 'Boutique hilltop sanctuary with panoramic Kandy views' },
         { name: "Earl's Regency", note: 'Riverside 5-star resort near Tennekumbura' }
+      ],
+      fourStar: [
+        { name: 'Cinnamon Citadel Kandy', note: 'Mahaweli riverside hotel with tranquil pool & gardens' },
+        { name: 'Mahaweli Reach Hotel', note: 'Classic Kandyan hospitality on the river bend' }
       ],
       threeStar: [
         { name: "Queen's Hotel Kandy", note: 'Historic colonial landmark beside Sri Dalada Maligawa' },
@@ -646,6 +654,10 @@
         { name: '98 Acres Resort & Spa', note: "Iconic tea-estate chalets facing Little Adam's Peak" },
         { name: 'EKHO Ella', note: 'Cliffside suites with sweeping Ella Gap views' }
       ],
+      fourStar: [
+        { name: 'Mountain Heavens Ella', note: 'Panoramic valley-edge rooms & infinity pool' },
+        { name: 'Ella Jungle Resort', note: 'Secluded river-valley eco suites surrounded by forest' }
+      ],
       threeStar: [
         { name: 'Ella Mount Heaven', note: 'Valley-view rooms minutes from Ella town' },
         { name: 'Zion View Ella', note: 'Hillside comfort overlooking Ella Rock' }
@@ -655,6 +667,10 @@
       fiveStar: [
         { name: 'Trinco Blu by Cinnamon', note: 'Oceanfront resort on Uppuveli golden sands' },
         { name: 'Amaranthe Bay Resort', note: 'Lagoon-front luxury suites & private plunge pools' }
+      ],
+      fourStar: [
+        { name: 'Anantamaa Hotel', note: 'Modern coastal resort with pool steps from the beach' },
+        { name: 'Jetwing Jaffna', note: 'Contemporary 4-star tower in the heart of Jaffna' }
       ],
       threeStar: [
         { name: 'JKAB Beach Resort', note: 'Relaxed beachfront rooms on Uppuveli Bay' },
@@ -666,6 +682,10 @@
         { name: 'Uga Jungle Beach', note: 'Secluded beach & jungle luxury cabins in Kuchchaveli' },
         { name: 'Anantamaa Hotel', note: 'Oceanfront resort along quiet Nilaveli shore' }
       ],
+      fourStar: [
+        { name: 'C-World Hotel Nilaveli', note: 'Ocean-view suites & pool along Nilaveli beach' },
+        { name: 'Nilaveli Crystal Blue', note: 'Boutique beachfront rooms facing Pigeon Island' }
+      ],
       threeStar: [
         { name: 'Nilaveli Beach Hotel', note: 'Classic beachfront stay facing Pigeon Island' },
         { name: 'Sea Lotus Park', note: 'Quiet coastal rooms steps from the sand' }
@@ -675,6 +695,10 @@
       fiveStar: [
         { name: 'Amangalla', note: '17th-century heritage luxury inside Galle Fort' },
         { name: 'Jetwing Lighthouse', note: 'Geoffrey Bawa oceanfront landmark just north of the Fort' }
+      ],
+      fourStar: [
+        { name: 'Tamarind Hill', note: 'Restored 250-year-old manor house in Dadalla, Galle' },
+        { name: 'Le Grand Galle', note: 'Contemporary oceanfront suites overlooking the Fort walls' }
       ],
       threeStar: [
         { name: 'The Fort Printers', note: 'Intimate heritage mansion inside the Fort walls' },
@@ -686,6 +710,10 @@
         { name: 'Araliya Beach Resort & Spa', note: 'Full-service beachfront resort on Unawatuna Bay' },
         { name: 'Thaproban Pavilion Waves', note: 'Clifftop ocean-view suites above the bay' }
       ],
+      fourStar: [
+        { name: 'Cantaloupe Aqua', note: 'Chic beachfront pool club & ocean-view rooms' },
+        { name: 'Coco Bay Unawatuna', note: 'Boutique bayfront suites with private beach cove' }
+      ],
       threeStar: [
         { name: 'Thaproban Beach House', note: "Right on Unawatuna's calm horseshoe crescent" },
         { name: 'Flower Garden Hotel', note: 'Tropical garden pool 5 minutes from the beach' }
@@ -695,6 +723,10 @@
       fiveStar: [
         { name: 'Sri Sharavi Beach Villas & Spa', note: 'Oceanfront villas & saltwater infinity pool' },
         { name: 'Lantern Boutique Hotel', note: 'Luxury beachfront suites near Mirissa' }
+      ],
+      fourStar: [
+        { name: 'Mandara Resort Mirissa', note: 'Beachfront 4-star resort & spa on Mirissa Bay' },
+        { name: 'Triple O Six', note: 'Stylish ocean-view boutique hotel near Coconut Tree Hill' }
       ],
       threeStar: [
         { name: 'Paradise Beach Club', note: 'Direct beachfront rooms & pool in Mirissa Bay' },
@@ -706,6 +738,10 @@
         { name: 'Cape Weligama', note: 'Clifftop luxury pavilions overlooking the Indian Ocean' },
         { name: 'Weligama Bay Marriott Resort', note: 'Beachfront 5-star resort right on the surf bay' }
       ],
+      fourStar: [
+        { name: 'W15 Weligama', note: 'Trendy beachfront boutique hotel & ocean deck' },
+        { name: 'Twenty-Two Weligambay', note: 'Modern coastal suites overlooking Weligama Bay' }
+      ],
       threeStar: [
         { name: 'Weligama Bay Resort', note: 'Beachfront chalets & pool along the bay' },
         { name: 'Hangtime Hostel & Rooms', note: 'Breezy surf-front stay overlooking the break' }
@@ -715,6 +751,10 @@
       fiveStar: [
         { name: 'The Grand Hotel', note: 'Iconic colonial 5-star heritage estate & gardens' },
         { name: 'Heritance Tea Factory', note: 'Converted 19th-century tea factory in Kandapola' }
+      ],
+      fourStar: [
+        { name: 'Araliya Green Hills', note: 'Heated indoor pool & highland views near town' },
+        { name: 'The Golden Ridge Hotel', note: 'Elevated mountain-ridge suites overlooking the valley' }
       ],
       threeStar: [
         { name: "Jetwing St. Andrew's", note: 'Tudor-style country house near Victoria Park' },
@@ -726,6 +766,10 @@
         { name: 'Wild Coast Tented Lodge', note: 'Iconic cocoon tents beside Yala beach & dunes' },
         { name: 'Cinnamon Wild Yala', note: 'Luxury chalets bordering Yala Block I' }
       ],
+      fourStar: [
+        { name: 'DoubleTree by Hilton Weerawila', note: 'Lakeside 4-star resort 30 minutes from Yala gate' },
+        { name: 'EKHO Safari Tissa', note: 'Lakeside rooms & pool right on Tissa Wewa' }
+      ],
       threeStar: [
         { name: 'Jetwing Yala', note: 'Eco-resort beside sand dunes & safari gate' },
         { name: 'Chaarya Resort & Spa', note: 'Tissamaharama lakeside base for dawn safaris' }
@@ -735,6 +779,10 @@
       fiveStar: [
         { name: 'Grand Udawalawe Safari Resort', note: 'Luxury safari lodge minutes from the park gate' },
         { name: "Kalu's Hideaway", note: 'Serene riverside sanctuary in Udawalawe' }
+      ],
+      fourStar: [
+        { name: 'Centauria Lake Resort', note: 'Lakeside rooms & pool near Udawalawe Reservoir' },
+        { name: 'Walawa River Resort', note: 'Quiet riverside boutique rooms for dawn safaris' }
       ],
       threeStar: [
         { name: 'Centauria Wild', note: 'Comfortable safari base near the reservoir' },
@@ -746,6 +794,10 @@
         { name: 'Ulagalla by Uga Escapes', note: '150-year-old mansion & private pool villas' },
         { name: 'Forest Rock Garden Resort', note: 'Elevated jungle suites near the heritage zone' }
       ],
+      fourStar: [
+        { name: 'Rajarata Hotel', note: 'Contemporary 4-star stay close to the Sacred City' },
+        { name: 'Miridiya Lake Resort', note: 'Tranquil rooms overlooking Nuwara Wewa tank' }
+      ],
       threeStar: [
         { name: 'Heritage Hotel Anuradhapura', note: 'Lakeside stay beside Tissa Wewa' },
         { name: 'Palm Garden Village', note: 'Garden cottages convenient to the Sacred City' }
@@ -755,6 +807,10 @@
       fiveStar: [
         { name: 'Heritance Kandalama', note: "Geoffrey Bawa's iconic cliffside eco-hotel" },
         { name: 'Jetwing Lake', note: 'Contemporary lakeside resort in Dambulla' }
+      ],
+      fourStar: [
+        { name: 'Amaya Lake Dambulla', note: 'Chalet-style lakeside resort beside Kandalama Tank' },
+        { name: 'Occidental Paradise Dambulla', note: 'Spacious garden resort & pool in the Cultural Triangle' }
       ],
       threeStar: [
         { name: 'Sundaras Resort & Spa', note: 'Quiet garden resort near the Cave Temple' },
@@ -766,6 +822,10 @@
         { name: 'Jetwing Surf', note: 'Eco-luxury cabanas on Pottuvil beach' },
         { name: 'Karpaha Sands', note: 'Boutique tented suites north of Arugam Bay' }
       ],
+      fourStar: [
+        { name: 'The Spice Trail', note: 'Stylish tropical villas & pool near Arugam Bay' },
+        { name: 'Paper Moon Kudils', note: 'Intimate beachfront cabanas in Whisky Point' }
+      ],
       threeStar: [
         { name: 'Stardust Beach Hotel', note: 'Classic surf-front rooms in Arugam Bay' },
         { name: 'Bay Vista Hotel', note: 'Rooftop ocean views steps from Main Point' }
@@ -775,6 +835,10 @@
       fiveStar: [
         { name: 'Galle Face Hotel', note: 'Iconic 1864 oceanfront heritage hotel' },
         { name: 'Shangri-La Colombo', note: 'Modern 5-star tower overlooking Galle Face Green' }
+      ],
+      fourStar: [
+        { name: 'Cinnamon Red Colombo', note: 'Sleek rooftop infinity pool in Colombo 03' },
+        { name: 'Jetwing Colombo Seven', note: 'Rooftop pool & heritage neighborhood in Cinnamon Gardens' }
       ],
       threeStar: [
         { name: 'Fairway Colombo', note: 'Smart central stay in Colombo Fort' },
@@ -786,6 +850,10 @@
         { name: 'Palmstone Retreat', note: 'Luxury rainforest villas near Kitulgala' },
         { name: 'Moksha at Kitulgala', note: 'Secluded river-valley boutique retreat' }
       ],
+      fourStar: [
+        { name: 'Kelani Valley Retreat', note: 'Boutique riverside cottages overlooking the rapids' },
+        { name: 'Borderlands Kitulgala', note: 'Adventure eco-lodge nestled above the Kelani River' }
+      ],
       threeStar: [
         { name: 'Kitulgala Rest House', note: 'Historic Kelani riverside veranda' },
         { name: "Rafter's Retreat", note: 'Eco-chalets right beside the rafting put-in' }
@@ -796,6 +864,10 @@
         { name: 'Owl and the Pussycat', note: 'Boutique oceanfront luxury right on Thalpe reef' },
         { name: 'Eraeliya Villas & Gardens', note: 'Private beachfront villas in Thalpe' }
       ],
+      fourStar: [
+        { name: 'Cantala Beach Club', note: 'Boutique reef-front suites & infinity pool in Thalpe' },
+        { name: 'Ishq Talpe', note: 'Intimate coastal villa-hotel on Thalpe golden beach' }
+      ],
       threeStar: [
         { name: 'Wijaya Beach', note: 'Iconic reef-pool beachfront rooms & dining' },
         { name: 'Thalpe Beach Club', note: 'Relaxed coastal rooms by the coral rock pools' }
@@ -805,6 +877,10 @@
       fiveStar: [
         { name: 'Anantara Peace Haven Tangalle', note: 'Clifftop 5-star resort 15 mins from Hiriketiya' },
         { name: 'Halcyon Mawella', note: 'Luxury beachfront boutique estate nearby' }
+      ],
+      fourStar: [
+        { name: 'La Playa Hiriketiya', note: 'Boutique coastal suites steps from the horseshoe bay' },
+        { name: 'Dickwella Resort & Spa', note: 'Peninsula resort surrounded by twin beaches' }
       ],
       threeStar: [
         { name: 'Salt House Hiriketiya', note: 'Stylish surf & yoga stay steps from the bay' },

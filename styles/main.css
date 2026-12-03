@@ -4218,6 +4218,11 @@
     color: var(--accent-brass);
   }
 
+  .hotel-star-badge--4 {
+    background-color: color-mix(in oklab, var(--accent-terracotta) 18%, transparent);
+    color: var(--accent-terracotta);
+  }
+
   .hotel-star-badge--3 {
     background-color: color-mix(in oklab, var(--accent-tea) 18%, transparent);
     color: var(--accent-tea);
