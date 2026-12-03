@@ -1,6 +1,7 @@
 window.SERENDIB_LOCALES = window.SERENDIB_LOCALES || {};
 window.SERENDIB_LOCALE_LIST = [
-  { code: 'en', label: 'English', native: 'English', badge: 'EN', flag: 'gb', suggested: true },
+  { code: 'en', label: 'English (US)', native: 'English (US)', badge: 'US', flag: 'us', suggested: true },
+  { code: 'en-gb', label: 'English (UK)', native: 'English (UK)', badge: 'UK', flag: 'gb', suggested: true },
   { code: 'ta', label: 'Tamil', native: 'தமிழ்', badge: 'த', flag: 'lk' },
   { code: 'hi', label: 'Hindi', native: 'हिन्दी', badge: 'हि', flag: 'in' },
   { code: 'fr', label: 'French', native: 'Français', badge: 'FR', flag: 'fr', suggested: true },
