@@ -41,8 +41,10 @@
     transition: background-color 320ms ease, color 320ms ease;
   }
 
+  html:has(body.drawer-open),
   body.drawer-open {
     overflow: hidden;
+    overscroll-behavior: none;
   }
 
   img {
@@ -682,14 +684,17 @@
   .mobile-nav {
     position: fixed;
     inset: 0;
+    height: 100dvh;
     z-index: 85;
     background-color: var(--bg-forest);
     color: var(--ink-on-dark);
-    padding: 1.25rem var(--gutter) 2rem;
+    padding: 1.25rem var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    overflow-y: auto;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
     opacity: 0;
     pointer-events: none;
     transform: translateY(-10px);
