@@ -1198,6 +1198,38 @@
     transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-fast);
   }
 
+  @media (max-width: 639px) {
+    .brand-sinhala {
+      display: none;
+    }
+
+    .header-actions {
+      gap: 0.28rem;
+    }
+
+    .icon-pill-btn,
+    .route-trigger,
+    .account-trigger {
+      height: 36px;
+      padding-inline: 0.55rem;
+      font-size: 0.76rem;
+    }
+
+    .theme-label,
+    #account-trigger-label {
+      display: none;
+    }
+
+    .route-trigger__label {
+      display: none;
+    }
+
+    .menu-toggle {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
   @media (max-width: 767px) {
     .atlas-grid:not(.is-expanded) .dest-card:nth-child(n + 7) {
       display: none;
@@ -5494,6 +5526,38 @@
   /* ========================================================================
      Mobile Phone Optimizations (Touch Targets, No Auto-Zoom, Safe Areas)
      ======================================================================== */
+  @media (max-width: 639px) {
+    .brand-sinhala {
+      display: none;
+    }
+
+    .header-actions {
+      gap: 0.28rem;
+    }
+
+    .icon-pill-btn,
+    .route-trigger,
+    .account-trigger {
+      height: 36px;
+      padding-inline: 0.55rem;
+      font-size: 0.76rem;
+    }
+
+    .theme-label,
+    #account-trigger-label {
+      display: none;
+    }
+
+    .route-trigger__label {
+      display: none;
+    }
+
+    .menu-toggle {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
   @media (max-width: 767px) {
     html,
     body {
