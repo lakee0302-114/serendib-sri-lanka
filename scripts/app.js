@@ -3297,21 +3297,26 @@
       });
     });
 
-    var delBtn = document.getElementById('acc-detail-delete');
+    bindDeleteTripButton(document.getElementById('acc-detail-delete'), trip.refCode, acc);
+  }
+
+  function bindDeleteTripButton(delBtn, refCode, acc) {
+    if (!delBtn || !refCode) return;
     var armed = false;
     delBtn.addEventListener('click', function () {
       if (!armed) {
         armed = true;
         delBtn.textContent = 'Confirm ' + (acc.deleteTripBtn || 'Delete') + '?';
+        delBtn.classList.add('is-armed');
         return;
       }
       var fb = window.SERENDIB_FIREBASE;
       if (fb && typeof fb.deleteUserTrip === 'function') {
         delBtn.disabled = true;
-        fb.deleteUserTrip(trip.refCode).then(function () {
-          state.account.activeTripRef = null;
+        fb.deleteUserTrip(refCode).then(function () {
+          if (state.account.activeTripRef === refCode) state.account.activeTripRef = null;
           loadAccountTrips();
-          showToast('Deleted ' + trip.refCode);
+          showToast('Deleted ' + refCode);
         }).catch(function (err) {
           showToast(err && err.message ? err.message : 'Delete failed');
         }).finally(function () {
@@ -3417,6 +3422,7 @@
           '<div class="saved-trip-card__actions">' +
           '<button type="button" class="btn btn--primary" data-acc-view="' + escapeHtml(trip.refCode) + '">' + escapeHtml(acc.viewTripBtn || 'View Full Plan') + '</button>' +
           '<button type="button" class="btn btn--outline" data-acc-edit="' + escapeHtml(trip.refCode) + '">' + escapeHtml(acc.loadPlannerBtn || 'Edit in Planner') + '</button>' +
+          '<button type="button" class="btn btn--outline saved-trip-card__del" data-acc-delete="' + escapeHtml(trip.refCode) + '">' + escapeHtml(acc.deleteTripBtn || 'Delete') + '</button>' +
           '</div></article>'
         );
       }).join('');
@@ -3433,6 +3439,9 @@
           var match = trips.filter(function (t) { return t.refCode === targetRef; })[0];
           if (match) loadTripIntoPlanner(match);
         });
+      });
+      dom.accountTripsGrid.querySelectorAll('[data-acc-delete]').forEach(function (btn) {
+        bindDeleteTripButton(btn, btn.dataset.accDelete, acc);
       });
     }
   }

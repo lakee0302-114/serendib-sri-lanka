@@ -4872,6 +4872,12 @@
     font-size: 0.8rem;
   }
 
+  .saved-trip-card__del.is-armed,
+  #acc-detail-delete.is-armed {
+    border-color: var(--accent-terracotta);
+    color: var(--accent-terracotta);
+  }
+
   .trip-detail-hero {
     background-color: var(--bg-sandstone);
     border: 1px solid var(--hairline);
