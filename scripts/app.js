@@ -258,6 +258,7 @@
     plannerInterestOtherInput: document.getElementById('pln-interest-other-input'),
     plannerAuthHint: document.getElementById('planner-auth-hint'),
     plannerMobileReview: document.getElementById('planner-mobile-review'),
+    printDossier: document.getElementById('print-dossier'),
     accountTrigger: document.getElementById('account-trigger'),
     accountTriggerLabel: document.getElementById('account-trigger-label'),
     accountTripCount: document.getElementById('account-trip-count'),
@@ -1520,6 +1521,160 @@
     return list;
   }
 
+  function renderPrintDossierHtml(opts) {
+    if (!dom.printDossier) return;
+    var p = state.locale.ui.planner;
+    var nightsUnit = state.locale.ui.atlas.nightsUnit;
+    var items = opts.items || [];
+    var routeNames = items.map(function (it) { return it.name; }).join(' \u2192 ');
+    var todayStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+    var daysHtml = items.length
+      ? items.map(function (it, idx) {
+          var imgHtml = it.image
+            ? '<div class="pd-day-card__media"><img src="' + escapeHtml(it.image) + '" alt="' + escapeHtml(it.name) + '" /></div>'
+            : '';
+          return (
+            '<article class="pd-day-card">' +
+            imgHtml +
+            '<div class="pd-day-card__body">' +
+            '<div class="pd-day-card__top">' +
+            '<div class="pd-day-card__title-wrap">' +
+            '<span class="pd-day-badge">' + escapeHtml(it.dayRange || ('Day ' + (idx + 1))) + '</span>' +
+            '<h3 class="pd-day-card__title">' + escapeHtml(it.name) + '</h3>' +
+            '</div>' +
+            '<span class="pd-nights-pill">' + escapeHtml(String(it.nights || 1) + nightsUnit) + '</span>' +
+            '</div>' +
+            (it.coords ? '<div class="pd-day-card__coords">' + escapeHtml(it.coords) + '</div>' : '') +
+            '<div class="pd-day-card__rows">' +
+            (it.legText ? '<div><strong>' + escapeHtml(p.transferLabel || 'Travel') + ':</strong> ' + escapeHtml(it.legText) + '</div>' : '') +
+            (it.visit ? '<div><strong>' + escapeHtml(p.highlightLabel || 'Visit') + ':</strong> ' + escapeHtml(it.visit) + '</div>' : '') +
+            (it.dining ? '<div><strong>' + escapeHtml(p.diningLabel || 'Table') + ':</strong> ' + escapeHtml(it.dining) + '</div>' : '') +
+            '</div>' +
+            '</div>' +
+            '</article>'
+          );
+        }).join('')
+      : '<p class="pd-empty">' + escapeHtml(p.summaryNoStops || 'No destinations selected yet.') + '</p>';
+
+    dom.printDossier.innerHTML =
+      '<div class="pd-page">' +
+      '<header class="pd-header">' +
+      '<div>' +
+      '<div class="pd-kicker">SERENDIB TRAVELS \u00B7 \u0DC1\u0DCA\u200D\u0DBB\u0DD3 \u0DBD\u0D82\u0D9A\u0DCF</div>' +
+      '<h1 class="pd-title">' + escapeHtml(opts.title || 'Sri Lanka Private Journey') + '</h1>' +
+      '<p class="pd-subtitle">' + escapeHtml(opts.subtitle || 'Bespoke Day-by-Day Travel Blueprint') + '</p>' +
+      '</div>' +
+      '<div class="pd-badge-box">' +
+      (opts.refCode ? '<div class="pd-ref">' + escapeHtml(opts.refCode) + '</div>' : '') +
+      '<div class="pd-date-stamp">' + escapeHtml(todayStr) + '</div>' +
+      '</div>' +
+      '</header>' +
+      '<section class="pd-meta-grid">' +
+      '<div><span>' + escapeHtml(p.startHubLabel || 'Starting From') + '</span><strong>' + escapeHtml(opts.originLine) + '</strong></div>' +
+      '<div><span>' + escapeHtml(p.monthHeading || 'Season & Dates') + '</span><strong>' + escapeHtml(opts.timingLine) + '</strong></div>' +
+      '<div><span>' + escapeHtml(p.summaryMetaTravelers || 'Guests') + ' &amp; ' + escapeHtml(p.summaryMetaNights || 'Nights') + '</span><strong>' + escapeHtml(opts.partyLine) + '</strong></div>' +
+      '<div><span>' + escapeHtml(p.stayHeading || 'Stay') + ' \u00B7 ' + escapeHtml(p.transportHeading || 'Travel') + '</span><strong>' + escapeHtml(opts.styleLine) + '</strong></div>' +
+      '</section>' +
+      (routeNames
+        ? '<div class="pd-route-bar"><span class="pd-route-bar__label">ROUTE</span><span class="pd-route-bar__stops">' + escapeHtml(routeNames) + '</span></div>'
+        : '') +
+      ((opts.foodLine || opts.interestsLine)
+        ? '<div class="pd-tags-bar">' +
+          (opts.foodLine ? '<span><strong>' + escapeHtml(p.foodHeading || 'Food') + ':</strong> ' + escapeHtml(opts.foodLine) + '</span>' : '') +
+          (opts.interestsLine ? '<span><strong>' + escapeHtml(p.interestsHeading || 'Focus') + ':</strong> ' + escapeHtml(opts.interestsLine) + '</span>' : '') +
+          '</div>'
+        : '') +
+      '<section class="pd-days">' + daysHtml + '</section>' +
+      '<footer class="pd-footer">' +
+      '<span>Serendib Travels (Pvt) Ltd \u00B7 Private Sri Lanka Journeys</span>' +
+      '<span>serendib-sri-lanka-three.vercel.app</span>' +
+      '</footer>' +
+      '</div>';
+  }
+
+  function triggerPlannerPrint(refCode) {
+    var p = state.locale.ui.planner;
+    var m = state.locale.months[state.planner.month] || state.locale.months.FEB;
+    var schedule = buildDetailedSchedule();
+    var nights = getActivePlannerNights();
+    var statusLabel = state.planner.status === 'in_island' ? p.statusInIsland : p.statusBefore;
+    var hubLabel = getStartHubDisplayLabel(p);
+    var dateSummary = state.planner.arrivalDate
+      ? (state.planner.arrivalDate + (state.planner.departureDate ? ' \u2192 ' + state.planner.departureDate : ''))
+      : (p.dateAny || 'Flexible');
+    var transitStr = schedule.totalTransitMins ? (' \u00B7 ~' + formatDurationMins(schedule.totalTransitMins) + ' transit') : '';
+
+    renderPrintDossierHtml({
+      title: p.title || 'Your Sri Lanka Journey',
+      subtitle: m.headline || 'Bespoke Day-by-Day Travel Blueprint',
+      refCode: refCode || '',
+      originLine: statusLabel + ' \u00B7 ' + hubLabel,
+      timingLine: m.fullName + ' (' + dateSummary + ')',
+      partyLine: state.planner.travelers + ' ' + (p.summaryMetaTravelers || 'Guests') + ' \u00B7 ' + formatNights(nights) + transitStr,
+      styleLine: getStayDisplayTitle(p) + ' \u00B7 ' + getTransportDisplayLabel(p),
+      foodLine: getEffectiveFoodPrefs(p).join(', '),
+      interestsLine: getEffectiveInterests().join(', '),
+      items: schedule.items.map(function (entry) {
+        return {
+          dayRange: entry.dayRange,
+          nights: entry.nights,
+          name: entry.stop.name,
+          image: entry.stop.image,
+          coords: entry.stop.coords,
+          legText: entry.legText,
+          visit: entry.stop.highlights && entry.stop.highlights[0] ? entry.stop.highlights[0] : entry.stop.summary,
+          dining: entry.dining ? (entry.dining.spot + ' \u2014 ' + entry.dining.detail) : ''
+        };
+      })
+    });
+    window.print();
+  }
+
+  function triggerSavedTripPrint(trip) {
+    var p = state.locale.ui.planner;
+    var m = state.locale.months[trip.month] || { fullName: trip.month || '', headline: '' };
+    var all = getMergedDestinations(true);
+    var destById = {};
+    all.forEach(function (d) { destById[d.id] = d; });
+    var hubLabel = trip.customStartHub || (p.hubs && p.hubs[trip.startHub]) || trip.startHub || 'Colombo';
+    var dateSummary = trip.arrivalDate
+      ? (trip.arrivalDate + (trip.departureDate ? ' \u2192 ' + trip.departureDate : ''))
+      : (p.dateAny || 'Flexible');
+    var scheduleList = Array.isArray(trip.daySchedule) && trip.daySchedule.length
+      ? trip.daySchedule
+      : (Array.isArray(trip.stops) ? trip.stops.map(function (id, idx) {
+          var d = destById[id];
+          return { stopId: id, name: d ? d.name : id, dayRange: 'Day ' + (idx + 1), nights: d ? d.idealNights : 2, dining: '' };
+        }) : []);
+
+    renderPrintDossierHtml({
+      title: p.title || 'Your Sri Lanka Journey',
+      subtitle: m.headline || 'Saved Travel Blueprint',
+      refCode: trip.refCode || '',
+      originLine: hubLabel,
+      timingLine: (m.fullName || trip.month || '') + ' (' + dateSummary + ')',
+      partyLine: (trip.travelers || 2) + ' ' + (p.summaryMetaTravelers || 'Guests') + ' \u00B7 ' + formatNights(trip.nights || 0),
+      styleLine: (trip.stayDisplay || trip.stayTier || '') + ' \u00B7 ' + (trip.transportDisplay || trip.transport || ''),
+      foodLine: Array.isArray(trip.foodPrefs) ? trip.foodPrefs.join(', ') : '',
+      interestsLine: Array.isArray(trip.interests) ? trip.interests.join(', ') : '',
+      items: scheduleList.map(function (d) {
+        var meta = destById[d.stopId];
+        return {
+          dayRange: d.dayRange,
+          nights: d.nights,
+          name: d.name || (meta ? meta.name : d.stopId),
+          image: meta ? meta.image : '',
+          coords: meta ? meta.coords : '',
+          legText: d.legText || '',
+          visit: d.highlight || (meta && meta.highlights && meta.highlights[0]) || '',
+          dining: d.dining || ''
+        };
+      })
+    });
+    window.print();
+  }
+
   function buildBlueprintText(refCode) {
     var schedule = buildDetailedSchedule();
     var m = state.locale.months[state.planner.month] || state.locale.months.FEB;
@@ -1985,7 +2140,7 @@
     }
     var printBtn = document.getElementById('pln-review-print');
     if (printBtn) {
-      printBtn.addEventListener('click', function () { window.print(); });
+      printBtn.addEventListener('click', function () { triggerPlannerPrint(null); });
     }
 
     if (dom.plannerAuthHint) {
@@ -2230,7 +2385,7 @@
           showToast(state.locale.ui.toasts.copyFallback);
         }
       });
-      document.getElementById('pln-print-confirmed').addEventListener('click', function () { window.print(); });
+      document.getElementById('pln-print-confirmed').addEventListener('click', function () { triggerPlannerPrint(conf.refCode); });
       document.getElementById('pln-edit-confirmed').addEventListener('click', function () { setPlannerStep(sent ? 1 : 3); });
       var retryBtn = document.getElementById('pln-retry');
       if (retryBtn) retryBtn.addEventListener('click', submitPlannerBrief);
@@ -2973,7 +3128,7 @@
         navigator.clipboard.writeText(text).then(function () { showToast(state.locale.ui.toasts.copied); });
       }
     });
-    document.getElementById('acc-detail-print').addEventListener('click', function () { window.print(); });
+    document.getElementById('acc-detail-print').addEventListener('click', function () { triggerSavedTripPrint(trip); });
 
     var delBtn = document.getElementById('acc-detail-delete');
     var armed = false;
