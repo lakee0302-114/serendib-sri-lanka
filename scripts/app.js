@@ -728,11 +728,21 @@
     return dt.toISOString().slice(0, 10);
   }
 
+  var AGODA_CITY_IDS = {
+    sigiriya: 18230, kandy: 3405, ella: 106095, 'trinco-jaffna': 105970, nilaveli: 484303,
+    galle: 19768, unawatuna: 182702, mirissa: 512866, weligama: 106093, 'nuwara-eliya': 10008,
+    yala: 390172, udawalawe: 390180, anuradhapura: 18226, dambulla: 481418, 'arugam-bay': 390178,
+    colombo: 7835, kitulgala: 106119, thalpe: 482611, hiriketiya: 481657,
+    kumana: 390172, 'horton-plains': 10008, 'rekawa-turtle': 481657, 'sri-pada': 106119,
+    riverston: 3405, pinnawala: 3405, peradeniya: 3405, nonpareil: 106095,
+    panadura: 7835, sinharaja: 19768, kanneliya: 19768, matale: 3405,
+    'ravana-ella': 106095, 'devon-ella': 10008, ambewela: 10008, hakgala: 10008
+  };
+
   function getHotelMapUrls(hotelName, dest) {
-    var place = dest ? dest.name : '';
-    var query = hotelName + (place ? ', ' + place : '') + ', Sri Lanka';
+    var mapQuery = hotelName + ', Sri Lanka';
     var geo = dest ? DEST_GEO[dest.id] : null;
-    var appleUrl = 'https://maps.apple.com/?q=' + encodeURIComponent(hotelName + ', Sri Lanka') +
+    var appleUrl = 'https://maps.apple.com/?q=' + encodeURIComponent(mapQuery) +
       (geo && Array.isArray(geo.coords) && geo.coords.length === 2 ? '&sll=' + geo.coords[0] + ',' + geo.coords[1] : '');
 
     var nights = (dest && dest.idealNights) ? dest.idealNights : 2;
@@ -742,16 +752,18 @@
       : addDaysIso(checkIn, nights);
     var los = Math.max(1, Math.round((new Date(checkOut + 'T00:00:00Z') - new Date(checkIn + 'T00:00:00Z')) / 86400000));
     var adults = state.planner.travelers || 2;
+    var agodaCity = (dest && AGODA_CITY_IDS[dest.id]) ? AGODA_CITY_IDS[dest.id] : 7835;
 
     return {
-      googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query),
+      googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery),
       appleUrl: appleUrl,
-      bookingUrl: 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(query) +
+      bookingUrl: 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(mapQuery) +
         '&checkin=' + encodeURIComponent(checkIn) +
         '&checkout=' + encodeURIComponent(checkOut) +
         '&group_adults=' + encodeURIComponent(String(adults)) +
         '&no_rooms=1',
-      agodaUrl: 'https://www.agoda.com/search?q=' + encodeURIComponent(hotelName + ' Sri Lanka') +
+      agodaUrl: 'https://www.agoda.com/search?city=' + encodeURIComponent(String(agodaCity)) +
+        '&textToSearch=' + encodeURIComponent(hotelName) +
         '&checkIn=' + encodeURIComponent(checkIn) +
         '&checkOut=' + encodeURIComponent(checkOut) +
         '&los=' + encodeURIComponent(String(los)) +
