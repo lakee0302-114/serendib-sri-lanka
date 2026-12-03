@@ -807,7 +807,30 @@
     "Queen's Hotel Kandy": './assets/images/hotels/queens-hotel-kandy.jpg',
     'Hotel Suisse': './assets/images/hotels/hotel-suisse.jpg',
     'Shangri-La Colombo': './assets/images/hotels/shangri-la-colombo.jpg',
-    "Earl's Regency": './assets/images/hotels/earls-regency.jpg'
+    "Earl's Regency": './assets/images/hotels/earls-regency.jpg',
+    'Jetwing Jaffna': './assets/images/hotels/jetwing-jaffna.jpg',
+    'Jetwing Yala': './assets/images/hotels/jetwing-yala.jpg',
+    'Jetwing Lake': './assets/images/hotels/jetwing-lake.jpg',
+    'Jetwing Vil Uyana': './assets/images/hotels/jetwing-vil-uyana.jpg',
+    "Jetwing St. Andrew's": './assets/images/hotels/jetwing-st-andrews.jpg',
+    'Jetwing Colombo Seven': './assets/images/hotels/jetwing-colombo-seven.jpg',
+    'Uga Jungle Beach': './assets/images/hotels/uga-jungle-beach.jpg',
+    'Ulagalla by Uga Escapes': './assets/images/hotels/uga-ulagalla.jpg',
+    'Heritance Tea Factory': './assets/images/hotels/heritance-tea-factory.jpg',
+    'Araliya Beach Resort & Spa': './assets/images/hotels/araliya-beach.jpg',
+    'Araliya Green Hills': './assets/images/hotels/araliya-green-hills.jpg',
+    'Anantara Peace Haven Tangalle': './assets/images/hotels/anantara-tangalle.jpg',
+    'Water Garden Sigiriya': './assets/images/hotels/water-garden-sigiriya.jpg',
+    'Theva Residency': './assets/images/hotels/theva-residency.jpg',
+    'Mahaweli Reach Hotel': './assets/images/hotels/mahaweli-reach.jpg',
+    'Amaranthe Bay Resort': './assets/images/hotels/amaranthe-bay.jpg',
+    'Nilaveli Beach Resort': './assets/images/hotels/nilaveli-beach-resort.jpg',
+    'Le Grand Galle': './assets/images/hotels/le-grand-galle.jpg',
+    'Tamarind Hill': './assets/images/hotels/tamarind-hill.jpg',
+    'The Fort Printers': './assets/images/hotels/fort-printers.jpg',
+    'Dots Bay House': './assets/images/hotels/dots-bay-house.jpg',
+    'Fairway Colombo': './assets/images/hotels/fairway-colombo.jpg',
+    'Owl and the Pussycat': './assets/images/hotels/owl-and-pussycat.jpg'
   };
 
   function getHotelImage(hotelName, dest) {
