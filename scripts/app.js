@@ -1339,16 +1339,50 @@
     return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
 
-  function moveStopOrder(index, delta) {
-    var nextIdx = index + delta;
-    if (index < 0 || nextIdx < 0 || nextIdx >= state.savedStopIds.length) return;
+  function reorderStopTo(fromIdx, toIdx) {
+    if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= state.savedStopIds.length || toIdx >= state.savedStopIds.length) return;
     var copy = state.savedStopIds.slice();
-    var swapped = copy.splice(index, 1)[0];
-    copy.splice(nextIdx, 0, swapped);
+    var moved = copy.splice(fromIdx, 1)[0];
+    copy.splice(toIdx, 0, moved);
     state.savedStopIds = copy;
     persistSavedStops();
     syncRouteUI();
     renderPlannerModal();
+  }
+
+  function moveStopOrder(index, delta) {
+    reorderStopTo(index, index + delta);
+  }
+
+  function optimizeStopOrder() {
+    if (state.savedStopIds.length < 2 || typeof data.estimateRouteLeg !== 'function') return;
+    var remaining = state.savedStopIds.slice();
+    var ordered = [];
+    var curId = state.planner.startHub;
+    var hasStartCoords = (data.START_HUBS || []).some(function (h) { return h.id === curId; });
+    if (!hasStartCoords) {
+      curId = remaining.shift();
+      ordered.push(curId);
+    }
+    while (remaining.length) {
+      var bestIdx = 0;
+      var bestKm = Infinity;
+      for (var i = 0; i < remaining.length; i++) {
+        var leg = data.estimateRouteLeg(curId, remaining[i], state.planner.transport);
+        var km = leg ? leg.km : Infinity;
+        if (km < bestKm) {
+          bestKm = km;
+          bestIdx = i;
+        }
+      }
+      curId = remaining.splice(bestIdx, 1)[0];
+      ordered.push(curId);
+    }
+    state.savedStopIds = ordered;
+    persistSavedStops();
+    syncRouteUI();
+    renderPlannerModal();
+    showToast('Route order optimized for shortest travel');
   }
 
   function adjustStopNights(stopId, delta) {
@@ -2009,12 +2043,21 @@
       return;
     }
 
-    dom.plannerAsideStops.innerHTML = schedule.items.map(function (entry, idx) {
+    var toolbarHtml = schedule.items.length > 1
+      ? '<div class="aside-stops-toolbar">' +
+        '<span class="aside-stops-hint">Drag or use &uarr; &darr; to reorder</span>' +
+        '<button type="button" class="aside-optimize-btn" data-aside-optimize>Auto-Order</button>' +
+        '</div>'
+      : '';
+
+    var lastIdx = schedule.items.length - 1;
+    dom.plannerAsideStops.innerHTML = toolbarHtml + schedule.items.map(function (entry, idx) {
       var legShort = entry.leg ? ('~' + formatDurationMins(entry.leg.mins) + (entry.leg.scenicHillRail ? ' · Rail' : '')) : '';
       return (
         (legShort ? '<div class="aside-stop-leg">' + legShort + '</div>' : '') +
-        '<div class="aside-stop-row">' +
+        '<div class="aside-stop-row" draggable="true" data-aside-row="' + idx + '">' +
         '<div class="aside-stop-row__main">' +
+        '<span class="aside-stop-row__grip" aria-hidden="true" title="Drag to reorder">&#8942;&#8942;</span>' +
         '<img src="' + entry.stop.image + '" alt="' + entry.stop.name + '" />' +
         '<div style="min-width:0;">' +
         '<div class="mono-label" style="font-size:0.62rem; color:var(--ink-muted);">' + entry.dayRange + ' · ' + entry.nights + nightsUnit + '</div>' +
@@ -2022,11 +2065,17 @@
         '<div class="aside-stop-row__sub">' + entry.dining.spot + '</div>' +
         '</div></div>' +
         '<div class="aside-stop-row__actions">' +
-        '<button type="button" class="aside-stop-row__rm" data-aside-move="-1" data-aside-idx="' + idx + '"' + (idx === 0 ? ' disabled' : '') + ' aria-label="Move up">&uarr;</button>' +
-        '<button type="button" class="aside-stop-row__rm" data-aside-rm="' + entry.stop.id + '" aria-label="' + r.removeStop + '">&times;</button>' +
+        '<button type="button" class="aside-stop-row__rm" data-aside-move="-1" data-aside-idx="' + idx + '"' + (idx === 0 ? ' disabled' : '') + ' aria-label="Move up" title="Move up">&uarr;</button>' +
+        '<button type="button" class="aside-stop-row__rm" data-aside-move="1" data-aside-idx="' + idx + '"' + (idx === lastIdx ? ' disabled' : '') + ' aria-label="Move down" title="Move down">&darr;</button>' +
+        '<button type="button" class="aside-stop-row__rm" data-aside-rm="' + entry.stop.id + '" aria-label="' + r.removeStop + '" title="' + r.removeStop + '">&times;</button>' +
         '</div></div>'
       );
     }).join('');
+
+    var optBtn = dom.plannerAsideStops.querySelector('[data-aside-optimize]');
+    if (optBtn) {
+      optBtn.addEventListener('click', optimizeStopOrder);
+    }
 
     dom.plannerAsideStops.querySelectorAll('[data-aside-rm]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -2037,6 +2086,45 @@
     dom.plannerAsideStops.querySelectorAll('[data-aside-move]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         moveStopOrder(Number(btn.dataset.asideIdx), Number(btn.dataset.asideMove));
+      });
+    });
+
+    var dragFromIdx = null;
+    dom.plannerAsideStops.querySelectorAll('[data-aside-row]').forEach(function (row) {
+      row.addEventListener('dragstart', function (e) {
+        dragFromIdx = Number(row.dataset.asideRow);
+        row.classList.add('is-dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', String(dragFromIdx));
+        }
+      });
+      row.addEventListener('dragend', function () {
+        dragFromIdx = null;
+        row.classList.remove('is-dragging');
+        dom.plannerAsideStops.querySelectorAll('.is-drag-over').forEach(function (el) {
+          el.classList.remove('is-drag-over');
+        });
+      });
+      row.addEventListener('dragover', function (e) {
+        if (dragFromIdx === null) return;
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+        var overIdx = Number(row.dataset.asideRow);
+        if (overIdx !== dragFromIdx) {
+          row.classList.add('is-drag-over');
+        }
+      });
+      row.addEventListener('dragleave', function () {
+        row.classList.remove('is-drag-over');
+      });
+      row.addEventListener('drop', function (e) {
+        e.preventDefault();
+        row.classList.remove('is-drag-over');
+        var toIdx = Number(row.dataset.asideRow);
+        if (dragFromIdx !== null && dragFromIdx !== toIdx) {
+          reorderStopTo(dragFromIdx, toIdx);
+        }
       });
     });
   }
