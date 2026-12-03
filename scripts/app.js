@@ -1164,7 +1164,14 @@
         var diningList = (data.DINING_GUIDE && data.DINING_GUIDE[dest.id]) || [];
         var diningHtml = diningList.length
           ? '<ul class="dossier-nearby-list">' + diningList.map(function (item) {
-              return '<li><strong>' + escapeHtml(item.spot) + '</strong><span>' + escapeHtml(item.detail) + '</span></li>';
+              var dUrls = getHotelMapUrls(item.spot, dest);
+              return '<li>' +
+                '<strong>' + escapeHtml(item.spot) + '</strong>' +
+                '<span>' + escapeHtml(item.detail) + '</span>' +
+                '<div class="dossier-nearby__links" style="margin-top:0.35rem;">' +
+                '<a class="dossier-nearby__link" href="' + dUrls.googleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps &rarr;</a>' +
+                '<a class="dossier-nearby__link" href="' + dUrls.appleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps &rarr;</a>' +
+                '</div></li>';
             }).join('') + '</ul>'
           : '';
         var hotelGroup = typeof data.getHotelsForDestination === 'function' ? data.getHotelsForDestination(dest.id) : { fiveStar: [], threeStar: [] };
