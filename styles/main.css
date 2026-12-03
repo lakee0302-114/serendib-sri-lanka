@@ -4261,7 +4261,8 @@
 
   .hotel-card__links {
     display: flex;
-    gap: 0.9rem;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.85rem;
     padding-top: 0.55rem;
     border-top: 1px solid var(--hairline);
   }

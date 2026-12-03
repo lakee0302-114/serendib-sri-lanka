@@ -718,13 +718,20 @@
   }
 
   function getHotelMapUrls(hotelName, dest) {
-    var query = hotelName + ', ' + (dest ? dest.name : '') + ', Sri Lanka';
+    var place = dest ? dest.name : '';
+    var query = hotelName + ', ' + place + ', Sri Lanka';
     var geo = dest ? DEST_GEO[dest.id] : null;
     var appleUrl = 'https://maps.apple.com/?q=' + encodeURIComponent(hotelName + ', Sri Lanka') +
       (geo && Array.isArray(geo.coords) && geo.coords.length === 2 ? '&sll=' + geo.coords[0] + ',' + geo.coords[1] : '');
+    var bookingDates = '';
+    if (state.planner.arrivalDate && state.planner.departureDate) {
+      bookingDates = '&checkin=' + encodeURIComponent(state.planner.arrivalDate) + '&checkout=' + encodeURIComponent(state.planner.departureDate);
+    }
     return {
       googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query),
-      appleUrl: appleUrl
+      appleUrl: appleUrl,
+      bookingUrl: 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(query) + bookingDates,
+      agodaUrl: 'https://www.agoda.com/search?textToSearch=' + encodeURIComponent(hotelName + ' ' + place + ' Sri Lanka')
     };
   }
 
@@ -781,8 +788,10 @@
         '<h3 class="hotel-card__title">' + escapeHtml(item.hotel.name) + '</h3>' +
         '<p class="hotel-card__note">' + escapeHtml(item.hotel.note) + '</p>' +
         '<div class="hotel-card__links">' +
-        '<a href="' + urls.googleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps &rarr;</a>' +
-        '<a href="' + urls.appleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps &rarr;</a>' +
+        '<a href="' + urls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com &rarr;</a>' +
+        '<a href="' + urls.agodaUrl + '" target="_blank" rel="noopener noreferrer">Agoda &rarr;</a>' +
+        '<a href="' + urls.googleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' +
+        '<a href="' + urls.appleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps</a>' +
         '</div></article>'
       );
     }).join('');
@@ -1186,6 +1195,8 @@
                 '<strong>' + escapeHtml(h.name) + '</strong>' +
                 '<span>' + escapeHtml(h.note) + '</span>' +
                 '<div class="dossier-nearby__links" style="margin-top:0.25rem;">' +
+                '<a class="dossier-nearby__link" href="' + hUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com</a>' +
+                '<a class="dossier-nearby__link" href="' + hUrls.agodaUrl + '" target="_blank" rel="noopener noreferrer">Agoda</a>' +
                 '<a class="dossier-nearby__link" href="' + hUrls.googleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' +
                 '<a class="dossier-nearby__link" href="' + hUrls.appleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps</a>' +
                 '</div></div>';
