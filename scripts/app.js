@@ -2568,8 +2568,36 @@
       });
     };
 
+    var sendAutoReplyEmail = function () {
+      var contact = window.SERENDIB_CONTACT || {};
+      var ownerEmail = String(contact.email || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ownerEmail)) return Promise.resolve(false);
+      var routeSummary = stops.length ? stops.join(' -> ') : 'Custom Sri Lanka Route';
+      var thankYouText =
+        'Dear ' + name + ',\n\n' +
+        'Thank you for planning your Sri Lanka journey with Serendib Travels!\n\n' +
+        'We have received your trip blueprint (' + refCode + ') for ' + routeSummary +
+        (activeNights ? ' (' + activeNights + ' nights)' : '') + '.\n' +
+        'Our travel specialists will review your itinerary and get back to you within 24 hours.\n\n' +
+        'Warm regards,\nSerendib Travels Team';
+      return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(ownerEmail), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          _replyto: email,
+          _subject: 'New Serendib Trip Inquiry — ' + refCode,
+          _autoresponse: thankYouText,
+          message: buildBlueprintText(refCode)
+        })
+      }).then(function (res) { return res.ok; }).catch(function () { return false; });
+    };
+
     send.then(function () { return true; }, function () { return false; }).then(function (sent) {
-      return saveCopy().then(function (saved) { finish(sent, saved); });
+      return Promise.all([saveCopy(), sendAutoReplyEmail()]).then(function (results) {
+        finish(sent, results[0]);
+      });
     });
   }
 
