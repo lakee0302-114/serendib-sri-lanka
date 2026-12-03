@@ -61,6 +61,7 @@
         <a href="#atlas" data-i18n="nav.atlas">Places</a>
         <a href="#compass" data-i18n="nav.compass">When to Go</a>
         <a href="#itineraries" data-i18n="nav.itineraries">Sample Trips</a>
+        <a href="#hotels">Hotels</a>
       </nav>
 
       <div class="header-actions">
@@ -423,8 +424,40 @@
       </div>
     </section>
 
+    <!-- 3-Star & 5-Star Hotels Directory -->
+    <section class="section section--sand" id="hotels" aria-labelledby="hotels-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">STAYS BY CATEGORY</span>
+            <h2 class="display-serif section-heading" id="hotels-heading">
+              <span>3-Star &amp; 5-Star Hotels</span>
+              <em>near each place</em>
+            </h2>
+          </div>
+
+          <div class="hotels-controls">
+            <div class="filter-pills" id="hotels-filters" role="group" aria-label="Filter hotels by star rating">
+              <button type="button" class="filter-pill is-active" data-hotel-star="all">All Stays</button>
+              <button type="button" class="filter-pill" data-hotel-star="5">5-Star Luxury</button>
+              <button type="button" class="filter-pill" data-hotel-star="3">3-Star Comfort</button>
+            </div>
+            <select id="hotels-dest-select" class="hotels-select" aria-label="Filter hotels by destination">
+              <option value="all">All Destinations</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hotels-grid" id="hotels-grid" aria-live="polite"></div>
+
+        <div class="atlas-expand-wrap" id="hotels-expand-wrap" hidden>
+          <button type="button" class="btn btn--outline atlas-expand-btn" id="hotels-expand-btn"></button>
+        </div>
+      </div>
+    </section>
+
     <!-- Practical Tips -->
-    <section class="section section--sand" id="field-notes" aria-labelledby="notes-heading">
+    <section class="section" id="field-notes" aria-labelledby="notes-heading">
       <div class="container notes-layout" data-reveal>
         <div>
           <h2 class="display-serif section-heading" id="notes-heading">
@@ -442,7 +475,7 @@
     </section>
 
     <!-- Trip Builder Launch -->
-    <section class="section" id="contact" aria-labelledby="contact-heading">
+    <section class="section section--sand" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="concierge-card" data-reveal>
           <div class="concierge-card__copy">

@@ -34,6 +34,9 @@
     locale: null,
     activeRegion: 'all',
     atlasExpanded: false,
+    hotelCategory: 'all',
+    hotelDest: 'all',
+    hotelsExpanded: false,
     activeMonth: CURRENT_MONTH,
     activeItineraryId: 'classic-arc',
     savedStopIds: loadSavedStops(),
@@ -193,6 +196,11 @@
     atlasGrid: document.getElementById('atlas-grid'),
     atlasExpandWrap: document.getElementById('atlas-expand-wrap'),
     atlasExpandBtn: document.getElementById('atlas-expand-btn'),
+    hotelsFilters: document.getElementById('hotels-filters'),
+    hotelsDestSelect: document.getElementById('hotels-dest-select'),
+    hotelsGrid: document.getElementById('hotels-grid'),
+    hotelsExpandWrap: document.getElementById('hotels-expand-wrap'),
+    hotelsExpandBtn: document.getElementById('hotels-expand-btn'),
     atlasExpandLabel: document.getElementById('atlas-expand-label'),
     atlasPrev: document.getElementById('atlas-prev'),
     atlasNext: document.getElementById('atlas-next'),
@@ -705,6 +713,119 @@
         toggleSavedStop(btn.dataset.toggleStop);
       });
     });
+    renderHotelsSection();
+  }
+
+  function getHotelMapUrls(hotelName, dest) {
+    var query = hotelName + ', ' + (dest ? dest.name : '') + ', Sri Lanka';
+    var geo = dest ? DEST_GEO[dest.id] : null;
+    var appleUrl = 'https://maps.apple.com/?q=' + encodeURIComponent(hotelName + ', Sri Lanka') +
+      (geo && Array.isArray(geo.coords) && geo.coords.length === 2 ? '&sll=' + geo.coords[0] + ',' + geo.coords[1] : '');
+    return {
+      googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query),
+      appleUrl: appleUrl
+    };
+  }
+
+  function renderHotelsSection() {
+    if (!dom.hotelsGrid) return;
+    var allDest = getMergedDestinations();
+    var destMap = {};
+    allDest.forEach(function (d) { destMap[d.id] = d; });
+
+    if (dom.hotelsDestSelect) {
+      var prevVal = state.hotelDest || 'all';
+      var optsHtml = '<option value="all">All Destinations (' + allDest.length + ')</option>' +
+        allDest.map(function (d) {
+          return '<option value="' + escapeHtml(d.id) + '">' + escapeHtml(d.name) + '</option>';
+        }).join('');
+      dom.hotelsDestSelect.innerHTML = optsHtml;
+      dom.hotelsDestSelect.value = destMap[prevVal] ? prevVal : 'all';
+      state.hotelDest = dom.hotelsDestSelect.value;
+    }
+
+    var targetDests = state.hotelDest === 'all' ? allDest : (destMap[state.hotelDest] ? [destMap[state.hotelDest]] : allDest);
+    var cards = [];
+    var seenNames = {};
+
+    targetDests.forEach(function (dest) {
+      var group = typeof data.getHotelsForDestination === 'function' ? data.getHotelsForDestination(dest.id) : { fiveStar: [], threeStar: [] };
+      var pushList = function (list, stars) {
+        if (state.hotelCategory !== 'all' && state.hotelCategory !== String(stars)) return;
+        (list || []).forEach(function (h) {
+          var dedupeKey = state.hotelDest === 'all' ? h.name : (dest.id + ':' + h.name);
+          if (seenNames[dedupeKey]) return;
+          seenNames[dedupeKey] = true;
+          cards.push({ hotel: h, stars: stars, dest: dest });
+        });
+      };
+      pushList(group.fiveStar, 5);
+      pushList(group.threeStar, 3);
+    });
+
+    var limit = (state.hotelDest === 'all' && !state.hotelsExpanded) ? 6 : cards.length;
+    var visible = cards.slice(0, limit);
+
+    dom.hotelsGrid.innerHTML = visible.map(function (item) {
+      var urls = getHotelMapUrls(item.hotel.name, item.dest);
+      var starCls = item.stars === 5 ? 'hotel-star-badge--5' : 'hotel-star-badge--3';
+      var starLabel = item.stars === 5 ? '\u2605 5-Star Luxury' : '\u2605 3-Star Comfort';
+      return (
+        '<article class="hotel-card">' +
+        '<div class="hotel-card__top">' +
+        '<span class="hotel-star-badge ' + starCls + '">' + starLabel + '</span>' +
+        '<button type="button" class="hotel-place-link" data-hotel-place="' + escapeHtml(item.dest.id) + '">Near ' + escapeHtml(item.dest.name) + '</button>' +
+        '</div>' +
+        '<h3 class="hotel-card__title">' + escapeHtml(item.hotel.name) + '</h3>' +
+        '<p class="hotel-card__note">' + escapeHtml(item.hotel.note) + '</p>' +
+        '<div class="hotel-card__links">' +
+        '<a href="' + urls.googleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps &rarr;</a>' +
+        '<a href="' + urls.appleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps &rarr;</a>' +
+        '</div></article>'
+      );
+    }).join('');
+
+    dom.hotelsGrid.querySelectorAll('[data-hotel-place]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openDossierSheet(btn.dataset.hotelPlace);
+      });
+    });
+
+    if (dom.hotelsExpandWrap && dom.hotelsExpandBtn) {
+      var showExpand = state.hotelDest === 'all' && cards.length > 6;
+      dom.hotelsExpandWrap.hidden = !showExpand;
+      if (showExpand) {
+        dom.hotelsExpandBtn.textContent = state.hotelsExpanded
+          ? 'Show Fewer Hotels'
+          : ('Show All ' + cards.length + ' Hotels');
+      }
+    }
+  }
+
+  function initHotelsControls() {
+    if (dom.hotelsFilters) {
+      dom.hotelsFilters.querySelectorAll('[data-hotel-star]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.hotelCategory = btn.dataset.hotelStar;
+          dom.hotelsFilters.querySelectorAll('[data-hotel-star]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          renderHotelsSection();
+        });
+      });
+    }
+    if (dom.hotelsDestSelect) {
+      dom.hotelsDestSelect.addEventListener('change', function () {
+        state.hotelDest = dom.hotelsDestSelect.value;
+        renderHotelsSection();
+      });
+    }
+    if (dom.hotelsExpandBtn) {
+      dom.hotelsExpandBtn.addEventListener('click', function () {
+        state.hotelsExpanded = !state.hotelsExpanded;
+        renderHotelsSection();
+      });
+    }
   }
 
   function initAtlasControls() {
@@ -1045,10 +1166,34 @@
               return '<li><strong>' + escapeHtml(item.spot) + '</strong><span>' + escapeHtml(item.detail) + '</span></li>';
             }).join('') + '</ul>'
           : '';
+        var hotelGroup = typeof data.getHotelsForDestination === 'function' ? data.getHotelsForDestination(dest.id) : { fiveStar: [], threeStar: [] };
+        var renderHotelGroup = function (list, label, cls) {
+          if (!list || !list.length) return '';
+          return '<div class="dossier-hotels-col">' +
+            '<span class="hotel-star-badge ' + cls + '" style="margin-bottom:0.4rem;">' + label + '</span>' +
+            list.map(function (h) {
+              var hUrls = getHotelMapUrls(h.name, dest);
+              return '<div class="dossier-hotel-item">' +
+                '<strong>' + escapeHtml(h.name) + '</strong>' +
+                '<span>' + escapeHtml(h.note) + '</span>' +
+                '<div class="dossier-nearby__links" style="margin-top:0.25rem;">' +
+                '<a class="dossier-nearby__link" href="' + hUrls.googleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' +
+                '<a class="dossier-nearby__link" href="' + hUrls.appleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps</a>' +
+                '</div></div>';
+            }).join('') +
+            '</div>';
+        };
+        var hotelsHtml = (hotelGroup.fiveStar.length || hotelGroup.threeStar.length)
+          ? '<div class="dossier-hotels-box">' +
+            renderHotelGroup(hotelGroup.fiveStar, '\u2605 5-Star Hotels', 'hotel-star-badge--5') +
+            renderHotelGroup(hotelGroup.threeStar, '\u2605 3-Star Hotels', 'hotel-star-badge--3') +
+            '</div>'
+          : '';
         return (
           '<div class="dossier-nearby">' +
           '<h3 class="mono-label" style="color:var(--accent-terracotta); margin:0 0 0.5rem;">NEARBY FOOD &amp; STAYS</h3>' +
           diningHtml +
+          hotelsHtml +
           '<div class="dossier-nearby__grid">' +
           '<div class="dossier-nearby__card">' +
           '<div class="dossier-nearby__label">Food &amp; Drinks Nearby</div>' +
@@ -3662,6 +3807,7 @@
     initHeroSlider();
     initNavigation();
     initAtlasControls();
+    initHotelsControls();
     initSheets();
     initForms();
     initAccount();
