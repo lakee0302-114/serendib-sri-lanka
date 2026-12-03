@@ -184,7 +184,6 @@
     langTrigger: document.getElementById('lang-trigger'),
     langBadge: document.getElementById('lang-badge'),
     langPopover: document.getElementById('lang-popover'),
-    mobileQuickLangs: document.getElementById('mobile-quick-langs'),
     mobileNav: document.getElementById('mobile-nav'),
     mobileMenuOpen: document.getElementById('mobile-menu-open'),
     mobileMenuClose: document.getElementById('mobile-menu-close'),
@@ -477,24 +476,6 @@
       btn.addEventListener('click', function () {
         closeLangPopover();
         switchLanguage(btn.dataset.langPick, true);
-      });
-    });
-
-    dom.mobileQuickLangs.innerHTML = LOCALE_LIST.map(function (item) {
-      var active = item.code === state.lang;
-      return (
-        '<button type="button" class="filter-chip ' + (active ? 'is-active' : '') + '" ' +
-        'style="min-height:34px; padding:0.25rem 0.7rem; font-size:0.75rem; color:' +
-        (active ? '#FFFFFF' : 'rgba(242,248,250,0.85)') +
-        '; border-color:rgba(242,248,250,0.28);" data-mobile-lang="' + item.code + '">' +
-        item.native +
-        '</button>'
-      );
-    }).join('');
-
-    dom.mobileQuickLangs.querySelectorAll('[data-mobile-lang]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        switchLanguage(btn.dataset.mobileLang, true);
       });
     });
   }
