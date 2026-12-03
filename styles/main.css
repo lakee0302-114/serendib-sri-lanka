@@ -4128,15 +4128,35 @@
     gap: 0.65rem;
   }
 
+  .hotels-controls .filter-rail {
+    width: auto;
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
   .hotels-select {
     font-family: inherit;
-    font-size: 0.84rem;
-    padding: 0.48rem 0.85rem;
-    border-radius: 999px;
-    border: 1px solid var(--hairline);
+    font-size: 0.82rem;
+    font-weight: 500;
+    min-height: 40px;
+    padding: 0.45rem 2.2rem 0.45rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline-strong);
     background-color: var(--bg-cream);
     color: var(--ink-primary);
     cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2356635d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    transition: border-color 160ms var(--ease-standard);
+  }
+
+  .hotels-select:hover,
+  .hotels-select:focus {
+    outline: none;
+    border-color: var(--accent-tea);
   }
 
   .hotels-grid {
