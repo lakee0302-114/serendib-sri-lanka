@@ -683,8 +683,8 @@
         { name: 'Anantamaa Hotel', note: 'Oceanfront resort along quiet Nilaveli shore' }
       ],
       fourStar: [
-        { name: 'C-World Hotel Nilaveli', note: 'Ocean-view suites & pool along Nilaveli beach' },
-        { name: 'Nilaveli Crystal Blue', note: 'Boutique beachfront rooms facing Pigeon Island' }
+        { name: 'Nilaveli Beach Resort', note: 'Established beachfront resort with pool facing Pigeon Island' },
+        { name: 'Cardamon Hotel Nilaveli', note: 'Cozy coastal hotel minutes from Nilaveli Beach & reef boats' }
       ],
       threeStar: [
         { name: 'Nilaveli Beach Hotel', note: 'Classic beachfront stay facing Pigeon Island' },
@@ -782,7 +782,7 @@
       ],
       fourStar: [
         { name: 'Centauria Lake Resort', note: 'Lakeside rooms & pool near Udawalawe Reservoir' },
-        { name: 'Walawa River Resort', note: 'Quiet riverside boutique rooms for dawn safaris' }
+        { name: 'Kottawatta River Bank Resort', note: 'Top-rated riverside cottages & safari base near Udawalawe' }
       ],
       threeStar: [
         { name: 'Centauria Wild', note: 'Comfortable safari base near the reservoir' },
@@ -851,8 +851,8 @@
         { name: 'Moksha at Kitulgala', note: 'Secluded river-valley boutique retreat' }
       ],
       fourStar: [
-        { name: 'Kelani Valley Retreat', note: 'Boutique riverside cottages overlooking the rapids' },
-        { name: 'Borderlands Kitulgala', note: 'Adventure eco-lodge nestled above the Kelani River' }
+        { name: 'Aramya Riverfront Boutique Resort Kitulgala', note: 'High-end riverfront boutique resort near the Kelani rapids' },
+        { name: 'Wanakaset Forest Glamping', note: 'Top-rated mountain & garden glamping sanctuary in Kitulgala' }
       ],
       threeStar: [
         { name: 'Kitulgala Rest House', note: 'Historic Kelani riverside veranda' },
@@ -865,12 +865,12 @@
         { name: 'Eraeliya Villas & Gardens', note: 'Private beachfront villas in Thalpe' }
       ],
       fourStar: [
-        { name: 'Cantala Beach Club', note: 'Boutique reef-front suites & infinity pool in Thalpe' },
+        { name: 'Sielen Diva', note: 'Ocean-view boutique suites & infinity pool right on Talpe Beach' },
         { name: 'Ishq Talpe', note: 'Intimate coastal villa-hotel on Thalpe golden beach' }
       ],
       threeStar: [
         { name: 'Wijaya Beach', note: 'Iconic reef-pool beachfront rooms & dining' },
-        { name: 'Thalpe Beach Club', note: 'Relaxed coastal rooms by the coral rock pools' }
+        { name: 'Talpe Paradise', note: 'Highly rated beachfront rooms along the Talpe reef coast' }
       ]
     },
     hiriketiya: {
