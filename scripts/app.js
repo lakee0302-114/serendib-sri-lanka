@@ -985,14 +985,22 @@
       return {
         embedUrl: 'https://www.google.com/maps?q=' + lat + ',' + lng + '&z=13&output=embed',
         googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng,
-        appleUrl: 'https://maps.apple.com/?ll=' + lat + ',' + lng + '&q=' + encodeURIComponent(label)
+        appleUrl: 'https://maps.apple.com/?ll=' + lat + ',' + lng + '&q=' + encodeURIComponent(label),
+        foodGoogleUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('restaurants cafes near ' + lat + ',' + lng),
+        foodAppleUrl: 'https://maps.apple.com/?q=Restaurants&sll=' + lat + ',' + lng,
+        stayGoogleUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('hotels villas stays near ' + lat + ',' + lng),
+        stayAppleUrl: 'https://maps.apple.com/?q=Hotels&sll=' + lat + ',' + lng
       };
     }
     var q = encodeURIComponent(label);
     return {
       embedUrl: 'https://www.google.com/maps?q=' + q + '&z=13&output=embed',
       googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + q,
-      appleUrl: 'https://maps.apple.com/?q=' + q
+      appleUrl: 'https://maps.apple.com/?q=' + q,
+      foodGoogleUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('restaurants cafes in ' + label),
+      foodAppleUrl: 'https://maps.apple.com/?q=' + encodeURIComponent('Restaurants ' + label),
+      stayGoogleUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('hotels stays in ' + label),
+      stayAppleUrl: 'https://maps.apple.com/?q=' + encodeURIComponent('Hotels ' + label)
     };
   }
 
@@ -1030,7 +1038,30 @@
         var mapTitle = escapeHtml(dest.name) + ' — Google Maps';
         var pinSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
         var compassSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>';
+        var diningList = (data.DINING_GUIDE && data.DINING_GUIDE[dest.id]) || [];
+        var diningHtml = diningList.length
+          ? '<ul class="dossier-nearby-list">' + diningList.map(function (item) {
+              return '<li><strong>' + escapeHtml(item.spot) + '</strong><span>' + escapeHtml(item.detail) + '</span></li>';
+            }).join('') + '</ul>'
+          : '';
         return (
+          '<div class="dossier-nearby">' +
+          '<h3 class="mono-label" style="color:var(--accent-terracotta); margin:0 0 0.5rem;">NEARBY FOOD &amp; STAYS</h3>' +
+          diningHtml +
+          '<div class="dossier-nearby__grid">' +
+          '<div class="dossier-nearby__card">' +
+          '<div class="dossier-nearby__label">Food &amp; Drinks Nearby</div>' +
+          '<div class="dossier-nearby__links">' +
+          '<a class="dossier-nearby__link" href="' + maps.foodGoogleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps &rarr;</a>' +
+          '<a class="dossier-nearby__link" href="' + maps.foodAppleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps &rarr;</a>' +
+          '</div></div>' +
+          '<div class="dossier-nearby__card">' +
+          '<div class="dossier-nearby__label">Places to Stay Nearby</div>' +
+          '<div class="dossier-nearby__links">' +
+          '<a class="dossier-nearby__link" href="' + maps.stayGoogleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps &rarr;</a>' +
+          '<a class="dossier-nearby__link" href="' + maps.stayAppleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps &rarr;</a>' +
+          '</div></div>' +
+          '</div></div>' +
           '<div class="dossier-map">' +
           '<div class="dossier-map__header">' +
           '<h3 class="mono-label" style="color:var(--accent-terracotta); margin:0;">' + (d.locationHeading || 'MAP LOCATION') + '</h3>' +
@@ -2099,10 +2130,10 @@
     var daysHtml = schedule.items.length
       ? schedule.items.map(function (entry) {
           return (
-            '<div class="day-review-row">' +
+            '<div class="day-review-row is-clickable" data-open-stop="' + escapeHtml(entry.stop.id) + '" role="button" tabindex="0">' +
             '<div class="day-review-row__head">' +
             '<strong>' + entry.dayRange + ' · ' + entry.stop.name + '</strong>' +
-            '<span class="mono-label" style="color:var(--accent-tea);">' + entry.nights + nightsUnit + '</span>' +
+            '<span class="mono-label" style="color:var(--accent-tea);">' + entry.nights + nightsUnit + ' · Details &rarr;</span>' +
             '</div>' +
             '<div class="day-review-row__grid">' +
             (entry.legText ? '<div><strong>' + p.transferLabel + ':</strong> ' + entry.legText + '</div>' : '') +
@@ -2142,6 +2173,15 @@
     if (printBtn) {
       printBtn.addEventListener('click', function () { triggerPlannerPrint(null); });
     }
+    dom.plannerMobileReview.querySelectorAll('[data-open-stop]').forEach(function (card) {
+      card.addEventListener('click', function () { openDossierSheet(card.dataset.openStop); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDossierSheet(card.dataset.openStop);
+        }
+      });
+    });
 
     if (dom.plannerAuthHint) {
       var acc = state.locale.ui.account || {};
@@ -3076,10 +3116,10 @@
       ? trip.schedule.map(function (entry) {
           var thumb = findDestThumb(entry.stopId);
           return (
-            '<article class="trip-day-card">' +
+            '<article class="trip-day-card is-clickable" data-open-stop="' + escapeHtml(entry.stopId) + '" role="button" tabindex="0">' +
             '<img class="trip-day-card__img" src="' + escapeHtml(thumb) + '" alt="' + escapeHtml(entry.stopName) + '" loading="lazy" />' +
             '<div class="trip-day-card__body">' +
-            '<span class="mono-label" style="color:var(--accent-tea);">' + escapeHtml(entry.dayRange) + ' · ' + escapeHtml(entry.nights) + nightsUnit + '</span>' +
+            '<span class="mono-label" style="color:var(--accent-tea);">' + escapeHtml(entry.dayRange) + ' · ' + escapeHtml(entry.nights) + nightsUnit + ' · Details &amp; Nearby &rarr;</span>' +
             '<h4>' + escapeHtml(entry.stopName) + '</h4>' +
             '<div class="trip-day-card__lines">' +
             (entry.legText ? '<div><strong>' + escapeHtml(p.transferLabel) + ':</strong> ' + escapeHtml(entry.legText) + '</div>' : '') +
@@ -3129,6 +3169,15 @@
       }
     });
     document.getElementById('acc-detail-print').addEventListener('click', function () { triggerSavedTripPrint(trip); });
+    dom.accountDetailPane.querySelectorAll('[data-open-stop]').forEach(function (card) {
+      card.addEventListener('click', function () { openDossierSheet(card.dataset.openStop); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDossierSheet(card.dataset.openStop);
+        }
+      });
+    });
 
     var delBtn = document.getElementById('acc-detail-delete');
     var armed = false;

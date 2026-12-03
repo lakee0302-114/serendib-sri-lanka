@@ -3776,7 +3776,7 @@
   .backdrop {
     position: fixed;
     inset: 0;
-    z-index: 90;
+    z-index: 130;
     background-color: rgba(7, 21, 29, 0.58);
     backdrop-filter: blur(4px);
     opacity: 0;
@@ -3791,7 +3791,7 @@
 
   .sheet-panel {
     position: fixed;
-    z-index: 100;
+    z-index: 140;
     inset-inline: 0;
     bottom: 0;
     max-height: 92dvh;
@@ -3926,6 +3926,90 @@
 
   .dossier-list li {
     margin-bottom: 0.5rem;
+  }
+
+  .dossier-nearby {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .dossier-nearby-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .dossier-nearby-list li {
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-sharp);
+    background-color: var(--bg-sandstone);
+    border: 1px solid var(--hairline);
+    font-size: 0.86rem;
+  }
+
+  .dossier-nearby-list li strong {
+    display: block;
+    color: var(--ink-primary);
+    margin-bottom: 0.15rem;
+  }
+
+  .dossier-nearby-list li span {
+    color: var(--ink-secondary);
+    font-size: 0.8rem;
+  }
+
+  .dossier-nearby__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+
+  .dossier-nearby__card {
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-sharp);
+    background-color: var(--bg-sandstone);
+    border: 1px solid var(--hairline);
+  }
+
+  .dossier-nearby__label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin-bottom: 0.35rem;
+  }
+
+  .dossier-nearby__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .dossier-nearby__link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-tea);
+    text-decoration: none;
+  }
+
+  .dossier-nearby__link:hover {
+    color: var(--accent-terracotta);
+    text-decoration: underline;
+  }
+
+  .trip-day-card.is-clickable,
+  .day-review-row.is-clickable {
+    cursor: pointer;
+    transition: border-color 180ms var(--ease-standard), transform 180ms var(--ease-standard), box-shadow 180ms var(--ease-standard);
+  }
+
+  .trip-day-card.is-clickable:hover,
+  .day-review-row.is-clickable:hover {
+    border-color: var(--accent-tea);
+    transform: translateY(-1px);
   }
 
   .dossier-map {
