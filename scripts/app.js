@@ -44,6 +44,7 @@
       step: 1,
       status: 'before',
       startHub: 'cmbAirport',
+      customStartHub: '',
       month: CURRENT_MONTH,
       arrivalDate: '',
       departureDate: '',
@@ -241,6 +242,8 @@
     plannerRouteCards: document.getElementById('planner-route-cards'),
     plannerTravelersVal: document.getElementById('planner-travelers-val'),
     plannerNightsHint: document.getElementById('planner-nights-hint'),
+    plannerHubOtherWrap: document.getElementById('planner-hub-other-wrap'),
+    plannerHubOtherInput: document.getElementById('pln-hub-other-input'),
     plannerStayGrid: document.getElementById('planner-stay-grid'),
     plannerStayOtherWrap: document.getElementById('planner-stay-other-wrap'),
     plannerStayOtherInput: document.getElementById('pln-stay-other-input'),
@@ -1394,10 +1397,17 @@
     return routePair + ' \u00B7 ~' + dur + ' ' + p.roadBadge + ' (~' + leg.km + ' km)';
   }
 
+  function getStartHubDisplayLabel(p) {
+    if (state.planner.startHub === 'other') {
+      return state.planner.customStartHub.trim() || (p.otherOption || 'Other');
+    }
+    return (p.hubs && p.hubs[state.planner.startHub]) || 'Colombo';
+  }
+
   function buildDetailedSchedule() {
     var p = state.locale.ui.planner;
     var stops = getSavedStopObjects();
-    var startHubLabel = (p.hubs && p.hubs[state.planner.startHub]) || 'Colombo';
+    var startHubLabel = getStartHubDisplayLabel(p);
     var cursorDay = 1;
     var totalTransitMins = 0;
 
@@ -1484,7 +1494,7 @@
     var stayTitle = getStayDisplayTitle(p);
     var transLabel = getTransportDisplayLabel(p);
     var statusLabel = state.planner.status === 'in_island' ? p.statusInIsland : p.statusBefore;
-    var hubLabel = (p.hubs && p.hubs[state.planner.startHub]) || 'Colombo';
+    var hubLabel = getStartHubDisplayLabel(p);
     var dateParts = [];
     if (state.planner.arrivalDate) dateParts.push(p.dateLabel + ': ' + state.planner.arrivalDate);
     if (state.planner.departureDate) dateParts.push(p.departureDateLabel + ': ' + state.planner.departureDate);
@@ -1591,15 +1601,23 @@
     }
 
     if (dom.plannerHubPills && p.hubs) {
-      var hubKeys = (data.START_HUBS || []).map(function (h) { return h.id; });
+      var hubKeys = (data.START_HUBS || []).map(function (h) { return h.id; }).concat(['other']);
       dom.plannerHubPills.innerHTML = hubKeys.map(function (hubId) {
         var active = state.planner.startHub === hubId;
-        return '<button type="button" class="hub-pill ' + (active ? 'is-active' : '') + '" data-pln-hub="' + hubId + '" aria-pressed="' + active + '">' + (p.hubs[hubId] || hubId) + '</button>';
+        var label = hubId === 'other' ? (p.otherOption || 'Other') : (p.hubs[hubId] || hubId);
+        return '<button type="button" class="hub-pill ' + (active ? 'is-active' : '') + '" data-pln-hub="' + hubId + '" aria-pressed="' + active + '">' + escapeHtml(label) + '</button>';
       }).join('');
+      if (dom.plannerHubOtherWrap && dom.plannerHubOtherInput) {
+        dom.plannerHubOtherWrap.hidden = state.planner.startHub !== 'other';
+        dom.plannerHubOtherInput.value = state.planner.customStartHub || '';
+      }
       dom.plannerHubPills.querySelectorAll('[data-pln-hub]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           state.planner.startHub = btn.dataset.plnHub;
           renderPlannerModal();
+          if (state.planner.startHub === 'other' && dom.plannerHubOtherInput) {
+            dom.plannerHubOtherInput.focus();
+          }
         });
       });
     }
@@ -1884,7 +1902,7 @@
   function renderPlannerStep3(p, monthObj, arrivalDisplay, departureDisplay, activeNights, schedule) {
     var nightsUnit = state.locale.ui.atlas.nightsUnit;
     var statusLabel = state.planner.status === 'in_island' ? p.statusInIsland : p.statusBefore;
-    var hubLabel = (p.hubs && p.hubs[state.planner.startHub]) || 'Colombo';
+    var hubLabel = getStartHubDisplayLabel(p);
     var datesSummary = state.planner.arrivalDate
       ? state.planner.arrivalDate + (state.planner.departureDate ? ' → ' + state.planner.departureDate : '')
       : departureDisplay;
@@ -1965,7 +1983,7 @@
     var stayTitle = getStayDisplayTitle(p);
     var transLabel = getTransportDisplayLabel(p);
     var statusLabel = state.planner.status === 'in_island' ? p.statusInIsland : p.statusBefore;
-    var hubLabel = (p.hubs && p.hubs[state.planner.startHub]) || 'Colombo';
+    var hubLabel = getStartHubDisplayLabel(p);
 
     dom.plannerAsideCount.textContent = stops.length + ' ' + r.stopsLabel + ' · ' + formatNights(activeNights);
     if (dom.plannerAsideTransit) {
@@ -2195,13 +2213,18 @@
       };
     });
 
+    var startHubVal = state.planner.startHub === 'other' && state.planner.customStartHub.trim()
+      ? ('Other: ' + state.planner.customStartHub.trim()).slice(0, 100)
+      : state.planner.startHub;
+
     var tripSnapshot = {
       refCode: refCode,
       name: name,
       email: email,
       month: state.planner.month,
       tripStatus: state.planner.status,
-      startHub: state.planner.startHub,
+      startHub: startHubVal,
+      customStartHub: state.planner.customStartHub,
       arrivalDate: state.planner.arrivalDate,
       departureDate: state.planner.departureDate,
       guests: state.planner.travelers + ' guests · ' + (activeNights ? activeNights + ' nights' : 'length flexible'),
@@ -2345,6 +2368,14 @@
       });
     });
 
+    if (dom.plannerHubOtherInput) {
+      dom.plannerHubOtherInput.addEventListener('input', function () {
+        state.planner.customStartHub = dom.plannerHubOtherInput.value.slice(0, 80);
+        var p = state.locale.ui.planner;
+        var monthObj = state.locale.months[state.planner.month] || state.locale.months.FEB;
+        renderPlannerAside(p, state.locale.ui.routeSheet, getSavedStopObjects(), monthObj, state.planner.arrivalDate || p.dateAny, state.planner.departureDate || p.dateAny, getActivePlannerNights(), buildDetailedSchedule());
+      });
+    }
     if (dom.plannerStayOtherInput) {
       dom.plannerStayOtherInput.addEventListener('input', function () {
         state.planner.customStay = dom.plannerStayOtherInput.value.slice(0, 80);
@@ -2727,7 +2758,13 @@
       state.planner.month = trip.month;
     }
     state.planner.status = trip.tripStatus === 'in_island' ? 'in_island' : 'before';
-    state.planner.startHub = trip.startHub || 'cmbAirport';
+    if (String(trip.startHub || '').indexOf('Other:') === 0 || trip.startHub === 'other' || trip.customStartHub) {
+      state.planner.startHub = 'other';
+      state.planner.customStartHub = trip.customStartHub || String(trip.startHub || '').replace(/^Other:\s*/, '');
+    } else {
+      state.planner.startHub = trip.startHub || 'cmbAirport';
+      state.planner.customStartHub = '';
+    }
     state.planner.arrivalDate = trip.arrivalDate || '';
     state.planner.departureDate = trip.departureDate || '';
     state.planner.travelers = Math.min(12, Math.max(1, Number(trip.travelers) || 2));

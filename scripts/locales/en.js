@@ -213,6 +213,7 @@
         "kandy": "Kandy Hills",
         "galle": "Galle / South"
       },
+      "otherHubPlaceholder": "e.g. Ella, Sigiriya, Trincomalee...",
       "dateLabel": "Arrival Date",
       "departureDateLabel": "Departure Date",
       "dateAny": "Flexible",
