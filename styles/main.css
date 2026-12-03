@@ -5490,4 +5490,110 @@
     gap: 0.2rem;
     color: var(--ink-secondary);
   }
+
+  /* ========================================================================
+     Mobile Phone Optimizations (Touch Targets, No Auto-Zoom, Safe Areas)
+     ======================================================================== */
+  @media (max-width: 767px) {
+    html,
+    body {
+      overflow-x: clip;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea,
+    .planner-date-input,
+    .planner-other-input,
+    .hotels-select {
+      font-size: 16px !important;
+    }
+
+    .planner-stage,
+    .sheet-body,
+    .lang-popover {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .hotels-controls {
+      width: 100%;
+    }
+
+    .hotels-controls .filter-rail {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .hotels-select {
+      width: 100%;
+    }
+
+    .hotel-card__links a,
+    .dossier-nearby__link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0.25rem 0.1rem;
+    }
+
+    .stop-hotel-chip {
+      min-height: 38px;
+      padding: 0.42rem 0.78rem;
+      font-size: 0.82rem;
+    }
+
+    .aside-stop-row__rm,
+    .aside-optimize-btn {
+      min-width: 34px;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .serendib-cal {
+      width: min(312px, calc(100vw - 24px));
+    }
+
+    .cal-day {
+      height: 38px;
+      font-size: 0.86rem;
+    }
+
+    .dossier-map__actions {
+      grid-template-columns: 1fr;
+    }
+
+    .dossier-map__btn {
+      min-height: 44px;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .dossier-nearby__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .trip-day-card {
+      flex-direction: column;
+    }
+
+    .trip-day-card__img {
+      width: 100%;
+      height: 130px;
+    }
+
+    .saved-trip-card__actions .btn {
+      flex: 1 1 auto;
+    }
+
+    .lang-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 }
