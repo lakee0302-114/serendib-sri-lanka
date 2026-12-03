@@ -647,6 +647,29 @@
     dom.mobileNav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', closeMobileNav);
     });
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (!href || href === '#' || link.hasAttribute('data-open-planner') || link.id === 'mobile-account-trigger') return;
+      var targetId = href.slice(1);
+      link.addEventListener('click', function (e) {
+        var target = document.getElementById(targetId);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+        if (window.location.hash && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      });
+    });
+
+    if (window.location.hash && window.history && window.history.replaceState) {
+      var initialTarget = document.getElementById(window.location.hash.slice(1));
+      if (initialTarget) {
+        setTimeout(function () { initialTarget.scrollIntoView({ behavior: 'smooth' }); }, 80);
+      }
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
     dom.mobileOpenRoute.addEventListener('click', function () {
       closeMobileNav();
       openRouteSheet();
