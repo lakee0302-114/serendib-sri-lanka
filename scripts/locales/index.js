@@ -13,5 +13,13 @@ window.SERENDIB_LOCALE_LIST = [
   { code: 'ja', label: 'Japanese', native: '日本語', badge: 'JP', flag: 'jp', suggested: true },
   { code: 'ko', label: 'Korean', native: '한국어', badge: 'KO', flag: 'kr' },
   { code: 'zh', label: 'Chinese', native: '中文', badge: '中', flag: 'cn', suggested: true },
-  { code: 'ar', label: 'Arabic', native: 'العربية', badge: 'AR', flag: 'sa' }
+  { code: 'ar', label: 'Arabic', native: 'العربية', badge: 'AR', flag: 'sa' },
+  { code: 'si', label: 'Sinhala', native: 'සිංහල', badge: 'සිං', flag: 'lk', suggested: true },
+  { code: 'pl', label: 'Polish', native: 'Polski', badge: 'PL', flag: 'pl' },
+  { code: 'tr', label: 'Turkish', native: 'Türkçe', badge: 'TR', flag: 'tr' },
+  { code: 'sv', label: 'Swedish', native: 'Svenska', badge: 'SV', flag: 'se' },
+  { code: 'th', label: 'Thai', native: 'ภาษาไทย', badge: 'TH', flag: 'th' },
+  { code: 'id', label: 'Indonesian', native: 'Bahasa Indonesia', badge: 'ID', flag: 'id' },
+  { code: 'vi', label: 'Vietnamese', native: 'Tiếng Việt', badge: 'VI', flag: 'vn' },
+  { code: 'he', label: 'Hebrew', native: 'עברית', badge: 'HE', flag: 'il' }
 ];

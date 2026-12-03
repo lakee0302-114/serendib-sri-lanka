@@ -426,7 +426,14 @@
     jp: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FFF"/><circle cx="12" cy="12" r="5.5" fill="#BC002D"/></svg>',
     kr: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FFF"/><path d="M12 7a5 5 0 0 1 0 10 2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 0 0-5z" fill="#CD2E3A"/><path d="M12 17a5 5 0 0 1 0-10 2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 1 0 5z" fill="#0047A0"/></svg>',
     cn: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#DE2910"/><polygon points="6,3.5 6.8,6 9.3,6 7.3,7.5 8,10 6,8.5 4,10 4.7,7.5 2.7,6 5.2,6" fill="#FFDE00"/></svg>',
-    sa: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#006C35"/><path d="M6 14h12" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/><path d="M7 10h10" stroke="#FFF" stroke-width="1.4" stroke-linecap="round"/></svg>'
+    sa: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#006C35"/><path d="M6 14h12" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/><path d="M7 10h10" stroke="#FFF" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    pl: '<svg viewBox="0 0 24 24"><rect width="24" height="12" fill="#FFF"/><rect y="12" width="24" height="12" fill="#DC143C"/></svg>',
+    tr: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#E30A17"/><circle cx="10.5" cy="12" r="5" fill="#FFF"/><circle cx="12" cy="12" r="4" fill="#E30A17"/><polygon points="15.5,10.2 16.2,12 18,12 16.6,13.1 17.1,14.8 15.5,13.8 13.9,14.8 14.4,13.1 13,12 14.8,12" fill="#FFF"/></svg>',
+    se: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#006AA7"/><rect x="7" width="4" height="24" fill="#FECC00"/><rect y="10" width="24" height="4" fill="#FECC00"/></svg>',
+    th: '<svg viewBox="0 0 24 24"><rect width="24" height="4" fill="#A51931"/><rect y="4" width="24" height="4" fill="#FFF"/><rect y="8" width="24" height="8" fill="#2D2A4A"/><rect y="16" width="24" height="4" fill="#FFF"/><rect y="20" width="24" height="4" fill="#A51931"/></svg>',
+    id: '<svg viewBox="0 0 24 24"><rect width="24" height="12" fill="#CE1126"/><rect y="12" width="24" height="12" fill="#FFF"/></svg>',
+    vn: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#DA251D"/><polygon points="12,5.5 13.6,10.2 18.5,10.2 14.5,13.1 16,17.8 12,14.9 8,17.8 9.5,13.1 5.5,10.2 10.4,10.2" fill="#FFFF00"/></svg>',
+    il: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FFF"/><rect y="3" width="24" height="3" fill="#0038B8"/><rect y="18" width="24" height="3" fill="#0038B8"/><polygon points="12,8 15.5,14 8.5,14" fill="none" stroke="#0038B8" stroke-width="1.3"/><polygon points="12,16 15.5,10 8.5,10" fill="none" stroke="#0038B8" stroke-width="1.3"/></svg>'
   };
 
   function renderLangOptionHtml(item) {
