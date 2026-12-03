@@ -760,17 +760,6 @@
     return dt.toISOString().slice(0, 10);
   }
 
-  var AGODA_CITY_IDS = {
-    sigiriya: 18230, kandy: 3405, ella: 106095, 'trinco-jaffna': 105970, nilaveli: 484303,
-    galle: 19768, unawatuna: 182702, mirissa: 512866, weligama: 106093, 'nuwara-eliya': 10008,
-    yala: 390172, udawalawe: 390180, anuradhapura: 18226, dambulla: 481418, 'arugam-bay': 390178,
-    colombo: 7835, kitulgala: 106119, thalpe: 482611, hiriketiya: 481657,
-    kumana: 390172, 'horton-plains': 10008, 'rekawa-turtle': 481657, 'sri-pada': 106119,
-    riverston: 3405, pinnawala: 3405, peradeniya: 3405, nonpareil: 106095,
-    panadura: 7835, sinharaja: 19768, kanneliya: 19768, matale: 3405,
-    'ravana-ella': 106095, 'devon-ella': 10008, ambewela: 10008, hakgala: 10008
-  };
-
   function getHotelMapUrls(hotelName, dest) {
     var mapQuery = hotelName + ', Sri Lanka';
     var geo = dest ? DEST_GEO[dest.id] : null;
@@ -782,24 +771,18 @@
     var checkOut = state.planner.departureDate && state.planner.departureDate > checkIn
       ? state.planner.departureDate
       : addDaysIso(checkIn, nights);
-    var los = Math.max(1, Math.round((new Date(checkOut + 'T00:00:00Z') - new Date(checkIn + 'T00:00:00Z')) / 86400000));
     var adults = state.planner.travelers || 2;
-    var agodaCity = (dest && AGODA_CITY_IDS[dest.id]) ? AGODA_CITY_IDS[dest.id] : 7835;
+    var areaName = dest ? String(dest.name || '').split('&')[0].trim() : 'Sri Lanka';
+    var dateParams = '&checkin=' + encodeURIComponent(checkIn) +
+      '&checkout=' + encodeURIComponent(checkOut) +
+      '&group_adults=' + encodeURIComponent(String(adults)) +
+      '&no_rooms=1';
 
     return {
       googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery),
       appleUrl: appleUrl,
-      bookingUrl: 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(mapQuery) +
-        '&checkin=' + encodeURIComponent(checkIn) +
-        '&checkout=' + encodeURIComponent(checkOut) +
-        '&group_adults=' + encodeURIComponent(String(adults)) +
-        '&no_rooms=1',
-      agodaUrl: 'https://www.agoda.com/search?city=' + encodeURIComponent(String(agodaCity)) +
-        '&textToSearch=' + encodeURIComponent(hotelName) +
-        '&checkIn=' + encodeURIComponent(checkIn) +
-        '&checkOut=' + encodeURIComponent(checkOut) +
-        '&los=' + encodeURIComponent(String(los)) +
-        '&rooms=1&adults=' + encodeURIComponent(String(adults))
+      bookingUrl: 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(mapQuery) + dateParams,
+      bookingAreaUrl: 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(areaName + ', Sri Lanka') + dateParams
     };
   }
 
@@ -856,8 +839,7 @@
         '<h3 class="hotel-card__title">' + escapeHtml(item.hotel.name) + '</h3>' +
         '<p class="hotel-card__note">' + escapeHtml(item.hotel.note) + '</p>' +
         '<div class="hotel-card__links">' +
-        '<a href="' + urls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com &rarr;</a>' +
-        '<a href="' + urls.agodaUrl + '" target="_blank" rel="noopener noreferrer">Agoda &rarr;</a>' +
+        '<a href="' + urls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Check on Booking.com &rarr;</a>' +
         '<a href="' + urls.googleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' +
         '<a href="' + urls.appleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps</a>' +
         '</div></article>'
@@ -1264,7 +1246,6 @@
                 '<span>' + escapeHtml(h.note) + '</span>' +
                 '<div class="dossier-nearby__links" style="margin-top:0.25rem;">' +
                 '<a class="dossier-nearby__link" href="' + hUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com</a>' +
-                '<a class="dossier-nearby__link" href="' + hUrls.agodaUrl + '" target="_blank" rel="noopener noreferrer">Agoda</a>' +
                 '<a class="dossier-nearby__link" href="' + hUrls.googleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' +
                 '<a class="dossier-nearby__link" href="' + hUrls.appleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps</a>' +
                 '</div></div>';
@@ -2444,8 +2425,8 @@
               (pUrls
                 ? '<div class="stop-hotel-book-bar">' +
                   '<span>Book <strong>' + escapeHtml(picked) + '</strong>:</span>' +
-                  '<a href="' + pUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com &rarr;</a>' +
-                  '<a href="' + pUrls.agodaUrl + '" target="_blank" rel="noopener noreferrer">Agoda &rarr;</a>' +
+                  '<a href="' + pUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Check on Booking.com &rarr;</a>' +
+                  '<a href="' + pUrls.bookingAreaUrl + '" target="_blank" rel="noopener noreferrer">Other available nearby &rarr;</a>' +
                   '</div>'
                 : '') +
               '</div>'
@@ -2528,8 +2509,8 @@
             (pickedUrls
               ? '<div class="stop-hotel-book-bar">' +
                 '<span>Book <strong>' + escapeHtml(pickedHotel) + '</strong>:</span>' +
-                '<a href="' + pickedUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com &rarr;</a>' +
-                '<a href="' + pickedUrls.agodaUrl + '" target="_blank" rel="noopener noreferrer">Agoda &rarr;</a>' +
+                '<a href="' + pickedUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Check on Booking.com &rarr;</a>' +
+                '<a href="' + pickedUrls.bookingAreaUrl + '" target="_blank" rel="noopener noreferrer">Other available nearby &rarr;</a>' +
                 '</div>'
               : '') +
             '</div>'
@@ -2616,7 +2597,7 @@
             (entry.legText ? '<div><strong>' + p.transferLabel + ':</strong> ' + entry.legText + '</div>' : '') +
             '<div><strong>' + p.seeLabel + ':</strong> ' + entry.stop.highlights[0] + '</div>' +
             '<div><strong>' + p.eatLabel + ':</strong> ' + entry.dining.spot + ' — ' + entry.dining.detail + '</div>' +
-            (chosenHotel && hUrls ? '<div class="day-review-hotel"><strong>Hotel:</strong> ' + escapeHtml(chosenHotel) + ' · <a href="' + hUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com</a> · <a href="' + hUrls.agodaUrl + '" target="_blank" rel="noopener noreferrer">Agoda</a></div>' : '') +
+            (chosenHotel && hUrls ? '<div class="day-review-hotel"><strong>Hotel:</strong> ' + escapeHtml(chosenHotel) + ' · <a href="' + hUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Check on Booking.com</a> · <a href="' + hUrls.bookingAreaUrl + '" target="_blank" rel="noopener noreferrer">Nearby available</a></div>' : '') +
             '</div></div>'
           );
         }).join('')
@@ -3782,7 +3763,7 @@
             (entry.diningSpot ? '<div><strong>' + escapeHtml(p.eatLabel) + ':</strong> ' + escapeHtml(entry.diningSpot) + (entry.diningDetail ? ' — ' + escapeHtml(entry.diningDetail) : '') + '</div>' : '') +
             (entry.hotelName ? (function () {
               var hu = getHotelMapUrls(entry.hotelName, { id: entry.stopId, name: entry.stopName });
-              return '<div class="day-review-hotel"><strong>Hotel:</strong> ' + escapeHtml(entry.hotelName) + ' · <a href="' + hu.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com</a> · <a href="' + hu.agodaUrl + '" target="_blank" rel="noopener noreferrer">Agoda</a></div>';
+              return '<div class="day-review-hotel"><strong>Hotel:</strong> ' + escapeHtml(entry.hotelName) + ' · <a href="' + hu.bookingUrl + '" target="_blank" rel="noopener noreferrer">Check on Booking.com</a> · <a href="' + hu.bookingAreaUrl + '" target="_blank" rel="noopener noreferrer">Nearby available</a></div>';
             })() : '') +
             '</div></div></article>'
           );
