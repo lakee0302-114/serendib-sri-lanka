@@ -955,7 +955,7 @@
       pushList(group.threeStar, 3);
     });
 
-    var limit = (state.hotelDest === 'all' && !state.hotelsExpanded) ? 6 : cards.length;
+    var limit = (state.hotelDest === 'all' && !state.hotelsExpanded) ? 3 : cards.length;
     var visible = cards.slice(0, limit);
 
     dom.hotelsGrid.innerHTML = visible.map(function (item) {
@@ -990,7 +990,7 @@
     });
 
     if (dom.hotelsExpandWrap && dom.hotelsExpandBtn) {
-      var showExpand = state.hotelDest === 'all' && cards.length > 6;
+      var showExpand = state.hotelDest === 'all' && cards.length > 3;
       dom.hotelsExpandWrap.hidden = !showExpand;
       if (showExpand) {
         dom.hotelsExpandBtn.textContent = state.hotelsExpanded
