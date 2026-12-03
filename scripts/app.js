@@ -721,21 +721,40 @@
     renderHotelsSection();
   }
 
+  function addDaysIso(iso, days) {
+    var parts = iso.split('-');
+    var dt = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + days));
+    return dt.toISOString().slice(0, 10);
+  }
+
   function getHotelMapUrls(hotelName, dest) {
     var place = dest ? dest.name : '';
-    var query = hotelName + ', ' + place + ', Sri Lanka';
+    var query = hotelName + (place ? ', ' + place : '') + ', Sri Lanka';
     var geo = dest ? DEST_GEO[dest.id] : null;
     var appleUrl = 'https://maps.apple.com/?q=' + encodeURIComponent(hotelName + ', Sri Lanka') +
       (geo && Array.isArray(geo.coords) && geo.coords.length === 2 ? '&sll=' + geo.coords[0] + ',' + geo.coords[1] : '');
-    var bookingDates = '';
-    if (state.planner.arrivalDate && state.planner.departureDate) {
-      bookingDates = '&checkin=' + encodeURIComponent(state.planner.arrivalDate) + '&checkout=' + encodeURIComponent(state.planner.departureDate);
-    }
+
+    var nights = (dest && dest.idealNights) ? dest.idealNights : 2;
+    var checkIn = state.planner.arrivalDate || addDaysIso(getLocalIsoDate(), 7);
+    var checkOut = state.planner.departureDate && state.planner.departureDate > checkIn
+      ? state.planner.departureDate
+      : addDaysIso(checkIn, nights);
+    var los = Math.max(1, Math.round((new Date(checkOut + 'T00:00:00Z') - new Date(checkIn + 'T00:00:00Z')) / 86400000));
+    var adults = state.planner.travelers || 2;
+
     return {
       googleUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query),
       appleUrl: appleUrl,
-      bookingUrl: 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(query) + bookingDates,
-      agodaUrl: 'https://www.agoda.com/search?textToSearch=' + encodeURIComponent(hotelName + ' ' + place + ' Sri Lanka')
+      bookingUrl: 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(query) +
+        '&checkin=' + encodeURIComponent(checkIn) +
+        '&checkout=' + encodeURIComponent(checkOut) +
+        '&group_adults=' + encodeURIComponent(String(adults)) +
+        '&no_rooms=1',
+      agodaUrl: 'https://www.agoda.com/search?q=' + encodeURIComponent(hotelName + ' Sri Lanka') +
+        '&checkIn=' + encodeURIComponent(checkIn) +
+        '&checkOut=' + encodeURIComponent(checkOut) +
+        '&los=' + encodeURIComponent(String(los)) +
+        '&rooms=1&adults=' + encodeURIComponent(String(adults))
     };
   }
 
