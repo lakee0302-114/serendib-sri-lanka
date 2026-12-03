@@ -2383,6 +2383,127 @@
   }
 
   /* Step 1: Status, Start Hub, Arrival/Departure Dates & Tasting */
+  .planner-date-suggestions {
+    margin-bottom: 1.25rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-card);
+    background-color: var(--bg-sandstone);
+    border: 1px solid var(--hairline);
+  }
+
+  .date-suggest-sub {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+  }
+
+  .date-suggest-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 640px) {
+    .date-suggest-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .date-suggest-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.55rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 10px;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--hairline);
+  }
+
+  .date-suggest-card__main {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+
+  .date-suggest-card__main img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .date-suggest-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .date-suggest-pill {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    padding: 0.1rem 0.42rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .date-suggest-pill--optimal {
+    background-color: color-mix(in oklab, var(--accent-brass) 22%, transparent);
+    color: var(--accent-brass);
+  }
+
+  .date-suggest-pill--good {
+    background-color: color-mix(in oklab, var(--accent-tea) 18%, transparent);
+    color: var(--accent-tea);
+  }
+
+  .date-suggest-pill--caution {
+    background-color: color-mix(in oklab, var(--ink-muted) 16%, transparent);
+    color: var(--ink-muted);
+  }
+
+  .date-suggest-card__title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .date-suggest-card__region {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .date-suggest-card__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .date-suggest-view {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-tea);
+    cursor: pointer;
+  }
+
+  .date-suggest-view:hover {
+    color: var(--accent-terracotta);
+  }
+
   .planner-context-grid {
     display: grid;
     grid-template-columns: 1fr;

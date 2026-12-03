@@ -242,6 +242,7 @@
     plannerRouteCards: document.getElementById('planner-route-cards'),
     plannerTravelersVal: document.getElementById('planner-travelers-val'),
     plannerNightsHint: document.getElementById('planner-nights-hint'),
+    plannerDateSuggestions: document.getElementById('planner-date-suggestions'),
     plannerHubOtherWrap: document.getElementById('planner-hub-other-wrap'),
     plannerHubOtherInput: document.getElementById('pln-hub-other-input'),
     plannerStayGrid: document.getElementById('planner-stay-grid'),
@@ -1795,6 +1796,94 @@
     if (stage) stage.scrollTop = 0;
   }
 
+  function getDateSuggestedDestinations(monthCode, nights) {
+    var all = getMergedDestinations();
+    var levels = MONSOON_LEVELS[monthCode] || MONSOON_LEVELS.FEB;
+    var scored = all.map(function (dest) {
+      var level = levels[dest.regionKey] || 'good';
+      var weatherScore = level === 'optimal' ? 30 : (level === 'good' ? 18 : 2);
+      var fitBonus = dest.idealNights <= nights ? 8 : 0;
+      var leg = typeof data.estimateRouteLeg === 'function' && state.planner.startHub !== 'other'
+        ? data.estimateRouteLeg(state.planner.startHub, dest.id, state.planner.transport)
+        : null;
+      var distBonus = 0;
+      if (leg) {
+        distBonus = nights <= 3 ? Math.max(0, 12 - Math.round(leg.km / 25)) : Math.max(0, 6 - Math.round(leg.km / 60));
+      }
+      return {
+        dest: dest,
+        level: level,
+        score: weatherScore + fitBonus + distBonus
+      };
+    });
+    scored.sort(function (a, b) { return b.score - a.score; });
+    return scored.slice(0, 4);
+  }
+
+  function renderDateSuggestions(dateNights) {
+    if (!dom.plannerDateSuggestions) return;
+    if (dateNights === null || dateNights < 1 || !state.planner.arrivalDate || !state.planner.departureDate) {
+      dom.plannerDateSuggestions.hidden = true;
+      dom.plannerDateSuggestions.innerHTML = '';
+      return;
+    }
+    var mObj = state.locale.months[state.planner.month] || state.locale.months.FEB;
+    var t = state.locale.ui.atlas;
+    var compass = state.locale.ui.compass;
+    var suggestions = getDateSuggestedDestinations(state.planner.month, dateNights);
+    if (!suggestions.length) {
+      dom.plannerDateSuggestions.hidden = true;
+      return;
+    }
+
+    dom.plannerDateSuggestions.hidden = false;
+    dom.plannerDateSuggestions.innerHTML =
+      '<div class="date-suggest-head">' +
+      '<div>' +
+      '<span class="mono-label" style="color:var(--accent-terracotta); display:block;">SUGGESTED FOR ' + escapeHtml(String(dateNights)) + ' ' + escapeHtml((state.locale.ui.routeSheet.nightsLabel || 'NIGHTS').toUpperCase()) + ' \u00B7 ' + escapeHtml(mObj.fullName.toUpperCase()) + '</span>' +
+      '<p class="date-suggest-sub">Best weather &amp; fit for your dates \u2014 click <strong>+ Add</strong> to choose any place yourself.</p>' +
+      '</div></div>' +
+      '<div class="date-suggest-grid">' +
+      suggestions.map(function (item) {
+        var d = item.dest;
+        var saved = state.savedStopIds.indexOf(d.id) !== -1;
+        var weatherLabel = item.level === 'optimal'
+          ? (compass.legendOptimal || 'Optimal')
+          : (item.level === 'good' ? (compass.legendGood || 'Good') : (compass.legendCaution || 'Caution'));
+        return (
+          '<div class="date-suggest-card">' +
+          '<div class="date-suggest-card__main">' +
+          '<img src="' + escapeHtml(d.image) + '" alt="' + escapeHtml(d.name) + '" />' +
+          '<div style="min-width:0;">' +
+          '<div class="date-suggest-card__meta">' +
+          '<span class="date-suggest-pill date-suggest-pill--' + escapeHtml(item.level) + '">' + escapeHtml(weatherLabel) + '</span>' +
+          '<span class="mono-label" style="color:var(--ink-muted);">' + escapeHtml(String(d.idealNights)) + escapeHtml(t.nightsUnit) + '</span>' +
+          '</div>' +
+          '<div class="date-suggest-card__title">' + escapeHtml(d.name) + '</div>' +
+          '<div class="date-suggest-card__region">' + escapeHtml(d.region) + '</div>' +
+          '</div></div>' +
+          '<div class="date-suggest-card__actions">' +
+          '<button type="button" class="date-suggest-view" data-suggest-view="' + escapeHtml(d.id) + '">' + escapeHtml(t.dossierBtn || 'View') + ' &rarr;</button>' +
+          '<button type="button" class="add-stop-btn ' + (saved ? 'is-saved' : '') + '" data-suggest-add="' + escapeHtml(d.id) + '" aria-pressed="' + saved + '">' +
+          escapeHtml(saved ? t.savedStop : t.addStop) + '</button>' +
+          '</div></div>'
+        );
+      }).join('') +
+      '</div>';
+
+    dom.plannerDateSuggestions.querySelectorAll('[data-suggest-view]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openDossierSheet(btn.dataset.suggestView);
+      });
+    });
+    dom.plannerDateSuggestions.querySelectorAll('[data-suggest-add]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        toggleSavedStop(btn.dataset.suggestAdd);
+        renderPlannerModal();
+      });
+    });
+  }
+
   function renderPlannerStep1(p, r, stops, recNights) {
     renderReadyTrips();
 
@@ -1880,6 +1969,7 @@
       dom.plannerDepartureInput.min = state.planner.arrivalDate || todayIso;
       dom.plannerDepartureInput.value = state.planner.departureDate || '';
     }
+    renderDateSuggestions(dateNights);
 
     var stayOrder = ['boutique', 'teaSanctuary', 'honest', 'other'];
     dom.plannerStayGrid.innerHTML = stayOrder.map(function (key) {
