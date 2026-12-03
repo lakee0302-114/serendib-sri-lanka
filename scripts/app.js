@@ -798,6 +798,22 @@
     };
   }
 
+  var HOTEL_IMAGES = {
+    'Galle Face Hotel': './assets/images/hotels/galle-face-hotel.jpg',
+    'Heritance Kandalama': './assets/images/hotels/heritance-kandalama.jpg',
+    'The Grand Hotel': './assets/images/hotels/grand-hotel.jpg',
+    'Amangalla': './assets/images/hotels/amangalla.jpg',
+    'Jetwing Lighthouse': './assets/images/hotels/jetwing-lighthouse.jpg',
+    "Queen's Hotel Kandy": './assets/images/hotels/queens-hotel-kandy.jpg',
+    'Hotel Suisse': './assets/images/hotels/hotel-suisse.jpg',
+    'Shangri-La Colombo': './assets/images/hotels/shangri-la-colombo.jpg',
+    "Earl's Regency": './assets/images/hotels/earls-regency.jpg'
+  };
+
+  function getHotelImage(hotelName, dest) {
+    return HOTEL_IMAGES[hotelName] || (dest ? dest.image : './assets/images/colombo-city.jpg');
+  }
+
   function renderHotelsSection() {
     if (!dom.hotelsGrid) return;
     var allDest = getMergedDestinations();
@@ -842,8 +858,13 @@
       var urls = getHotelMapUrls(item.hotel.name, item.dest);
       var starCls = item.stars === 5 ? 'hotel-star-badge--5' : (item.stars === 4 ? 'hotel-star-badge--4' : 'hotel-star-badge--3');
       var starLabel = item.stars === 5 ? '\u2605 5-Star Luxury' : (item.stars === 4 ? '\u2605 4-Star Boutique' : '\u2605 3-Star Comfort');
+      var imgUrl = getHotelImage(item.hotel.name, item.dest);
       return (
         '<article class="hotel-card">' +
+        '<div class="hotel-card__media">' +
+        '<img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(item.hotel.name) + '" loading="lazy" decoding="async" />' +
+        '</div>' +
+        '<div class="hotel-card__body">' +
         '<div class="hotel-card__top">' +
         '<span class="hotel-star-badge ' + starCls + '">' + starLabel + '</span>' +
         '<button type="button" class="hotel-place-link" data-hotel-place="' + escapeHtml(item.dest.id) + '">Near ' + escapeHtml(item.dest.name) + '</button>' +
@@ -854,7 +875,7 @@
         '<a href="' + urls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Check on Booking.com &rarr;</a>' +
         '<a href="' + urls.googleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' +
         '<a href="' + urls.appleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps</a>' +
-        '</div></article>'
+        '</div></div></article>'
       );
     }).join('');
 
