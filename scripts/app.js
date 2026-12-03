@@ -247,6 +247,7 @@
     plannerDestHeading: document.getElementById('planner-dest-heading'),
     plannerPresets: document.getElementById('planner-presets'),
     plannerDestFilters: document.getElementById('planner-dest-filters'),
+    plannerStopHotels: document.getElementById('planner-stop-hotels'),
     plannerDestGrid: document.getElementById('planner-dest-grid'),
     plannerRouteBuilder: document.getElementById('planner-route-builder'),
     plannerRouteCards: document.getElementById('planner-route-cards'),
@@ -2355,6 +2356,71 @@
           renderPlannerModal();
         });
       });
+    }
+
+    if (dom.plannerStopHotels) {
+      if (!schedule.items.length) {
+        dom.plannerStopHotels.hidden = true;
+        dom.plannerStopHotels.innerHTML = '';
+      } else {
+        var starFilterTop = state.planner.stayTier === 'hotels' ? state.planner.hotelStar : 'all';
+        dom.plannerStopHotels.hidden = false;
+        dom.plannerStopHotels.innerHTML =
+          '<div class="stop-hotels-panel__head">' +
+          '<span class="mono-label" style="color:var(--accent-terracotta);">SELECT HOTELS FOR YOUR CHOSEN PLACES' + (starFilterTop !== 'all' ? ' (' + starFilterTop + '\u2605)' : '') + '</span>' +
+          '</div>' +
+          schedule.items.map(function (entry) {
+            var hg = typeof data.getHotelsForDestination === 'function'
+              ? data.getHotelsForDestination(entry.stop.id)
+              : { fiveStar: [], fourStar: [], threeStar: [] };
+            var choices = [];
+            var collect = function (arr, s) {
+              if (starFilterTop !== 'all' && starFilterTop !== String(s)) return;
+              (arr || []).forEach(function (h) { choices.push({ name: h.name, stars: s, note: h.note }); });
+            };
+            collect(hg.fiveStar, 5);
+            collect(hg.fourStar, 4);
+            collect(hg.threeStar, 3);
+            var picked = state.planner.hotelByStop[entry.stop.id] || '';
+            var pUrls = picked ? getHotelMapUrls(picked, entry.stop) : null;
+            return (
+              '<div class="stop-hotels-row">' +
+              '<div class="stop-hotels-row__title">' +
+              '<strong>' + escapeHtml(entry.stop.name) + '</strong>' +
+              (picked ? '<span class="stop-hotel-picker__picked">\u2713 ' + escapeHtml(picked) + '</span>' : '<span style="font-size:0.74rem; color:var(--ink-muted);">Tap a hotel to add</span>') +
+              '</div>' +
+              '<div class="stop-hotel-chips">' +
+              choices.map(function (hc) {
+                var isSel = picked === hc.name;
+                return '<button type="button" class="stop-hotel-chip ' + (isSel ? 'is-picked' : '') + '" data-top-hotel-id="' + escapeHtml(entry.stop.id) + '" data-top-hotel-name="' + escapeHtml(hc.name) + '" title="' + escapeHtml(hc.note) + '">' +
+                  '<span class="stop-hotel-chip__star">' + hc.stars + '\u2605</span> ' + escapeHtml(hc.name) +
+                  '</button>';
+              }).join('') +
+              '</div>' +
+              (pUrls
+                ? '<div class="stop-hotel-book-bar">' +
+                  '<span>Book <strong>' + escapeHtml(picked) + '</strong>:</span>' +
+                  '<a href="' + pUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com &rarr;</a>' +
+                  '<a href="' + pUrls.agodaUrl + '" target="_blank" rel="noopener noreferrer">Agoda &rarr;</a>' +
+                  '</div>'
+                : '') +
+              '</div>'
+            );
+          }).join('');
+
+        dom.plannerStopHotels.querySelectorAll('[data-top-hotel-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var sid = btn.dataset.topHotelId;
+            var hName = btn.dataset.topHotelName;
+            if (state.planner.hotelByStop[sid] === hName) {
+              delete state.planner.hotelByStop[sid];
+            } else {
+              state.planner.hotelByStop[sid] = hName;
+            }
+            renderPlannerModal();
+          });
+        });
+      }
     }
 
     var allDest = getMergedDestinations();
