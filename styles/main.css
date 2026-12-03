@@ -133,8 +133,9 @@
   .display-serif {
     font-family: var(--font-display);
     font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -0.018em;
+    line-height: 1.18;
+    letter-spacing: -0.006em;
+    font-variant-numeric: lining-nums;
   }
 
   .display-serif em {
@@ -3688,7 +3689,7 @@
     }
 
     .pd-title {
-      font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+      font-family: var(--font-serif, 'Lora', Georgia, serif);
       font-size: 24px;
       font-weight: 500;
       line-height: 1.15;
@@ -3855,7 +3856,7 @@
     }
 
     .pd-day-card__title {
-      font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+      font-family: var(--font-serif, 'Lora', Georgia, serif);
       font-size: 14px;
       font-weight: 600;
       margin: 0;
