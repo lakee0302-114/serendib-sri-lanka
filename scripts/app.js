@@ -412,6 +412,38 @@
   /* ------------------------------------------------------------------------
      Multi-Language Selector & Full i18n Rendering
      ------------------------------------------------------------------------ */
+  var FLAG_SVGS = {
+    gb: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#012169"/><path d="M0 0L24 24M24 0L0 24" stroke="#FFF" stroke-width="4"/><path d="M0 0L24 24M24 0L0 24" stroke="#C8102E" stroke-width="2"/><path d="M12 0V24M0 12H24" stroke="#FFF" stroke-width="6"/><path d="M12 0V24M0 12H24" stroke="#C8102E" stroke-width="3.6"/></svg>',
+    lk: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FFBE29"/><rect x="2" y="2" width="5" height="20" fill="#00534E"/><rect x="7" y="2" width="4" height="20" fill="#EB7400"/><rect x="12" y="2" width="10" height="20" fill="#8D153A"/></svg>',
+    in: '<svg viewBox="0 0 24 24"><rect width="24" height="8" fill="#FF9933"/><rect y="8" width="24" height="8" fill="#FFF"/><rect y="16" width="24" height="8" fill="#138808"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#000080" stroke-width="1.2"/></svg>',
+    fr: '<svg viewBox="0 0 24 24"><rect width="8" height="24" fill="#0055A4"/><rect x="8" width="8" height="24" fill="#FFF"/><rect x="16" width="8" height="24" fill="#EF4135"/></svg>',
+    de: '<svg viewBox="0 0 24 24"><rect width="24" height="8" fill="#000"/><rect y="8" width="24" height="8" fill="#DD0000"/><rect y="16" width="24" height="8" fill="#FFCE00"/></svg>',
+    es: '<svg viewBox="0 0 24 24"><rect width="24" height="6" fill="#AA151B"/><rect y="6" width="24" height="12" fill="#F1BF00"/><rect y="18" width="24" height="6" fill="#AA151B"/></svg>',
+    it: '<svg viewBox="0 0 24 24"><rect width="8" height="24" fill="#009246"/><rect x="8" width="8" height="24" fill="#FFF"/><rect x="16" width="8" height="24" fill="#CE2B37"/></svg>',
+    nl: '<svg viewBox="0 0 24 24"><rect width="24" height="8" fill="#AE1C28"/><rect y="8" width="24" height="8" fill="#FFF"/><rect y="16" width="24" height="8" fill="#21468B"/></svg>',
+    pt: '<svg viewBox="0 0 24 24"><rect width="9.5" height="24" fill="#006600"/><rect x="9.5" width="14.5" height="24" fill="#FF0000"/><circle cx="9.5" cy="12" r="3.2" fill="#FF0"/></svg>',
+    ru: '<svg viewBox="0 0 24 24"><rect width="24" height="8" fill="#FFF"/><rect y="8" width="24" height="8" fill="#0039A6"/><rect y="16" width="24" height="8" fill="#D52B1E"/></svg>',
+    jp: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FFF"/><circle cx="12" cy="12" r="5.5" fill="#BC002D"/></svg>',
+    kr: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FFF"/><path d="M12 7a5 5 0 0 1 0 10 2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 0 0-5z" fill="#CD2E3A"/><path d="M12 17a5 5 0 0 1 0-10 2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 1 0 5z" fill="#0047A0"/></svg>',
+    cn: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#DE2910"/><polygon points="6,3.5 6.8,6 9.3,6 7.3,7.5 8,10 6,8.5 4,10 4.7,7.5 2.7,6 5.2,6" fill="#FFDE00"/></svg>',
+    sa: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#006C35"/><path d="M6 14h12" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/><path d="M7 10h10" stroke="#FFF" stroke-width="1.4" stroke-linecap="round"/></svg>'
+  };
+
+  function renderLangOptionHtml(item) {
+    var active = item.code === state.lang;
+    var flagSvg = FLAG_SVGS[item.flag] || FLAG_SVGS.gb;
+    return (
+      '<button type="button" class="lang-option ' + (active ? 'is-active' : '') + '" ' +
+      'data-lang-pick="' + item.code + '" role="menuitemradio" aria-checked="' + active + '">' +
+      '<span class="lang-option__left">' +
+      '<span class="lang-flag" aria-hidden="true">' + flagSvg + '</span>' +
+      '<span class="lang-option__native">' + escapeHtml(item.native) + '</span>' +
+      '</span>' +
+      (active ? '<span class="lang-option__check" aria-hidden="true">&#10003;</span>' : '') +
+      '</button>'
+    );
+  }
+
   function renderLanguageMenus() {
     var activeEntry = LOCALE_LIST[0];
     for (var i = 0; i < LOCALE_LIST.length; i++) {
@@ -422,16 +454,16 @@
     }
     dom.langBadge.textContent = activeEntry.badge;
 
-    dom.langPopover.innerHTML = LOCALE_LIST.map(function (item) {
-      var active = item.code === state.lang;
-      return (
-        '<button type="button" class="lang-option ' + (active ? 'is-active' : '') + '" ' +
-        'data-lang-pick="' + item.code + '" role="menuitemradio" aria-checked="' + active + '">' +
-        '<span class="lang-option__native">' + item.native + '</span>' +
-        '<span class="lang-option__meta">' + item.label + '</span>' +
-        '</button>'
-      );
-    }).join('');
+    var suggested = LOCALE_LIST.filter(function (item) { return item.suggested; });
+    dom.langPopover.innerHTML =
+      '<div class="lang-section">' +
+      '<div class="lang-section__title">Suggested for you</div>' +
+      '<div class="lang-grid">' + suggested.map(renderLangOptionHtml).join('') + '</div>' +
+      '</div>' +
+      '<div class="lang-section">' +
+      '<div class="lang-section__title">All languages</div>' +
+      '<div class="lang-grid">' + LOCALE_LIST.map(renderLangOptionHtml).join('') + '</div>' +
+      '</div>';
 
     dom.langPopover.querySelectorAll('[data-lang-pick]').forEach(function (btn) {
       btn.addEventListener('click', function () {
