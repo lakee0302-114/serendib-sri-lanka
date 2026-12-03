@@ -267,6 +267,7 @@
     plannerInterestOtherInput: document.getElementById('pln-interest-other-input'),
     plannerAuthHint: document.getElementById('planner-auth-hint'),
     plannerMobileReview: document.getElementById('planner-mobile-review'),
+    serendibCal: document.getElementById('serendib-cal'),
     printDossier: document.getElementById('print-dossier'),
     accountTrigger: document.getElementById('account-trigger'),
     accountTriggerLabel: document.getElementById('account-trigger-label'),
@@ -1517,6 +1518,15 @@
     return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
 
+  function formatCalDisplay(iso) {
+    if (!iso) return '';
+    var parts = iso.split('-');
+    if (parts.length !== 3) return iso;
+    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (isNaN(dt.getTime())) return iso;
+    return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
   function reorderStopTo(fromIdx, toIdx) {
     if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= state.savedStopIds.length || toIdx >= state.savedStopIds.length) return;
     var copy = state.savedStopIds.slice();
@@ -2107,12 +2117,10 @@
 
     var todayIso = getLocalIsoDate();
     if (dom.plannerDateInput) {
-      dom.plannerDateInput.min = todayIso;
-      dom.plannerDateInput.value = state.planner.arrivalDate || '';
+      dom.plannerDateInput.value = formatCalDisplay(state.planner.arrivalDate);
     }
     if (dom.plannerDepartureInput) {
-      dom.plannerDepartureInput.min = state.planner.arrivalDate || todayIso;
-      dom.plannerDepartureInput.value = state.planner.departureDate || '';
+      dom.plannerDepartureInput.value = formatCalDisplay(state.planner.departureDate);
     }
     renderDateSuggestions(dateNights);
 
@@ -2872,36 +2880,176 @@
       });
     });
 
-    if (dom.plannerDateInput) {
-      dom.plannerDateInput.min = getLocalIsoDate();
-      dom.plannerDateInput.addEventListener('change', function () {
-        state.planner.arrivalDate = dom.plannerDateInput.value;
-        if (state.planner.arrivalDate) {
-          var parts = state.planner.arrivalDate.split('-');
+    var calState = {
+      open: false,
+      field: 'arrival',
+      viewYear: new Date().getFullYear(),
+      viewMonth: new Date().getMonth()
+    };
+
+    function toIsoYmd(y, m, d) {
+      return String(y) + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    }
+
+    function positionSerendibCal(anchorEl) {
+      if (!dom.serendibCal || !anchorEl) return;
+      var rect = anchorEl.getBoundingClientRect();
+      var calW = 296;
+      var calH = 336;
+      var left = Math.min(Math.max(12, rect.left), window.innerWidth - calW - 12);
+      var top = rect.bottom + 8;
+      if (top + calH > window.innerHeight - 12) {
+        top = Math.max(12, rect.top - calH - 8);
+      }
+      dom.serendibCal.style.left = left + 'px';
+      dom.serendibCal.style.top = top + 'px';
+    }
+
+    function closeSerendibCal() {
+      calState.open = false;
+      if (dom.serendibCal) dom.serendibCal.hidden = true;
+    }
+
+    function selectCalDate(iso) {
+      if (calState.field === 'arrival') {
+        state.planner.arrivalDate = iso;
+        if (iso) {
+          var parts = iso.split('-');
           var monthIndex = parseInt(parts[1], 10) - 1;
           if (!isNaN(monthIndex) && MONTH_CODES[monthIndex]) {
             state.planner.month = MONTH_CODES[monthIndex];
             setActiveMonth(state.planner.month);
           }
-          if (state.planner.departureDate && state.planner.departureDate < state.planner.arrivalDate) {
+          if (state.planner.departureDate && state.planner.departureDate < iso) {
             state.planner.departureDate = '';
           }
         }
         renderPlannerModal();
+        if (iso && !state.planner.departureDate) {
+          openSerendibCal('departure');
+        } else {
+          closeSerendibCal();
+        }
+      } else {
+        if (state.planner.arrivalDate && iso && iso < state.planner.arrivalDate) {
+          iso = '';
+        }
+        state.planner.departureDate = iso;
+        renderPlannerModal();
+        closeSerendibCal();
+      }
+    }
+
+    function renderSerendibCal() {
+      if (!dom.serendibCal || !calState.open) return;
+      var p = state.locale.ui.planner;
+      var todayIso = getLocalIsoDate();
+      var minIso = calState.field === 'departure' ? (state.planner.arrivalDate || todayIso) : todayIso;
+      var y = calState.viewYear;
+      var m = calState.viewMonth;
+      var monthTitle = new Date(y, m, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      var firstDay = new Date(y, m, 1).getDay();
+      var daysInMonth = new Date(y, m + 1, 0).getDate();
+      var arr = state.planner.arrivalDate;
+      var dep = state.planner.departureDate;
+
+      var cellsHtml = '';
+      for (var blank = 0; blank < firstDay; blank++) {
+        cellsHtml += '<span class="cal-day cal-day--empty"></span>';
+      }
+      for (var d = 1; d <= daysInMonth; d++) {
+        var iso = toIsoYmd(y, m, d);
+        var disabled = iso < minIso;
+        var isToday = iso === todayIso;
+        var isStart = iso === arr;
+        var isEnd = iso === dep;
+        var inRange = Boolean(arr && dep && iso > arr && iso < dep);
+        var cls = 'cal-day' +
+          (disabled ? ' is-disabled' : '') +
+          (isToday ? ' is-today' : '') +
+          (isStart || isEnd ? ' is-selected' : '') +
+          (inRange ? ' is-in-range' : '');
+        cellsHtml += '<button type="button" class="' + cls + '" data-cal-iso="' + iso + '"' + (disabled ? ' disabled' : '') + '>' + d + '</button>';
+      }
+
+      var modeTitle = calState.field === 'arrival' ? (p.dateLabel || 'Arrival Date') : (p.departureDateLabel || 'Departure Date');
+      dom.serendibCal.innerHTML =
+        '<div class="cal-mode-bar">' +
+        '<span class="mono-label">' + escapeHtml(modeTitle) + '</span>' +
+        '<button type="button" class="cal-close-x" data-cal-close aria-label="Close calendar">&times;</button>' +
+        '</div>' +
+        '<div class="cal-head">' +
+        '<button type="button" class="cal-nav-btn" data-cal-nav="-1" aria-label="Previous month">&lsaquo;</button>' +
+        '<strong class="cal-month-title">' + escapeHtml(monthTitle) + '</strong>' +
+        '<button type="button" class="cal-nav-btn" data-cal-nav="1" aria-label="Next month">&rsaquo;</button>' +
+        '</div>' +
+        '<div class="cal-weekdays"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>' +
+        '<div class="cal-grid">' + cellsHtml + '</div>' +
+        '<div class="cal-foot">' +
+        '<button type="button" class="cal-foot-btn" data-cal-clear>Clear</button>' +
+        '<button type="button" class="cal-foot-btn cal-foot-btn--accent" data-cal-today>Today</button>' +
+        '</div>';
+
+      dom.serendibCal.querySelector('[data-cal-close]').addEventListener('click', closeSerendibCal);
+      dom.serendibCal.querySelectorAll('[data-cal-nav]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          calState.viewMonth += Number(btn.dataset.calNav);
+          if (calState.viewMonth < 0) { calState.viewMonth = 11; calState.viewYear -= 1; }
+          if (calState.viewMonth > 11) { calState.viewMonth = 0; calState.viewYear += 1; }
+          renderSerendibCal();
+        });
+      });
+      dom.serendibCal.querySelectorAll('[data-cal-iso]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectCalDate(btn.dataset.calIso);
+        });
+      });
+      dom.serendibCal.querySelector('[data-cal-clear]').addEventListener('click', function () {
+        selectCalDate('');
+      });
+      dom.serendibCal.querySelector('[data-cal-today]').addEventListener('click', function () {
+        var tIso = getLocalIsoDate();
+        if (tIso >= minIso) selectCalDate(tIso);
       });
     }
 
-    if (dom.plannerDepartureInput) {
-      dom.plannerDepartureInput.min = state.planner.arrivalDate || getLocalIsoDate();
-      dom.plannerDepartureInput.addEventListener('change', function () {
-        var val = dom.plannerDepartureInput.value;
-        if (state.planner.arrivalDate && val && val < state.planner.arrivalDate) {
-          val = '';
-        }
-        state.planner.departureDate = val;
-        renderPlannerModal();
+    function openSerendibCal(field) {
+      if (!dom.serendibCal) return;
+      calState.field = field;
+      calState.open = true;
+      var seedIso = (field === 'departure' ? (state.planner.departureDate || state.planner.arrivalDate) : state.planner.arrivalDate) || getLocalIsoDate();
+      var parts = seedIso.split('-');
+      if (parts.length === 3) {
+        calState.viewYear = Number(parts[0]);
+        calState.viewMonth = Number(parts[1]) - 1;
+      }
+      var anchor = field === 'departure' ? dom.plannerDepartureInput : dom.plannerDateInput;
+      dom.serendibCal.hidden = false;
+      renderSerendibCal();
+      positionSerendibCal(anchor);
+    }
+
+    if (dom.plannerDateInput) {
+      dom.plannerDateInput.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openSerendibCal('arrival');
       });
     }
+    if (dom.plannerDepartureInput) {
+      dom.plannerDepartureInput.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openSerendibCal('departure');
+      });
+    }
+    document.addEventListener('click', function (e) {
+      if (!calState.open || !dom.serendibCal) return;
+      if (dom.serendibCal.contains(e.target)) return;
+      if (e.target === dom.plannerDateInput || e.target === dom.plannerDepartureInput) return;
+      closeSerendibCal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && calState.open) closeSerendibCal();
+    });
 
     document.querySelectorAll('[data-step-field]').forEach(function (btn) {
       btn.addEventListener('click', function () {
