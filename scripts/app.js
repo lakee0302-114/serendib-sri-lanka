@@ -2799,7 +2799,7 @@
         var sBtn = document.getElementById('pln-step3-signin-btn');
         if (sBtn) {
           sBtn.addEventListener('click', function () {
-            window.location.href = './profile.html';
+            window.location.href = './profile';
           });
         }
       }
@@ -3032,14 +3032,14 @@
       var myTripsBtn = document.getElementById('pln-view-mytrips');
       if (myTripsBtn) {
         myTripsBtn.addEventListener('click', function () {
-          window.location.href = './profile.html?trip=' + encodeURIComponent(conf.refCode || '');
+          window.location.href = './profile?trip=' + encodeURIComponent(conf.refCode || '');
         });
       }
       var saveAccBtn = document.getElementById('pln-save-account-btn');
       if (saveAccBtn) {
         saveAccBtn.addEventListener('click', function () {
           try { sessionStorage.setItem('serendib_pending_trip_v1', JSON.stringify(conf.snapshot)); } catch (e) {}
-          window.location.href = './profile.html?save=1';
+          window.location.href = './profile?save=1';
         });
       }
     }
@@ -4112,7 +4112,7 @@
 
     if (dom.accountTrigger) {
       dom.accountTrigger.addEventListener('click', function () {
-        window.location.href = './profile.html';
+        window.location.href = './profile';
       });
     }
     if (dom.mobileAccountTrigger) {
@@ -4330,7 +4330,7 @@
     switchLanguage(state.lang, false);
 
     if (window.location && window.location.hash === '#account') {
-      window.location.replace('./profile.html');
+      window.location.replace('./profile');
       return;
     }
     try {

@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "rewrites": [
     {
       "source": "/__/auth/(.*)",
@@ -7,6 +8,10 @@
     {
       "source": "/__/firebase/init.json",
       "destination": "https://serendib-sri-lanka.firebaseapp.com/__/firebase/init.json"
+    },
+    {
+      "source": "/profile",
+      "destination": "/profile.html"
     },
     {
       "source": "/admin",
