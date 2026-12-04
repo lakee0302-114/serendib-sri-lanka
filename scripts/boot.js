@@ -9,10 +9,13 @@
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#131A18' : '#F7F5F0');
 
     var savedLang = localStorage.getItem('serendib_lang_v1');
-    var allowed = ['en', 'ta', 'hi', 'fr', 'de', 'es', 'it', 'nl', 'pt', 'ru', 'ja', 'ko', 'zh', 'ar'];
+    var allowed = [
+      'en', 'en-gb', 'ta', 'hi', 'fr', 'de', 'es', 'it', 'nl', 'pt', 'ru',
+      'ja', 'ko', 'zh', 'ar', 'si', 'pl', 'tr', 'sv', 'th', 'id', 'vi', 'he'
+    ];
     if (savedLang && allowed.indexOf(savedLang) !== -1) {
       document.documentElement.setAttribute('lang', savedLang);
-      document.documentElement.setAttribute('dir', savedLang === 'ar' ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('dir', (savedLang === 'ar' || savedLang === 'he') ? 'rtl' : 'ltr');
     }
   } catch (e) {}
 })();

@@ -50,19 +50,23 @@
           <span class="theme-label" id="theme-label">Dark</span>
         </button>
 
-        <div class="lang-dropdown" id="lang-dropdown">
+        <div class="lang-wrap">
           <button
             type="button"
-            class="icon-pill-btn lang-trigger"
+            class="icon-pill-btn"
             id="lang-trigger"
-            aria-haspopup="listbox"
+            aria-haspopup="true"
             aria-expanded="false"
+            aria-controls="lang-popover"
             aria-label="Select language"
           >
-            <span aria-hidden="true">&#127760;</span>
-            <span id="lang-current-code">EN</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"></circle>
+              <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"></path>
+            </svg>
+            <span id="lang-badge">US</span>
           </button>
-          <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Language options" hidden></div>
+          <div class="lang-popover" id="lang-popover" role="menu" aria-label="Language Selector" hidden></div>
         </div>
 
         <a href="./profile" class="icon-pill-btn account-trigger is-active-page" aria-current="page">
@@ -122,7 +126,7 @@
   <main class="profile-main">
     <div class="container profile-container">
       <div class="profile-breadcrumb">
-        <a href="./" class="profile-back-link">&larr; <span data-i18n="nav.atlas">Back to Sri Lanka Explorer</span></a>
+        <a href="./" class="profile-back-link">&larr; <span>Back to Explorer</span></a>
       </div>
 
       <!-- Signed-Out Auth Gate -->

@@ -4,9 +4,11 @@
   'use strict';
 
   var data = window.SERENDIB_DATA || {};
+  var LOCALE_LIST = window.SERENDIB_LOCALE_LIST || [];
   var LOCALES = window.SERENDIB_LOCALES || {};
   var DESTINATIONS_META = data.DESTINATIONS_META || [];
-  var SAVED_STOPS_KEY = 'serendib_saved_stops_v1';
+  var SAVED_STOPS_KEY = 'serendib_saved_route_v1';
+  var SAVED_NIGHTS_KEY = 'serendib_route_nights_v1';
   var THEME_KEY = 'serendib_theme_v1';
   var LANG_KEY = 'serendib_lang_v1';
   var PENDING_TRIP_KEY = 'serendib_pending_trip_v1';
@@ -15,6 +17,31 @@
   var SVG_ICONS = {
     moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
     sun: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+  };
+
+  var FLAG_SVGS = {
+    us: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#B22234"/><path d="M0 3.5H24M0 7.5H24M0 11.5H24M0 15.5H24M0 19.5H24" stroke="#FFF" stroke-width="1.8"/><rect width="11" height="12.5" fill="#3C3B6E"/><circle cx="3" cy="3" r="0.8" fill="#FFF"/><circle cx="6" cy="3" r="0.8" fill="#FFF"/><circle cx="9" cy="3" r="0.8" fill="#FFF"/><circle cx="4.5" cy="6" r="0.8" fill="#FFF"/><circle cx="7.5" cy="6" r="0.8" fill="#FFF"/><circle cx="3" cy="9" r="0.8" fill="#FFF"/><circle cx="6" cy="9" r="0.8" fill="#FFF"/><circle cx="9" cy="9" r="0.8" fill="#FFF"/></svg>',
+    gb: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#012169"/><path d="M0 0L24 24M24 0L0 24" stroke="#FFF" stroke-width="4"/><path d="M0 0L24 24M24 0L0 24" stroke="#C8102E" stroke-width="2"/><path d="M12 0V24M0 12H24" stroke="#FFF" stroke-width="6"/><path d="M12 0V24M0 12H24" stroke="#C8102E" stroke-width="3.6"/></svg>',
+    lk: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FFBE29"/><rect x="2" y="2" width="5" height="20" fill="#00534E"/><rect x="7" y="2" width="4" height="20" fill="#EB7400"/><rect x="12" y="2" width="10" height="20" fill="#8D153A"/></svg>',
+    in: '<svg viewBox="0 0 24 24"><rect width="24" height="8" fill="#FF9933"/><rect y="8" width="24" height="8" fill="#FFF"/><rect y="16" width="24" height="8" fill="#138808"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#000080" stroke-width="1.2"/></svg>',
+    fr: '<svg viewBox="0 0 24 24"><rect width="8" height="24" fill="#0055A4"/><rect x="8" width="8" height="24" fill="#FFF"/><rect x="16" width="8" height="24" fill="#EF4135"/></svg>',
+    de: '<svg viewBox="0 0 24 24"><rect width="24" height="8" fill="#000"/><rect y="8" width="24" height="8" fill="#DD0000"/><rect y="16" width="24" height="8" fill="#FFCE00"/></svg>',
+    es: '<svg viewBox="0 0 24 24"><rect width="24" height="6" fill="#AA151B"/><rect y="6" width="24" height="12" fill="#F1BF00"/><rect y="18" width="24" height="6" fill="#AA151B"/></svg>',
+    it: '<svg viewBox="0 0 24 24"><rect width="8" height="24" fill="#009246"/><rect x="8" width="8" height="24" fill="#FFF"/><rect x="16" width="8" height="24" fill="#CE2B37"/></svg>',
+    nl: '<svg viewBox="0 0 24 24"><rect width="24" height="8" fill="#AE1C28"/><rect y="8" width="24" height="8" fill="#FFF"/><rect y="16" width="24" height="8" fill="#21468B"/></svg>',
+    pt: '<svg viewBox="0 0 24 24"><rect width="9.5" height="24" fill="#006600"/><rect x="9.5" width="14.5" height="24" fill="#FF0000"/><circle cx="9.5" cy="12" r="3.2" fill="#FF0"/></svg>',
+    ru: '<svg viewBox="0 0 24 24"><rect width="24" height="8" fill="#FFF"/><rect y="8" width="24" height="8" fill="#0039A6"/><rect y="16" width="24" height="8" fill="#D52B1E"/></svg>',
+    jp: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FFF"/><circle cx="12" cy="12" r="5.5" fill="#BC002D"/></svg>',
+    kr: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FFF"/><path d="M12 7a5 5 0 0 1 0 10 2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 0 0-5z" fill="#CD2E3A"/><path d="M12 17a5 5 0 0 1 0-10 2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 1 0 5z" fill="#0047A0"/></svg>',
+    cn: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#DE2910"/><polygon points="6,3.5 6.8,6 9.3,6 7.3,7.5 8,10 6,8.5 4,10 4.7,7.5 2.7,6 5.2,6" fill="#FFDE00"/></svg>',
+    sa: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#006C35"/><path d="M6 14h12" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"/><path d="M7 10h10" stroke="#FFF" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    pl: '<svg viewBox="0 0 24 24"><rect width="24" height="12" fill="#FFF"/><rect y="12" width="24" height="12" fill="#DC143C"/></svg>',
+    tr: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#E30A17"/><circle cx="10.5" cy="12" r="5" fill="#FFF"/><circle cx="12" cy="12" r="4" fill="#E30A17"/><polygon points="15.5,10.2 16.2,12 18,12 16.6,13.1 17.1,14.8 15.5,13.8 13.9,14.8 14.4,13.1 13,12 14.8,12" fill="#FFF"/></svg>',
+    se: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#006AA7"/><rect x="7" width="4" height="24" fill="#FECC00"/><rect y="10" width="24" height="4" fill="#FECC00"/></svg>',
+    th: '<svg viewBox="0 0 24 24"><rect width="24" height="4" fill="#A51931"/><rect y="4" width="24" height="4" fill="#FFF"/><rect y="8" width="24" height="8" fill="#2D2A4A"/><rect y="16" width="24" height="4" fill="#FFF"/><rect y="20" width="24" height="4" fill="#A51931"/></svg>',
+    id: '<svg viewBox="0 0 24 24"><rect width="24" height="12" fill="#CE1126"/><rect y="12" width="24" height="12" fill="#FFF"/></svg>',
+    vn: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#DA251D"/><polygon points="12,5.5 13.6,10.2 18.5,10.2 14.5,13.1 16,17.8 12,14.9 8,17.8 9.5,13.1 5.5,10.2 10.4,10.2" fill="#FFFF00"/></svg>',
+    il: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#FFF"/><rect y="3" width="24" height="3" fill="#0038B8"/><rect y="18" width="24" height="3" fill="#0038B8"/><polygon points="12,8 15.5,14 8.5,14" fill="none" stroke="#0038B8" stroke-width="1.3"/><polygon points="12,16 15.5,10 8.5,10" fill="none" stroke="#0038B8" stroke-width="1.3"/></svg>'
   };
 
   var state = {
@@ -114,6 +141,61 @@
     }
   }
 
+  function renderLangOptionHtml(item) {
+    var active = item.code === state.lang;
+    var flagSvg = FLAG_SVGS[item.flag] || FLAG_SVGS.gb;
+    return (
+      '<button type="button" class="lang-option ' + (active ? 'is-active' : '') + '" ' +
+      'data-lang-pick="' + escapeHtml(item.code) + '" role="menuitemradio" aria-checked="' + active + '">' +
+      '<span class="lang-option__left">' +
+      '<span class="lang-flag" aria-hidden="true">' + flagSvg + '</span>' +
+      '<span class="lang-option__native">' + escapeHtml(item.native) + '</span>' +
+      '</span>' +
+      (active ? '<span class="lang-option__check" aria-hidden="true">&#10003;</span>' : '') +
+      '</button>'
+    );
+  }
+
+  function renderLanguageMenus() {
+    var activeEntry = LOCALE_LIST[0] || { code: 'en', badge: 'US' };
+    for (var i = 0; i < LOCALE_LIST.length; i++) {
+      if (LOCALE_LIST[i].code === state.lang) {
+        activeEntry = LOCALE_LIST[i];
+        break;
+      }
+    }
+    if (dom.langBadge) dom.langBadge.textContent = activeEntry.badge || state.lang.toUpperCase();
+    if (!dom.langPopover) return;
+
+    var suggested = LOCALE_LIST.filter(function (item) { return item.suggested; });
+    dom.langPopover.innerHTML =
+      '<div class="lang-section">' +
+      '<div class="lang-section__title">Suggested for you</div>' +
+      '<div class="lang-grid">' + suggested.map(renderLangOptionHtml).join('') + '</div>' +
+      '</div>' +
+      '<div class="lang-section">' +
+      '<div class="lang-section__title">All languages</div>' +
+      '<div class="lang-grid">' + LOCALE_LIST.map(renderLangOptionHtml).join('') + '</div>' +
+      '</div>';
+
+    dom.langPopover.querySelectorAll('[data-lang-pick]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = btn.dataset.langPick;
+        if (!LOCALES[next]) return;
+        state.lang = next;
+        state.locale = LOCALES[next];
+        try { localStorage.setItem(LANG_KEY, next); } catch (e) {}
+        document.documentElement.setAttribute('lang', next);
+        document.documentElement.setAttribute('dir', (next === 'ar' || next === 'he') ? 'rtl' : 'ltr');
+        dom.langPopover.hidden = true;
+        if (dom.langTrigger) dom.langTrigger.setAttribute('aria-expanded', 'false');
+        applyStaticTranslations();
+        renderLanguageMenus();
+        renderProfilePage();
+      });
+    });
+  }
+
   function initLanguage() {
     try {
       var saved = localStorage.getItem(LANG_KEY);
@@ -121,48 +203,20 @@
     } catch (e) {}
     state.locale = LOCALES[state.lang] || LOCALES.en || {};
     document.documentElement.setAttribute('lang', state.lang);
-    document.documentElement.setAttribute('dir', state.lang === 'ar' || state.lang === 'he' ? 'rtl' : 'ltr');
-    if (dom.langCode) dom.langCode.textContent = state.lang.toUpperCase();
+    document.documentElement.setAttribute('dir', (state.lang === 'ar' || state.lang === 'he') ? 'rtl' : 'ltr');
     applyStaticTranslations();
+    renderLanguageMenus();
 
-    if (dom.langMenu) {
-      var codes = Object.keys(LOCALES);
-      dom.langMenu.innerHTML = codes.map(function (code) {
-        var loc = LOCALES[code];
-        var active = code === state.lang ? ' is-selected' : '';
-        return '<button type="button" class="lang-option' + active + '" data-lang="' + escapeHtml(code) + '" role="option" aria-selected="' + (code === state.lang) + '">' +
-          '<span>' + escapeHtml((loc && loc.nativeName) || code.toUpperCase()) + '</span>' +
-          '<span class="lang-option__code">' + escapeHtml(code.toUpperCase()) + '</span>' +
-          '</button>';
-      }).join('');
-      dom.langMenu.querySelectorAll('[data-lang]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var next = btn.dataset.lang;
-          if (!LOCALES[next]) return;
-          state.lang = next;
-          state.locale = LOCALES[next];
-          try { localStorage.setItem(LANG_KEY, next); } catch (e) {}
-          document.documentElement.setAttribute('lang', next);
-          document.documentElement.setAttribute('dir', next === 'ar' || next === 'he' ? 'rtl' : 'ltr');
-          if (dom.langCode) dom.langCode.textContent = next.toUpperCase();
-          dom.langMenu.hidden = true;
-          if (dom.langTrigger) dom.langTrigger.setAttribute('aria-expanded', 'false');
-          applyStaticTranslations();
-          renderProfilePage();
-        });
-      });
-    }
-
-    if (dom.langTrigger && dom.langMenu) {
+    if (dom.langTrigger && dom.langPopover) {
       dom.langTrigger.addEventListener('click', function (e) {
         e.stopPropagation();
-        var open = dom.langMenu.hidden;
-        dom.langMenu.hidden = !open;
+        var open = dom.langPopover.hidden;
+        dom.langPopover.hidden = !open;
         dom.langTrigger.setAttribute('aria-expanded', String(open));
       });
       document.addEventListener('click', function (e) {
-        if (!dom.langDropdown.contains(e.target)) {
-          dom.langMenu.hidden = true;
+        if (!dom.langPopover.hidden && !dom.langPopover.contains(e.target) && e.target !== dom.langTrigger) {
+          dom.langPopover.hidden = true;
           dom.langTrigger.setAttribute('aria-expanded', 'false');
         }
       });
@@ -174,13 +228,13 @@
     function openNav() {
       dom.mobileNav.classList.add('is-open');
       dom.mobileNav.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('mobile-nav-open');
+      document.body.classList.add('drawer-open');
       if (dom.mobileMenuOpen) dom.mobileMenuOpen.setAttribute('aria-expanded', 'true');
     }
     function closeNav() {
       dom.mobileNav.classList.remove('is-open');
       dom.mobileNav.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('mobile-nav-open');
+      document.body.classList.remove('drawer-open');
       if (dom.mobileMenuOpen) dom.mobileMenuOpen.setAttribute('aria-expanded', 'false');
     }
     if (dom.mobileMenuOpen) dom.mobileMenuOpen.addEventListener('click', openNav);
@@ -203,6 +257,17 @@
 
   function writeSavedStops() {
     try { localStorage.setItem(SAVED_STOPS_KEY, JSON.stringify(state.savedStopIds)); } catch (e) {}
+  }
+
+  function removeSavedNight(id) {
+    try {
+      var raw = localStorage.getItem(SAVED_NIGHTS_KEY);
+      var map = raw ? JSON.parse(raw) : null;
+      if (map && typeof map === 'object' && Object.prototype.hasOwnProperty.call(map, id)) {
+        delete map[id];
+        localStorage.setItem(SAVED_NIGHTS_KEY, JSON.stringify(map));
+      }
+    } catch (e) {}
   }
 
   function findDestMeta(id) {
@@ -251,25 +316,74 @@
   function printTripDossier(trip) {
     if (!dom.printDossier) return;
     var p = (state.locale && state.locale.ui && state.locale.ui.planner) || {};
+    var nightsUnit = (state.locale && state.locale.ui && state.locale.ui.atlas && state.locale.ui.atlas.nightsUnit) || ' nights';
     var monthObj = (state.locale && state.locale.months && state.locale.months[trip.month]) || { fullName: trip.month || 'Sri Lanka', headline: '' };
-    var daysHtml = Array.isArray(trip.schedule) ? trip.schedule.map(function (entry) {
-      return '<div class="pd-day-card">' +
-        '<div class="pd-day-card__head"><span class="pd-day-badge">' + escapeHtml(entry.dayRange) + '</span>' +
-        '<h4 class="pd-day-card__title">' + escapeHtml(entry.stopName) + '</h4>' +
-        '<span class="pd-nights-pill">' + escapeHtml(entry.nights) + 'N</span></div>' +
-        '<div class="pd-day-card__body">' +
-        (entry.legText ? '<p><strong>Transfer:</strong> ' + escapeHtml(entry.legText) + '</p>' : '') +
-        (entry.highlight ? '<p><strong>Highlight:</strong> ' + escapeHtml(entry.highlight) + '</p>' : '') +
-        (entry.diningSpot ? '<p><strong>Dining:</strong> ' + escapeHtml(entry.diningSpot) + '</p>' : '') +
-        '</div></div>';
-    }).join('') : '';
+    var todayStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    var dateRange = trip.arrivalDate ? (trip.arrivalDate + (trip.departureDate ? ' → ' + trip.departureDate : '')) : (p.dateAny || 'Flexible');
+    var routeNames = Array.isArray(trip.stops) && trip.stops.length ? trip.stops.join(' \u2192 ') : '';
+
+    var daysHtml = Array.isArray(trip.schedule) && trip.schedule.length
+      ? trip.schedule.map(function (entry, idx) {
+          var meta = findDestMeta(entry.stopId);
+          var imgUrl = (meta && meta.image) || './assets/images/sigiriya.jpg';
+          var coords = (meta && meta.coords) || '';
+          return (
+            '<article class="pd-day-card">' +
+            '<div class="pd-day-card__media"><img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(entry.stopName) + '" /></div>' +
+            '<div class="pd-day-card__body">' +
+            '<div class="pd-day-card__top">' +
+            '<div class="pd-day-card__title-wrap">' +
+            '<span class="pd-day-badge">' + escapeHtml(entry.dayRange || ('Day ' + (idx + 1))) + '</span>' +
+            '<h3 class="pd-day-card__title">' + escapeHtml(entry.stopName) + '</h3>' +
+            '</div>' +
+            '<span class="pd-nights-pill">' + escapeHtml(String(entry.nights || 1) + nightsUnit) + '</span>' +
+            '</div>' +
+            (coords ? '<div class="pd-day-card__coords">' + escapeHtml(coords) + '</div>' : '') +
+            '<div class="pd-day-card__rows">' +
+            (entry.legText ? '<div><strong>' + escapeHtml(p.transferLabel || 'Travel') + ':</strong> ' + escapeHtml(entry.legText) + '</div>' : '') +
+            (entry.highlight ? '<div><strong>' + escapeHtml(p.highlightLabel || 'Visit') + ':</strong> ' + escapeHtml(entry.highlight) + '</div>' : '') +
+            (entry.diningSpot ? '<div><strong>' + escapeHtml(p.diningLabel || 'Table') + ':</strong> ' + escapeHtml(entry.diningSpot) + (entry.diningDetail ? ' — ' + escapeHtml(entry.diningDetail) : '') + '</div>' : '') +
+            (entry.hotelName ? '<div><strong>Hotel:</strong> ' + escapeHtml(entry.hotelName) + '</div>' : '') +
+            '</div></div></article>'
+          );
+        }).join('')
+      : '<p class="pd-empty">' + escapeHtml(routeNames || 'Custom Sri Lanka Route') + '</p>';
+
+    var foodLine = Array.isArray(trip.foodPrefs) ? trip.foodPrefs.join(', ') : '';
+    var interestsLine = Array.isArray(trip.interests) ? trip.interests.join(', ') : '';
 
     dom.printDossier.innerHTML =
-      '<div class="pd-sheet">' +
-      '<div class="pd-header"><div><span class="pd-kicker">SERENDIB TRAVELS · TRIP DOSSIER</span>' +
-      '<h1 class="pd-title">' + escapeHtml((trip.stops || []).join(' → ') || 'Sri Lanka Journey') + '</h1>' +
-      '<p class="pd-subtitle">' + escapeHtml(monthObj.fullName) + ' · ' + escapeHtml(trip.nights || 0) + ' ' + escapeHtml(p.summaryMetaNights || 'Nights') + ' · Ref ' + escapeHtml(trip.refCode) + '</p></div></div>' +
-      '<div class="pd-days">' + daysHtml + '</div></div>';
+      '<div class="pd-page">' +
+      '<header class="pd-header">' +
+      '<div>' +
+      '<div class="pd-kicker">SERENDIB TRAVELS \u00B7 \u0DC1\u0DCA\u200D\u0DBB\u0DD3 \u0DBD\u0D82\u0D9A\u0DCF</div>' +
+      '<h1 class="pd-title">' + escapeHtml(routeNames || 'Sri Lanka Private Journey') + '</h1>' +
+      '<p class="pd-subtitle">' + escapeHtml(monthObj.headline || 'Bespoke Day-by-Day Travel Blueprint') + '</p>' +
+      '</div>' +
+      '<div class="pd-badge-box">' +
+      (trip.refCode ? '<div class="pd-ref">' + escapeHtml(trip.refCode) + '</div>' : '') +
+      '<div class="pd-date-stamp">' + escapeHtml(todayStr) + '</div>' +
+      '</div>' +
+      '</header>' +
+      '<section class="pd-meta-grid">' +
+      '<div><span>' + escapeHtml(p.startHubLabel || 'Starting From') + '</span><strong>' + escapeHtml(trip.startHubDisplay || trip.startHub || 'Colombo / Airport') + '</strong></div>' +
+      '<div><span>' + escapeHtml(p.monthHeading || 'Season & Dates') + '</span><strong>' + escapeHtml(monthObj.fullName + ' (' + dateRange + ')') + '</strong></div>' +
+      '<div><span>' + escapeHtml(p.summaryMetaTravelers || 'Guests') + ' &amp; ' + escapeHtml(p.summaryMetaNights || 'Nights') + '</span><strong>' + escapeHtml((trip.travelers || 2) + ' ' + (p.summaryMetaTravelers || 'Guests') + ' \u00B7 ' + (trip.nights || 0) + nightsUnit) + '</strong></div>' +
+      '<div><span>' + escapeHtml(p.stayHeading || 'Stay') + ' \u00B7 ' + escapeHtml(p.transportHeading || 'Travel') + '</span><strong>' + escapeHtml((trip.stayDisplay || trip.stayTier || '—') + ' \u00B7 ' + (trip.transportDisplay || trip.transport || '—')) + '</strong></div>' +
+      '</section>' +
+      (routeNames ? '<div class="pd-route-bar"><span class="pd-route-bar__label">ROUTE</span><span class="pd-route-bar__stops">' + escapeHtml(routeNames) + '</span></div>' : '') +
+      ((foodLine || interestsLine)
+        ? '<div class="pd-tags-bar">' +
+          (foodLine ? '<span><strong>' + escapeHtml(p.foodHeading || 'Food') + ':</strong> ' + escapeHtml(foodLine) + '</span>' : '') +
+          (interestsLine ? '<span><strong>' + escapeHtml(p.interestsHeading || 'Focus') + ':</strong> ' + escapeHtml(interestsLine) + '</span>' : '') +
+          '</div>'
+        : '') +
+      '<section class="pd-days">' + daysHtml + '</section>' +
+      '<footer class="pd-footer">' +
+      '<span>Serendib Travels (Pvt) Ltd \u00B7 Private Sri Lanka Journeys</span>' +
+      '<span>serendib-sri-lanka-three.vercel.app</span>' +
+      '</footer>' +
+      '</div>';
 
     window.print();
   }
@@ -449,6 +563,7 @@
         var target = btn.dataset.removePlace;
         state.savedStopIds = state.savedStopIds.filter(function (id) { return id !== target; });
         writeSavedStops();
+        removeSavedNight(target);
         renderSavedPlacesPane();
         showToast('Removed from saved places.');
       });
@@ -610,10 +725,9 @@
       themeToggle: el('theme-toggle'),
       themeIcon: el('theme-icon'),
       themeLabel: el('theme-label'),
-      langDropdown: el('lang-dropdown'),
       langTrigger: el('lang-trigger'),
-      langCode: el('lang-current-code'),
-      langMenu: el('lang-menu'),
+      langBadge: el('lang-badge'),
+      langPopover: el('lang-popover'),
       navLabel: el('profile-nav-label'),
       navCount: el('profile-nav-count'),
       mobileMenuOpen: el('mobile-menu-open'),

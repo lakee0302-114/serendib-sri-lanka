@@ -403,6 +403,7 @@
 
   window.SERENDIB_FIREBASE = Object.freeze({
     ensureInitialized: initFirebase,
+    getConfig: function () { return FIREBASE_CONFIG; },
     saveInquiry: saveInquiry,
     loadCatalogOverrides: loadCatalogOverrides,
     getCurrentUser: getCurrentUser,

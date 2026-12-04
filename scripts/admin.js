@@ -106,9 +106,29 @@
     dom.logoutBtn.hidden = !signedInDash;
   }
 
+  function getAdminApp() {
+    if (typeof window.firebase === 'undefined') return null;
+    if (typeof window.firebase.app === 'function') {
+      try {
+        return window.firebase.app('serendibAdmin');
+      } catch (e) {}
+    }
+    var cfg = window.SERENDIB_FIREBASE && typeof window.SERENDIB_FIREBASE.getConfig === 'function'
+      ? window.SERENDIB_FIREBASE.getConfig()
+      : null;
+    if (cfg && typeof window.firebase.initializeApp === 'function') {
+      return window.firebase.initializeApp(cfg, 'serendibAdmin');
+    }
+    return null;
+  }
+
   function getFirebaseAuth() {
     if (typeof window.firebase === 'undefined' || typeof window.firebase.auth !== 'function') {
       return null;
+    }
+    var adminApp = getAdminApp();
+    if (adminApp && typeof adminApp.auth === 'function') {
+      return adminApp.auth();
     }
     if ((!window.firebase.apps || !window.firebase.apps.length) && window.SERENDIB_FIREBASE && typeof window.SERENDIB_FIREBASE.ensureInitialized === 'function') {
       window.SERENDIB_FIREBASE.ensureInitialized();
@@ -119,6 +139,10 @@
   function getFirebaseDb() {
     if (typeof window.firebase === 'undefined' || typeof window.firebase.database !== 'function') {
       return null;
+    }
+    var adminApp = getAdminApp();
+    if (adminApp && typeof adminApp.database === 'function') {
+      return adminApp.database();
     }
     return window.firebase.database();
   }
