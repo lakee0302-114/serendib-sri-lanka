@@ -69,8 +69,13 @@
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--accent-terracotta);
-    outline-offset: 3px;
+    outline: 2px solid color-mix(in oklab, var(--accent-terracotta) 72%, transparent);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
   }
 
   /* Typographic harmony for non-Latin scripts */

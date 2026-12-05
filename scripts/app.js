@@ -548,6 +548,7 @@
       renderEntryInfo();
       renderFinderSelects();
       renderAtlasFilterRail();
+      renderDestinations();
       renderMonthButtons();
       setActiveMonth(state.activeMonth);
       renderItineraries();

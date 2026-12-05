@@ -253,6 +253,20 @@
     return auth.signOut();
   }
 
+  function cleanHotelByStop(obj) {
+    var clean = {};
+    if (!obj || typeof obj !== 'object') return clean;
+    var keys = Object.keys(obj);
+    for (var i = 0; i < keys.length && i < 25; i++) {
+      var k = keys[i];
+      if (!/^[a-z0-9-]{1,40}$/.test(k)) continue;
+      if (!Object.prototype.hasOwnProperty.call(obj, k)) continue;
+      var val = cleanText(obj[k], 120, false);
+      if (val) clean[k] = val;
+    }
+    return clean;
+  }
+
   function cleanScheduleItems(arr) {
     if (!Array.isArray(arr)) return [];
     var out = [];
@@ -268,7 +282,8 @@
         legText: cleanText(item.legText || '', 140, false),
         highlight: cleanText(item.highlight || '', 160, false),
         diningSpot: cleanText(item.diningSpot || '', 80, false),
-        diningDetail: cleanText(item.diningDetail || '', 160, false)
+        diningDetail: cleanText(item.diningDetail || '', 160, false),
+        hotelName: cleanText(item.hotelName || '', 120, false)
       });
     }
     return out;
@@ -296,6 +311,7 @@
       month: cleanMonth,
       tripStatus: payload.tripStatus === 'in_island' ? 'in_island' : 'before',
       startHub: cleanText(payload.startHub || 'cmbAirport', 32, false),
+      customStartHub: cleanText(payload.customStartHub || '', 80, false),
       arrivalDate: /^\d{4}-\d{2}-\d{2}$/.test(String(payload.arrivalDate || '')) ? payload.arrivalDate : '',
       departureDate: /^\d{4}-\d{2}-\d{2}$/.test(String(payload.departureDate || '')) ? payload.departureDate : '',
       travelers: Number.isFinite(travelersNum) ? Math.min(30, Math.max(1, Math.round(travelersNum))) : 2,
@@ -303,6 +319,9 @@
       stayTier: cleanText(payload.stayTier || 'boutique', 100, false),
       stayDisplay: cleanText(payload.stayDisplay || '', 100, false),
       customStay: cleanText(payload.customStay || '', 80, false),
+      hotelStar: cleanText(payload.hotelStar || 'all', 12, false),
+      villaTier: cleanText(payload.villaTier || 'all', 20, false),
+      hotelByStop: cleanHotelByStop(payload.hotelByStop),
       transport: cleanText(payload.transport || 'chauffeur', 100, false),
       transportDisplay: cleanText(payload.transportDisplay || '', 100, false),
       customTransport: cleanText(payload.customTransport || '', 80, false),
