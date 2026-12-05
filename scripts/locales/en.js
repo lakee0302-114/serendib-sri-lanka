@@ -230,8 +230,8 @@
           "sub": "Curated 3, 4 & 5-star hotels near each place"
         },
         "boutique": {
-          "title": "Luxury Villas",
-          "sub": "Private pools & coastal villas"
+          "title": "Villas (Luxury / Semi / Budget)",
+          "sub": "Curated private pool, semi-luxury & budget villas"
         },
         "teaSanctuary": {
           "title": "Tea & Safari Lodges",

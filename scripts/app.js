@@ -39,6 +39,10 @@
     hotelDest: 'all',
     hotelQuery: '',
     hotelsExpanded: false,
+    villaCategory: 'all',
+    villaDest: 'all',
+    villaQuery: '',
+    villasExpanded: false,
     activeMonth: CURRENT_MONTH,
     activeItineraryId: 'classic-arc',
     savedStopIds: loadSavedStops(),
@@ -56,6 +60,7 @@
       travelers: 2,
       stayTier: 'hotels',
       hotelStar: 'all',
+      villaTier: 'all',
       hotelByStop: {},
       transport: 'chauffeur',
       foodPrefs: [],
@@ -209,6 +214,13 @@
     backToTop: document.getElementById('back-to-top'),
     hotelsExpandWrap: document.getElementById('hotels-expand-wrap'),
     hotelsExpandBtn: document.getElementById('hotels-expand-btn'),
+    villasFilters: document.getElementById('villas-filters'),
+    villasSearch: document.getElementById('villas-search'),
+    villasSearchClear: document.getElementById('villas-search-clear'),
+    villasDestSelect: document.getElementById('villas-dest-select'),
+    villasGrid: document.getElementById('villas-grid'),
+    villasExpandWrap: document.getElementById('villas-expand-wrap'),
+    villasExpandBtn: document.getElementById('villas-expand-btn'),
     atlasExpandLabel: document.getElementById('atlas-expand-label'),
     atlasPrev: document.getElementById('atlas-prev'),
     atlasNext: document.getElementById('atlas-next'),
@@ -265,6 +277,8 @@
     plannerStayGrid: document.getElementById('planner-stay-grid'),
     plannerHotelStarWrap: document.getElementById('planner-hotel-star-wrap'),
     plannerHotelStarPills: document.getElementById('planner-hotel-star-pills'),
+    plannerVillaTierWrap: document.getElementById('planner-villa-tier-wrap'),
+    plannerVillaTierPills: document.getElementById('planner-villa-tier-pills'),
     plannerStayOtherWrap: document.getElementById('planner-stay-other-wrap'),
     plannerStayOtherInput: document.getElementById('pln-stay-other-input'),
     plannerTransportPills: document.getElementById('planner-transport-pills'),
@@ -825,6 +839,7 @@
       });
     });
     renderHotelsSection();
+    renderVillasSection();
   }
 
   function addDaysIso(iso, days) {
@@ -1134,6 +1149,165 @@
         dom.hotelsSearchClear.hidden = true;
         renderHotelsSection();
         dom.hotelsSearch.focus();
+      });
+    }
+  }
+
+  function renderVillasSection() {
+    if (!dom.villasGrid) return;
+    var allDest = getMergedDestinations();
+    var destMap = {};
+    allDest.forEach(function (d) { destMap[d.id] = d; });
+
+    if (dom.villasDestSelect) {
+      var prevVal = state.villaDest || 'all';
+      var optsHtml = '<option value="all">All Destinations (' + allDest.length + ')</option>' +
+        allDest.map(function (d) {
+          return '<option value="' + escapeHtml(d.id) + '">' + escapeHtml(d.name) + '</option>';
+        }).join('');
+      dom.villasDestSelect.innerHTML = optsHtml;
+      dom.villasDestSelect.value = destMap[prevVal] ? prevVal : 'all';
+      state.villaDest = dom.villasDestSelect.value;
+    }
+
+    var q = String(state.villaQuery || '').trim().toLowerCase();
+    var targetDests = state.villaDest === 'all' ? allDest : (destMap[state.villaDest] ? [destMap[state.villaDest]] : allDest);
+    var cards = [];
+    var seenNames = {};
+
+    targetDests.forEach(function (dest) {
+      var group = typeof data.getVillasForDestination === 'function' ? data.getVillasForDestination(dest.id) : { luxury: [], semiLuxury: [], budget: [] };
+      var pushList = function (list, tierKey) {
+        if (state.villaCategory !== 'all' && state.villaCategory !== tierKey) return;
+        (list || []).forEach(function (v) {
+          if (q && [v.name, v.note, dest.name, dest.region].join(' ').toLowerCase().indexOf(q) === -1) return;
+          var dedupeKey = state.villaDest === 'all' ? v.name : (dest.id + ':' + v.name);
+          if (seenNames[dedupeKey]) return;
+          seenNames[dedupeKey] = true;
+          cards.push({ villa: v, tier: tierKey, dest: dest });
+        });
+      };
+      pushList(group.luxury, 'luxury');
+      pushList(group.semiLuxury, 'semiLuxury');
+      pushList(group.budget, 'budget');
+    });
+
+    if (!cards.length) {
+      dom.villasGrid.innerHTML =
+        '<div class="ux-empty-card">' +
+        '<h3>No villas matched your current filter</h3>' +
+        '<p>Try switching villa tier, choosing All Destinations, or clearing your search text.</p>' +
+        '<button type="button" class="btn btn--outline" id="villas-reset-empty">Reset Villa Filters</button>' +
+        '</div>';
+      if (dom.villasExpandWrap) dom.villasExpandWrap.hidden = true;
+      var vReset = document.getElementById('villas-reset-empty');
+      if (vReset) {
+        vReset.addEventListener('click', function () {
+          state.villaCategory = 'all';
+          state.villaDest = 'all';
+          state.villaQuery = '';
+          if (dom.villasSearch) dom.villasSearch.value = '';
+          if (dom.villasSearchClear) dom.villasSearchClear.hidden = true;
+          if (dom.villasDestSelect) dom.villasDestSelect.value = 'all';
+          if (dom.villasFilters) {
+            dom.villasFilters.querySelectorAll('[data-villa-tier]').forEach(function (b) {
+              b.classList.toggle('is-active', b.dataset.villaTier === 'all');
+            });
+          }
+          renderVillasSection();
+        });
+      }
+      return;
+    }
+
+    var isSearchingVillas = Boolean(q);
+    var limit = (state.villaDest === 'all' && !state.villasExpanded && !isSearchingVillas) ? 3 : cards.length;
+    var visible = cards.slice(0, limit);
+
+    dom.villasGrid.innerHTML = visible.map(function (item) {
+      var urls = getHotelMapUrls(item.villa.name, item.dest);
+      var tierCls = item.tier === 'luxury' ? 'hotel-star-badge--5' : (item.tier === 'semiLuxury' ? 'hotel-star-badge--4' : 'hotel-star-badge--3');
+      var tierLabel = item.tier === 'luxury' ? '\u2605 Luxury Villa' : (item.tier === 'semiLuxury' ? '\u2605 Semi-Luxury Villa' : '\u2605 Budget Villa');
+      var imgUrl = item.villa.image || (item.dest ? item.dest.image : './assets/images/galle-fort.jpg');
+      return (
+        '<article class="hotel-card">' +
+        '<div class="hotel-card__media">' +
+        '<img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(item.villa.name) + '" loading="lazy" decoding="async" />' +
+        '</div>' +
+        '<div class="hotel-card__body">' +
+        '<div class="hotel-card__top">' +
+        '<span class="hotel-star-badge ' + tierCls + '">' + tierLabel + '</span>' +
+        '<button type="button" class="hotel-place-link" data-villa-place="' + escapeHtml(item.dest.id) + '">Near ' + escapeHtml(item.dest.name) + '</button>' +
+        '</div>' +
+        '<h3 class="hotel-card__title">' + escapeHtml(item.villa.name) + '</h3>' +
+        '<p class="hotel-card__note">' + escapeHtml(item.villa.note) + '</p>' +
+        '<div class="hotel-card__links">' +
+        '<a href="' + urls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Check on Booking.com &rarr;</a>' +
+        '<a href="' + urls.googleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' +
+        '<a href="' + urls.appleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps</a>' +
+        '</div></div></article>'
+      );
+    }).join('');
+
+    dom.villasGrid.querySelectorAll('[data-villa-place]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openDossierSheet(btn.dataset.villaPlace);
+      });
+    });
+
+    if (dom.villasExpandWrap && dom.villasExpandBtn) {
+      var showExpand = state.villaDest === 'all' && !isSearchingVillas && cards.length > 3;
+      dom.villasExpandWrap.hidden = !showExpand;
+      if (showExpand) {
+        dom.villasExpandBtn.textContent = state.villasExpanded
+          ? 'Show Fewer Villas'
+          : ('Show All ' + cards.length + ' Villas');
+      }
+    }
+  }
+
+  function initVillasControls() {
+    if (dom.villasFilters) {
+      dom.villasFilters.querySelectorAll('[data-villa-tier]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.villaCategory = btn.dataset.villaTier;
+          dom.villasFilters.querySelectorAll('[data-villa-tier]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          renderVillasSection();
+        });
+      });
+    }
+    if (dom.villasDestSelect) {
+      dom.villasDestSelect.addEventListener('change', function () {
+        state.villaDest = dom.villasDestSelect.value;
+        renderVillasSection();
+      });
+    }
+    if (dom.villasExpandBtn) {
+      dom.villasExpandBtn.addEventListener('click', function () {
+        state.villasExpanded = !state.villasExpanded;
+        renderVillasSection();
+        if (!state.villasExpanded) {
+          var villasEl = document.getElementById('villas');
+          if (villasEl) villasEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+    if (dom.villasSearch) {
+      dom.villasSearch.addEventListener('input', function () {
+        state.villaQuery = dom.villasSearch.value || '';
+        if (dom.villasSearchClear) dom.villasSearchClear.hidden = !state.villaQuery.trim();
+        renderVillasSection();
+      });
+    }
+    if (dom.villasSearchClear && dom.villasSearch) {
+      dom.villasSearchClear.addEventListener('click', function () {
+        state.villaQuery = '';
+        dom.villasSearch.value = '';
+        dom.villasSearchClear.hidden = true;
+        renderVillasSection();
+        dom.villasSearch.focus();
       });
     }
   }
@@ -2059,6 +2233,58 @@
     return names.length ? state.locale.ui.compass.legendOptimal + ': ' + names.join(' · ') : state.locale.months[monthCode].headline;
   }
 
+  function isVillasStaySelected() {
+    return state.planner.stayTier === 'boutique' || state.planner.stayTier === 'villas';
+  }
+
+  function getStayChoicesForStop(stopId) {
+    if (isVillasStaySelected()) {
+      var vg = typeof data.getVillasForDestination === 'function'
+        ? data.getVillasForDestination(stopId)
+        : { luxury: [], semiLuxury: [], budget: [] };
+      var vTier = state.planner.villaTier || 'all';
+      var vList = [];
+      var pushV = function (arr, key, badge) {
+        if (vTier !== 'all' && vTier !== key) return;
+        (arr || []).forEach(function (v) { vList.push({ name: v.name, badge: badge, note: v.note }); });
+      };
+      pushV(vg.luxury, 'luxury', 'Luxury');
+      pushV(vg.semiLuxury, 'semiLuxury', 'Semi-Lux');
+      pushV(vg.budget, 'budget', 'Budget');
+      var suffix = vTier === 'luxury' ? ' (LUXURY)' : (vTier === 'semiLuxury' ? ' (SEMI-LUXURY)' : (vTier === 'budget' ? ' (BUDGET)' : ''));
+      return {
+        isVillas: true,
+        panelHead: 'SELECT VILLAS FOR YOUR CHOSEN PLACES' + suffix,
+        stopHeadPrefix: 'CHOOSE VILLA NEAR ',
+        stopHeadSuffix: suffix,
+        tapHint: 'Tap a villa to add',
+        choices: vList
+      };
+    }
+
+    var hg = typeof data.getHotelsForDestination === 'function'
+      ? data.getHotelsForDestination(stopId)
+      : { fiveStar: [], fourStar: [], threeStar: [] };
+    var sFilter = state.planner.stayTier === 'hotels' ? state.planner.hotelStar : 'all';
+    var hList = [];
+    var pushH = function (arr, s) {
+      if (sFilter !== 'all' && sFilter !== String(s)) return;
+      (arr || []).forEach(function (h) { hList.push({ name: h.name, badge: s + '\u2605', note: h.note }); });
+    };
+    pushH(hg.fiveStar, 5);
+    pushH(hg.fourStar, 4);
+    pushH(hg.threeStar, 3);
+    var hSuffix = sFilter !== 'all' ? ' (' + sFilter + '\u2605)' : '';
+    return {
+      isVillas: false,
+      panelHead: 'SELECT HOTELS FOR YOUR CHOSEN PLACES' + hSuffix,
+      stopHeadPrefix: 'CHOOSE HOTEL NEAR ',
+      stopHeadSuffix: hSuffix,
+      tapHint: 'Tap a hotel to add',
+      choices: hList
+    };
+  }
+
   function getStayDisplayTitle(p) {
     if (state.planner.stayTier === 'other') {
       return state.planner.customStay.trim() || (p.otherOption || 'Other');
@@ -2066,6 +2292,11 @@
     if (state.planner.stayTier === 'hotels') {
       var starLabel = state.planner.hotelStar === 'all' ? '3★–5★' : (state.planner.hotelStar + '★');
       return 'Hotels (' + starLabel + ')';
+    }
+    if (isVillasStaySelected()) {
+      var vt = state.planner.villaTier || 'all';
+      var vtLabel = vt === 'luxury' ? 'Luxury' : (vt === 'semiLuxury' ? 'Semi-Luxury' : (vt === 'budget' ? 'Budget' : 'Luxury–Budget'));
+      return 'Villas (' + vtLabel + ')';
     }
     return (p.stays[state.planner.stayTier] || p.stays.boutique).title;
   }
@@ -2547,13 +2778,39 @@
         });
       }
     }
+    if (dom.plannerVillaTierWrap && dom.plannerVillaTierPills) {
+      var showVillasTier = isVillasStaySelected();
+      dom.plannerVillaTierWrap.hidden = !showVillasTier;
+      if (showVillasTier) {
+        var villaOpts = [
+          { id: 'all', label: 'All Villas' },
+          { id: 'luxury', label: '\u2605 Luxury' },
+          { id: 'semiLuxury', label: '\u2605 Semi-Luxury' },
+          { id: 'budget', label: '\u2605 Budget' }
+        ];
+        dom.plannerVillaTierPills.innerHTML = villaOpts.map(function (opt) {
+          var isAct = (state.planner.villaTier || 'all') === opt.id;
+          return '<button type="button" class="hub-pill ' + (isAct ? 'is-active' : '') + '" data-pln-villa-tier="' + opt.id + '" aria-pressed="' + isAct + '">' + opt.label + '</button>';
+        }).join('');
+        dom.plannerVillaTierPills.querySelectorAll('[data-pln-villa-tier]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.planner.villaTier = btn.dataset.plnVillaTier;
+            renderPlannerModal();
+          });
+        });
+      }
+    }
     if (dom.plannerStayOtherWrap && dom.plannerStayOtherInput) {
       dom.plannerStayOtherWrap.hidden = state.planner.stayTier !== 'other';
       dom.plannerStayOtherInput.value = state.planner.customStay || '';
     }
     dom.plannerStayGrid.querySelectorAll('[data-pln-stay]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        var wasVillas = isVillasStaySelected();
         state.planner.stayTier = btn.dataset.plnStay;
+        if (wasVillas !== isVillasStaySelected()) {
+          state.planner.hotelByStop = {};
+        }
         renderPlannerModal();
         if (state.planner.stayTier === 'other' && dom.plannerStayOtherInput) {
           dom.plannerStayOtherInput.focus();
@@ -2702,37 +2959,28 @@
         dom.plannerStopHotels.hidden = true;
         dom.plannerStopHotels.innerHTML = '';
       } else {
-        var starFilterTop = state.planner.stayTier === 'hotels' ? state.planner.hotelStar : 'all';
+        var firstStayMeta = getStayChoicesForStop(schedule.items[0].stop.id);
         dom.plannerStopHotels.hidden = false;
         dom.plannerStopHotels.innerHTML =
           '<div class="stop-hotels-panel__head">' +
-          '<span class="mono-label" style="color:var(--accent-terracotta);">SELECT HOTELS FOR YOUR CHOSEN PLACES' + (starFilterTop !== 'all' ? ' (' + starFilterTop + '\u2605)' : '') + '</span>' +
+          '<span class="mono-label" style="color:var(--accent-terracotta);">' + escapeHtml(firstStayMeta.panelHead) + '</span>' +
           '</div>' +
           schedule.items.map(function (entry) {
-            var hg = typeof data.getHotelsForDestination === 'function'
-              ? data.getHotelsForDestination(entry.stop.id)
-              : { fiveStar: [], fourStar: [], threeStar: [] };
-            var choices = [];
-            var collect = function (arr, s) {
-              if (starFilterTop !== 'all' && starFilterTop !== String(s)) return;
-              (arr || []).forEach(function (h) { choices.push({ name: h.name, stars: s, note: h.note }); });
-            };
-            collect(hg.fiveStar, 5);
-            collect(hg.fourStar, 4);
-            collect(hg.threeStar, 3);
+            var stayInfo = getStayChoicesForStop(entry.stop.id);
+            var choices = stayInfo.choices;
             var picked = state.planner.hotelByStop[entry.stop.id] || '';
             var pUrls = picked ? getHotelMapUrls(picked, entry.stop) : null;
             return (
               '<div class="stop-hotels-row">' +
               '<div class="stop-hotels-row__title">' +
               '<strong>' + escapeHtml(entry.stop.name) + '</strong>' +
-              (picked ? '<span class="stop-hotel-picker__picked">\u2713 ' + escapeHtml(picked) + '</span>' : '<span style="font-size:0.74rem; color:var(--ink-muted);">Tap a hotel to add</span>') +
+              (picked ? '<span class="stop-hotel-picker__picked">\u2713 ' + escapeHtml(picked) + '</span>' : '<span style="font-size:0.74rem; color:var(--ink-muted);">' + escapeHtml(stayInfo.tapHint) + '</span>') +
               '</div>' +
               '<div class="stop-hotel-chips">' +
               choices.map(function (hc) {
                 var isSel = picked === hc.name;
                 return '<button type="button" class="stop-hotel-chip ' + (isSel ? 'is-picked' : '') + '" data-top-hotel-id="' + escapeHtml(entry.stop.id) + '" data-top-hotel-name="' + escapeHtml(hc.name) + '" title="' + escapeHtml(hc.note) + '">' +
-                  '<span class="stop-hotel-chip__star">' + hc.stars + '\u2605</span> ' + escapeHtml(hc.name) +
+                  '<span class="stop-hotel-chip__star">' + escapeHtml(hc.badge) + '</span> ' + escapeHtml(hc.name) +
                   '</button>';
               }).join('') +
               '</div>' +
@@ -2792,31 +3040,21 @@
       dom.plannerRouteBuilder.hidden = !schedule.items.length;
       dom.plannerRouteCards.innerHTML = buildNightsNoticeHtml() + schedule.items.map(function (entry, idx) {
         var totalStops = schedule.items.length;
-        var hotelGroup = typeof data.getHotelsForDestination === 'function'
-          ? data.getHotelsForDestination(entry.stop.id)
-          : { fiveStar: [], fourStar: [], threeStar: [] };
-        var starFilter = state.planner.stayTier === 'hotels' ? state.planner.hotelStar : 'all';
-        var hotelChoices = [];
-        var addH = function (arr, s) {
-          if (starFilter !== 'all' && starFilter !== String(s)) return;
-          (arr || []).forEach(function (h) { hotelChoices.push({ name: h.name, stars: s, note: h.note }); });
-        };
-        addH(hotelGroup.fiveStar, 5);
-        addH(hotelGroup.fourStar, 4);
-        addH(hotelGroup.threeStar, 3);
+        var stopStayMeta = getStayChoicesForStop(entry.stop.id);
+        var hotelChoices = stopStayMeta.choices;
         var pickedHotel = state.planner.hotelByStop[entry.stop.id] || '';
         var pickedUrls = pickedHotel ? getHotelMapUrls(pickedHotel, entry.stop) : null;
         var hotelPickerHtml = hotelChoices.length
           ? '<div class="stop-hotel-picker">' +
             '<div class="stop-hotel-picker__head">' +
-            '<span class="mono-label" style="color:var(--accent-tea);">CHOOSE HOTEL NEAR ' + escapeHtml(entry.stop.name.toUpperCase()) + (starFilter !== 'all' ? ' (' + starFilter + '\u2605)' : '') + '</span>' +
+            '<span class="mono-label" style="color:var(--accent-tea);">' + escapeHtml(stopStayMeta.stopHeadPrefix + entry.stop.name.toUpperCase() + stopStayMeta.stopHeadSuffix) + '</span>' +
             (pickedHotel ? '<span class="stop-hotel-picker__picked">\u2713 ' + escapeHtml(pickedHotel) + '</span>' : '') +
             '</div>' +
             '<div class="stop-hotel-chips">' +
             hotelChoices.map(function (hc) {
               var isSel = pickedHotel === hc.name;
               return '<button type="button" class="stop-hotel-chip ' + (isSel ? 'is-picked' : '') + '" data-stop-hotel-id="' + escapeHtml(entry.stop.id) + '" data-stop-hotel-name="' + escapeHtml(hc.name) + '" title="' + escapeHtml(hc.note) + '">' +
-                '<span class="stop-hotel-chip__star">' + hc.stars + '\u2605</span> ' + escapeHtml(hc.name) +
+                '<span class="stop-hotel-chip__star">' + escapeHtml(hc.badge) + '</span> ' + escapeHtml(hc.name) +
                 '</button>';
             }).join('') +
             '</div>' +
@@ -2911,7 +3149,7 @@
             (entry.legText ? '<div><strong>' + p.transferLabel + ':</strong> ' + entry.legText + '</div>' : '') +
             '<div><strong>' + p.seeLabel + ':</strong> ' + entry.stop.highlights[0] + '</div>' +
             '<div><strong>' + p.eatLabel + ':</strong> ' + entry.dining.spot + ' — ' + entry.dining.detail + '</div>' +
-            (chosenHotel && hUrls ? '<div class="day-review-hotel"><strong>Hotel:</strong> ' + escapeHtml(chosenHotel) + ' · <a href="' + hUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Check on Booking.com</a> · <a href="' + hUrls.bookingAreaUrl + '" target="_blank" rel="noopener noreferrer">Nearby available</a></div>' : '') +
+            (chosenHotel && hUrls ? '<div class="day-review-hotel"><strong>' + (isVillasStaySelected() ? 'Villa:' : 'Hotel:') + '</strong> ' + escapeHtml(chosenHotel) + ' · <a href="' + hUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Check on Booking.com</a> · <a href="' + hUrls.bookingAreaUrl + '" target="_blank" rel="noopener noreferrer">Nearby available</a></div>' : '') +
             '</div></div>'
           );
         }).join('')
@@ -3293,6 +3531,7 @@
       stayDisplay: stayDisplay,
       customStay: state.planner.customStay,
       hotelStar: state.planner.hotelStar,
+      villaTier: state.planner.villaTier,
       hotelByStop: Object.assign({}, state.planner.hotelByStop),
       transport: transportVal,
       transportDisplay: transportDisplay,
@@ -4000,6 +4239,7 @@
     state.planner.nightsByStop = trip.perStopNights && typeof trip.perStopNights === 'object' ? Object.assign({}, trip.perStopNights) : {};
 
     state.planner.hotelStar = trip.hotelStar || 'all';
+    state.planner.villaTier = trip.villaTier || 'all';
     state.planner.hotelByStop = trip.hotelByStop && typeof trip.hotelByStop === 'object' ? Object.assign({}, trip.hotelByStop) : {};
 
     if (String(trip.stayTier || '').indexOf('Other:') === 0 || trip.stayTier === 'other' || trip.customStay) {
@@ -4500,6 +4740,7 @@
     initNavigation();
     initAtlasControls();
     initHotelsControls();
+    initVillasControls();
     initSheets();
     initForms();
     initAccount();
