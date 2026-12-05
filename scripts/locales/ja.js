@@ -200,7 +200,7 @@
       "title": "あなただけのスリランカ旅を設計",
       "closeLabel": "プランナーを閉じる",
       "step1Tab": "1. 日程・スタイル",
-      "step2Tab": "2. 名所・グルメ",
+      "step2Tab": "2. 目的地・ルート",
       "step3Tab": "3. プラン確認",
       "dateLabel": "ご到着日",
       "departureDateLabel": "ご出発日",

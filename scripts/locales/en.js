@@ -200,7 +200,7 @@
       "title": "Plan Your Sri Lanka Journey",
       "closeLabel": "Close trip builder",
       "step1Tab": "1. Dates & Style",
-      "step2Tab": "2. Route & Food",
+      "step2Tab": "2. Locations & Route",
       "step3Tab": "3. Your Plan",
       "statusHeading": "Your Arrival Status",
       "statusBefore": "Before Arrival",
@@ -256,7 +256,7 @@
         "cafe": "Cafés & Veg"
       },
       "interestsHeading": "What do you love most?",
-      "routeOrderHeading": "Places, Dining & Transfers",
+      "routeOrderHeading": "Locations, Stays & Transfers",
       "seeLabel": "Visit",
       "eatLabel": "Eat",
       "transferLabel": "Travel",

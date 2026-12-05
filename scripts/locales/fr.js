@@ -200,7 +200,7 @@
       "title": "Composez votre itinéraire au Sri Lanka",
       "closeLabel": "Fermer le planificateur",
       "step1Tab": "1. Dates & Style",
-      "step2Tab": "2. Étapes & Repas",
+      "step2Tab": "2. Lieux & Itinéraire",
       "step3Tab": "3. Votre Plan",
       "dateLabel": "Date d’arrivée",
       "departureDateLabel": "Date de départ",

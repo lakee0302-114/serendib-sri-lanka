@@ -200,7 +200,7 @@
       "title": "Gestalten Sie Ihre Sri-Lanka-Reise",
       "closeLabel": "Reiseplaner schließen",
       "step1Tab": "1. Daten & Stil",
-      "step2Tab": "2. Orte & Essen",
+      "step2Tab": "2. Orte & Route",
       "step3Tab": "3. Ihr Plan",
       "dateLabel": "Anreisedatum",
       "departureDateLabel": "Abreisedatum",

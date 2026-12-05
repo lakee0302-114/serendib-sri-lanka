@@ -200,7 +200,7 @@
       "title": "Diseña tu ruta por Sri Lanka",
       "closeLabel": "Cerrar planificador",
       "step1Tab": "1. Fechas y Estilo",
-      "step2Tab": "2. Ruta y Comida",
+      "step2Tab": "2. Lugares y Ruta",
       "step3Tab": "3. Tu Plan",
       "dateLabel": "Fecha de llegada",
       "departureDateLabel": "Fecha de salida",

@@ -200,7 +200,7 @@
       "title": "定制您的斯里兰卡专属路线",
       "closeLabel": "关闭规划室",
       "step1Tab": "1. 日期与风格",
-      "step2Tab": "2. 景点与美食",
+      "step2Tab": "2. 地点与路线",
       "step3Tab": "3. 行程确认",
       "dateLabel": "抵达日期",
       "departureDateLabel": "离境日期",

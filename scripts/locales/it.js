@@ -200,7 +200,7 @@
       "title": "Progetta il tuo viaggio in Sri Lanka",
       "closeLabel": "Chiudi pianificatore",
       "step1Tab": "1. Date e Stile",
-      "step2Tab": "2. Tappe e Cibo",
+      "step2Tab": "2. Luoghi e Percorso",
       "step3Tab": "3. Il Tuo Piano",
       "dateLabel": "Data di arrivo",
       "departureDateLabel": "Data di partenza",

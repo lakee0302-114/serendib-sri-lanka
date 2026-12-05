@@ -200,7 +200,7 @@
       "title": "Desenhe a sua viagem ao Sri Lanka",
       "closeLabel": "Fechar planeador",
       "step1Tab": "1. Datas e Estilo",
-      "step2Tab": "2. Rota e Comida",
+      "step2Tab": "2. Locais e Rota",
       "step3Tab": "3. Seu Plano",
       "dateLabel": "Data de chegada",
       "departureDateLabel": "Data de partida",

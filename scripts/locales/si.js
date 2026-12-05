@@ -52,5 +52,6 @@
   clone.ui.compass.titleEm = patch.compassEm;
   clone.ui.itineraries.titleStart = patch.itinerariesStart;
   clone.ui.itineraries.titleEm = patch.itinerariesEm;
+  clone.ui.planner.step2Tab = '2. ස්ථාන සහ ගමන් මග';
   window.SERENDIB_LOCALES[patch.meta.code] = clone;
 })();

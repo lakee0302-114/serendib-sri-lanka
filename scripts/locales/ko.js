@@ -200,7 +200,7 @@
       "title": "나만의 스리랑카 일정을 설계하세요",
       "closeLabel": "플래너 닫기",
       "step1Tab": "1. 일정·스타일",
-      "step2Tab": "2. 명소·맛집",
+      "step2Tab": "2. 여행지·경로",
       "step3Tab": "3. 일정 확정",
       "dateLabel": "도착 날짜",
       "departureDateLabel": "출발 날짜",

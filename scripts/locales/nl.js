@@ -200,7 +200,7 @@
       "title": "Stel uw Sri Lanka-reis samen",
       "closeLabel": "Sluit reisplanner",
       "step1Tab": "1. Data & Stijl",
-      "step2Tab": "2. Route & Eten",
+      "step2Tab": "2. Locaties & Route",
       "step3Tab": "3. Jouw Plan",
       "dateLabel": "Aankomstdatum",
       "departureDateLabel": "Vertrekdatum",
