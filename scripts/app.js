@@ -33,9 +33,11 @@
     theme: document.documentElement.getAttribute('data-theme') || 'light',
     locale: null,
     activeRegion: 'all',
+    atlasQuery: '',
     atlasExpanded: false,
     hotelCategory: 'all',
     hotelDest: 'all',
+    hotelQuery: '',
     hotelsExpanded: false,
     activeMonth: CURRENT_MONTH,
     activeItineraryId: 'classic-arc',
@@ -194,12 +196,17 @@
     finderPace: document.getElementById('finder-pace'),
     introDatums: document.getElementById('intro-datums'),
     atlasFilterRail: document.getElementById('atlas-filter-rail'),
+    atlasSearch: document.getElementById('atlas-search'),
+    atlasSearchClear: document.getElementById('atlas-search-clear'),
     atlasGrid: document.getElementById('atlas-grid'),
     atlasExpandWrap: document.getElementById('atlas-expand-wrap'),
     atlasExpandBtn: document.getElementById('atlas-expand-btn'),
     hotelsFilters: document.getElementById('hotels-filters'),
+    hotelsSearch: document.getElementById('hotels-search'),
+    hotelsSearchClear: document.getElementById('hotels-search-clear'),
     hotelsDestSelect: document.getElementById('hotels-dest-select'),
     hotelsGrid: document.getElementById('hotels-grid'),
+    backToTop: document.getElementById('back-to-top'),
     hotelsExpandWrap: document.getElementById('hotels-expand-wrap'),
     hotelsExpandBtn: document.getElementById('hotels-expand-btn'),
     atlasExpandLabel: document.getElementById('atlas-expand-label'),
@@ -580,8 +587,17 @@
   function initNavigation() {
     var supportsScrollTimeline = window.CSS && window.CSS.supports && window.CSS.supports('animation-timeline: scroll()');
 
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.header-nav a[href^="#"]'));
+    var navSections = navLinks.map(function (a) {
+      var id = (a.getAttribute('href') || '').slice(1);
+      return { link: a, section: document.getElementById(id) };
+    }).filter(function (item) { return Boolean(item.section); });
+
     var onScroll = function () {
       dom.header.classList.toggle('is-scrolled', window.scrollY > 40);
+      if (dom.backToTop) {
+        dom.backToTop.classList.toggle('is-visible', window.scrollY > 520);
+      }
       if (dom.floatingBar) {
         var nearBottom = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 160);
         dom.floatingBar.classList.toggle('is-visible', state.savedStopIds.length > 0 && window.scrollY > 360 && !nearBottom);
@@ -591,9 +607,25 @@
         var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
         dom.scrollProgress.style.transform = 'scaleX(' + ratio + ')';
       }
+      var marker = window.scrollY + 140;
+      var activeId = '';
+      for (var i = 0; i < navSections.length; i++) {
+        if (navSections[i].section.offsetTop <= marker) {
+          activeId = navSections[i].section.id;
+        }
+      }
+      navSections.forEach(function (item) {
+        item.link.classList.toggle('is-nav-active', item.section.id === activeId);
+      });
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+
+    if (dom.backToTop) {
+      dom.backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     dom.themeToggle.addEventListener('click', toggleTheme);
 
@@ -702,8 +734,9 @@
   function updateAtlasExpandUI(totalCount) {
     if (!dom.atlasExpandWrap || !dom.atlasExpandBtn || !dom.atlasExpandLabel || !state.locale) return;
     var rowCap = window.innerWidth >= 1120 ? 4 : (window.innerWidth >= 768 ? 2 : 6);
-    var needsExpand = totalCount > rowCap;
-    dom.atlasGrid.classList.toggle('is-expanded', state.atlasExpanded || !needsExpand);
+    var isSearching = Boolean(String(state.atlasQuery || '').trim());
+    var needsExpand = !isSearching && totalCount > rowCap;
+    dom.atlasGrid.classList.toggle('is-expanded', isSearching || state.atlasExpanded || !needsExpand);
     dom.atlasExpandWrap.hidden = !needsExpand;
     if (!needsExpand) return;
 
@@ -716,10 +749,38 @@
 
   function renderDestinations() {
     var all = getMergedDestinations();
+    var q = String(state.atlasQuery || '').trim().toLowerCase();
     var filtered = state.activeRegion === 'all'
       ? all
       : all.filter(function (d) { return d.regionKey === state.activeRegion; });
+    if (q) {
+      filtered = filtered.filter(function (d) {
+        return [d.name, d.region, d.badge, d.summary].join(' ').toLowerCase().indexOf(q) !== -1;
+      });
+    }
     var t = state.locale.ui.atlas;
+
+    if (!filtered.length) {
+      dom.atlasGrid.innerHTML =
+        '<div class="ux-empty-card">' +
+        '<h3>No places matched "' + escapeHtml(state.atlasQuery) + '"</h3>' +
+        '<p>Try a region like Cultural or Highlands, or reset your filters to view all ' + all.length + ' places.</p>' +
+        '<button type="button" class="btn btn--outline" id="atlas-reset-empty">Show All Places</button>' +
+        '</div>';
+      updateAtlasExpandUI(0);
+      var resetBtn = document.getElementById('atlas-reset-empty');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          state.activeRegion = 'all';
+          state.atlasQuery = '';
+          if (dom.atlasSearch) dom.atlasSearch.value = '';
+          if (dom.atlasSearchClear) dom.atlasSearchClear.hidden = true;
+          renderAtlasFilterRail();
+          renderDestinations();
+        });
+      }
+      return;
+    }
 
     dom.atlasGrid.innerHTML = filtered.map(function (dest) {
       var saved = state.savedStopIds.indexOf(dest.id) !== -1;
@@ -935,6 +996,7 @@
       state.hotelDest = dom.hotelsDestSelect.value;
     }
 
+    var q = String(state.hotelQuery || '').trim().toLowerCase();
     var targetDests = state.hotelDest === 'all' ? allDest : (destMap[state.hotelDest] ? [destMap[state.hotelDest]] : allDest);
     var cards = [];
     var seenNames = {};
@@ -944,6 +1006,7 @@
       var pushList = function (list, stars) {
         if (state.hotelCategory !== 'all' && state.hotelCategory !== String(stars)) return;
         (list || []).forEach(function (h) {
+          if (q && [h.name, h.note, dest.name, dest.region].join(' ').toLowerCase().indexOf(q) === -1) return;
           var dedupeKey = state.hotelDest === 'all' ? h.name : (dest.id + ':' + h.name);
           if (seenNames[dedupeKey]) return;
           seenNames[dedupeKey] = true;
@@ -955,7 +1018,36 @@
       pushList(group.threeStar, 3);
     });
 
-    var limit = (state.hotelDest === 'all' && !state.hotelsExpanded) ? 3 : cards.length;
+    if (!cards.length) {
+      dom.hotelsGrid.innerHTML =
+        '<div class="ux-empty-card">' +
+        '<h3>No hotels matched your current filter</h3>' +
+        '<p>Try switching star rating, choosing All Destinations, or clearing your search text.</p>' +
+        '<button type="button" class="btn btn--outline" id="hotels-reset-empty">Reset Hotel Filters</button>' +
+        '</div>';
+      if (dom.hotelsExpandWrap) dom.hotelsExpandWrap.hidden = true;
+      var hReset = document.getElementById('hotels-reset-empty');
+      if (hReset) {
+        hReset.addEventListener('click', function () {
+          state.hotelCategory = 'all';
+          state.hotelDest = 'all';
+          state.hotelQuery = '';
+          if (dom.hotelsSearch) dom.hotelsSearch.value = '';
+          if (dom.hotelsSearchClear) dom.hotelsSearchClear.hidden = true;
+          if (dom.hotelsDestSelect) dom.hotelsDestSelect.value = 'all';
+          if (dom.hotelsFilters) {
+            dom.hotelsFilters.querySelectorAll('[data-hotel-star]').forEach(function (b) {
+              b.classList.toggle('is-active', b.dataset.hotelStar === 'all');
+            });
+          }
+          renderHotelsSection();
+        });
+      }
+      return;
+    }
+
+    var isSearchingHotels = Boolean(q);
+    var limit = (state.hotelDest === 'all' && !state.hotelsExpanded && !isSearchingHotels) ? 3 : cards.length;
     var visible = cards.slice(0, limit);
 
     dom.hotelsGrid.innerHTML = visible.map(function (item) {
@@ -990,7 +1082,7 @@
     });
 
     if (dom.hotelsExpandWrap && dom.hotelsExpandBtn) {
-      var showExpand = state.hotelDest === 'all' && cards.length > 3;
+      var showExpand = state.hotelDest === 'all' && !isSearchingHotels && cards.length > 3;
       dom.hotelsExpandWrap.hidden = !showExpand;
       if (showExpand) {
         dom.hotelsExpandBtn.textContent = state.hotelsExpanded
@@ -1022,11 +1114,60 @@
       dom.hotelsExpandBtn.addEventListener('click', function () {
         state.hotelsExpanded = !state.hotelsExpanded;
         renderHotelsSection();
+        if (!state.hotelsExpanded) {
+          var hotelsEl = document.getElementById('hotels');
+          if (hotelsEl) hotelsEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+    if (dom.hotelsSearch) {
+      dom.hotelsSearch.addEventListener('input', function () {
+        state.hotelQuery = dom.hotelsSearch.value || '';
+        if (dom.hotelsSearchClear) dom.hotelsSearchClear.hidden = !state.hotelQuery.trim();
+        renderHotelsSection();
+      });
+    }
+    if (dom.hotelsSearchClear && dom.hotelsSearch) {
+      dom.hotelsSearchClear.addEventListener('click', function () {
+        state.hotelQuery = '';
+        dom.hotelsSearch.value = '';
+        dom.hotelsSearchClear.hidden = true;
+        renderHotelsSection();
+        dom.hotelsSearch.focus();
       });
     }
   }
 
   function initAtlasControls() {
+    if (dom.atlasSearch) {
+      dom.atlasSearch.addEventListener('input', function () {
+        state.atlasQuery = dom.atlasSearch.value || '';
+        if (dom.atlasSearchClear) dom.atlasSearchClear.hidden = !state.atlasQuery.trim();
+        renderDestinations();
+      });
+    }
+    if (dom.atlasSearchClear && dom.atlasSearch) {
+      dom.atlasSearchClear.addEventListener('click', function () {
+        state.atlasQuery = '';
+        dom.atlasSearch.value = '';
+        dom.atlasSearchClear.hidden = true;
+        renderDestinations();
+        dom.atlasSearch.focus();
+      });
+    }
+    document.querySelectorAll('.map-zone[data-zone-jump]').forEach(function (zoneEl) {
+      var handleZone = function () {
+        setRegionFilter(zoneEl.dataset.zoneJump);
+        document.getElementById('atlas').scrollIntoView({ behavior: 'smooth' });
+      };
+      zoneEl.addEventListener('click', handleZone);
+      zoneEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleZone();
+        }
+      });
+    });
     dom.atlasPrev.addEventListener('click', function () {
       var dirFactor = document.documentElement.dir === 'rtl' ? 1 : -1;
       dom.atlasGrid.scrollBy({ left: dirFactor * window.innerWidth * 0.82, behavior: 'smooth' });
@@ -1162,12 +1303,13 @@
     var verdictsHtml = Object.keys(m.verdicts).map(function (key) {
       var v = m.verdicts[key];
       return (
-        '<div class="verdict-card">' +
+        '<div class="verdict-card is-clickable" data-compass-jump="' + key + '" role="button" tabindex="0">' +
         '<div class="verdict-card__top">' +
         '<span class="verdict-card__region">' + ui.zones[key] + '</span>' +
         '<span class="verdict-pill verdict-pill--' + levels[key] + '">' + v.status + '</span>' +
         '</div>' +
         '<p class="verdict-card__note">' + v.note + '</p>' +
+        '<span class="verdict-card__jump">Explore places &rarr;</span>' +
         '</div>'
       );
     }).join('');
@@ -1184,13 +1326,21 @@
       '<button type="button" class="compass-jump-btn" data-compass-jump="' + bestZone + '">' +
       bestZoneLabel + ' — ' + state.locale.ui.nav.atlas + ' &rarr;</button>';
 
-    var jumpBtn = dom.compassReadout.querySelector('[data-compass-jump]');
-    if (jumpBtn) {
-      jumpBtn.addEventListener('click', function () {
-        setRegionFilter(jumpBtn.dataset.compassJump);
+    dom.compassReadout.querySelectorAll('[data-compass-jump]').forEach(function (jumpEl) {
+      var doJump = function () {
+        setRegionFilter(jumpEl.dataset.compassJump);
         document.getElementById('atlas').scrollIntoView({ behavior: 'smooth' });
-      });
-    }
+      };
+      jumpEl.addEventListener('click', doJump);
+      if (jumpEl.tagName !== 'BUTTON') {
+        jumpEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            doJump();
+          }
+        });
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1413,7 +1563,9 @@
           '<div class="dossier-nearby__links">' +
           '<a class="dossier-nearby__link" href="' + maps.stayGoogleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps &rarr;</a>' +
           '<a class="dossier-nearby__link" href="' + maps.stayAppleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps &rarr;</a>' +
-          '</div></div>' +
+          '</div>' +
+          '<button type="button" class="btn btn--outline dossier-hotel-jump" id="dossier-hotels-jump" data-hotel-dest-jump="' + escapeHtml(dest.id) + '">Browse Hotels Near ' + escapeHtml(dest.name) + ' &rarr;</button>' +
+          '</div>' +
           '</div></div>' +
           '<div class="dossier-map">' +
           '<div class="dossier-map__header">' +
@@ -1432,6 +1584,31 @@
       })();
 
     updateDossierFooter(destId);
+
+    var dossierHotelsJump = document.getElementById('dossier-hotels-jump');
+    if (dossierHotelsJump) {
+      dossierHotelsJump.addEventListener('click', function () {
+        var jumpId = dossierHotelsJump.dataset.hotelDestJump || 'all';
+        state.hotelDest = jumpId;
+        state.hotelCategory = 'all';
+        state.hotelQuery = '';
+        if (dom.hotelsSearch) dom.hotelsSearch.value = '';
+        if (dom.hotelsSearchClear) dom.hotelsSearchClear.hidden = true;
+        if (dom.hotelsFilters) {
+          dom.hotelsFilters.querySelectorAll('[data-hotel-star]').forEach(function (b) {
+            b.classList.toggle('is-active', b.dataset.hotelStar === 'all');
+          });
+        }
+        renderHotelsSection();
+        closeAllSheets();
+        var hotelsSection = document.getElementById('hotels');
+        if (hotelsSection) {
+          setTimeout(function () {
+            hotelsSection.scrollIntoView({ behavior: 'smooth' });
+          }, 120);
+        }
+      });
+    }
 
     dom.routeSheet.classList.remove('is-open');
     dom.routeSheet.hidden = true;
