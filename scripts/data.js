@@ -916,10 +916,10 @@
   var VILLAS_GUIDE = {
     sigiriya: {
       luxury: [
-        { name: 'AARAWILD Luxury Villas - Sigiriya', note: 'Private pool villas with thatched roofs set in Sigiriya greenery', image: './assets/images/villas/aarawild-sigiriya.jpg' }
+        { name: 'Aarawild Luxury Villas Sigiriya', note: 'Private pool villas with thatched roofs set in Sigiriya greenery', image: './assets/images/villas/aarawild-sigiriya.jpg' }
       ],
       semiLuxury: [
-        { name: 'vainika wild sigiriya', note: 'Boutique nature villa with tranquil swimming pool near Lion Rock', image: './assets/images/villas/vainika-wild-sigiriya.jpg' }
+        { name: 'Vainika Wild Sigiriya', note: 'Boutique nature villa with tranquil swimming pool near Lion Rock', image: './assets/images/villas/vainika-wild-sigiriya.jpg' }
       ],
       budget: [
         { name: 'Sigiri Dilu Villa', note: 'Charming thatched garden cottage villa minutes from Sigiriya', image: './assets/images/villas/sigiri-dilu-villa.jpg' }
@@ -927,7 +927,7 @@
     },
     kandy: {
       luxury: [
-        { name: 'Sati Wellness Kandy Sri Lanka', note: 'Architectural hillside villa with infinity pool overlooking Kandy hills', image: './assets/images/villas/sati-wellness-kandy.jpg' }
+        { name: 'Sati Wellness Kandy', note: 'Architectural hillside villa with infinity pool overlooking Kandy hills', image: './assets/images/villas/sati-wellness-kandy.jpg' }
       ],
       semiLuxury: [
         { name: 'Hebron Gardens House', note: 'Boutique garden pool villa in serene Peradeniya, Kandy', image: './assets/images/villas/hebron-gardens-kandy.jpg' }
@@ -944,12 +944,12 @@
         { name: 'Harmony Hills Boutique Villa', note: 'Stylish hillside villa with panoramic Ella valley views', image: './assets/images/villas/harmony-hills-ella.jpg' }
       ],
       budget: [
-        { name: 'Shambala Retreat - Private Villa with Ravana Falls View', note: 'Private valley-view veranda villa facing Ravana Falls', image: './assets/images/villas/shambala-retreat-ella.jpg' }
+        { name: 'Shambala Retreat Ella', note: 'Private valley-view veranda villa facing Ravana Falls', image: './assets/images/villas/shambala-retreat-ella.jpg' }
       ]
     },
     'nuwara-eliya': {
       luxury: [
-        { name: 'Stafford Bungalow - Exclusive Luxury Within A Private Tea Estate', note: 'Heritage luxury bungalow & pool inside a private highland tea estate', image: './assets/images/villas/stafford-bungalow.jpg' }
+        { name: 'Stafford Bungalow', note: 'Heritage luxury bungalow & pool inside a private highland tea estate in Ragala', image: './assets/images/villas/stafford-bungalow.jpg' }
       ],
       semiLuxury: [
         { name: 'The Edgware Cabana', note: 'Distinctive A-frame highland villa with hot tub & flower gardens', image: './assets/images/villas/edgware-cabana.jpg' }
@@ -971,7 +971,7 @@
     },
     thalpe: {
       luxury: [
-        { name: 'Ivory House - 4BR Villa, Private Pool, Cook, Paddy View', note: '4-bedroom private pool estate with personal chef & paddy views', image: './assets/images/villas/ivory-house-talpe.jpg' }
+        { name: 'Ivory House Talpe', note: '4-bedroom private pool estate with personal chef & paddy views', image: './assets/images/villas/ivory-house-talpe.jpg' }
       ],
       semiLuxury: [
         { name: 'Woradi Solitude Bungalow', note: 'Private stone-deck pool bungalow nestled in Talpe', image: './assets/images/villas/woradi-solitude.jpg' }
@@ -985,7 +985,7 @@
         { name: 'The Six Weligama', note: 'Ocean-facing beachfront private pool villa on Weligama coast', image: './assets/images/villas/the-six-weligama.jpg' }
       ],
       semiLuxury: [
-        { name: 'The Castle By Scenic Weligama', note: 'Boutique poolside villa steps from Weligama surf bay', image: './assets/images/villas/castle-scenic-weligama.jpg' }
+        { name: 'The Castle by Scenic Weligama', note: 'Boutique poolside villa steps from Weligama surf bay', image: './assets/images/villas/castle-scenic-weligama.jpg' }
       ],
       budget: [
         { name: 'Foozoo Mantra Weligama', note: 'Whitewashed pillared veranda villa in peaceful Weligama', image: './assets/images/villas/foozoo-mantra.jpg' }
@@ -993,7 +993,7 @@
     },
     hiriketiya: {
       luxury: [
-        { name: 'Kadju House - 4BR Villa, Pool, Cook, Sea View', note: 'Oceanfront 4-bedroom infinity pool villa with chef on the south coast', image: './assets/images/villas/kadju-house.jpg' }
+        { name: 'Kadju House Tangalle', note: 'Oceanfront 4-bedroom infinity pool villa with chef on the south coast', image: './assets/images/villas/kadju-house.jpg' }
       ],
       semiLuxury: [
         { name: 'South Coast Villas by Mandala', note: 'Palm-lined beachfront boutique pool villa near Tangalle & Hiriketiya', image: './assets/images/villas/south-coast-mandala.jpg' }
@@ -1004,7 +1004,7 @@
     },
     yala: {
       luxury: [
-        { name: 'Nyne Hotels Mayur Lodge - Yala - Soft All Inclusive', note: 'Upscale safari private pool villa bordering Yala wilderness', image: './assets/images/villas/mayur-lodge-yala.jpg' }
+        { name: 'Mayur Lodge by Nyne Hotels', note: 'Upscale safari private pool villa bordering Yala wilderness', image: './assets/images/villas/mayur-lodge-yala.jpg' }
       ],
       semiLuxury: [
         { name: 'YalaWay Nature Villa', note: 'Scenic wooden safari villa in Tissamaharama near Yala gate', image: './assets/images/villas/yalaway-nature-villa.jpg' }
@@ -1015,7 +1015,7 @@
     },
     'trinco-jaffna': {
       luxury: [
-        { name: 'CEYLON VILLA NILAVELI', note: 'Spacious 4-bedroom private pool villa near Nilaveli Beach', image: './assets/images/villas/ceylon-villa-nilaveli.jpg' }
+        { name: 'Ceylon Villa Nilaveli', note: 'Spacious 4-bedroom private pool villa near Nilaveli Beach', image: './assets/images/villas/ceylon-villa-nilaveli.jpg' }
       ],
       semiLuxury: [
         { name: 'Uppuveli Beach by DSK', note: 'Beachfront plunge-pool villas along golden Uppuveli sands', image: './assets/images/villas/uppuveli-beach-dsk.jpg' }
