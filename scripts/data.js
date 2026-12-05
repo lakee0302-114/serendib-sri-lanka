@@ -340,7 +340,7 @@
       coords: "06°55'38\"N · 80°49'12\"E",
       idealNights: 1,
       image: './assets/images/hakgala-garden.jpg',
-      imageAlt: 'Colourful mixed flower beds and feathery grasses at Hakgala Botanical Garden'
+      imageAlt: 'Colorful mixed flower beds and feathery grasses at Hakgala Botanical Garden'
     },
     {
       id: 'hiriketiya',
@@ -518,7 +518,7 @@
       { style: 'local', spot: "Upali's by Nawaloka", detail: 'Renowned Colombo restaurant for authentic Sri Lankan rice & curry' }
     ],
     'sri-pada': [
-      { style: 'local', spot: 'Wathsala Inn Restaurant Nallathanniya', detail: 'Trailhead restaurant for hot tea, rotti & rice before/after climbing' },
+      { style: 'local', spot: 'Wathsala Inn Restaurant Nallathanniya', detail: 'Trailhead restaurant for hot tea, roti & rice before/after climbing' },
       { style: 'local', spot: 'Hugging Clouds Restaurant Nallathanniya', detail: 'Scenic mountain-view dining spot right at the Adam’s Peak base' }
     ],
     riverston: [

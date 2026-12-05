@@ -511,7 +511,7 @@
     "trinco-jaffna": {
       "name": "Trincomalee",
       "region": "North & East",
-      "tagline": "Deep natural harbour, cliff temple & Dutch bay",
+      "tagline": "Deep natural harbor, cliff temple & Dutch bay",
       "elevation": "Sea Level",
       "driveFromColombo": "5h 30m",
       "bestTime": "May–Oct",
@@ -536,7 +536,7 @@
       "summary": "Wide palm-backed beach north of Trincomalee known for morning boat rides to Pigeon Island coral reef and calm turquoise swells.",
       "highlights": [
         "Take a short boat hop to Pigeon Island reef to snorkel among reef sharks and turtles.",
-        "Stroll kilometres of uncrowded white sand beside wooden outrigger fishing boats.",
+        "Stroll kilometers of uncrowded white sand beside wooden outrigger fishing boats.",
         "Head offshore early (May–Sep) to spot blue whales and spinner dolphins."
       ],
       "culinaryNote": "Wood-fired beachside lagoon crab and spiced prawn rice parcels.",
@@ -1401,7 +1401,7 @@
     },
     {
       "question": "What should I pack for temples and jeep safaris?",
-      "answer": "Carry a light scarf or pair of trousers for inside Kandy temple and Dambulla caves, plus old socks in your daypack because bare temple stone gets hot after 10 AM. On safari, wear dull colours and switch camera flash off."
+      "answer": "Carry a light scarf or pair of trousers for inside Kandy temple and Dambulla caves, plus old socks in your daypack because bare temple stone gets hot after 10 AM. On safari, wear dull colors and switch camera flash off."
     }
   ]
 };
