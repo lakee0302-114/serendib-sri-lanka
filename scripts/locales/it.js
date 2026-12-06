@@ -516,85 +516,77 @@
       "explorePlace": "Explore {place}",
       "items": {
         "rice-and-curry": {
-          "title": "Clay-Pot Rice & Curry",
-          "description": "Steaming heirloom or red rice served with slow-simmered dhal (parippu), young jackfruit (polos), tempered okra, and freshly ground coconut pol sambol.",
-          "whereLabel": "Best in Colombo, Kandy & Galle"
+          "description": "Riso tradizionale servito in tegame di terracotta con dhal di lenticchie, jackfruit speziato e sambol fresco al cocco."
         },
         "hoppers": {
-          "title": "Crispy Hoppers & Egg Hoppers",
-          "description": "Bowl-shaped fermented rice-flour and coconut-milk pancakes with lacy edges and a soft-set egg center, paired with sweet caramelized seeni sambol.",
-          "whereLabel": "Best in Colombo, Galle & Ella"
+          "description": "Croccanti crespelle a ciotola di farina di riso fermentata e latte di cocco, con uovo morbido e seeni sambol."
         },
         "kottu-roti": {
-          "title": "Griddle-Chopped Kottu Roti",
-          "description": "Sri Lanka's iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.",
-          "whereLabel": "Best in Colombo, Kandy & Weligama"
+          "description": "Celebre street food serale: pane roti sminuzzato su piastra rovente con verdure, uova, pollo e salsa al curry."
         },
         "lamprais": {
-          "title": "Banana-Leaf Baked Lamprais",
-          "description": "Dutch-Burgher heritage parcel slow-baked in a scorched banana leaf with stock-infused samba rice, spiced frikkadel meatballs, brinjal pahi, and blachan.",
-          "whereLabel": "Best in Colombo & Galle Fort"
+          "description": "Specialità olandese-burgher cotta in foglia di banano con riso aromatico, polpette speziate e melanzane."
         },
         "kiribath": {
-          "title": "Ceremonial Milk Rice",
-          "description": "Rich rice cooked in thick coconut milk and cut into auspicious diamonds for dawn breakfasts and Sinhala & Tamil New Year, served with fiery onion-chili lunumiris.",
-          "whereLabel": "Best in Kandy & Anuradhapura"
+          "description": "Riso cerimoniale cotto nel latte di cocco, tagliato a losanghe e servito con salsa piccante lunumiris."
         },
         "string-hoppers": {
-          "title": "String Hoppers & Kiri Hodi",
-          "description": "Delicate steamed rice-flour nests woven on bamboo mats and served warm with saffron-tinted coconut milk gravy (kiri hodi) and spicy sambol.",
-          "whereLabel": "Best in Galle, Nuwara Eliya & Jaffna"
+          "description": "Delicati nidi di spaghetti di riso al vapore serviti con salsa cremosa al latte di cocco (kiri hodi)."
         },
         "jaffna-crab": {
-          "title": "Jaffna Lagoon Crab Curry",
-          "description": "Fiery northern Tamil seafood specialty simmered with roasted Jaffna curry spices, drumstick leaves, tamarind, and palmyrah root flour.",
-          "whereLabel": "Best in Jaffna & Trincomalee"
+          "description": "Ricco curry di granchio della laguna settentrionale con spezie tostate di Jaffna, moringa e tamarindo."
         },
         "curd-treacle-tea": {
-          "title": "Buffalo Curd, Kithul Treacle & Ceylon Tea",
-          "description": "Velvety Ruhuna clay-pot curd drizzled with smoky kithul palm treacle, alongside golden king coconut (thambili) and hand-picked high-grown Ceylon tea.",
-          "whereLabel": "Best in Nuwara Eliya, Ella & Yala"
+          "description": "Cagliata di bufala in terracotta con sciroppo di palma kithul, cocco reale e pregiato tè di Ceylon d’alta quota."
         },
         "kandyan-dance": {
-          "title": "Kandyan Dance & Esala Perahera",
-          "description": "Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.",
-          "whereLabel": "Experience in Kandy"
+          "description": "Antica danza cerimoniale accompagnata dai tamburi Geta Bera, copricapi d’argento e la processione di Kandy."
         },
         "kolam-masks": {
-          "title": "Ambalangoda Hand-Carved Masks",
-          "description": "Lightweight Kaduru wood masks carved by southern coastal guilds and painted with natural mineral pigments for folk theatre and traditional blessings.",
-          "whereLabel": "Experience near Galle Coast"
+          "description": "Maschere tradizionali intagliate a mano in legno leggero e dipinte con pigmenti naturali ad Ambalangoda."
         },
         "beeralu-lace": {
-          "title": "Beeralu Pillow Lace Weaving",
-          "description": "Intricate hand-knotted bobbin lace crafted on cylindrical pillows using dozens of wooden bobbins — a living coastal artisan tradition since the 16th century.",
-          "whereLabel": "Experience in Galle Fort & Weligama"
+          "description": "Raffinato merletto a tombolo lavorato a mano su cuscino cilindrico lungo la costa di Galle."
         },
         "ceylon-cinnamon": {
-          "title": "True Ceylon Cinnamon Peeling",
-          "description": "World-renowned sweet Cinnamomum verum hand-peeled from young shoots with brass rods and rolled into delicate golden quills along southern estates.",
-          "whereLabel": "Experience in Galle & Matale"
+          "description": "Vera cannella di Ceylon sbucciata e arrotolata a mano in sottili stecche dorate nelle tenute del sud."
         },
         "dumbara-weaving": {
-          "title": "Dumbara Weaving & Ceylon Batik",
-          "description": "UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.",
-          "whereLabel": "Experience in Kandy & Matale"
+          "description": "Tessuti geometrici su telaio manuale della valle di Dumbara e vivaci laboratori di batik a cera."
         },
         "pottery-brass": {
-          "title": "Traditional Clay Pottery & Brassware",
-          "description": "Wheel-thrown red clay cooking pots (chatti) fired in village kilns and lost-wax cast brass oil lamps (pahana) crafted by central highland guilds.",
-          "whereLabel": "Experience in Kandy & Cultural Triangle"
+          "description": "Ceramiche rosse lavorate al tornio e lampade a olio in ottone fuso della tradizione montana."
         },
         "stilt-fishing": {
-          "title": "Southern Stilt Fishing",
-          "description": "Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.",
-          "whereLabel": "Experience in Weligama & Ahangama"
+          "description": "Iconica pesca costiera praticata all’alba e al tramonto in equilibrio su trampoli di legno nella bassa marea."
         },
         "ayurveda-hela": {
-          "title": "Traditional Sri Lankan Ayurveda",
-          "description": "Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka's medicinal flora.",
-          "whereLabel": "Experience in Bentota, Kandy & Colombo"
+          "description": "Oltre 2.500 anni di medicina erboristica singalese, trattamenti shirodhara con oli caldi e bagni di vapore."
         }
+      }
+    },
+    "stayNotes": {
+      "hotel": {
+        "beachPool": "Hotel {tier} sul mare con piscina e vista oceano vicino a {place}.",
+        "beach": "Accogliente struttura costiera {tier} a pochi passi dalla spiaggia di {place}.",
+        "safari": "Eco-lodge {tier} immerso nella natura vicino ai parchi di {place}.",
+        "tea": "Hotel {tier} tra piantagioni di tè e colline panoramiche a {place}.",
+        "heritage": "Dimora storica {tier} dal fascino architettonico vicino a {place}.",
+        "water": "Rifugio tranquillo {tier} affacciato sull’acqua vicino a {place}.",
+        "city": "Hotel cittadino {tier} dotato di comfort moderni a {place}.",
+        "pool": "Hotel {tier} con piscina immerso in giardini tropicali vicino a {place}.",
+        "garden": "Soggiorno rilassante {tier} nel verde tropicale vicino a {place}."
+      },
+      "villa": {
+        "beachPool": "{tier} privata con piscina vicino alla costa di {place}.",
+        "beach": "{tier} riservata vicino al mare di {place}.",
+        "safari": "{tier} privata immersa nella natura selvaggia vicino a {place}.",
+        "tea": "{tier} panoramica tra le colline del tè di {place}.",
+        "heritage": "{tier} di charme dall’architettura tradizionale vicino a {place}.",
+        "water": "{tier} serena affacciata sull’acqua e risaie vicino a {place}.",
+        "city": "{tier} privata con giardino vicino a {place}.",
+        "pool": "{tier} tropicale con piscina privata vicino a {place}.",
+        "garden": "{tier} immersa in un rigoglioso giardino vicino a {place}."
       }
     }
   },

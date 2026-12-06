@@ -290,6 +290,8 @@
   }
 
   function getDestLocaleName(id) {
+    var enLocs = (window.SERENDIB_LOCALES && window.SERENDIB_LOCALES.en && window.SERENDIB_LOCALES.en.destinations) || {};
+    if (enLocs[id] && enLocs[id].name) return enLocs[id].name;
     var locs = (state.locale && state.locale.destinations) || {};
     if (locs[id] && locs[id].name) return locs[id].name;
     return String(id || '').replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });

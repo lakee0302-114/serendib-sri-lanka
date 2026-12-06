@@ -516,85 +516,77 @@
       "explorePlace": "Explore {place}",
       "items": {
         "rice-and-curry": {
-          "title": "Clay-Pot Rice & Curry",
-          "description": "Steaming heirloom or red rice served with slow-simmered dhal (parippu), young jackfruit (polos), tempered okra, and freshly ground coconut pol sambol.",
-          "whereLabel": "Best in Colombo, Kandy & Galle"
+          "description": "أرز تقليدي مطهو في أوانٍ فخارية يُقدّم مع عدس الدال وجاك فروت متبّل وسامبول جوز الهند الطازج."
         },
         "hoppers": {
-          "title": "Crispy Hoppers & Egg Hoppers",
-          "description": "Bowl-shaped fermented rice-flour and coconut-milk pancakes with lacy edges and a soft-set egg center, paired with sweet caramelized seeni sambol.",
-          "whereLabel": "Best in Colombo, Galle & Ella"
+          "description": "فطائر مقرمشة على شكل وعاء من دقيق الأرز المخمّر وحليب جوز الهند مع بيضة في الوسط وسيني سامبول."
         },
         "kottu-roti": {
-          "title": "Griddle-Chopped Kottu Roti",
-          "description": "Sri Lanka's iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.",
-          "whereLabel": "Best in Colombo, Kandy & Weligama"
+          "description": "أشهر أطباق الشارع المسائية: خبز روتي يُقطّع بإيقاع مميز على صاج ساخن مع الخضار والبيض أو الدجاج والكاري."
         },
         "lamprais": {
-          "title": "Banana-Leaf Baked Lamprais",
-          "description": "Dutch-Burgher heritage parcel slow-baked in a scorched banana leaf with stock-infused samba rice, spiced frikkadel meatballs, brinjal pahi, and blachan.",
-          "whereLabel": "Best in Colombo & Galle Fort"
+          "description": "طبق تراثي هولندي-برغري يُخبز داخل ورقة موز مع أرز مطهو بالمرق وكرات اللحم والباذنجان المتبّل."
         },
         "kiribath": {
-          "title": "Ceremonial Milk Rice",
-          "description": "Rich rice cooked in thick coconut milk and cut into auspicious diamonds for dawn breakfasts and Sinhala & Tamil New Year, served with fiery onion-chili lunumiris.",
-          "whereLabel": "Best in Kandy & Anuradhapura"
+          "description": "أرز احتفالي مطهو بحليب جوز الهند الكثيف يُقطّع على شكل معيّنات ويُقدّم مع صلصة لونوميريس الحارة."
         },
         "string-hoppers": {
-          "title": "String Hoppers & Kiri Hodi",
-          "description": "Delicate steamed rice-flour nests woven on bamboo mats and served warm with saffron-tinted coconut milk gravy (kiri hodi) and spicy sambol.",
-          "whereLabel": "Best in Galle, Nuwara Eliya & Jaffna"
+          "description": "أعشاش رقيقة من شعيرية الأرز المطهوة على البخار تُقدّم مع مرق حليب جوز الهند الدافئ (كيري هودي)."
         },
         "jaffna-crab": {
-          "title": "Jaffna Lagoon Crab Curry",
-          "description": "Fiery northern Tamil seafood specialty simmered with roasted Jaffna curry spices, drumstick leaves, tamarind, and palmyrah root flour.",
-          "whereLabel": "Best in Jaffna & Trincomalee"
+          "description": "كاري سلطعون البحيرات الشمالية الغني بالتوابل المحمّصة على طريقة جافنا مع أوراق المورينغا والتمر الهندي."
         },
         "curd-treacle-tea": {
-          "title": "Buffalo Curd, Kithul Treacle & Ceylon Tea",
-          "description": "Velvety Ruhuna clay-pot curd drizzled with smoky kithul palm treacle, alongside golden king coconut (thambili) and hand-picked high-grown Ceylon tea.",
-          "whereLabel": "Best in Nuwara Eliya, Ella & Yala"
+          "description": "لبن رائب كثيف في وعاء فخاري مع عسل نخيل كيثول وجوز الهند الملكي وشاي سيلان الجبلي الفاخر."
         },
         "kandyan-dance": {
-          "title": "Kandyan Dance & Esala Perahera",
-          "description": "Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.",
-          "whereLabel": "Experience in Kandy"
+          "description": "رقصة كاندي الاحتفالية العريقة على إيقاع طبول غيتا بيرا والتيجان الفضية وموكب إيسالا بيراهيرا السنوي."
         },
         "kolam-masks": {
-          "title": "Ambalangoda Hand-Carved Masks",
-          "description": "Lightweight Kaduru wood masks carved by southern coastal guilds and painted with natural mineral pigments for folk theatre and traditional blessings.",
-          "whereLabel": "Experience near Galle Coast"
+          "description": "أقنعة خشبية تقليدية منحوتة يدوياً في أمبالانغودا وملوّنة بأصباغ معدنية طبيعية للفنون الشعبية."
         },
         "beeralu-lace": {
-          "title": "Beeralu Pillow Lace Weaving",
-          "description": "Intricate hand-knotted bobbin lace crafted on cylindrical pillows using dozens of wooden bobbins — a living coastal artisan tradition since the 16th century.",
-          "whereLabel": "Experience in Galle Fort & Weligama"
+          "description": "فن نسج دانتيل الوسادة اليدوي الدقيق باستخدام بكرات خشبية على ساحل غالي منذ القرن السادس عشر."
         },
         "ceylon-cinnamon": {
-          "title": "True Ceylon Cinnamon Peeling",
-          "description": "World-renowned sweet Cinnamomum verum hand-peeled from young shoots with brass rods and rolled into delicate golden quills along southern estates.",
-          "whereLabel": "Experience in Galle & Matale"
+          "description": "القرفة السيلانية الأصلية المقشورة يدوياً والملفوفة في لفائف ذهبية رقيقة في مزارع الجنوب."
         },
         "dumbara-weaving": {
-          "title": "Dumbara Weaving & Ceylon Batik",
-          "description": "UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.",
-          "whereLabel": "Experience in Kandy & Matale"
+          "description": "المنسوجات اليدوية الهندسية لوادي دومبارا المدرجة لدى اليونسكو إلى جانب فنون الباتيك السيلاني الملون."
         },
         "pottery-brass": {
-          "title": "Traditional Clay Pottery & Brassware",
-          "description": "Wheel-thrown red clay cooking pots (chatti) fired in village kilns and lost-wax cast brass oil lamps (pahana) crafted by central highland guilds.",
-          "whereLabel": "Experience in Kandy & Cultural Triangle"
+          "description": "الأواني الفخارية الحمراء المشكّلة على الدولاب والمصابيح النحاسية التراثية في المرتفعات الوسطى."
         },
         "stilt-fishing": {
-          "title": "Southern Stilt Fishing",
-          "description": "Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.",
-          "whereLabel": "Experience in Weligama & Ahangama"
+          "description": "طريقة الصيد الساحلية الشهيرة بالتوازن فوق ركائز خشبية مغروسة في المياه الضحلة عند الشروق والغروب."
         },
         "ayurveda-hela": {
-          "title": "Traditional Sri Lankan Ayurveda",
-          "description": "Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka's medicinal flora.",
-          "whereLabel": "Experience in Bentota, Kandy & Colombo"
+          "description": "أكثر من 2500 عام من الطب العشبي السريلانكي الأصيل وجلسات الزيوت الدافئة (شيرودارا) وحمامات البخار."
         }
+      }
+    },
+    "stayNotes": {
+      "hotel": {
+        "beachPool": "فندق {tier} على الشاطئ مع مسبح وإطلالة على المحيط بالقرب من {place}.",
+        "beach": "فندق ساحلي مريح ({tier}) على مقربة من شاطئ {place}.",
+        "safari": "نُزل طبيعي ({tier}) بجوار محميات الحياة البرية في {place}.",
+        "tea": "فندق جبلي ({tier}) وسط مزارع الشاي والتلال الخضراء في {place}.",
+        "heritage": "فندق تراثي ({tier}) بتصميم معماري أصيل بالقرب من {place}.",
+        "water": "إقامة هادئة ({tier}) بإطلالة على البحيرة والحدائق المائية قرب {place}.",
+        "city": "فندق عصري ({tier}) في موقع مميز داخل {place}.",
+        "pool": "فندق ({tier}) يضم مسبحاً وحديقة استوائية بالقرب من {place}.",
+        "garden": "إقامة هادئة ({tier}) تحيط بها الحدائق الخضراء قرب {place}."
+      },
+      "villa": {
+        "beachPool": "{tier} خاصة مع مسبح بالقرب من ساحل {place}.",
+        "beach": "{tier} هادئة قريبة من البحر في {place}.",
+        "safari": "{tier} خاصة وسط الطبيعة الخضراء بالقرب من {place}.",
+        "tea": "{tier} بإطلالة بانورامية على تلال الشاي في {place}.",
+        "heritage": "{tier} أنيقة بطابع معماري تراثي واستوائي قرب {place}.",
+        "water": "{tier} هادئة مطلة على المياه والحقول بالقرب من {place}.",
+        "city": "{tier} خاصة مع حديقة ومرافق حديثة قرب {place}.",
+        "pool": "{tier} استوائية مع مسبح خاص بالقرب من {place}.",
+        "garden": "{tier} هادئة محاطة بحديقة غنّاء بالقرب من {place}."
       }
     }
   },

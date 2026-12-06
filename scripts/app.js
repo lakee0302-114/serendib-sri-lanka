@@ -390,6 +390,7 @@
 
   function getMergedDestinations(includeHidden) {
     var locDest = state.locale.destinations;
+    var enDest = (window.SERENDIB_LOCALES && window.SERENDIB_LOCALES.en && window.SERENDIB_LOCALES.en.destinations) || {};
     var overrides = state.catalogOverrides || {};
     var out = [];
     for (var i = 0; i < DESTINATIONS_META.length; i++) {
@@ -397,6 +398,9 @@
       var ov = overrides[meta.id];
       if (ov && ov.hidden && !includeHidden) continue;
       var merged = Object.assign({}, meta, locDest[meta.id]);
+      if (enDest[meta.id] && enDest[meta.id].name) {
+        merged.name = enDest[meta.id].name;
+      }
       if (ov) {
         if (ov.idealNights) merged.idealNights = ov.idealNights;
         if (ov.pricePerNightUsd > 0) merged.pricePerNightUsd = ov.pricePerNightUsd;
@@ -832,7 +836,8 @@
         '<span class="mono-label">' + dest.region + '</span>' +
         '<span class="mono-label" style="opacity:0.75;">' + dest.idealNights + t.nightsUnit + priceLabel + '</span>' +
         '</div>' +
-        '<h3 class="dest-card__title" data-open-dossier="' + dest.id + '">' + dest.name + '</h3>' +
+        '<h3 class="dest-card__title" data-open-dossier="' + dest.id + '">' + escapeHtml(dest.name) + '</h3>' +
+        '<p class="dest-card__tagline">' + escapeHtml(dest.tagline || dest.summary || '') + '</p>' +
         '<div class="dest-card__footer">' +
         '<button type="button" class="text-link-btn" data-open-dossier="' + dest.id + '">' + t.dossierBtn + ' &rarr;</button>' +
         '<button type="button" class="add-stop-btn ' + (saved ? 'is-saved' : '') + '" data-toggle-stop="' + dest.id + '" aria-pressed="' + saved + '">' +
@@ -1014,6 +1019,34 @@
     'Zion View Ella': './assets/images/hotels/zion-view-ella.jpg'
   };
 
+  function detectStayArchetype(rawNote) {
+    var s = String(rawNote || '');
+    var hasPool = /pool|infinity|plunge/i.test(s);
+    if (/beach|ocean|sea|bay|surf|coast|sand|reef|palm/i.test(s)) return hasPool ? 'beachPool' : 'beach';
+    if (/safari|leopard|wild|yala|udawalawe|wilpattu|kumana|park|elephant|bird|jungle|rainforest|forest/i.test(s)) return 'safari';
+    if (/tea|plantation|planter|bungalow|hill|mountain|mist|highland|valley|ella|nuwara|cloud/i.test(s)) return 'tea';
+    if (/bawa|colonial|dutch|fort|heritage|mansion|manor|historic|palace|17th|18th|19th/i.test(s)) return 'heritage';
+    if (/lake|lagoon|river|tank|water garden|wetland|paddy|reservoir|falls|waterfall/i.test(s)) return 'water';
+    if (/colombo|city|rooftop|urban|galle face|harbour|port/i.test(s)) return 'city';
+    if (hasPool) return 'pool';
+    return 'garden';
+  }
+
+  function getLocalizedStayNote(rawNote, isVilla, tierLabel, destName, stayName) {
+    if (!state.lang || state.lang === 'en' || state.lang === 'en-gb') return rawNote;
+    var sn = state.locale && state.locale.ui && state.locale.ui.stayNotes;
+    if (!sn) return rawNote;
+    if (sn.custom && stayName && sn.custom[stayName]) return sn.custom[stayName];
+    var group = isVilla ? sn.villa : sn.hotel;
+    if (!group) return rawNote;
+    var arch = detectStayArchetype(rawNote);
+    var tpl = group[arch] || group.garden;
+    if (!tpl) return rawNote;
+    return tpl
+      .replace(/\{place\}/g, destName || 'Sri Lanka')
+      .replace(/\{tier\}/g, tierLabel || '');
+  }
+
   function getHotelImage(hotelName, dest) {
     return HOTEL_IMAGES[hotelName] || (dest ? dest.image : './assets/images/colombo-city.jpg');
   }
@@ -1109,7 +1142,7 @@
         '<button type="button" class="hotel-place-link" data-hotel-place="' + escapeHtml(item.dest.id) + '">' + escapeHtml(nearTxt) + '</button>' +
         '</div>' +
         '<h3 class="hotel-card__title">' + escapeHtml(item.hotel.name) + '</h3>' +
-        '<p class="hotel-card__note">' + escapeHtml(item.hotel.note) + '</p>' +
+        '<p class="hotel-card__note">' + escapeHtml(getLocalizedStayNote(item.hotel.note, false, starLabel.replace(/^\u2605\s*/, ''), item.dest.name, item.hotel.name)) + '</p>' +
         '<div class="hotel-card__links">' +
         '<a href="' + urls.bookingUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(hUi.checkBooking || 'Check on Booking.com') + ' &rarr;</a>' +
         '<a href="' + urls.googleUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(dUi.openGoogleMaps || 'Google Maps') + '</a>' +
@@ -1273,7 +1306,7 @@
         '<button type="button" class="hotel-place-link" data-villa-place="' + escapeHtml(item.dest.id) + '">' + escapeHtml(nearTxt) + '</button>' +
         '</div>' +
         '<h3 class="hotel-card__title">' + escapeHtml(item.villa.name) + '</h3>' +
-        '<p class="hotel-card__note">' + escapeHtml(item.villa.note) + '</p>' +
+        '<p class="hotel-card__note">' + escapeHtml(getLocalizedStayNote(item.villa.note, true, tierLabel.replace(/^\u2605\s*/, ''), item.dest.name, item.villa.name)) + '</p>' +
         '<div class="hotel-card__links">' +
         '<a href="' + urls.bookingUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(hUi.checkBooking || 'Check on Booking.com') + ' &rarr;</a>' +
         '<a href="' + urls.googleUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(dUi.openGoogleMaps || 'Google Maps') + '</a>' +
@@ -1350,7 +1383,7 @@
     var locItem = (cUi.items && cUi.items[item.id]) || {};
     var badgeCls = item.category === 'food' ? 'culture-badge--food' : 'culture-badge--heritage';
     var badgeTxt = item.category === 'food' ? (cUi.badgeFood || item.badge) : (cUi.badgeHeritage || item.badge);
-    var titleTxt = locItem.title || item.title;
+    var titleTxt = item.title;
     var descTxt = locItem.description || item.description;
     var locDest = state.locale && state.locale.destinations && state.locale.destinations[item.destId];
     var whereTxt = (state.lang === 'en' || state.lang === 'en-gb' || state.lang === 'si')

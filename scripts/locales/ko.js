@@ -516,85 +516,77 @@
       "explorePlace": "Explore {place}",
       "items": {
         "rice-and-curry": {
-          "title": "Clay-Pot Rice & Curry",
-          "description": "Steaming heirloom or red rice served with slow-simmered dhal (parippu), young jackfruit (polos), tempered okra, and freshly ground coconut pol sambol.",
-          "whereLabel": "Best in Colombo, Kandy & Galle"
+          "description": "뚝배기에 지은 쌀밥에 렌틸콩 달, 잭프루트 커리, 신선한 코코넛 폴 삼볼을 곁들이는 정통 가정식."
         },
         "hoppers": {
-          "title": "Crispy Hoppers & Egg Hoppers",
-          "description": "Bowl-shaped fermented rice-flour and coconut-milk pancakes with lacy edges and a soft-set egg center, paired with sweet caramelized seeni sambol.",
-          "whereLabel": "Best in Colombo, Galle & Ella"
+          "description": "발효 쌀가루와 코코넛 밀크로 구운 그릇 모양의 바삭한 호퍼와 에그 호퍼, 달콤 매콤한 시니 삼볼 조합."
         },
         "kottu-roti": {
-          "title": "Griddle-Chopped Kottu Roti",
-          "description": "Sri Lanka's iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.",
-          "whereLabel": "Best in Colombo, Kandy & Weligama"
+          "description": "뜨거운 철판 위에서 고담바 로티와 채소, 달걀, 치킨, 커리 소스를 경쾌하게 다져 볶아내는 대표 야식."
         },
         "lamprais": {
-          "title": "Banana-Leaf Baked Lamprais",
-          "description": "Dutch-Burgher heritage parcel slow-baked in a scorched banana leaf with stock-infused samba rice, spiced frikkadel meatballs, brinjal pahi, and blachan.",
-          "whereLabel": "Best in Colombo & Galle Fort"
+          "description": "바나나 잎에 향긋한 육수 밥과 미트볼, 가지 절임을 감싸 오븐에 구워낸 더치-버거 전통 요리."
         },
         "kiribath": {
-          "title": "Ceremonial Milk Rice",
-          "description": "Rich rice cooked in thick coconut milk and cut into auspicious diamonds for dawn breakfasts and Sinhala & Tamil New Year, served with fiery onion-chili lunumiris.",
-          "whereLabel": "Best in Kandy & Anuradhapura"
+          "description": "진한 코코넛 밀크로 지어 다이아몬드 모양으로 썬 명절 밀크라이스와 매콤한 루누미리스."
         },
         "string-hoppers": {
-          "title": "String Hoppers & Kiri Hodi",
-          "description": "Delicate steamed rice-flour nests woven on bamboo mats and served warm with saffron-tinted coconut milk gravy (kiri hodi) and spicy sambol.",
-          "whereLabel": "Best in Galle, Nuwara Eliya & Jaffna"
+          "description": "대나무 채반에 찐 부드러운 쌀국수 스트링 호퍼와 고소한 코코넛 밀크 커리(키리 호디)."
         },
         "jaffna-crab": {
-          "title": "Jaffna Lagoon Crab Curry",
-          "description": "Fiery northern Tamil seafood specialty simmered with roasted Jaffna curry spices, drumstick leaves, tamarind, and palmyrah root flour.",
-          "whereLabel": "Best in Jaffna & Trincomalee"
+          "description": "볶은 자프나 향신료와 모링가 잎, 타마린드로 진하게 끓여낸 북부식 석호 크랩 커리."
         },
         "curd-treacle-tea": {
-          "title": "Buffalo Curd, Kithul Treacle & Ceylon Tea",
-          "description": "Velvety Ruhuna clay-pot curd drizzled with smoky kithul palm treacle, alongside golden king coconut (thambili) and hand-picked high-grown Ceylon tea.",
-          "whereLabel": "Best in Nuwara Eliya, Ella & Yala"
+          "description": "토기 그릇에 담긴 물소 요거트(미키리)와 키툴 야자 시럽, 킹코코넛, 고산지대 실론 홍차."
         },
         "kandyan-dance": {
-          "title": "Kandyan Dance & Esala Perahera",
-          "description": "Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.",
-          "whereLabel": "Experience in Kandy"
+          "description": "게타베라 북소리와 은빛 머리 장식이 어우러진 전통 캔디안 댄스와 성대한 에살라 페라헤라 축제."
         },
         "kolam-masks": {
-          "title": "Ambalangoda Hand-Carved Masks",
-          "description": "Lightweight Kaduru wood masks carved by southern coastal guilds and painted with natural mineral pigments for folk theatre and traditional blessings.",
-          "whereLabel": "Experience near Galle Coast"
+          "description": "가벼운 카두루 나무를 손으로 조각하고 천연 안료로 채색한 남부 암발랑고다 전통 탈."
         },
         "beeralu-lace": {
-          "title": "Beeralu Pillow Lace Weaving",
-          "description": "Intricate hand-knotted bobbin lace crafted on cylindrical pillows using dozens of wooden bobbins — a living coastal artisan tradition since the 16th century.",
-          "whereLabel": "Experience in Galle Fort & Weligama"
+          "description": "원통형 베개 위에서 수십 개의 나무 실패로 정교하게 엮어내는 갈레 해안의 전통 보빈 레이스."
         },
         "ceylon-cinnamon": {
-          "title": "True Ceylon Cinnamon Peeling",
-          "description": "World-renowned sweet Cinnamomum verum hand-peeled from young shoots with brass rods and rolled into delicate golden quills along southern estates.",
-          "whereLabel": "Experience in Galle & Matale"
+          "description": "남부 농장에서 어린 나무껍질을 수작업으로 벗겨 황금빛 스틱으로 말아내는 정통 실론 시나몬."
         },
         "dumbara-weaving": {
-          "title": "Dumbara Weaving & Ceylon Batik",
-          "description": "UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.",
-          "whereLabel": "Experience in Kandy & Matale"
+          "description": "유네스코가 인정한 둠바라 계곡의 기하학적 수직기 직물과 화려한 밀랍 염색 실론 바틱."
         },
         "pottery-brass": {
-          "title": "Traditional Clay Pottery & Brassware",
-          "description": "Wheel-thrown red clay cooking pots (chatti) fired in village kilns and lost-wax cast brass oil lamps (pahana) crafted by central highland guilds.",
-          "whereLabel": "Experience in Kandy & Cultural Triangle"
+          "description": "물레로 빚어 가마에서 구운 붉은 옹기 그릇과 중부 고원 장인들이 주조한 황동 등잔 공예."
         },
         "stilt-fishing": {
-          "title": "Southern Stilt Fishing",
-          "description": "Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.",
-          "whereLabel": "Experience in Weligama & Ahangama"
+          "description": "해 뜰 녘과 해 질 녘 얕은 산호초 바다에 세운 나무 장대 위에 앉아 낚시하는 남부 해안 전통 어법."
         },
         "ayurveda-hela": {
-          "title": "Traditional Sri Lankan Ayurveda",
-          "description": "Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka's medicinal flora.",
-          "whereLabel": "Experience in Bentota, Kandy & Colombo"
+          "description": "2,500년 역사의 스리랑카 전통 허브 치유법, 따뜻한 오일 시로다라 테라피와 약초 스팀 케어."
         }
+      }
+    },
+    "stayNotes": {
+      "hotel": {
+        "beachPool": "{place} 해변 인근에서 수영장과 오션뷰를 즐길 수 있는 {tier} 호텔.",
+        "beach": "{place} 바다 가까이에 자리한 여유로운 해안가 {tier} 숙소.",
+        "safari": "{place} 야생동물 보호구역과 자연 속에 자리한 {tier} 사파리 롯지.",
+        "tea": "{place} 푸른 차밭과 고원 풍경을 품은 {tier} 호텔.",
+        "heritage": "{place}의 전통 건축미와 역사를 간직한 헤리티지 {tier} 호텔.",
+        "water": "{place} 인근 호수와 수변 정원을 바라보는 평화로운 {tier} 호텔.",
+        "city": "{place} 도심 접근성과 현대적 편안함을 갖춘 {tier} 호텔.",
+        "pool": "{place} 인근 열대 정원과 수영장을 갖춘 {tier} 호텔.",
+        "garden": "{place} 인근 푸른 정원 속에 자리한 아늑한 {tier} 숙소."
+      },
+      "villa": {
+        "beachPool": "{place} 해안 인근 전용 수영장을 갖춘 프라이빗 {tier}.",
+        "beach": "{place} 해변 가까이에 자리한 조용한 프라이빗 {tier}.",
+        "safari": "{place} 자연과 숲속에 둘러싸인 프라이빗 {tier}.",
+        "tea": "{place} 차밭 언덕과 계谷 전망이 펼쳐지는 프라이빗 {tier}.",
+        "heritage": "{place}의 감각적인 열대·전통 건축미를 살린 프라이빗 {tier}.",
+        "water": "{place} 수변과 논 풍경을 마주한 고즈넉한 프라이빗 {tier}.",
+        "city": "{place} 인근 정원과 세련된 휴식 공간을 갖춘 프라이빗 {tier}.",
+        "pool": "{place} 인근 전용 수영장과 정원을 갖춘 트로피컬 {tier}.",
+        "garden": "{place}의 울창한 열대 정원 속에 자리한 프라이빗 {tier}."
       }
     }
   },

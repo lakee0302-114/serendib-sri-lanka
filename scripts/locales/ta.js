@@ -516,85 +516,77 @@
       "explorePlace": "{place} காண்க",
       "items": {
         "rice-and-curry": {
-          "title": "Clay-Pot Rice & Curry",
-          "description": "Steaming heirloom or red rice served with slow-simmered dhal (parippu), young jackfruit (polos), tempered okra, and freshly ground coconut pol sambol.",
-          "whereLabel": "Best in Colombo, Kandy & Galle"
+          "description": "மண்பானை சோறு, பருப்பு, பலாக்காய் கறி மற்றும் புதிய தேங்காய் சம்பலுடன் பரிமாறப்படும் பாரம்பரிய உணவு."
         },
         "hoppers": {
-          "title": "Crispy Hoppers & Egg Hoppers",
-          "description": "Bowl-shaped fermented rice-flour and coconut-milk pancakes with lacy edges and a soft-set egg center, paired with sweet caramelized seeni sambol.",
-          "whereLabel": "Best in Colombo, Galle & Ella"
+          "description": "அரிசி மாவு மற்றும் தேங்காய்ப் பாலில் சுடப்படும் மொறுமொறுப்பான ஆப்பம் மற்றும் முட்டை ஆப்பம், சீனி சம்பலுடன்."
         },
         "kottu-roti": {
-          "title": "Griddle-Chopped Kottu Roti",
-          "description": "Sri Lanka's iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.",
-          "whereLabel": "Best in Colombo, Kandy & Weligama"
+          "description": "சூடான இரும்புக் கல்லில் கோதம்ப ரொட்டி, காய்கறிகள், முட்டை அல்லது கோழிக்கறி சேர்த்து கொத்திச் செய்யப்படும் பிரபல தெரு உணவு."
         },
         "lamprais": {
-          "title": "Banana-Leaf Baked Lamprais",
-          "description": "Dutch-Burgher heritage parcel slow-baked in a scorched banana leaf with stock-infused samba rice, spiced frikkadel meatballs, brinjal pahi, and blachan.",
-          "whereLabel": "Best in Colombo & Galle Fort"
+          "description": "வாழை இலையில் சுட்டுப் பரிமாறப்படும் டச்சு-பர்கர் பாரம்பரிய நறுமணச் சோறு மற்றும் கறி வகைகள்."
         },
         "kiribath": {
-          "title": "Ceremonial Milk Rice",
-          "description": "Rich rice cooked in thick coconut milk and cut into auspicious diamonds for dawn breakfasts and Sinhala & Tamil New Year, served with fiery onion-chili lunumiris.",
-          "whereLabel": "Best in Kandy & Anuradhapura"
+          "description": "கெட்டியான தேங்காய்ப் பாலில் சமைக்கப்பட்ட மங்களகரமான பாற்சோறு மற்றும் காரசாரமான லுனுமிரிஸ்."
         },
         "string-hoppers": {
-          "title": "String Hoppers & Kiri Hodi",
-          "description": "Delicate steamed rice-flour nests woven on bamboo mats and served warm with saffron-tinted coconut milk gravy (kiri hodi) and spicy sambol.",
-          "whereLabel": "Best in Galle, Nuwara Eliya & Jaffna"
+          "description": "மென்மையான ஆவியில் வேகவைத்த இடியாப்பம், தேங்காய்ப் பால் சொதி மற்றும் சம்பலுடன்."
         },
         "jaffna-crab": {
-          "title": "Jaffna Lagoon Crab Curry",
-          "description": "Fiery northern Tamil seafood specialty simmered with roasted Jaffna curry spices, drumstick leaves, tamarind, and palmyrah root flour.",
-          "whereLabel": "Best in Jaffna & Trincomalee"
+          "description": "வறுத்த யாழ்ப்பாண மசாலா, முருங்கை இலை மற்றும் புளி சேர்த்து சமைத்த காரசாரமான நண்டு கறி."
         },
         "curd-treacle-tea": {
-          "title": "Buffalo Curd, Kithul Treacle & Ceylon Tea",
-          "description": "Velvety Ruhuna clay-pot curd drizzled with smoky kithul palm treacle, alongside golden king coconut (thambili) and hand-picked high-grown Ceylon tea.",
-          "whereLabel": "Best in Nuwara Eliya, Ella & Yala"
+          "description": "மண்பானை எருமைத் தயிர், கித்துள் தேன், இளநீர் மற்றும் உயர்தர சிலோன் தேயிலை."
         },
         "kandyan-dance": {
-          "title": "Kandyan Dance & Esala Perahera",
-          "description": "Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.",
-          "whereLabel": "Experience in Kandy"
+          "description": "கெட்டபெர மேளம் மற்றும் வெள்ளி வெஸ் தலைப்பாகையுடன் கூடிய பாரம்பரிய கண்டிய நடனம் மற்றும் பெரஹெர விழா."
         },
         "kolam-masks": {
-          "title": "Ambalangoda Hand-Carved Masks",
-          "description": "Lightweight Kaduru wood masks carved by southern coastal guilds and painted with natural mineral pigments for folk theatre and traditional blessings.",
-          "whereLabel": "Experience near Galle Coast"
+          "description": "கதுரு மரத்தில் செதுக்கி இயற்கை வண்ணங்களால் தீட்டப்பட்ட அம்பலாங்கொட பாரம்பரிய முகமூடிகள்."
         },
         "beeralu-lace": {
-          "title": "Beeralu Pillow Lace Weaving",
-          "description": "Intricate hand-knotted bobbin lace crafted on cylindrical pillows using dozens of wooden bobbins — a living coastal artisan tradition since the 16th century.",
-          "whereLabel": "Experience in Galle Fort & Weligama"
+          "description": "உருளைத் தலையணை மீது மரக் குச்சிகளைக் கொண்டு கையால் பின்னப்படும் காலி கோட்டை பீரலு லேஸ் கலை."
         },
         "ceylon-cinnamon": {
-          "title": "True Ceylon Cinnamon Peeling",
-          "description": "World-renowned sweet Cinnamomum verum hand-peeled from young shoots with brass rods and rolled into delicate golden quills along southern estates.",
-          "whereLabel": "Experience in Galle & Matale"
+          "description": "உலகப் புகழ்பெற்ற உண்மையான சிலோன் இலவங்கப்பட்டையை பாரம்பரிய முறையில் உரித்துச் சுருட்டும் கலை."
         },
         "dumbara-weaving": {
-          "title": "Dumbara Weaving & Ceylon Batik",
-          "description": "UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.",
-          "whereLabel": "Experience in Kandy & Matale"
+          "description": "தும்பர பள்ளத்தாக்கின் பாரம்பரிய கைத்தறி நெசவு மற்றும் வண்ணமயமான மெழுகு பாத்திக் துணிகள்."
         },
         "pottery-brass": {
-          "title": "Traditional Clay Pottery & Brassware",
-          "description": "Wheel-thrown red clay cooking pots (chatti) fired in village kilns and lost-wax cast brass oil lamps (pahana) crafted by central highland guilds.",
-          "whereLabel": "Experience in Kandy & Cultural Triangle"
+          "description": "சக்கரத்தில் வனையப்படும் சிவப்பு மட்பாண்டங்கள் மற்றும் பாரம்பரிய பித்தளை குத்துவிளக்கு கைவினை."
         },
         "stilt-fishing": {
-          "title": "Southern Stilt Fishing",
-          "description": "Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.",
-          "whereLabel": "Experience in Weligama & Ahangama"
+          "description": "காலையிலும் மாலையிலும் ஆழமற்ற கடலில் மரக் கம்புகளில் அமர்ந்து மீன்பிடிக்கும் தென்கரை மரபு."
         },
         "ayurveda-hela": {
-          "title": "Traditional Sri Lankan Ayurveda",
-          "description": "Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka's medicinal flora.",
-          "whereLabel": "Experience in Bentota, Kandy & Colombo"
+          "description": "2,500 ஆண்டுகளுக்கும் மேலான பாரம்பரிய மூலிகை எண்ணெய் சிகிச்சை, ஷிரோதாரா மற்றும் ஆயுர்வேத மருத்துவம்."
         }
+      }
+    },
+    "stayNotes": {
+      "hotel": {
+        "beachPool": "{place} கடற்கரை அருகே நீச்சல் குளம் மற்றும் கடல் காட்சிகளுடன் கூடிய {tier} ஹோட்டல்.",
+        "beach": "{place} கடற்கரைக்கு மிக அருகில் அமைந்துள்ள அழகிய {tier} தங்குமிடம்.",
+        "safari": "{place} வனவிலங்கு மற்றும் இயற்கைச் சூழலில் அமைந்துள்ள {tier} சஃபாரி விடுதி.",
+        "tea": "{place} குளிர்ந்த தேயிலைத் தோட்டங்கள் மற்றும் மலைக் காட்சிகள் கொண்ட {tier} ஹோட்டல்.",
+        "heritage": "{place} பகுதியில் பாரம்பரிய கட்டிடக்கலை கொண்ட சிறப்பு {tier} ஹோட்டல்.",
+        "water": "{place} அருகே ஏரி மற்றும் நீர்நிலை காட்சிகளுடன் கூடிய அமைதியான {tier} ஹோட்டல்.",
+        "city": "{place} நகர மையத்தில் நவீன வசதிகளுடன் கூடிய {tier} ஹோட்டல்.",
+        "pool": "{place} அருகே பசுமையான தோட்டம் மற்றும் நீச்சல் குளம் கொண்ட {tier} ஹோட்டல்.",
+        "garden": "{place} அருகே அமைதியான வெப்பமண்டல தோட்டத்தில் அமைந்துள்ள {tier} தங்குமிடம்."
+      },
+      "villa": {
+        "beachPool": "{place} கடற்கரை அருகே தனிப்பட்ட நீச்சல் குளம் கொண்ட அழகிய {tier}.",
+        "beach": "{place} கடற்கரை ஓரத்தில் அமைந்துள்ள அமைதியான தனிப்பட்ட {tier}.",
+        "safari": "{place} இயற்கை வனப்பகுதியில் அமைந்துள்ள பிரத்யேக {tier}.",
+        "tea": "{place} மலை மற்றும் தேயிலைத் தோட்டக் காட்சிகள் கொண்ட தனிப்பட்ட {tier}.",
+        "heritage": "{place} பாரம்பரிய வடிவமைப்பில் உருவான அழகிய {tier}.",
+        "water": "{place} நீர்நிலை அருகே அமைந்துள்ள அமைதியான தனிப்பட்ட {tier}.",
+        "city": "{place} அருகே தோட்டம் மற்றும் நவீன வசதிகள் கொண்ட தனிப்பட்ட {tier}.",
+        "pool": "{place} அருகே தனிப்பட்ட நீச்சல் குளத்துடன் கூடிய பசுமையான {tier}.",
+        "garden": "{place} பசுமையான தோட்டத்தில் அமைந்துள்ள அமைதியான தனிப்பட்ட {tier}."
       }
     }
   },
