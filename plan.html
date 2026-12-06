@@ -300,10 +300,22 @@
                 <input type="text" id="pln-interest-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherInterestPlaceholder" placeholder="e.g. Surfing, wellness, photography..." aria-label="Custom trip interests" />
               </div>
             </div>
+
+            <div class="planner-context-grid">
+              <div class="planner-block" style="margin-bottom:0;">
+                <h3 class="planner-label" style="margin-bottom:0.55rem;">How fast do you want to travel?</h3>
+                <div class="planner-status-pills" id="planner-pace-pills"></div>
+              </div>
+              <div class="planner-block" style="margin-bottom:0;">
+                <h3 class="planner-label" style="margin-bottom:0.55rem;">Who is traveling?</h3>
+                <div class="planner-hub-pills" id="planner-group-pills"></div>
+              </div>
+            </div>
           </div>
 
           <!-- Step 2: Visual Route, Sights, Dining & Transfers Builder -->
           <div class="planner-step-pane" id="planner-pane-2" hidden>
+            <div class="planner-suggestion-banner" id="planner-suggestion-banner" hidden></div>
             <div class="planner-block">
               <div class="planner-block__head">
                 <h3 class="planner-label" id="planner-dest-heading">Select Destinations</h3>

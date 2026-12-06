@@ -63,6 +63,9 @@
       villaTier: 'all',
       hotelByStop: {},
       transport: 'chauffeur',
+      pace: 'balanced',
+      groupType: 'couple',
+      suggestedByAnswers: false,
       foodPrefs: [],
       interests: [],
       modalRegion: 'all',
@@ -290,6 +293,9 @@
     plannerInterestTags: document.getElementById('planner-interest-tags'),
     plannerInterestOtherWrap: document.getElementById('planner-interest-other-wrap'),
     plannerInterestOtherInput: document.getElementById('pln-interest-other-input'),
+    plannerPacePills: document.getElementById('planner-pace-pills'),
+    plannerGroupPills: document.getElementById('planner-group-pills'),
+    plannerSuggestionBanner: document.getElementById('planner-suggestion-banner'),
     plannerAuthHint: document.getElementById('planner-auth-hint'),
     plannerMobileReview: document.getElementById('planner-mobile-review'),
     serendibCal: document.getElementById('serendib-cal'),
@@ -2134,9 +2140,9 @@
     reorderStopTo(index, index + delta);
   }
 
-  function optimizeStopOrder() {
-    if (state.savedStopIds.length < 2 || typeof data.estimateRouteLeg !== 'function') return;
-    var remaining = state.savedStopIds.slice();
+  function sortIdsByRoute(ids) {
+    if (!ids || ids.length < 2 || typeof data.estimateRouteLeg !== 'function') return (ids || []).slice();
+    var remaining = ids.slice();
     var ordered = [];
     var curId = state.planner.startHub;
     var hasStartCoords = (data.START_HUBS || []).some(function (h) { return h.id === curId; });
@@ -2158,7 +2164,12 @@
       curId = remaining.splice(bestIdx, 1)[0];
       ordered.push(curId);
     }
-    state.savedStopIds = ordered;
+    return ordered;
+  }
+
+  function optimizeStopOrder() {
+    if (state.savedStopIds.length < 2 || typeof data.estimateRouteLeg !== 'function') return;
+    state.savedStopIds = sortIdsByRoute(state.savedStopIds);
     persistSavedStops();
     syncRouteUI();
     renderPlannerModal();
@@ -2616,10 +2627,142 @@
 
   function setPlannerStep(step) {
     state.planner.confirmed = null;
-    state.planner.step = Math.min(3, Math.max(1, step));
+    var nextStep = Math.min(3, Math.max(1, step));
+    if (nextStep === 2 && state.savedStopIds.length === 0) {
+      applyTailoredSuggestion(true);
+    }
+    state.planner.step = nextStep;
     renderPlannerModal();
     var stage = document.getElementById('planner-stage');
     if (stage) stage.scrollTop = 0;
+    if (isPlanPage()) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  var GROUP_AFFINITY = {
+    family: ['udawalawe', 'pinnawala', 'kandy', 'unawatuna', 'colombo', 'bentota', 'sigiriya'],
+    couple: ['ella', 'galle', 'mirissa', 'tangalle', 'nuwara-eliya', 'sigiriya', 'hatton'],
+    friends: ['ella', 'arugam-bay', 'yala', 'hiriketiya', 'weligama', 'sigiriya'],
+    solo: ['ella', 'hiriketiya', 'sigiriya', 'galle', 'kandy', 'colombo']
+  };
+
+  function scoreDestinationForAnswers(dest, monthCode, nights, interestsText, groupType, stayTier) {
+    var levels = MONSOON_LEVELS[monthCode] || MONSOON_LEVELS.FEB;
+    var level = levels[dest.regionKey] || 'good';
+    var score = level === 'optimal' ? 40 : (level === 'good' ? 24 : -15);
+    var hay = [dest.regionKey, dest.badge, dest.summary, dest.name, (dest.highlights || []).join(' ')].join(' ').toLowerCase();
+
+    if (interestsText) {
+      if (/cultur|ancient|heritag|temple|city|history/.test(interestsText) && (dest.regionKey === 'cultural' || /fort|temple|rock|stupa|cave/.test(hay))) score += 22;
+      if (/hill|tea|train|mountain|waterfall|highland/.test(interestsText) && (dest.regionKey === 'highlands' || /tea|ella|horton|train|waterfall/.test(hay))) score += 22;
+      if (/beach|south|coast|surf|whale|ocean/.test(interestsText) && (dest.regionKey === 'south' || dest.regionKey === 'northeast' || /beach|bay|fort|turtle|coast/.test(hay))) score += 22;
+      if (/wild|safari|leopard|elephant|nature|rainforest/.test(interestsText) && (dest.regionKey === 'wildlife' || /safari|leopard|elephant|rainforest|bird/.test(hay))) score += 22;
+      if (/north|east|trinco|arugam|jaffna/.test(interestsText) && dest.regionKey === 'northeast') score += 22;
+    }
+
+    var gList = GROUP_AFFINITY[groupType] || [];
+    if (gList.indexOf(dest.id) !== -1) score += 10;
+
+    if (stayTier === 'teaSanctuary' && dest.regionKey === 'highlands') score += 12;
+    if (dest.idealNights <= Math.max(2, nights)) score += 4;
+
+    return { dest: dest, level: level, score: score };
+  }
+
+  function buildTailoredRouteSuggestion() {
+    var all = getMergedDestinations();
+    var monthCode = state.planner.month || state.activeMonth || 'FEB';
+    var dateNights = getCalculatedDateNights();
+    var targetNights = dateNights !== null && dateNights >= 1 ? dateNights : 7;
+    var pace = state.planner.pace || 'balanced';
+    var groupType = state.planner.groupType || 'couple';
+    var baseStops = targetNights <= 3 ? 2 : (targetNights <= 6 ? 3 : (targetNights <= 10 ? 4 : 5));
+    var targetStops = pace === 'relaxed' ? Math.max(2, baseStops - 1) : (pace === 'explorer' ? Math.min(6, baseStops + 1) : baseStops);
+    var interestsText = (state.planner.interests || []).concat(state.planner.customInterest ? [state.planner.customInterest] : []).join(' ').toLowerCase();
+
+    var ranked = all.map(function (d) {
+      return scoreDestinationForAnswers(d, monthCode, targetNights, interestsText, groupType, state.planner.stayTier);
+    }).sort(function (a, b) { return b.score - a.score; });
+
+    var picked = [];
+    var regionCounts = {};
+    var pool = ranked.slice();
+    while (picked.length < targetStops && pool.length) {
+      var bestIdx = 0;
+      var bestAdjusted = -999;
+      for (var i = 0; i < pool.length; i++) {
+        var rKey = pool[i].dest.regionKey;
+        var diversityPenalty = (regionCounts[rKey] || 0) * 16;
+        var adj = pool[i].score - diversityPenalty;
+        if (adj > bestAdjusted) {
+          bestAdjusted = adj;
+          bestIdx = i;
+        }
+      }
+      var chosen = pool.splice(bestIdx, 1)[0];
+      picked.push(chosen.dest);
+      regionCounts[chosen.dest.regionKey] = (regionCounts[chosen.dest.regionKey] || 0) + 1;
+    }
+
+    var orderedIds = sortIdsByRoute(picked.map(function (d) { return d.id; }));
+    var nightsMap = {};
+    picked.forEach(function (d) {
+      nightsMap[d.id] = pace === 'relaxed' ? Math.min(4, d.idealNights + 1) : d.idealNights;
+    });
+    return {
+      ids: orderedIds,
+      nightsByStop: nightsMap,
+      targetNights: targetNights,
+      monthCode: monthCode
+    };
+  }
+
+  function applyTailoredSuggestion(silent) {
+    var sug = buildTailoredRouteSuggestion();
+    if (!sug.ids.length) return;
+    state.savedStopIds = sug.ids.slice();
+    sug.ids.forEach(function (id) {
+      state.planner.nightsByStop[id] = sug.nightsByStop[id];
+    });
+    state.planner.suggestedByAnswers = true;
+    persistSavedStops();
+    persistNights();
+    syncRouteUI();
+    if (!silent) {
+      showToast('Updated route suggestions from your answers');
+    }
+  }
+
+  function getSwapAlternatives(stopId) {
+    var all = getMergedDestinations();
+    var current = all.filter(function (d) { return d.id === stopId; })[0];
+    var monthCode = state.planner.month || state.activeMonth || 'FEB';
+    var dateNights = getCalculatedDateNights() || 7;
+    var interestsText = (state.planner.interests || []).join(' ').toLowerCase();
+    var candidates = all.filter(function (d) {
+      return d.id !== stopId && state.savedStopIds.indexOf(d.id) === -1;
+    }).map(function (d) {
+      var scored = scoreDestinationForAnswers(d, monthCode, dateNights, interestsText, state.planner.groupType, state.planner.stayTier);
+      if (current && d.regionKey === current.regionKey) scored.score += 12;
+      return scored;
+    }).sort(function (a, b) { return b.score - a.score; });
+    return candidates.slice(0, 2).map(function (c) { return c.dest; });
+  }
+
+  function swapStopInRoute(fromId, toId) {
+    var idx = state.savedStopIds.indexOf(fromId);
+    if (idx === -1 || state.savedStopIds.indexOf(toId) !== -1) return;
+    var next = state.savedStopIds.slice();
+    next[idx] = toId;
+    state.savedStopIds = next;
+    if (state.planner.hotelByStop[fromId]) delete state.planner.hotelByStop[fromId];
+    persistSavedStops();
+    syncRouteUI();
+    renderPlannerModal();
+    var all = getMergedDestinations();
+    var dest = all.filter(function (d) { return d.id === toId; })[0];
+    if (dest) showToast('Swapped to ' + dest.name);
   }
 
   function getDateSuggestedDestinations(monthCode, nights) {
@@ -2963,10 +3106,79 @@
         }
       });
     }
+
+    if (dom.plannerPacePills) {
+      var paceOpts = [
+        { id: 'relaxed', label: 'Relaxed (Slow mornings)' },
+        { id: 'balanced', label: 'Balanced (Mix of sights & rest)' },
+        { id: 'explorer', label: 'Explorer (See more places)' }
+      ];
+      dom.plannerPacePills.innerHTML = paceOpts.map(function (opt) {
+        var active = (state.planner.pace || 'balanced') === opt.id;
+        return '<button type="button" class="status-pill ' + (active ? 'is-active' : '') + '" data-pln-pace="' + opt.id + '" aria-pressed="' + active + '">' + opt.label + '</button>';
+      }).join('');
+      dom.plannerPacePills.querySelectorAll('[data-pln-pace]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.planner.pace = btn.dataset.plnPace;
+          renderPlannerModal();
+        });
+      });
+    }
+
+    if (dom.plannerGroupPills) {
+      var groupOpts = [
+        { id: 'couple', label: 'Couple' },
+        { id: 'family', label: 'Family' },
+        { id: 'friends', label: 'Friends' },
+        { id: 'solo', label: 'Solo' }
+      ];
+      dom.plannerGroupPills.innerHTML = groupOpts.map(function (opt) {
+        var active = (state.planner.groupType || 'couple') === opt.id;
+        return '<button type="button" class="hub-pill ' + (active ? 'is-active' : '') + '" data-pln-group="' + opt.id + '" aria-pressed="' + active + '">' + opt.label + '</button>';
+      }).join('');
+      dom.plannerGroupPills.querySelectorAll('[data-pln-group]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.planner.groupType = btn.dataset.plnGroup;
+          renderPlannerModal();
+        });
+      });
+    }
   }
 
   function renderPlannerStep2(p, stops, schedule) {
     var nightsUnit = state.locale.ui.atlas.nightsUnit;
+    if (dom.plannerSuggestionBanner) {
+      var mObj = state.locale.months[state.planner.month] || state.locale.months.FEB;
+      var paceLabel = state.planner.pace === 'relaxed' ? 'Relaxed pace' : (state.planner.pace === 'explorer' ? 'Explorer pace' : 'Balanced pace');
+      var groupLabel = (state.planner.groupType || 'couple').charAt(0).toUpperCase() + (state.planner.groupType || 'couple').slice(1);
+      var interestsSummary = (state.planner.interests && state.planner.interests.length)
+        ? state.planner.interests.slice(0, 3).join(', ')
+        : 'Best seasonal highlights';
+      dom.plannerSuggestionBanner.hidden = false;
+      dom.plannerSuggestionBanner.innerHTML =
+        '<div class="planner-suggest-banner__copy">' +
+        '<span class="mono-label" style="color:var(--accent-terracotta); display:block;">TAILORED TO YOUR ANSWERS</span>' +
+        '<strong>' + escapeHtml(mObj.fullName) + ' · ' + escapeHtml(paceLabel) + ' · ' + escapeHtml(groupLabel) + ' · ' + escapeHtml(interestsSummary) + '</strong>' +
+        '<p>Swap any stop below, adjust nights, remove places, or tap <strong>+</strong> in the destination grid to add more.</p>' +
+        '</div>' +
+        '<div class="planner-suggest-banner__actions">' +
+        '<button type="button" class="btn btn--outline" id="pln-regen-suggest">&#8635; Refresh Suggestions</button>' +
+        '<button type="button" class="btn btn--primary" id="pln-jump-add-stops">+ Add Places</button>' +
+        '</div>';
+      var regenBtn = document.getElementById('pln-regen-suggest');
+      if (regenBtn) {
+        regenBtn.addEventListener('click', function () {
+          applyTailoredSuggestion(false);
+          renderPlannerModal();
+        });
+      }
+      var jumpAddBtn = document.getElementById('pln-jump-add-stops');
+      if (jumpAddBtn && dom.plannerDestGrid) {
+        jumpAddBtn.addEventListener('click', function () {
+          dom.plannerDestGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
     dom.plannerDestHeading.textContent = p.destinationsHeading.replace('{count}', String(stops.length));
     var presetKeys = Object.keys(state.locale.itineraries);
     dom.plannerPresets.innerHTML = presetKeys.map(function (key) {
@@ -3136,6 +3348,7 @@
           '<button type="button" class="mini-ctrl-btn" data-pln-nights="1" data-stop-id="' + entry.stop.id + '" aria-label="More nights">+</button>' +
           '<button type="button" class="mini-ctrl-btn" data-pln-move="-1" data-stop-idx="' + idx + '"' + (idx === 0 ? ' disabled' : '') + ' aria-label="Move earlier">&uarr;</button>' +
           '<button type="button" class="mini-ctrl-btn" data-pln-move="1" data-stop-idx="' + idx + '"' + (idx === totalStops - 1 ? ' disabled' : '') + ' aria-label="Move later">&darr;</button>' +
+          '<button type="button" class="mini-ctrl-btn mini-ctrl-btn--rm" data-pln-remove="' + entry.stop.id + '" aria-label="Remove stop" title="Remove stop">&times;</button>' +
           '</div></div>' +
           '<div class="itinerary-stop-card__pillars">' +
           '<div class="pillar-box">' +
@@ -3150,6 +3363,16 @@
           '</div>' +
           '</div>' +
           hotelPickerHtml +
+          (function () {
+            var alts = getSwapAlternatives(entry.stop.id);
+            if (!alts.length) return '';
+            return '<div class="stop-swap-bar">' +
+              '<span class="mono-label" style="color:var(--ink-muted);">Swap with:</span>' +
+              alts.map(function (alt) {
+                return '<button type="button" class="stop-swap-chip" data-swap-from="' + escapeHtml(entry.stop.id) + '" data-swap-to="' + escapeHtml(alt.id) + '">&#8644; ' + escapeHtml(alt.name) + '</button>';
+              }).join('') +
+              '</div>';
+          })() +
           '</article>'
         );
       }).join('');
@@ -3175,6 +3398,17 @@
       dom.plannerRouteCards.querySelectorAll('[data-pln-move]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           moveStopOrder(Number(btn.dataset.stopIdx), Number(btn.dataset.plnMove));
+        });
+      });
+      dom.plannerRouteCards.querySelectorAll('[data-pln-remove]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          toggleSavedStop(btn.dataset.plnRemove);
+          renderPlannerModal();
+        });
+      });
+      dom.plannerRouteCards.querySelectorAll('[data-swap-from]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          swapStopInRoute(btn.dataset.swapFrom, btn.dataset.swapTo);
         });
       });
     }

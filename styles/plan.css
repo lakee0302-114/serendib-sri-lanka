@@ -122,3 +122,88 @@
     border-bottom-right-radius: 14px;
   }
 }
+
+/* Tailored Suggestion Banner & Stop Swap Controls */
+.planner-suggestion-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.15rem;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.35rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in oklab, var(--accent-terracotta) 28%, var(--hairline));
+  background: color-mix(in oklab, var(--accent-terracotta) 7%, var(--bg-paper));
+}
+
+.planner-suggest-banner__copy {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.planner-suggest-banner__copy strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+}
+
+.planner-suggest-banner__copy p {
+  margin: 0.28rem 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.planner-suggest-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.planner-suggest-banner__actions .btn {
+  min-height: 38px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.82rem;
+}
+
+.mini-ctrl-btn--rm {
+  color: var(--status-caution);
+  border-color: color-mix(in oklab, var(--status-caution) 28%, var(--hairline));
+}
+
+.mini-ctrl-btn--rm:hover {
+  background-color: var(--status-caution-soft);
+  border-color: var(--status-caution);
+}
+
+.stop-swap-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--hairline);
+}
+
+.stop-swap-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.stop-swap-chip:hover {
+  border-color: var(--accent-terracotta);
+  color: var(--accent-terracotta);
+  background-color: var(--bg-sandstone);
+}
