@@ -5906,3 +5906,19 @@
     }
   }
 }
+
+/* Accessibility: skip link */
+.skip-link {
+  position: fixed;
+  top: -64px;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: #1E2E29;
+  color: #F2EFE8;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 0.75rem; }

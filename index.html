@@ -37,6 +37,35 @@
 
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Serendib Travels" />
+  <link rel="preload" as="image" href="./assets/images/hero-sigiriya.jpg" fetchpriority="high" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TravelAgency",
+        "@id": "https://serendib-sri-lanka-three.vercel.app/#agency",
+        "name": "Serendib Travels",
+        "url": "https://serendib-sri-lanka-three.vercel.app/",
+        "image": "https://serendib-sri-lanka-three.vercel.app/assets/images/hero-sigiriya.jpg",
+        "description": "Colombo travel specialists arranging private chauffeur-guides, scenic hill country trains, wildlife safaris, and coastal stays across Sri Lanka.",
+        "areaServed": "LK",
+        "address": { "@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK" },
+        "availableLanguage": ["en", "ta", "si", "hi", "fr", "de", "es", "it", "nl", "pt", "ru", "ja", "ko", "zh", "ar", "pl", "tr", "sv", "th", "id", "vi", "he"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://serendib-sri-lanka-three.vercel.app/#website",
+        "url": "https://serendib-sri-lanka-three.vercel.app/",
+        "name": "Serendib Travels",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://serendib-sri-lanka-three.vercel.app/#agency" }
+      }
+    ]
+  }
+  </script>
   <script src="./scripts/boot.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,6 +78,7 @@
   <link rel="stylesheet" href="./styles/main.css" />
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to main content</a>
   <!-- Site Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
@@ -200,7 +230,7 @@
             src="./assets/images/ella-train.jpg"
             alt="Blue Sri Lanka train crossing Nine Arch Bridge near Ella"
             style="object-position: 48% 50%;"
-            loading="eager"
+            loading="lazy" fetchpriority="low"
             decoding="async"
           />
         </figure>
@@ -209,7 +239,7 @@
             src="./assets/images/hero-tea-estate.jpg"
             alt="Tea fields in the hills around Nuwara Eliya"
             style="object-position: 50% 52%;"
-            loading="eager"
+            loading="lazy" fetchpriority="low"
             decoding="async"
           />
         </figure>
@@ -218,7 +248,7 @@
             src="./assets/images/hero-beach.jpg"
             alt="Palm beach with clear ocean waves and coastal rocks in southern Sri Lanka"
             style="object-position: 45% 58%;"
-            loading="eager"
+            loading="lazy" fetchpriority="low"
             decoding="async"
           />
         </figure>
@@ -227,7 +257,7 @@
             src="./assets/images/udawalawe-elephants.jpg"
             alt="Close-up of a wild Sri Lankan elephant in grassland"
             style="object-position: 42% 38%;"
-            loading="eager"
+            loading="lazy" fetchpriority="low"
             decoding="async"
           />
         </figure>
@@ -236,7 +266,7 @@
             src="./assets/images/colombo-city.jpg"
             alt="Lotus Tower and Colombo skyline at dusk"
             style="object-position: 62% 36%;"
-            loading="eager"
+            loading="lazy" fetchpriority="low"
             decoding="async"
           />
         </figure>
@@ -245,7 +275,7 @@
             src="./assets/images/stilt-fishermen.jpg"
             alt="Fishermen on wooden stilts in shallow water at Ahangama"
             style="object-position: 50% 46%;"
-            loading="eager"
+            loading="lazy" fetchpriority="low"
             decoding="async"
           />
         </figure>
