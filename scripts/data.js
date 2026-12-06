@@ -1079,6 +1079,169 @@
     return VILLAS_GUIDE[key] || { luxury: [], semiLuxury: [], budget: [] };
   }
 
+  var HERITAGE_CULTURE = [
+    {
+      id: 'rice-and-curry',
+      category: 'food',
+      badge: 'Traditional Cuisine',
+      localName: 'Bath & Curry',
+      title: 'Clay-Pot Rice & Curry',
+      description: 'Steaming heirloom or red rice served with slow-simmered dhal (parippu), young jackfruit (polos), tempered okra, and freshly ground coconut pol sambol.',
+      whereLabel: 'Best in Colombo, Kandy & Galle',
+      destId: 'kandy'
+    },
+    {
+      id: 'hoppers',
+      category: 'food',
+      badge: 'Traditional Cuisine',
+      localName: 'Appa & Biththara Appa',
+      title: 'Crispy Hoppers & Egg Hoppers',
+      description: 'Bowl-shaped fermented rice-flour and coconut-milk pancakes with lacy edges and a soft-set egg center, paired with sweet caramelized seeni sambol.',
+      whereLabel: 'Best in Colombo, Galle & Ella',
+      destId: 'colombo'
+    },
+    {
+      id: 'kottu-roti',
+      category: 'food',
+      badge: 'Traditional Cuisine',
+      localName: 'Kottu Roti',
+      title: 'Griddle-Chopped Kottu Roti',
+      description: 'Sri Lanka\'s iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.',
+      whereLabel: 'Best in Colombo, Kandy & Weligama',
+      destId: 'colombo'
+    },
+    {
+      id: 'lamprais',
+      category: 'food',
+      badge: 'Traditional Cuisine',
+      localName: 'Lamprais',
+      title: 'Banana-Leaf Baked Lamprais',
+      description: 'Dutch-Burgher heritage parcel slow-baked in a scorched banana leaf with stock-infused samba rice, spiced frikkadel meatballs, brinjal pahi, and blachan.',
+      whereLabel: 'Best in Colombo & Galle Fort',
+      destId: 'galle'
+    },
+    {
+      id: 'kiribath',
+      category: 'food',
+      badge: 'Traditional Cuisine',
+      localName: 'Kiribath & Lunumiris',
+      title: 'Ceremonial Milk Rice',
+      description: 'Rich rice cooked in thick coconut milk and cut into auspicious diamonds for dawn breakfasts and Sinhala & Tamil New Year, served with fiery onion-chili lunumiris.',
+      whereLabel: 'Best in Kandy & Anuradhapura',
+      destId: 'anuradhapura'
+    },
+    {
+      id: 'string-hoppers',
+      category: 'food',
+      badge: 'Traditional Cuisine',
+      localName: 'Idiyappam',
+      title: 'String Hoppers & Kiri Hodi',
+      description: 'Delicate steamed rice-flour nests woven on bamboo mats and served warm with saffron-tinted coconut milk gravy (kiri hodi) and spicy sambol.',
+      whereLabel: 'Best in Galle, Nuwara Eliya & Jaffna',
+      destId: 'nuwara-eliya'
+    },
+    {
+      id: 'jaffna-crab',
+      category: 'food',
+      badge: 'Traditional Cuisine',
+      localName: 'Jaffna Kool & Crab',
+      title: 'Jaffna Lagoon Crab Curry',
+      description: 'Fiery northern Tamil seafood specialty simmered with roasted Jaffna curry spices, drumstick leaves, tamarind, and palmyrah root flour.',
+      whereLabel: 'Best in Jaffna & Trincomalee',
+      destId: 'trinco-jaffna'
+    },
+    {
+      id: 'curd-treacle-tea',
+      category: 'food',
+      badge: 'Traditional Cuisine',
+      localName: 'Meekiri, Kithul & Ceylon Tea',
+      title: 'Buffalo Curd, Kithul Treacle & Ceylon Tea',
+      description: 'Velvety Ruhuna clay-pot curd drizzled with smoky kithul palm treacle, alongside golden king coconut (thambili) and hand-picked high-grown Ceylon tea.',
+      whereLabel: 'Best in Nuwara Eliya, Ella & Yala',
+      destId: 'ella'
+    },
+    {
+      id: 'kandyan-dance',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Udarata Natum & Perahera',
+      title: 'Kandyan Dance & Esala Perahera',
+      description: 'Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.',
+      whereLabel: 'Experience in Kandy',
+      destId: 'kandy'
+    },
+    {
+      id: 'kolam-masks',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Raksha & Kolam Wes Muhunu',
+      title: 'Ambalangoda Hand-Carved Masks',
+      description: 'Lightweight Kaduru wood masks carved by southern coastal guilds and painted with natural mineral pigments for folk theatre and traditional blessings.',
+      whereLabel: 'Experience near Galle Coast',
+      destId: 'galle'
+    },
+    {
+      id: 'beeralu-lace',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Beeralu Renda',
+      title: 'Beeralu Pillow Lace Weaving',
+      description: 'Intricate hand-knotted bobbin lace crafted on cylindrical pillows using dozens of wooden bobbins — a living coastal artisan tradition since the 16th century.',
+      whereLabel: 'Experience in Galle Fort & Weligama',
+      destId: 'weligama'
+    },
+    {
+      id: 'ceylon-cinnamon',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Kurundu',
+      title: 'True Ceylon Cinnamon Peeling',
+      description: 'World-renowned sweet Cinnamomum verum hand-peeled from young shoots with brass rods and rolled into delicate golden quills along southern estates.',
+      whereLabel: 'Experience in Galle & Matale',
+      destId: 'galle'
+    },
+    {
+      id: 'dumbara-weaving',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Dumbara Rata & Batik',
+      title: 'Dumbara Weaving & Ceylon Batik',
+      description: 'UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.',
+      whereLabel: 'Experience in Kandy & Matale',
+      destId: 'matale'
+    },
+    {
+      id: 'pottery-brass',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Walan & Pittala',
+      title: 'Traditional Clay Pottery & Brassware',
+      description: 'Wheel-thrown red clay cooking pots (chatti) fired in village kilns and lost-wax cast brass oil lamps (pahana) crafted by central highland guilds.',
+      whereLabel: 'Experience in Kandy & Cultural Triangle',
+      destId: 'kandy'
+    },
+    {
+      id: 'stilt-fishing',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Ritipanna',
+      title: 'Southern Stilt Fishing',
+      description: 'Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.',
+      whereLabel: 'Experience in Weligama & Ahangama',
+      destId: 'weligama'
+    },
+    {
+      id: 'ayurveda-hela',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Hela Wedakama & Ayurveda',
+      title: 'Traditional Sri Lankan Ayurveda',
+      description: 'Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka\'s medicinal flora.',
+      whereLabel: 'Experience in Bentota, Kandy & Colombo',
+      destId: 'colombo'
+    }
+  ];
+
   window.SERENDIB_DATA = {
     DESTINATIONS_META: DESTINATIONS_META,
     MONSOON_LEVELS: MONSOON_LEVELS,
@@ -1091,6 +1254,7 @@
     DINING_GUIDE: DINING_GUIDE,
     HOTELS_GUIDE: HOTELS_GUIDE,
     VILLAS_GUIDE: VILLAS_GUIDE,
+    HERITAGE_CULTURE: HERITAGE_CULTURE,
     getHotelsForDestination: getHotelsForDestination,
     getVillasForDestination: getVillasForDestination,
     estimateRouteLeg: estimateRouteLeg

@@ -43,6 +43,7 @@
     villaDest: 'all',
     villaQuery: '',
     villasExpanded: false,
+    cultureCategory: 'all',
     activeMonth: CURRENT_MONTH,
     activeItineraryId: 'classic-arc',
     savedStopIds: loadSavedStops(),
@@ -224,6 +225,8 @@
     villasGrid: document.getElementById('villas-grid'),
     villasExpandWrap: document.getElementById('villas-expand-wrap'),
     villasExpandBtn: document.getElementById('villas-expand-btn'),
+    cultureFilters: document.getElementById('culture-filters'),
+    cultureGrid: document.getElementById('culture-grid'),
     atlasExpandLabel: document.getElementById('atlas-expand-label'),
     atlasPrev: document.getElementById('atlas-prev'),
     atlasNext: document.getElementById('atlas-next'),
@@ -1323,6 +1326,50 @@
         dom.villasSearch.focus();
       });
     }
+  }
+
+  function renderCultureSection() {
+    if (!dom.cultureGrid) return;
+    var items = Array.isArray(data.HERITAGE_CULTURE) ? data.HERITAGE_CULTURE : [];
+    var filtered = state.cultureCategory === 'all'
+      ? items
+      : items.filter(function (item) { return item.category === state.cultureCategory; });
+
+    dom.cultureGrid.innerHTML = filtered.map(function (item) {
+      var badgeCls = item.category === 'food' ? 'culture-badge--food' : 'culture-badge--heritage';
+      return (
+        '<article class="culture-card">' +
+        '<div class="culture-card__top">' +
+        '<span class="culture-badge ' + badgeCls + '">' + escapeHtml(item.badge) + '</span>' +
+        '<span class="mono-label culture-card__local">' + escapeHtml(item.localName) + '</span>' +
+        '</div>' +
+        '<h3 class="culture-card__title">' + escapeHtml(item.title) + '</h3>' +
+        '<p class="culture-card__desc">' + escapeHtml(item.description) + '</p>' +
+        '<div class="culture-card__foot">' +
+        '<button type="button" class="hotel-place-link" data-culture-place="' + escapeHtml(item.destId) + '">' + escapeHtml(item.whereLabel) + ' &rarr;</button>' +
+        '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    dom.cultureGrid.querySelectorAll('[data-culture-place]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openDossierSheet(btn.dataset.culturePlace);
+      });
+    });
+  }
+
+  function initCultureControls() {
+    if (!dom.cultureFilters) return;
+    dom.cultureFilters.querySelectorAll('[data-culture-cat]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.cultureCategory = btn.dataset.cultureCat;
+        dom.cultureFilters.querySelectorAll('[data-culture-cat]').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        renderCultureSection();
+      });
+    });
   }
 
   function initAtlasControls() {
@@ -5049,6 +5096,8 @@
     initAtlasControls();
     initHotelsControls();
     initVillasControls();
+    initCultureControls();
+    renderCultureSection();
     initSheets();
     initForms();
     initAccount();
