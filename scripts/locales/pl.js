@@ -505,18 +505,18 @@
       "titleStart": "Autentyczna kuchnia Sri Lanki",
       "titleEm": "i żywe tradycje",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Wszystkie (16)",
-      "filterFood": "Tradycyjne potrawy (8)",
-      "filterHeritage": "Dziedzictwo i rzemiosło (8)",
+      "filterAll": "Wszystko (24)",
+      "filterFood": "Tradycyjne potrawy (12)",
+      "filterHeritage": "Dziedzictwo i rzemiosło (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Tradycyjne potrawy Sri Lanki",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 popisowych dań",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Żywe dziedzictwo i rzemiosło",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 żywych tradycji",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "Odkryj {place}",
       "items": {
         "rice-and-curry": {
           "description": "Tradycyjny ryż z glinianego garnka podawany z soczewicą dhal, młodym chlebowcem i świeżym kokosowym sambolem."
@@ -565,8 +565,36 @@
         },
         "ayurveda-hela": {
           "description": "Ponad 2500 lat lankijskiej medycyny ziołowej, ciepłe zabiegi olejowe shirodhara i kąpiele parowe."
+        },
+        "watalappan": {
+          "description": "Gotowany na parze deser budyniowy z cukrem palmowym kithul, gęstym mlekiem kokosowym, kardamonem, gałką muszkatołową i nerkowcami."
+        },
+        "konda-kavum": {
+          "description": "Świąteczne noworoczne ciastka z prażonej mąki ryżowej i syropu kithul, smażone na złoto w oleju kokosowym."
+        },
+        "kokis": {
+          "description": "Chrupiące złociste rozetki z mąki ryżowej, kurkumy i mleka kokosowego wypiekane przy użyciu mosiężnych foremek."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "Słynny przysmak z Kolombo: chrupiąca mątwa w pikantnym maśle czosnkowo-chili ze smażonymi liśćmi curry."
+        },
+        "ceylon-gems": {
+          "description": "Tradycyjne płukanie żwiru rzecznego i mistrzowski szlif słynnych niebieskich szafirów cejlońskich w Ratnapurze."
+        },
+        "sandakada-pahana": {
+          "description": "Półokrągłe granitowe kamienie księżycowe z Anuradhapury rzeźbione w pasy słoni, lwów, koni, gęsi i płatków lotosu."
+        },
+        "tea-plucking": {
+          "description": "Ręczne zbieranie o świcie dwóch delikatnych listków i pączka na mglistych górskich plantacjach herbaty cejlońskiej."
+        },
+        "temple-murals": {
+          "description": "Sklepienia jaskiń i ściany świątyń w Dambulli i Kandy malowane naturalnymi pigmentami w sceny Dżataka i mandale lotosu."
         }
-      }
+      },
+      "showAllFood": "Pokaż wszystkie tradycyjne potrawy ({count})",
+      "showLessFood": "Pokaż mniej potraw",
+      "showAllHeritage": "Pokaż wszystkie żywe tradycje ({count})",
+      "showLessHeritage": "Pokaż mniej tradycji"
     },
     "stayNotes": {
       "hotel": {

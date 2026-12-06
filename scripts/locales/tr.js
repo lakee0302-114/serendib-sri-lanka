@@ -505,18 +505,18 @@
       "titleStart": "Otantik Sri Lanka Lezzetleri",
       "titleEm": "ve Yaşayan Gelenekler",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Tümü (16)",
-      "filterFood": "Geleneksel Yemekler (8)",
-      "filterHeritage": "Miras ve El Sanatları (8)",
+      "filterAll": "Tümü (24)",
+      "filterFood": "Geleneksel Yemekler (12)",
+      "filterHeritage": "Miras ve El Sanatları (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Geleneksel Sri Lanka Yemekleri",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 Özgün Lezzet",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Yaşayan Kültür ve El Sanatları",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 Yaşayan Gelenek",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "{place} bölgesini keşfet",
       "items": {
         "rice-and-curry": {
           "description": "Toprak güveçte pişmiş pilav, mercimek dhal, genç jak meyvesi köri ve taze hindistancevizi sambolü."
@@ -565,8 +565,36 @@
         },
         "ayurveda-hela": {
           "description": "2.500 yılı aşkın Sri Lanka bitkisel şifa geleneği, ılık yağlı shirodhara terapisi ve buhar banyoları."
+        },
+        "watalappan": {
+          "description": "Koyu kithul palmiye şekeri, yoğun Hindistan cevizi sütü, kakule, muskat ve kavrulmuş kaju ile buharda pişirilen geleneksel tatlı."
+        },
+        "konda-kavum": {
+          "description": "Kavrulmuş pirinç unu ve ılık kithul pekmeziyle hazırlanan, Hindistan cevizi yağında kızartılan geleneksel Yeni Yıl kekleri."
+        },
+        "kokis": {
+          "description": "Pirinç unu, zerdeçal ve Hindistan cevizi sütlü hamurun pirinç kalıplarla altın renginde kızartıldığı çıtır çiçek kurabiyeler."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "Kolombo’nun sevilen kıyı lezzeti: baharatlı sarımsaklı-biberli tereyağı ve köri yapraklarıyla harmanlanan çıtır mürekkep balığı."
+        },
+        "ceylon-gems": {
+          "description": "Mücevherler Şehri Ratnapura’da nehir çakıllarından değerli taş eleme ve dünyaca ünlü Seylan mavi safirlerini işleme sanatı."
+        },
+        "sandakada-pahana": {
+          "description": "Anuradhapura tapınak girişlerinde fil, aslan, at, kutsal kaz ve nilüfer motifleriyle oyulmuş yarım daire granit ay taşları."
+        },
+        "tea-plucking": {
+          "description": "Sisli yayla bahçelerinde şafak vakti iki körpe yaprak ve bir tomurcuğun elle toplanmasıyla başlayan Seylan çayı geleneği."
+        },
+        "temple-murals": {
+          "description": "Dambulla ve Kandy’de doğal toprak ve mineral boyalarla mağara tavanlarına işlenen Jataka öyküleri ve nilüfer duvar resimleri."
         }
-      }
+      },
+      "showAllFood": "{count} Geleneksel Yemeğin Tümünü Göster",
+      "showLessFood": "Daha Az Yemek Göster",
+      "showAllHeritage": "{count} Yaşayan Geleneğin Tümünü Göster",
+      "showLessHeritage": "Daha Az Gelenek Göster"
     },
     "stayNotes": {
       "hotel": {

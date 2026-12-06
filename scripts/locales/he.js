@@ -505,18 +505,18 @@
       "titleStart": "המטבח הסרי לנקי האותנטי",
       "titleEm": "ומסורות חיות",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "הכל (16)",
-      "filterFood": "מאכלים מסורתיים (8)",
-      "filterHeritage": "מורשת ואומנות (8)",
+      "filterAll": "הכל (24)",
+      "filterFood": "מאכלים מסורתיים (12)",
+      "filterHeritage": "מורשת ומלאכות יד (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "מאכלים סרי לנקיים מסורתיים",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 מנות דגל",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "מורשת חיה ואומנויות",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 מסורות חיות",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "גלו את {place}",
       "items": {
         "rice-and-curry": {
           "description": "אורז מסורתי בסיר חרס המוגש עם עדשים (דאל), תבשיל ג׳קפרוט מתובל וסמבול קוקוס טרי."
@@ -565,8 +565,36 @@
         },
         "ayurveda-hela": {
           "description": "למעלה מ-2,500 שנות רפואת צמחים סרי-לנקית מסורתית, טיפולי שמן חם שירודהארה ואמבטיות אדים."
+        },
+        "watalappan": {
+          "description": "פודינג מאודה עשיר בסוכר דקלים קיתול, חלב קוקוס סמיך, הל ירוק, אגוז מוסקט ואגוזי קשיו קלויים."
+        },
+        "konda-kavum": {
+          "description": "מאפי חג מסורתיים לראש השנה מקמח אורז קלוי וסירופ קיתול חמים, המטוגנים במומחיות בשמן קוקוס."
+        },
+        "kokis": {
+          "description": "עוגיות פרח זהובות ופריכות מתבניות פליז בבלילת קמח אורז, כורכום וחלב קוקוס לחגיגות המסורתיות באי."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "מנת החוף האהובה של קולומבו: דיונון פריך מוקפץ בחמאת שום וצ׳ילי מתובלת עם עלי קארי מטוגנים ובצל ירוק."
+        },
+        "ceylon-gems": {
+          "description": "סינון אבני חן מסורתי בחלוקי נחל וליטוש אומן של אבני ספיר כחולות מפורסמות מציילון בעיר האבנים רטנפורה."
+        },
+        "sandakada-pahana": {
+          "description": "אבני ירח חצי-עגולות מגרניט באנוראדפורה המגולפות ברצועות של פילים, אריות, סוסים, אווזים קדושים ועלי לוטוס."
+        },
+        "tea-plucking": {
+          "description": "קטיף ידני עם שחר של שני עלים רכים וניצן אחד במטעי ההרים הערפיליים של תה ציילון המשובח."
+        },
+        "temple-murals": {
+          "description": "תקרות מערות וקירות מקדשים בדמבולה ובקנדי המצוירים בפיגמנטים טבעיים עם סיפורי ג׳טקה ומנדלות לוטוס."
         }
-      }
+      },
+      "showAllFood": "הצג את כל {count} המאכלים המסורתיים",
+      "showLessFood": "הצג פחות מאכלים",
+      "showAllHeritage": "הצג את כל {count} המסורות החיות",
+      "showLessHeritage": "הצג פחות מסורות"
     },
     "stayNotes": {
       "hotel": {

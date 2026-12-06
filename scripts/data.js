@@ -1169,6 +1169,50 @@
       destId: 'ella'
     },
     {
+      id: 'watalappan',
+      category: 'food',
+      badge: 'Traditional Cuisine',
+      localName: 'Watalappan',
+      title: 'Spiced Coconut Jaggery Watalappan',
+      image: './assets/images/culture/watalappan.jpg',
+      description: 'Sri Lankan Malay heritage steamed custard rich with dark kithul jaggery, thick coconut milk, crushed green cardamom, nutmeg, and roasted cashews.',
+      whereLabel: 'Best in Colombo & Galle',
+      destId: 'colombo'
+    },
+    {
+      id: 'konda-kavum',
+      category: 'food',
+      badge: 'Traditional Cuisine',
+      localName: 'Konda Kavum',
+      title: 'Traditional Avurudu Konda Kavum',
+      image: './assets/images/culture/konda-kavum.jpg',
+      description: 'Festive New Year oil cakes crafted from roasted rice flour and warm kithul treacle, skillfully shaped with a signature topknot crown in sizzling coconut oil.',
+      whereLabel: 'Best in Kandy & Southern Villages',
+      destId: 'kandy'
+    },
+    {
+      id: 'kokis',
+      category: 'food',
+      badge: 'Traditional Cuisine',
+      localName: 'Kokis',
+      title: 'Crispy Golden Flower Kokis',
+      image: './assets/images/culture/kokis.jpg',
+      description: 'Delicate wheel-shaped savory-sweet crisps dipped from brass molds in rice-flour, turmeric, and coconut-milk batter for auspicious island celebrations.',
+      whereLabel: 'Best in Galle, Kandy & Colombo',
+      destId: 'galle'
+    },
+    {
+      id: 'hot-butter-cuttlefish',
+      category: 'food',
+      badge: 'Traditional Cuisine',
+      localName: 'Hot Butter Cuttlefish',
+      title: 'Sri Lankan Hot Butter Cuttlefish',
+      image: './assets/images/culture/hot-butter-cuttlefish.jpg',
+      description: 'Colombo\'s beloved coastal specialty: crisp-battered Indian Ocean cuttlefish tossed in spiced garlic-chili butter with fried curry leaves and spring onions.',
+      whereLabel: 'Best in Colombo & West Coast',
+      destId: 'colombo'
+    },
+    {
       id: 'kandyan-dance',
       category: 'heritage',
       badge: 'Living Heritage',
@@ -1255,6 +1299,50 @@
       description: 'Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka\'s medicinal flora.',
       whereLabel: 'Experience in Bentota, Kandy & Colombo',
       destId: 'colombo'
+    },
+    {
+      id: 'ceylon-gems',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Rathnapura Manik',
+      title: 'Ratnapura Blue Sapphires & Gem Craft',
+      image: './assets/images/culture/ceylon-gems.jpg',
+      description: 'Traditional river-gravel gem panning (illama) and master lapidary faceting of world-renowned Ceylon blue and padparadscha sapphires in the City of Gems.',
+      whereLabel: 'Experience in Ratnapura, Galle Fort & Colombo',
+      destId: 'colombo'
+    },
+    {
+      id: 'sandakada-pahana',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Sandakada Pahana',
+      title: 'Anuradhapura Carved Moonstones',
+      image: './assets/images/culture/sandakada-pahana.jpg',
+      description: 'Semicircular granite temple thresholds chiseled by ancient master masons with concentric bands of elephants, lions, horses, sacred geese, and lotus petals.',
+      whereLabel: 'Experience in Anuradhapura & Polonnaruwa',
+      destId: 'anuradhapura'
+    },
+    {
+      id: 'tea-plucking',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Udarata The Dalu',
+      title: 'Highland Hand-Plucked Ceylon Tea',
+      image: './assets/images/culture/tea-plucking.jpg',
+      description: 'Misty mountain estate craft of selectively hand-picking two tender leaves and a bud at dawn before orthodox rolling, withering, and copper-pan firing.',
+      whereLabel: 'Experience in Nuwara Eliya & Ella',
+      destId: 'nuwara-eliya'
+    },
+    {
+      id: 'temple-murals',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Mahanuwara Sithuvam',
+      title: 'Kandyan Temple Murals & Cave Art',
+      image: './assets/images/culture/temple-murals.jpg',
+      description: 'Sacred cave ceilings and shrine walls painted with natural earth ochre, cinnabar red, and kaolin white depicting Jataka narratives and lotus mandalas.',
+      whereLabel: 'Experience in Dambulla & Kandy',
+      destId: 'dambulla'
     }
   ];
 

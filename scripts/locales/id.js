@@ -505,18 +505,18 @@
       "titleStart": "Kuliner Asli Sri Lanka",
       "titleEm": "& Tradisi Hidup",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Semua (16)",
-      "filterFood": "Makanan Tradisional (8)",
-      "filterHeritage": "Warisan & Kerajinan (8)",
+      "filterAll": "Semua (24)",
+      "filterFood": "Kuliner Tradisional (12)",
+      "filterHeritage": "Warisan & Kerajinan (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Hidangan Tradisional Sri Lanka",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 Hidangan Khas",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Warisan Budaya & Kerajinan",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 Tradisi Hidup",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "Jelajahi {place}",
       "items": {
         "rice-and-curry": {
           "description": "Nasi hangat dari periuk tanah liat dengan dhal lentil, sayur nangka muda berbumbu, dan sambol kelapa segar."
@@ -565,8 +565,36 @@
         },
         "ayurveda-hela": {
           "description": "Lebih dari 2.500 tahun pengobatan herbal asli Sri Lanka, terapi minyak hangat shirodhara, dan mandi uap rempah."
+        },
+        "watalappan": {
+          "description": "Puding kukus warisan Melayu Sri Lanka yang kaya gula aren kithul, santan kental, kapulaga hijau, pala, dan kacang mete panggang."
+        },
+        "konda-kavum": {
+          "description": "Kue Tahun Baru tradisional dari tepung beras sangrai dan sirup kithul hangat yang digoreng dengan minyak kelapa."
+        },
+        "kokis": {
+          "description": "Kembang goyang renyah keemasan dari cetakan kuningan berbahan tepung beras, kunyit, dan santan untuk perayaan khas pulau."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "Hidangan pesisir favorit Kolombo: sotong goreng tepung renyah yang ditumis dengan mentega bawang putih cabai dan daun kari."
+        },
+        "ceylon-gems": {
+          "description": "Pendulangan permata sungai tradisional dan seni pemotongan safir biru Ceylon yang terkenal di dunia di Ratnapura."
+        },
+        "sandakada-pahana": {
+          "description": "Ambang batu granit setengah lingkaran di Anuradhapura yang dipahat dengan barisan gajah, singa, kuda, angsa suci, dan teratai."
+        },
+        "tea-plucking": {
+          "description": "Tradisi memetik dua pucuk daun teh lembut dan satu kuncup dengan tangan saat fajar di perkebunan dataran tinggi Ceylon."
+        },
+        "temple-murals": {
+          "description": "Langit-langit gua suci dan dinding kuil yang dilukis pigmen mineral alami bertema kisah Jataka dan mandala teratai di Dambulla dan Kandy."
         }
-      }
+      },
+      "showAllFood": "Tampilkan Semua {count} Kuliner Tradisional",
+      "showLessFood": "Tampilkan Lebih Sedikit Kuliner",
+      "showAllHeritage": "Tampilkan Semua {count} Tradisi Hidup",
+      "showLessHeritage": "Tampilkan Lebih Sedikit Tradisi"
     },
     "stayNotes": {
       "hotel": {

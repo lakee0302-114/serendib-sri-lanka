@@ -502,18 +502,18 @@
       "titleStart": "스리랑카 전통 음식",
       "titleEm": "& 살아있는 전통 유산",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "전체 (16)",
-      "filterFood": "전통 음식 (8)",
-      "filterHeritage": "전통 공예 & 문화 (8)",
+      "filterAll": "전체 (24)",
+      "filterFood": "전통 음식 (12)",
+      "filterHeritage": "전통 문화·공예 (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "스리랑카 대표 전통 요리",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "대표 전통 요리 12선",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "전통 예술과 공예 유산",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "살아있는 전통 12선",
       "badgeFood": "전통 요리",
       "badgeHeritage": "전통 유산",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "{place} 둘러보기",
       "items": {
         "rice-and-curry": {
           "description": "뚝배기에 지은 쌀밥에 렌틸콩 달, 잭프루트 커리, 신선한 코코넛 폴 삼볼을 곁들이는 정통 가정식."
@@ -562,8 +562,36 @@
         },
         "ayurveda-hela": {
           "description": "2,500년 역사의 스리랑카 전통 허브 치유법, 따뜻한 오일 시로다라 테라피와 약초 스팀 케어."
+        },
+        "watalappan": {
+          "description": "진한 코코넛 밀크와 키툴 야자당, 카다멈, 육두구, 구운 캐슈넛을 넣어 부드럽게 쪄낸 스리랑카 전통 커스터드 디저트."
+        },
+        "konda-kavum": {
+          "description": "볶은 쌀가루와 따뜻한 키툴 시럽으로 반죽해 코코넛 오일에 노릇하게 튀겨내는 설 명절 전통 유과."
+        },
+        "kokis": {
+          "description": "쌀가루, 강황, 코코넛 밀크 반죽을 황동 꽃 모양 틀에 찍어 바삭하고 황금빛으로 튀겨낸 전통 명절 과자."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "바삭하게 튀긴 갑오징어를 매콤한 갈릭 칠리 버터와 커리잎, 쪽파에 버무린 콜롬보의 대표 해산물 별미."
+        },
+        "ceylon-gems": {
+          "description": "보석의 도시 라트나푸라에서 이어지는 강자갈 원석 채취와 세계적인 실론 블루 사파이어 세공 기술."
+        },
+        "sandakada-pahana": {
+          "description": "코끼리, 사자, 말, 신성한 거위와 연꽃 무늬가 정교하게 조각된 아누라다푸라 시대의 반원형 화강암 문스톤."
+        },
+        "tea-plucking": {
+          "description": "안개 낀 고산 다원에서 새벽마다 어린 찻잎 두 장과 새순 하나를 손으로 직접 따서 만드는 실론 홍차 전통."
+        },
+        "temple-murals": {
+          "description": "천연 광물 안료로 동굴 천장과 사원 벽면에 자타카 설화와 연꽃 만다라를 그린 담불라와 캔디의 불교 벽화 예술."
         }
-      }
+      },
+      "showAllFood": "전통 음식 {count}개 모두 보기",
+      "showLessFood": "음식 접기",
+      "showAllHeritage": "전통 문화 {count}개 모두 보기",
+      "showLessHeritage": "전통 접기"
     },
     "stayNotes": {
       "hotel": {

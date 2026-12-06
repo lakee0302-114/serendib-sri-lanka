@@ -502,15 +502,15 @@
       "titleStart": "Authentic Sri Lankan Foods",
       "titleEm": "& Living Traditions",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "All (16)",
-      "filterFood": "Traditional Foods (8)",
-      "filterHeritage": "Heritage & Crafts (8)",
+      "filterAll": "All (24)",
+      "filterFood": "Traditional Foods (12)",
+      "filterHeritage": "Heritage & Crafts (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Traditional Sri Lankan Foods",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 Signature Dishes",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Living Heritage & Traditions",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 Living Traditions",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
       "explorePlace": "Explore {place}",
@@ -594,8 +594,52 @@
           "title": "Traditional Sri Lankan Ayurveda",
           "description": "Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka's medicinal flora.",
           "whereLabel": "Experience in Bentota, Kandy & Colombo"
+        },
+        "watalappan": {
+          "title": "Spiced Coconut Jaggery Watalappan",
+          "description": "Sri Lankan Malay heritage steamed custard rich with dark kithul jaggery, thick coconut milk, crushed green cardamom, nutmeg, and roasted cashews.",
+          "whereLabel": "Best in Colombo & Galle"
+        },
+        "konda-kavum": {
+          "title": "Traditional Avurudu Konda Kavum",
+          "description": "Festive New Year oil cakes crafted from roasted rice flour and warm kithul treacle, skillfully shaped with a signature topknot crown in sizzling coconut oil.",
+          "whereLabel": "Best in Kandy & Southern Villages"
+        },
+        "kokis": {
+          "title": "Crispy Golden Flower Kokis",
+          "description": "Delicate wheel-shaped savory-sweet crisps dipped from brass molds in rice-flour, turmeric, and coconut-milk batter for auspicious island celebrations.",
+          "whereLabel": "Best in Galle, Kandy & Colombo"
+        },
+        "hot-butter-cuttlefish": {
+          "title": "Sri Lankan Hot Butter Cuttlefish",
+          "description": "Colombo's beloved coastal specialty: crisp-battered Indian Ocean cuttlefish tossed in spiced garlic-chili butter with fried curry leaves and spring onions.",
+          "whereLabel": "Best in Colombo & West Coast"
+        },
+        "ceylon-gems": {
+          "title": "Ratnapura Blue Sapphires & Gem Craft",
+          "description": "Traditional river-gravel gem panning (illama) and master lapidary faceting of world-renowned Ceylon blue and padparadscha sapphires in the City of Gems.",
+          "whereLabel": "Experience in Ratnapura, Galle Fort & Colombo"
+        },
+        "sandakada-pahana": {
+          "title": "Anuradhapura Carved Moonstones",
+          "description": "Semicircular granite temple thresholds chiseled by ancient master masons with concentric bands of elephants, lions, horses, sacred geese, and lotus petals.",
+          "whereLabel": "Experience in Anuradhapura & Polonnaruwa"
+        },
+        "tea-plucking": {
+          "title": "Highland Hand-Plucked Ceylon Tea",
+          "description": "Misty mountain estate craft of selectively hand-picking two tender leaves and a bud at dawn before orthodox rolling, withering, and copper-pan firing.",
+          "whereLabel": "Experience in Nuwara Eliya & Ella"
+        },
+        "temple-murals": {
+          "title": "Kandyan Temple Murals & Cave Art",
+          "description": "Sacred cave ceilings and shrine walls painted with natural earth ochre, cinnabar red, and kaolin white depicting Jataka narratives and lotus mandalas.",
+          "whereLabel": "Experience in Dambulla & Kandy"
         }
-      }
+      },
+      "showAllFood": "Show All {count} Traditional Foods",
+      "showLessFood": "Show Fewer Foods",
+      "showAllHeritage": "Show All {count} Living Traditions",
+      "showLessHeritage": "Show Fewer Traditions"
     }
   },
   "destinations": {

@@ -502,18 +502,18 @@
       "titleStart": "Piatti autentici dello Sri Lanka",
       "titleEm": "e tradizioni vive",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Tutti (16)",
-      "filterFood": "Piatti tradizionali (8)",
-      "filterHeritage": "Artigianato e Cultura (8)",
+      "filterAll": "Tutti (24)",
+      "filterFood": "Piatti tradizionali (12)",
+      "filterHeritage": "Patrimonio e artigianato (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Cucina tradizionale dello Sri Lanka",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 piatti simbolo",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Patrimonio vivente e artigianato",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 tradizioni vive",
       "badgeFood": "Cucina tradizionale",
       "badgeHeritage": "Patrimonio vivo",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "Esplora {place}",
       "items": {
         "rice-and-curry": {
           "description": "Riso tradizionale servito in tegame di terracotta con dhal di lenticchie, jackfruit speziato e sambol fresco al cocco."
@@ -562,8 +562,36 @@
         },
         "ayurveda-hela": {
           "description": "Oltre 2.500 anni di medicina erboristica singalese, trattamenti shirodhara con oli caldi e bagni di vapore."
+        },
+        "watalappan": {
+          "description": "Budino al vapore della tradizione malese cingalese con zucchero di palma kithul, latte di cocco, cardamomo, noce moscata e anacardi."
+        },
+        "konda-kavum": {
+          "description": "Dolcetti festivi di Capodanno a base di farina di riso tostata e sciroppo di kithul, fritti ad arte in olio di cocco."
+        },
+        "kokis": {
+          "description": "Croccanti cialde dorate a forma di fiore preparate con stampi in ottone in pastella di farina di riso, curcuma e latte di cocco."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "Celebre specialità costiera di Colombo: seppie croccanti saltate nel burro piccante all’aglio e peperoncino con foglie di curry."
+        },
+        "ceylon-gems": {
+          "description": "Setacciatura tradizionale delle ghiaie fluviali e taglio artigianale dei rinomati zaffiri blu di Ceylon a Ratnapura."
+        },
+        "sandakada-pahana": {
+          "description": "Pietre di luna semicircolari in granito scolpite ad Anuradhapura con fasce di elefanti, leoni, cavalli, oche sacre e fiori di loto."
+        },
+        "tea-plucking": {
+          "description": "Raccolta manuale all’alba di due foglie tenere e un germoglio nelle piantagioni d’alta quota del tè di Ceylon."
+        },
+        "temple-murals": {
+          "description": "Soffitti rupestri e pareti templari dipinti con pigmenti naturali che illustrano storie Jataka e mandala di loto a Dambulla e Kandy."
         }
-      }
+      },
+      "showAllFood": "Mostra tutti i {count} piatti tradizionali",
+      "showLessFood": "Mostra meno piatti",
+      "showAllHeritage": "Mostra tutte le {count} tradizioni vive",
+      "showLessHeritage": "Mostra meno tradizioni"
     },
     "stayNotes": {
       "hotel": {

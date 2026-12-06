@@ -502,18 +502,18 @@
       "titleStart": "أطباق سريلانكية أصيلة",
       "titleEm": "وتقاليد عريقة",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "الكل (16)",
-      "filterFood": "أطباق تقليدية (8)",
-      "filterHeritage": "حرف وتراث (8)",
+      "filterAll": "الكل (24)",
+      "filterFood": "أطباق تقليدية (12)",
+      "filterHeritage": "التراث والحرف (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "أشهر المأكولات السريلانكية التقليدية",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 طبقاً مميزاً",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "التراث الحي والحرف التقليدية",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 تقليداً حياً",
       "badgeFood": "مطبخ تقليدي",
       "badgeHeritage": "تراث حي",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "استكشف {place}",
       "items": {
         "rice-and-curry": {
           "description": "أرز تقليدي مطهو في أوانٍ فخارية يُقدّم مع عدس الدال وجاك فروت متبّل وسامبول جوز الهند الطازج."
@@ -562,8 +562,36 @@
         },
         "ayurveda-hela": {
           "description": "أكثر من 2500 عام من الطب العشبي السريلانكي الأصيل وجلسات الزيوت الدافئة (شيرودارا) وحمامات البخار."
+        },
+        "watalappan": {
+          "description": "كاسترد مطهو على البخار من التراث الملايوي السريلانكي غني بسكر نخيل الكيثول وحليب جوز الهند والهيل وجوزة الطيب والكاجو."
+        },
+        "konda-kavum": {
+          "description": "كعك احتفالي لرأس السنة السريلانكية يُحضّر من دقيق الأرز المحمص وعسل الكيثول ويُقلى في زيت جوز الهند."
+        },
+        "kokis": {
+          "description": "مقرمشات ذهبية على شكل زهرة تُشكّل بقوالب نحاسية من خليط دقيق الأرز والكركم وحليب جوز الهند في المناسبات السعيدة."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "طبق ساحلي شهير في كولومبو: حبار مقرمش مقلي يُقلّب في زبدة الثوم والفلفل الحار مع أوراق الكاري والبصل الأخضر."
+        },
+        "ceylon-gems": {
+          "description": "التنقيب التقليدي عن الأحجار الكريمة في حصى الأنهار وصقل ياقوت سيلان الأزرق الشهير عالمياً في راتنابورا."
+        },
+        "sandakada-pahana": {
+          "description": "أحجار القمر الجرانيتية نصف الدائرية في أنورادابورا والمنحوتة بحلقات متقنة من الفيلة والأسود والخيول وزهور اللوتس."
+        },
+        "tea-plucking": {
+          "description": "قطف ورقتين طريتين وبرعم يدوياً عند الفجر في مزارع المرتفعات الضبابية لإنتاج شاي سيلان الفاخر."
+        },
+        "temple-murals": {
+          "description": "أسقف الكهوف وجدران المعابد المرسومة بالأصباغ المعدنية الطبيعية في دامبولا وكاندي لتجسيد القصص التراثية وزهور اللوتس."
         }
-      }
+      },
+      "showAllFood": "عرض جميع الأطباق التقليدية ({count})",
+      "showLessFood": "عرض أطباق أقل",
+      "showAllHeritage": "عرض جميع التقاليد الحية ({count})",
+      "showLessHeritage": "عرض تقاليد أقل"
     },
     "stayNotes": {
       "hotel": {

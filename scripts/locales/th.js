@@ -505,18 +505,18 @@
       "titleStart": "อาหารศรีลังกาต้นตำรับ",
       "titleEm": "และมรดกทางวัฒนธรรม",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "ทั้งหมด (16)",
-      "filterFood": "อาหารท้องถิ่น (8)",
-      "filterHeritage": "ศิลปะและหัตถกรรม (8)",
+      "filterAll": "ทั้งหมด (24)",
+      "filterFood": "อาหารพื้นเมือง (12)",
+      "filterHeritage": "มรดกและงานช่าง (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "อาหารศรีลังกาต้นตำรับ",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 เมนูเอกลักษณ์",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "มรดกทางวัฒนธรรมและงานฝีมือ",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 ประเพณีมีชีวิต",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "สำรวจ {place}",
       "items": {
         "rice-and-curry": {
           "description": "ข้าวหุงหม้อดินเสิร์ฟพร้อมแกงถั่วดาล แกงขนุนอ่อน และน้ำพริกมะพร้าวขูดสด Pol Sambol รสจัดจ้าน"
@@ -565,8 +565,36 @@
         },
         "ayurveda-hela": {
           "description": "ศาสตร์สมุนไพรศรีลังกากว่า 2,500 ปี การหยดน้ำมันอุ่นชิโรดารา และการอบไอน้ำสมุนไพรพื้นบ้าน"
+        },
+        "watalappan": {
+          "description": "คัสตาร์ดนึ่งสูตรดั้งเดิมหอมหวานด้วยน้ำตาลปาล์มคิทุล กะทิเข้มข้น กระวานเขียว ลูกจันทน์เทศ และเม็ดมะม่วงหิมพานต์คั่ว"
+        },
+        "konda-kavum": {
+          "description": "ขนมมงคลเทศกาลปีใหม่ทำจากแป้งข้าวเจ้าคั่วและน้ำเชื่อมปาล์มคิทุล ทอดในน้ำมันมะพร้าวเป็นทรงมวยผมสวยงาม"
+        },
+        "kokis": {
+          "description": "ขนมดอกไม้กรอบสีทองจากแม่พิมพ์ทองเหลือง ชุบแป้งข้าวเจ้า ขมิ้น และกะทิ สำหรับงานเฉลิมฉลองมงคลของศรีลังกา"
+        },
+        "hot-butter-cuttlefish": {
+          "description": "เมนูทะเลจานเด็ดแห่งโคลัมโบ หมึกกระดองชุบแป้งทอดกรอบคลุกเคล้าเนยกระเทียมพริกและใบกะหรี่ทอดหอมกรุ่น"
+        },
+        "ceylon-gems": {
+          "description": "ภูมิปัญญาร่อนพลอยจากกรวดแม่น้ำและงานเจียระไนไพลินซีลอนอันเลื่องชื่อระดับโลกแห่งเมืองรัตนปุระ"
+        },
+        "sandakada-pahana": {
+          "description": "หินพระจันทร์ครึ่งวงกลมหน้าธรณีประตูวัดโบราณแห่งอนุราธปุระ แกะสลักลวดลายช้าง สิงโต ม้า หงส์ และกลีบบัวอย่างวิจิตร"
+        },
+        "tea-plucking": {
+          "description": "วิถีการเด็ดยอดอ่อนใบชาสองใบกับหนึ่งตูมด้วยมือยามรุ่งสางท่ามกลางไร่ชาบนที่สูงสายหมอกเพื่อผลิตชาซีลอนชั้นเลิศ"
+        },
+        "temple-murals": {
+          "description": "จิตรกรรมเพดานถ้ำและผนังวิหารด้วยสีแร่ธรรมชาติถ่ายทอดเรื่องราวชาดกและลวดลายดอกบัวในดัมบุลละและแคนดี"
         }
-      }
+      },
+      "showAllFood": "แสดงอาหารพื้นเมืองทั้งหมด {count} รายการ",
+      "showLessFood": "แสดงอาหารน้อยลง",
+      "showAllHeritage": "แสดงประเพณีทั้งหมด {count} รายการ",
+      "showLessHeritage": "แสดงประเพณีน้อยลง"
     },
     "stayNotes": {
       "hotel": {

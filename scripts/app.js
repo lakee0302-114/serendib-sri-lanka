@@ -44,6 +44,8 @@
     villaQuery: '',
     villasExpanded: false,
     cultureCategory: 'all',
+    cultureFoodExpanded: false,
+    cultureHeritageExpanded: false,
     activeMonth: CURRENT_MONTH,
     activeItineraryId: 'classic-arc',
     savedStopIds: loadSavedStops(),
@@ -228,8 +230,12 @@
     cultureFilters: document.getElementById('culture-filters'),
     cultureFoodGroup: document.getElementById('culture-food-group'),
     cultureFoodGrid: document.getElementById('culture-food-grid'),
+    cultureFoodExpandWrap: document.getElementById('culture-food-expand-wrap'),
+    cultureFoodExpandBtn: document.getElementById('culture-food-expand-btn'),
     cultureHeritageGroup: document.getElementById('culture-heritage-group'),
     cultureHeritageGrid: document.getElementById('culture-heritage-grid'),
+    cultureHeritageExpandWrap: document.getElementById('culture-heritage-expand-wrap'),
+    cultureHeritageExpandBtn: document.getElementById('culture-heritage-expand-btn'),
     atlasExpandLabel: document.getElementById('atlas-expand-label'),
     atlasPrev: document.getElementById('atlas-prev'),
     atlasNext: document.getElementById('atlas-next'),
@@ -1415,6 +1421,8 @@
     var items = Array.isArray(data.HERITAGE_CULTURE) ? data.HERITAGE_CULTURE : [];
     var foods = items.filter(function (item) { return item.category === 'food'; });
     var heritage = items.filter(function (item) { return item.category === 'heritage'; });
+    var cUi = (state.locale && state.locale.ui && state.locale.ui.culture) || {};
+    var CULTURE_INITIAL = 4;
 
     var showFood = state.cultureCategory === 'all' || state.cultureCategory === 'food';
     var showHeritage = state.cultureCategory === 'all' || state.cultureCategory === 'heritage';
@@ -1422,8 +1430,35 @@
     if (dom.cultureFoodGroup) dom.cultureFoodGroup.hidden = !showFood;
     if (dom.cultureHeritageGroup) dom.cultureHeritageGroup.hidden = !showHeritage;
 
-    dom.cultureFoodGrid.innerHTML = showFood ? foods.map(renderCultureCard).join('') : '';
-    dom.cultureHeritageGrid.innerHTML = showHeritage ? heritage.map(renderCultureCard).join('') : '';
+    var visibleFoods = state.cultureFoodExpanded ? foods : foods.slice(0, CULTURE_INITIAL);
+    var visibleHeritage = state.cultureHeritageExpanded ? heritage : heritage.slice(0, CULTURE_INITIAL);
+
+    dom.cultureFoodGrid.innerHTML = showFood ? visibleFoods.map(renderCultureCard).join('') : '';
+    dom.cultureHeritageGrid.innerHTML = showHeritage ? visibleHeritage.map(renderCultureCard).join('') : '';
+
+    if (dom.cultureFoodExpandWrap && dom.cultureFoodExpandBtn) {
+      if (showFood && foods.length > CULTURE_INITIAL) {
+        dom.cultureFoodExpandWrap.hidden = false;
+        dom.cultureFoodExpandBtn.textContent = state.cultureFoodExpanded
+          ? (cUi.showLessFood || 'Show Fewer Foods')
+          : (cUi.showAllFood || 'Show All {count} Traditional Foods').replace('{count}', String(foods.length));
+        dom.cultureFoodExpandBtn.setAttribute('aria-expanded', String(state.cultureFoodExpanded));
+      } else {
+        dom.cultureFoodExpandWrap.hidden = true;
+      }
+    }
+
+    if (dom.cultureHeritageExpandWrap && dom.cultureHeritageExpandBtn) {
+      if (showHeritage && heritage.length > CULTURE_INITIAL) {
+        dom.cultureHeritageExpandWrap.hidden = false;
+        dom.cultureHeritageExpandBtn.textContent = state.cultureHeritageExpanded
+          ? (cUi.showLessHeritage || 'Show Fewer Traditions')
+          : (cUi.showAllHeritage || 'Show All {count} Living Traditions').replace('{count}', String(heritage.length));
+        dom.cultureHeritageExpandBtn.setAttribute('aria-expanded', String(state.cultureHeritageExpanded));
+      } else {
+        dom.cultureHeritageExpandWrap.hidden = true;
+      }
+    }
 
     [dom.cultureFoodGrid, dom.cultureHeritageGrid].forEach(function (grid) {
       grid.querySelectorAll('[data-culture-place]').forEach(function (btn) {
@@ -1435,16 +1470,35 @@
   }
 
   function initCultureControls() {
-    if (!dom.cultureFilters) return;
-    dom.cultureFilters.querySelectorAll('[data-culture-cat]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.cultureCategory = btn.dataset.cultureCat;
-        dom.cultureFilters.querySelectorAll('[data-culture-cat]').forEach(function (b) {
-          b.classList.toggle('is-active', b === btn);
+    if (dom.cultureFilters) {
+      dom.cultureFilters.querySelectorAll('[data-culture-cat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.cultureCategory = btn.dataset.cultureCat;
+          dom.cultureFilters.querySelectorAll('[data-culture-cat]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          renderCultureSection();
         });
-        renderCultureSection();
       });
-    });
+    }
+    if (dom.cultureFoodExpandBtn) {
+      dom.cultureFoodExpandBtn.addEventListener('click', function () {
+        state.cultureFoodExpanded = !state.cultureFoodExpanded;
+        renderCultureSection();
+        if (!state.cultureFoodExpanded && dom.cultureFoodGroup) {
+          dom.cultureFoodGroup.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+    if (dom.cultureHeritageExpandBtn) {
+      dom.cultureHeritageExpandBtn.addEventListener('click', function () {
+        state.cultureHeritageExpanded = !state.cultureHeritageExpanded;
+        renderCultureSection();
+        if (!state.cultureHeritageExpanded && dom.cultureHeritageGroup) {
+          dom.cultureHeritageGroup.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
   }
 
   function initAtlasControls() {

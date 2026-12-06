@@ -505,18 +505,18 @@
       "titleStart": "Ẩm thực Sri Lanka đích thực",
       "titleEm": "& Di sản sống",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Tất cả (16)",
-      "filterFood": "Món ăn truyền thống (8)",
-      "filterHeritage": "Di sản & Thủ công (8)",
+      "filterAll": "Tất cả (24)",
+      "filterFood": "Món ăn truyền thống (12)",
+      "filterHeritage": "Di sản & Thủ công (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Món ăn truyền thống Sri Lanka",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 Món ăn đặc trưng",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Di sản văn hóa & Thủ công",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 Truyền thống sống",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "Khám phá {place}",
       "items": {
         "rice-and-curry": {
           "description": "Cơm nấu nồi đất truyền thống dùng kèm đậu lăng dhal, mít non hầm gia vị và dừa nạo trộn ớt tươi Pol Sambol."
@@ -565,8 +565,36 @@
         },
         "ayurveda-hela": {
           "description": "Hơn 2.500 năm y học thảo dược bản địa Sri Lanka, liệu pháp nhỏ dầu ấm Shirodhara và xông hơi thảo mộc."
+        },
+        "watalappan": {
+          "description": "Bánh trứng hấp di sản Mã Lai Sri Lanka đậm vị đường thốt nốt kithul, nước cốt dừa đặc, bạch đậu khấu, nhục đậu khấu và hạt điều."
+        },
+        "konda-kavum": {
+          "description": "Bánh lễ Năm Mới làm từ bột gạo rang và mật đường kithul ấm, chiên khéo léo trong dầu dừa tạo chóp đặc trưng."
+        },
+        "kokis": {
+          "description": "Bánh hoa vàng giòn rụm nhúng từ khuôn đồng trong bột gạo, nghệ và nước cốt dừa dùng trong các dịp lễ hội."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "Đặc sản ven biển nổi tiếng của Colombo: mực nang chiên giòn xóc bơ tỏi ớt cay thơm cùng lá cà ri và hành lá."
+        },
+        "ceylon-gems": {
+          "description": "Nghề đãi sỏi sông truyền thống và chế tác đá sapphire xanh Ceylon trứ danh thế giới tại thành phố đá quý Ratnapura."
+        },
+        "sandakada-pahana": {
+          "description": "Bậc đá mặt trăng hình bán nguyệt bằng đá hoa cương tại Anuradhapura chạm khắc tinh xảo hình voi, sư tử, ngựa, ngỗng thiêng và hoa sen."
+        },
+        "tea-plucking": {
+          "description": "Nghệ thuật hái thủ công một tôm hai lá non lúc bình minh trên những đồi trà sương phủ vùng cao nguyên Ceylon."
+        },
+        "temple-murals": {
+          "description": "Trần hang động và tường đền cổ tại Dambulla và Kandy vẽ bằng khoáng sắc tự nhiên tái hiện tích truyện Jataka và hoa sen."
         }
-      }
+      },
+      "showAllFood": "Xem tất cả {count} món ăn truyền thống",
+      "showLessFood": "Thu gọn món ăn",
+      "showAllHeritage": "Xem tất cả {count} truyền thống sống",
+      "showLessHeritage": "Thu gọn truyền thống"
     },
     "stayNotes": {
       "hotel": {

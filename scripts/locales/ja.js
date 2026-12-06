@@ -502,18 +502,18 @@
       "titleStart": "スリランカの伝統料理",
       "titleEm": "と受け継がれる伝統工芸",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "すべて (16)",
-      "filterFood": "伝統料理 (8)",
-      "filterHeritage": "伝統文化・工芸 (8)",
+      "filterAll": "すべて (24)",
+      "filterFood": "伝統料理 (12)",
+      "filterHeritage": "伝統文化・工芸 (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "スリランカの代表的な伝統料理",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "代表的な伝統料理 12選",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "受け継がれる伝統芸能と工芸",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "受け継がれる伝統 12選",
       "badgeFood": "伝統料理",
       "badgeHeritage": "伝統文化",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "{place} を詳しく見る",
       "items": {
         "rice-and-curry": {
           "description": "土鍋で炊いた赤米や伝統米に、レンズ豆のダール、若いジャックフルーツ、削りたてのココナッツサンボルを添えた定番料理。"
@@ -562,8 +562,36 @@
         },
         "ayurveda-hela": {
           "description": "2,500年以上の歴史を持つスリランカ伝統のハーブ療法、温かいオイルを額に垂らすシロダーラと薬草スチーム。"
+        },
+        "watalappan": {
+          "description": "濃厚なココナッツミルクとキトゥル椰子の黒糖、カルダモン、ナツメグ、ローストカシューナッツを蒸し上げた伝統プリン。"
+        },
+        "konda-kavum": {
+          "description": "焙煎した米粉とキトゥル蜜の生地をココナッツオイルで香ばしく揚げた、シンハラ・タミル正月の伝統菓子。"
+        },
+        "kokis": {
+          "description": "米粉とターメリック、ココナッツミルクの生地を真鍮の花型でカリッと黄金色に揚げたお祝いの伝統スナック。"
+        },
+        "hot-butter-cuttlefish": {
+          "description": "衣をつけて揚げたイカをスパイシーなガーリックチリバターとカレーリーフで絡めたコロンボ名物のシーフード料理。"
+        },
+        "ceylon-gems": {
+          "description": "「宝石の街」ラトナプラに受け継がれる川砂利の伝統採掘と、世界的に名高いセイロン・ブルーサファイアの研磨技術。"
+        },
+        "sandakada-pahana": {
+          "description": "象・獅子・馬・聖なるガチョウ・蓮弁が同心円状に彫り込まれた、アヌラーダプラ時代の精緻な半円形ムーンストーン。"
+        },
+        "tea-plucking": {
+          "description": "霧に包まれる高地の茶園で夜明けに「一芯二葉」を手摘みし、香り高いセイロンティーへと仕上げる伝統技術。"
+        },
+        "temple-murals": {
+          "description": "天然の鉱物顔料で洞窟天井や寺院の壁面にジャータカ物語や蓮華曼荼羅を描いたダンブッラとキャンディの寺院壁画。"
         }
-      }
+      },
+      "showAllFood": "伝統料理をすべて表示 ({count})",
+      "showLessFood": "表示を減らす",
+      "showAllHeritage": "伝統文化をすべて表示 ({count})",
+      "showLessHeritage": "表示を減らす"
     },
     "stayNotes": {
       "hotel": {

@@ -502,18 +502,18 @@
       "titleStart": "地道斯里兰卡美食",
       "titleEm": "与非遗传承",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "全部 (16)",
-      "filterFood": "传统美食 (8)",
-      "filterHeritage": "传统工艺与文化 (8)",
+      "filterAll": "全部 (24)",
+      "filterFood": "传统美食 (12)",
+      "filterHeritage": "文化与工艺 (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "斯里兰卡代表性传统美食",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 道招牌美食",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "活态文化与传统手工艺",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 项活态传承",
       "badgeFood": "传统美食",
       "badgeHeritage": "文化传承",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "探索 {place}",
       "items": {
         "rice-and-curry": {
           "description": "陶锅蒸煮的红米或传统米饭，搭配慢炖扁豆咖喱、嫩菠萝蜜咖喱与鲜磨椰丝辣酱（Pol Sambol）。"
@@ -562,8 +562,36 @@
         },
         "ayurveda-hela": {
           "description": "传承逾2500年的斯里兰卡本土草本医学、温热草药油滴额疗法（Shirodhara）与草本蒸汽理疗。"
+        },
+        "watalappan": {
+          "description": "融合孔雀椰糖、浓椰奶、绿豆蔻、肉豆蔻与烤腰果慢蒸而成的斯里兰卡传统香料椰奶布丁。"
+        },
+        "konda-kavum": {
+          "description": "以烘焙米粉与温热孔雀椰蜜调制，在椰子油中巧手炸出圆顶发髻造型的传统新年油糕。"
+        },
+        "kokis": {
+          "description": "用黄铜花模蘸取米粉、姜黄与椰奶面糊炸至金黄酥脆的节庆传统花形脆饼。"
+        },
+        "hot-butter-cuttlefish": {
+          "description": "科伦坡人气海岸名菜：酥炸印度洋墨鱼裹上香辣蒜蓉黄油、炸咖喱叶与青葱。"
+        },
+        "ceylon-gems": {
+          "description": "“宝石之城”拉特纳普勒传承千年的河床淘洗技艺与享誉世界的锡兰蓝宝石精细切磨工艺。"
+        },
+        "sandakada-pahana": {
+          "description": "阿努拉德普勒古寺门前雕刻有大象、狮子、骏马、圣鹅与莲花同心纹饰的半圆形花岗岩月石。"
+        },
+        "tea-plucking": {
+          "description": "清晨在云雾缭绕的高地茶园手工采摘“一心二叶”嫩芽，经传统揉捻与烘焙制成锡兰高地红茶。"
+        },
+        "temple-murals": {
+          "description": "以天然矿物赭石与朱砂在石窟穹顶和佛殿壁面绘制本生故事与莲花曼陀罗的丹布勒及康提壁画艺术。"
         }
-      }
+      },
+      "showAllFood": "显示全部 {count} 道传统美食",
+      "showLessFood": "收起美食列表",
+      "showAllHeritage": "显示全部 {count} 项活态传承",
+      "showLessHeritage": "收起传承列表"
     },
     "stayNotes": {
       "hotel": {

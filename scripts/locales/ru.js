@@ -502,18 +502,18 @@
       "titleStart": "Традиционная кухня Шри-Ланки",
       "titleEm": "и живые традиции",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Все (16)",
-      "filterFood": "Традиционные блюда (8)",
-      "filterHeritage": "Наследие и ремёсла (8)",
+      "filterAll": "Все (24)",
+      "filterFood": "Традиционные блюда (12)",
+      "filterHeritage": "Наследие и ремёсла (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Традиционные блюда Шри-Ланки",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 знаковых блюд",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Живое наследие и ремёсла",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 живых традиций",
       "badgeFood": "Традиционная кухня",
       "badgeHeritage": "Живое наследие",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "Открыть {place}",
       "items": {
         "rice-and-curry": {
           "description": "Ароматный рис из глиняного горшочка с чечевичным далом, молодым джекфрутом со специями и свежим кокосовым самболом."
@@ -562,8 +562,36 @@
         },
         "ayurveda-hela": {
           "description": "Более 2500 лет традиционной травяной медицины, тёплые масляные процедуры широдара и паровые ванны."
+        },
+        "watalappan": {
+          "description": "Паровой заварной десерт на густом кокосовом молоке с пальмовым сахаром китул, зелёным кардамоном, мускатным орехом и кешью."
+        },
+        "konda-kavum": {
+          "description": "Праздничные новогодние пирожки из обжаренной рисовой муки и тёплой патоки китул, обжаренные в кокосовом масле."
+        },
+        "kokis": {
+          "description": "Хрустящее золотистое печенье-цветок из рисовой муки, куркумы и кокосового молока, выпекаемое с помощью латунной формы."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "Знаменитое блюдо Коломбо: хрустящая каракатица в пряном чесночно-перечном масле с обжаренными листьями карри."
+        },
+        "ceylon-gems": {
+          "description": "Традиционная промывка речного гравия и искусная огранка всемирно известных синих цейлонских сапфиров в Ратнапуре."
+        },
+        "sandakada-pahana": {
+          "description": "Полукруглые гранитные «лунные камни» Анурадхапуры с тонкой резьбой со слонами, львами, конями, гусями и лепестками лотоса."
+        },
+        "tea-plucking": {
+          "description": "Ручной сбор двух нежных листочков и почки на рассвете на высокогорных чайных плантациях Цейлона."
+        },
+        "temple-murals": {
+          "description": "Священные своды пещер и стены храмов Дамбуллы и Канди, расписанные природными минеральными красками по мотивам джатак."
         }
-      }
+      },
+      "showAllFood": "Показать все {count} традиционных блюд",
+      "showLessFood": "Скрыть часть блюд",
+      "showAllHeritage": "Показать все {count} живых традиций",
+      "showLessHeritage": "Скрыть часть традиций"
     },
     "stayNotes": {
       "hotel": {

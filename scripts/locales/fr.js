@@ -502,18 +502,18 @@
       "titleStart": "Cuisine sri-lankaise authentique",
       "titleEm": "& traditions vivantes",
       "subHint": "Plats emblématiques de l’île, artisanat ancestral et rituels vivants à découvrir au Sri Lanka.",
-      "filterAll": "Tout (16)",
-      "filterFood": "Plats traditionnels (8)",
-      "filterHeritage": "Artisanat & Patrimoine (8)",
+      "filterAll": "Tout (24)",
+      "filterFood": "Plats traditionnels (12)",
+      "filterHeritage": "Artisanat & Patrimoine (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Spécialités culinaires sri-lankaises",
-      "foodGroupCount": "8 plats emblématiques",
+      "foodGroupCount": "12 plats emblématiques",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Patrimoine vivant & artisanat",
-      "heritageGroupCount": "8 traditions vivantes",
+      "heritageGroupCount": "12 traditions vivantes",
       "badgeFood": "Cuisine traditionnelle",
       "badgeHeritage": "Patrimoine vivant",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "Découvrir {place}",
       "items": {
         "rice-and-curry": {
           "description": "Riz rouge ou ancien servi en pot de terre avec dhal mijoté, jeune jacquier (polos), gombos et sambol de coco frais."
@@ -562,8 +562,36 @@
         },
         "ayurveda-hela": {
           "description": "Plus de 2 500 ans de médecine traditionnelle aux plantes, massages aux huiles chaudes et soins shirodhara."
+        },
+        "watalappan": {
+          "description": "Flan vapeur d’héritage malais au sucre de palme kithul, lait de coco épais, cardamome verte, muscade et noix de cajou grillées."
+        },
+        "konda-kavum": {
+          "description": "Beignets festifs du Nouvel An à la farine de riz grillée et au sirop de kithul, façonnés avec une couronne dorée dans l’huile de coco."
+        },
+        "kokis": {
+          "description": "Rosaces croustillantes et dorées moulées au fer en laiton dans une pâte de farine de riz, curcuma et lait de coco."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "Spécialité côtière culte de Colombo : seiche croustillante sautée au beurre épicé à l’ail, piment, feuilles de curry et cébette."
+        },
+        "ceylon-gems": {
+          "description": "Orpaillage traditionnel en rivière et taille artisanale des célèbres saphirs bleus et padparadscha de Ceylan à Ratnapura."
+        },
+        "sandakada-pahana": {
+          "description": "Seuils semi-circulaires en granit sculptés à Anuradhapura de frises concentriques d’éléphants, lions, chevaux, oies sacrées et lotus."
+        },
+        "tea-plucking": {
+          "description": "Cueillette manuelle à l’aube de deux feuilles tendres et d’un bourgeon dans les jardins brumeux d’altitude du thé de Ceylan."
+        },
+        "temple-murals": {
+          "description": "Fresques rupestres et murales peintes aux pigments minéraux naturels illustrant les récits Jataka et mandalas de lotus à Dambulla et Kandy."
         }
-      }
+      },
+      "showAllFood": "Afficher les {count} plats traditionnels",
+      "showLessFood": "Afficher moins de plats",
+      "showAllHeritage": "Afficher les {count} traditions vivantes",
+      "showLessHeritage": "Afficher moins de traditions"
     },
     "stayNotes": {
       "hotel": {

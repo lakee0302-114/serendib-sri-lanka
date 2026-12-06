@@ -502,18 +502,18 @@
       "titleStart": "Comida auténtica de Sri Lanka",
       "titleEm": "y tradiciones vivas",
       "subHint": "Platos típicos de la isla, artesanía centenaria y tradiciones culturales.",
-      "filterAll": "Todo (16)",
-      "filterFood": "Platos tradicionales (8)",
-      "filterHeritage": "Artesanía y Cultura (8)",
+      "filterAll": "Todo (24)",
+      "filterFood": "Platos tradicionales (12)",
+      "filterHeritage": "Patrimonio y artesanía (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Platos tradicionales de Sri Lanka",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 platos emblemáticos",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Patrimonio vivo y artesanía",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 tradiciones vivas",
       "badgeFood": "Cocina tradicional",
       "badgeHeritage": "Patrimonio vivo",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "Explorar {place}",
       "items": {
         "rice-and-curry": {
           "description": "Arroz tradicional servido en cazuela de barro con dhal de lentejas, yaca tierna especiada y sambol fresco de coco."
@@ -562,8 +562,36 @@
         },
         "ayurveda-hela": {
           "description": "Más de 2.500 años de medicina herbal isleña, terapias de aceite tibio shirodhara y baños de vapor."
+        },
+        "watalappan": {
+          "description": "Flan al vapor de herencia malaya elaborado con panela de palma kithul, leche de coco espesa, cardamomo, nuez moscada y anacardos."
+        },
+        "konda-kavum": {
+          "description": "Pastelillos festivos de Año Nuevo hechos con harina de arroz tostada y miel de kithul, fritos en aceite de coco."
+        },
+        "kokis": {
+          "description": "Crujientes flores doradas de harina de arroz, cúrcuma y leche de coco moldeadas con hierros de latón tradicionales."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "Especialidad costera de Colombo: sepia crujiente salteada en mantequilla picante de ajo y chile con hojas de curry crujientes."
+        },
+        "ceylon-gems": {
+          "description": "Lavado artesanal de grava fluvial y tallado maestro de los célebres zafiros azules y padparadscha de Ceilán en Ratnapura."
+        },
+        "sandakada-pahana": {
+          "description": "Umbrales semicirculares de granito tallados en Anuradhapura con franjas de elefantes, leones, caballos, ocas sagradas y loto."
+        },
+        "tea-plucking": {
+          "description": "Recolección manual al amanecer de dos hojas tiernas y un brote en los brumosos jardines de té de altura de Ceilán."
+        },
+        "temple-murals": {
+          "description": "Techos de cuevas y muros sagrados pintados con pigmentos minerales naturales que narran relatos Jataka en Dambulla y Kandy."
         }
-      }
+      },
+      "showAllFood": "Ver los {count} platos tradicionales",
+      "showLessFood": "Ver menos platos",
+      "showAllHeritage": "Ver las {count} tradiciones vivas",
+      "showLessHeritage": "Ver menos tradiciones"
     },
     "stayNotes": {
       "hotel": {

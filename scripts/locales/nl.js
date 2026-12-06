@@ -502,18 +502,18 @@
       "titleStart": "Authentieke Sri Lankaanse gerechten",
       "titleEm": "& levende tradities",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Alles (16)",
-      "filterFood": "Gerechten (8)",
-      "filterHeritage": "Erfgoed & Ambacht (8)",
+      "filterAll": "Alles (24)",
+      "filterFood": "Traditionele gerechten (12)",
+      "filterHeritage": "Erfgoed & ambacht (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Traditionele Sri Lankaanse gerechten",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 kenmerkende gerechten",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Levend erfgoed & ambachten",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 levende tradities",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "Ontdek {place}",
       "items": {
         "rice-and-curry": {
           "description": "Gestoomde rode of traditionele rijst uit kleipotten met linzen-dhal, jonge jackfruit en verse kokos-sambol."
@@ -562,8 +562,36 @@
         },
         "ayurveda-hela": {
           "description": "Meer dan 2.500 jaar eiland-kruidengeneeskunde, warme shirodhara-olietherapie en stoombaden."
+        },
+        "watalappan": {
+          "description": "Gestoomde kokoscustard met donkere kithul-palmsuiker, groene kardemom, nootmuskaat en geroosterde cashewnoten."
+        },
+        "konda-kavum": {
+          "description": "Feestelijke nieuwjaarsgebakjes van geroosterd rijstmeel en warme kithul-stroop, goudbruin gebakken in kokosolie."
+        },
+        "kokis": {
+          "description": "Krokante goudgele bloemwafeltjes uit koperen vormen van rijstmeel, kurkuma en kokosmelk voor feestelijke gelegenheden."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "Geliefde kustspecialiteit uit Colombo: krokant gebakken inktvis in pittige knoflook-chiliboter met krokante kerrieblaadjes."
+        },
+        "ceylon-gems": {
+          "description": "Traditioneel edelsteenwassen in riviergrind en meesterlijk slijpen van wereldberoemde blauwe Ceylon-saffieren in Ratnapura."
+        },
+        "sandakada-pahana": {
+          "description": "Halfronde granieten maanstenen uit Anuradhapura, uitgehouwen met ringen van olifanten, leeuwen, paarden, ganzen en lotusbloemen."
+        },
+        "tea-plucking": {
+          "description": "Het bij dageraad met de hand plukken van twee jonge blaadjes en een knop op mistige hoogland-theeplantages."
+        },
+        "temple-murals": {
+          "description": "Heilige grotplafonds en tempelmuren beschilderd met natuurlijke aardpigmenten vol Jataka-verhalen in Dambulla en Kandy."
         }
-      }
+      },
+      "showAllFood": "Toon alle {count} traditionele gerechten",
+      "showLessFood": "Toon minder gerechten",
+      "showAllHeritage": "Toon alle {count} levende tradities",
+      "showLessHeritage": "Toon minder tradities"
     },
     "stayNotes": {
       "hotel": {

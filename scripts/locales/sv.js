@@ -505,18 +505,18 @@
       "titleStart": "Autentisk lankesisk mat",
       "titleEm": "& levande traditioner",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Alla (16)",
-      "filterFood": "Traditionell mat (8)",
-      "filterHeritage": "Kulturarv & Hantverk (8)",
+      "filterAll": "Alla (24)",
+      "filterFood": "Traditionell mat (12)",
+      "filterHeritage": "Kulturarv & hantverk (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Traditionella rätter från Sri Lanka",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 signaturrätter",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Levande kulturarv & hantverk",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 levande traditioner",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "Utforska {place}",
       "items": {
         "rice-and-curry": {
           "description": "Ångande rött eller traditionellt ris ur lergryta med linsdhal, ung jackfrukt och färsk kokossambol."
@@ -565,8 +565,36 @@
         },
         "ayurveda-hela": {
           "description": "Över 2 500 år av lankesisk örtmedicin, varma shirodhara-oljebehandlingar och örtångbad."
+        },
+        "watalappan": {
+          "description": "Ångad kokospudding smaksatt med mörkt kithul-palmsocker, grön kardemumma, muskot och rostade cashewnötter."
+        },
+        "konda-kavum": {
+          "description": "Festliga nyårskakor av rostat rismjöl och varm kithulsirap som friteras gyllene i kokosolja."
+        },
+        "kokis": {
+          "description": "Krispiga gyllene blomformade flarn av rismjöl, gurkmeja och kokosmjölk gräddade med traditionella mässingsjärn."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "Colombos älskade kustspecialitet: krispigt friterad bläckfisk slungad i kryddigt vitlöks- och chilismör med curryblad."
+        },
+        "ceylon-gems": {
+          "description": "Traditionell ädelstensvaskning i flodgrus och mästerlig slipning av världsberömda blå Ceylonsafirer i Ratnapura."
+        },
+        "sandakada-pahana": {
+          "description": "Halvcirkelformade månstenar i granit från Anuradhapura huggna med band av elefanter, lejon, hästar, gäss och lotusblad."
+        },
+        "tea-plucking": {
+          "description": "Handplockning i gryningen av två späda blad och en knopp i dimhöljda höglandsträdgårdar för äkta Ceylonte."
+        },
+        "temple-murals": {
+          "description": "Heliga grottak och tempelväggar i Dambulla och Kandy målade med naturliga mineralpigment och lotusmandalor."
         }
-      }
+      },
+      "showAllFood": "Visa alla {count} traditionella rätter",
+      "showLessFood": "Visa färre rätter",
+      "showAllHeritage": "Visa alla {count} levande traditioner",
+      "showLessHeritage": "Visa färre traditioner"
     },
     "stayNotes": {
       "hotel": {

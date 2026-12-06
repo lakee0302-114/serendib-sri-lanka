@@ -502,18 +502,18 @@
       "titleStart": "Authentische Küche Sri Lankas",
       "titleEm": "& gelebte Traditionen",
       "subHint": "Typische Inselgerichte, jahrhundertealtes Kunsthandwerk und lebendige Rituale.",
-      "filterAll": "Alle (16)",
-      "filterFood": "Traditionelle Gerichte (8)",
-      "filterHeritage": "Kultur & Handwerk (8)",
+      "filterAll": "Alle (24)",
+      "filterFood": "Traditionelle Küche (12)",
+      "filterHeritage": "Kultur & Handwerk (12)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Traditionelle Gerichte Sri Lankas",
-      "foodGroupCount": "8 Signature Dishes",
+      "foodGroupCount": "12 typische Gerichte",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Lebendiges Erbe & Handwerk",
-      "heritageGroupCount": "8 Living Traditions",
+      "heritageGroupCount": "12 lebendige Traditionen",
       "badgeFood": "Traditionelle Küche",
       "badgeHeritage": "Kulturerbe",
-      "explorePlace": "Explore {place}",
+      "explorePlace": "{place} entdecken",
       "items": {
         "rice-and-curry": {
           "description": "Gedämpfter roter oder traditioneller Reis aus dem Tontopf mit Linsen-Dhal, junger Jackfrucht und frischem Kokos-Sambol."
@@ -562,8 +562,36 @@
         },
         "ayurveda-hela": {
           "description": "Über 2.500 Jahre alte sri-lankische Kräuterheilkunde, warme Shirodhara-Ölgüsse und Dampfbäder."
+        },
+        "watalappan": {
+          "description": "Gedämpfter Kokos-Pudding mit dunklem Kithul-Palmzucker, grünem Kardamom, Muskatnuss und gerösteten Cashewnüssen."
+        },
+        "konda-kavum": {
+          "description": "Traditionelles Neujahrsgebäck aus geröstetem Reismehl und warmem Kithul-Sirup, kunstvoll in Kokosöl ausgebacken."
+        },
+        "kokis": {
+          "description": "Knusprige goldene Blütenwaffeln aus Reismehl, Kurkuma und Kokosmilch, mit traditionellen Messingformen gebacken."
+        },
+        "hot-butter-cuttlefish": {
+          "description": "Beliebte Küstenspezialität aus Colombo: knusprig gebackener Tintenfisch in würziger Knoblauch-Chili-Butter mit Curryblättern."
+        },
+        "ceylon-gems": {
+          "description": "Traditionelles Edelsteinwaschen in Flusskies und kunstvoller Schliff weltberühmter blauer Ceylon-Saphire in Ratnapura."
+        },
+        "sandakada-pahana": {
+          "description": "Halbrunde Granit-Mondsteine aus Anuradhapura, fein gemeißelt mit Elefanten, Löwen, Pferden, Wildgänsen und Lotosblüten."
+        },
+        "tea-plucking": {
+          "description": "Handpflückung von zwei zarten Blättern und einer Knospe im Morgennebel der Hochland-Teegärten von Ceylon."
+        },
+        "temple-murals": {
+          "description": "Mit natürlichen Erdfarben bemalte Höhlendecken und Tempelwände voller Jataka-Erzählungen und Lotosmuster in Dambulla und Kandy."
         }
-      }
+      },
+      "showAllFood": "Alle {count} traditionellen Gerichte anzeigen",
+      "showLessFood": "Weniger Gerichte anzeigen",
+      "showAllHeritage": "Alle {count} lebendigen Traditionen anzeigen",
+      "showLessHeritage": "Weniger Traditionen anzeigen"
     },
     "stayNotes": {
       "hotel": {
