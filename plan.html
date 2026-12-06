@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F7F5F0" id="meta-theme-color" />
+  <title>Plan a Trip | Serendib Travels</title>
+  <meta
+    name="description"
+    content="Design your custom Sri Lanka route step by step — choose travel dates, regions, pace, hotels or villas, and download or save your day-by-day blueprint."
+  />
+
+  <link rel="canonical" href="https://serendib-sri-lanka-three.vercel.app/plan" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <script src="./scripts/boot.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Naskh+Arabic:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/plan.css" />
+</head>
+<body class="plan-page">
+  <!-- Site Header -->
+  <header class="site-header is-scrolled" id="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand-lockup" aria-label="Serendib Sri Lanka Home">
+        <span class="brand-wordmark">SERENDIB</span>
+        <span class="brand-sinhala" id="brand-sub" aria-hidden="true">ශ්‍රී ලංකා</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="./#atlas" data-i18n="nav.atlas">Places</a>
+        <a href="./#hotels">Hotels</a>
+        <a href="./#villas">Villas</a>
+        <a href="./#compass" data-i18n="nav.compass">When to Go</a>
+        <a href="./#itineraries" data-i18n="nav.itineraries">Sample Trips</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Day / Night Theme Switcher -->
+        <button
+          type="button"
+          class="icon-pill-btn"
+          id="theme-toggle"
+          aria-label="Switch to night mode"
+          title="Toggle Day / Night theme"
+        >
+          <span id="theme-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span class="theme-label" id="theme-label">Day</span>
+        </button>
+
+        <!-- World Language Switcher -->
+        <div class="lang-wrap">
+          <button
+            type="button"
+            class="icon-pill-btn"
+            id="lang-trigger"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="lang-popover"
+            aria-label="Select language"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"></circle>
+              <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"></path>
+            </svg>
+            <span id="lang-badge">EN</span>
+          </button>
+
+          <div class="lang-popover" id="lang-popover" role="menu" aria-label="Language Selector" hidden>
+            <!-- Populated dynamically from scripts/locales/index.js -->
+          </div>
+        </div>
+
+        <!-- Route Shortlist Drawer Trigger -->
+        <button
+          type="button"
+          class="route-trigger"
+          id="open-route-drawer"
+          aria-haspopup="dialog"
+          aria-controls="route-sheet"
+          aria-label="Open saved route"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
+            <circle cx="12" cy="11" r="2.2"></circle>
+          </svg>
+          <span class="route-trigger__label" data-i18n="nav.myRoute">Route</span>
+          <span class="route-count" id="route-count">0</span>
+        </button>
+
+        <!-- Traveler Sign In / My Profile -->
+        <button
+          type="button"
+          class="icon-pill-btn account-trigger"
+          id="account-trigger"
+          aria-label="Sign In or View My Profile"
+          title="My Profile"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="account-trigger__label" id="account-trigger-label" data-i18n="account.navSignIn">Sign In</span>
+          <span class="route-count account-trip-count" id="account-trip-count" hidden>0</span>
+        </button>
+
+        <a href="./plan" class="btn btn--primary header-cta" id="header-plan-btn" aria-current="page" data-i18n="nav.planJourney">
+          Plan Trip
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="mobile-menu-open"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Mobile Full-Viewport Navigation Sheet -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
+    <div class="mobile-nav__top">
+      <div class="brand-lockup">
+        <span class="brand-wordmark">SERENDIB</span>
+        <span class="brand-sinhala" style="display:inline;">ශ්‍රී ලංකා · இலங்கை</span>
+      </div>
+      <button type="button" class="mobile-nav__close" id="mobile-menu-close" aria-label="Close navigation menu">
+        &times;
+      </button>
+    </div>
+
+    <nav class="mobile-nav__links" aria-label="Mobile sections">
+      <a href="./#atlas"><em style="font-style:normal;" data-i18n="nav.atlas">Places</em> <span>01</span></a>
+      <a href="./#hotels"><em style="font-style:normal;">Hotels</em> <span>02</span></a>
+      <a href="./#villas"><em style="font-style:normal;">Villas</em> <span>03</span></a>
+      <a href="./#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>04</span></a>
+      <a href="./#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>05</span></a>
+      <a href="./plan" aria-current="page"><em style="font-style:normal;" data-i18n="nav.planJourney">Plan Trip</em> <span>06</span></a>
+      <a href="./profile" id="mobile-account-trigger"><em style="font-style:normal;" data-i18n="account.navAccountMobile">My Profile &amp; Sign In</em> <span>07</span></a>
+    </nav>
+
+    <div class="mobile-nav__footer">
+      <button type="button" class="btn btn--primary" id="mobile-open-route" data-i18n="nav.openRouteMobile">
+        Open My Saved Route
+      </button>
+    </div>
+  </div>
+
+
+  <main class="plan-main" id="top">
+    <div class="container plan-container">
+      <div class="plan-topbar">
+        <a href="./" class="plan-back-link">&larr; Back to Serendib Explorer</a>
+      </div>
+  <!-- Trip Planner Modal -->
+  <div class="planner-overlay plan-page-shell is-open" id="planner-modal" aria-labelledby="planner-modal-title">
+    <div class="planner-backdrop" id="planner-backdrop"></div>
+    <div class="planner-dialog">
+      <header class="planner-header">
+        <div>
+          <span class="mono-label planner-eyebrow" data-i18n="planner.eyebrow">SERENDIB TRAVELS</span>
+          <h2 class="display-serif planner-title" id="planner-modal-title" data-i18n="planner.title">
+            Plan Your Sri Lanka Journey
+          </h2>
+        </div>
+        <button type="button" class="sheet-close" id="close-planner" aria-label="Close trip planner">
+          &times;
+        </button>
+      </header>
+
+      <nav class="planner-steps" id="planner-steps" aria-label="Trip planner steps">
+        <button type="button" class="planner-step-btn is-active" data-planner-nav="1" data-i18n="planner.step1Tab">1. Dates &amp; Style</button>
+        <button type="button" class="planner-step-btn" data-planner-nav="2" data-i18n="planner.step2Tab">2. Locations &amp; Route</button>
+        <button type="button" class="planner-step-btn" data-planner-nav="3" data-i18n="planner.step3Tab">3. Your Plan</button>
+      </nav>
+
+      <div class="planner-workspace" id="planner-workspace">
+        <div class="planner-stage" id="planner-stage">
+          <!-- Step 1: Status, Start Hub, Dates, Travelers, Stay, Transport & Food Taste -->
+          <div class="planner-step-pane" id="planner-pane-1">
+            <div class="planner-block">
+              <h3 class="planner-label" data-i18n="planner.presetHeading">Start with a ready-made trip</h3>
+              <p class="planner-hint" data-i18n="planner.presetHint">Choose one and change it later, or pick your own places in step 2.</p>
+              <div class="stay-grid" id="planner-ready-grid"></div>
+            </div>
+
+            <details class="entry-info entry-info--planner">
+              <summary data-i18n="entry.heading">Before you fly: visa and entry</summary>
+              <div data-entry-info></div>
+            </details>
+
+            <div class="planner-context-grid">
+              <div class="planner-block" style="margin-bottom:0;">
+                <h3 class="planner-label" data-i18n="planner.statusHeading" style="margin-bottom:0.55rem;">Your Arrival Status</h3>
+                <div class="planner-status-pills" id="planner-status-pills"></div>
+              </div>
+              <div class="planner-block" style="margin-bottom:0;">
+                <h3 class="planner-label" data-i18n="planner.startHubLabel" style="margin-bottom:0.55rem;">Starting From</h3>
+                <div class="planner-hub-pills" id="planner-hub-pills"></div>
+                <div class="planner-other-wrap" id="planner-hub-other-wrap" hidden>
+                  <input type="text" id="pln-hub-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherHubPlaceholder" placeholder="e.g. Ella, Sigiriya, Trincomalee..." aria-label="Custom starting location" />
+                </div>
+              </div>
+            </div>
+
+            <div class="planner-block">
+              <div class="planner-block__head">
+                <h3 class="planner-label" data-i18n="planner.monthHeading">Preferred Travel Month</h3>
+                <span class="planner-monsoon-fit" id="planner-monsoon-fit"></span>
+              </div>
+              <div class="planner-month-pills" id="planner-month-pills"></div>
+            </div>
+
+            <div class="planner-steppers">
+              <div class="stepper-card">
+                <label class="mono-label stepper-card__label" for="pln-date" data-i18n="planner.dateLabel">Arrival Date</label>
+                <div class="cal-field-wrap">
+                  <input type="text" readonly id="pln-date" name="arrivalDate" class="planner-date-input cal-trigger-input" placeholder="Select date" autocomplete="off" />
+                  <svg class="cal-field-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+              </div>
+
+              <div class="stepper-card">
+                <label class="mono-label stepper-card__label" for="pln-departure-date" data-i18n="planner.departureDateLabel">Departure Date</label>
+                <div class="cal-field-wrap">
+                  <input type="text" readonly id="pln-departure-date" name="departureDate" class="planner-date-input cal-trigger-input" placeholder="Select date" autocomplete="off" />
+                  <svg class="cal-field-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <span class="stepper-hint" id="planner-nights-hint"></span>
+              </div>
+
+              <div class="stepper-card">
+                <span class="mono-label stepper-card__label" data-i18n="planner.travelersLabel">Travelers</span>
+                <div class="stepper-ctrl">
+                  <button type="button" class="stepper-btn" data-step-field="travelers" data-step-delta="-1" aria-label="Decrease travelers">&minus;</button>
+                  <strong class="stepper-val" id="planner-travelers-val">2</strong>
+                  <button type="button" class="stepper-btn" data-step-field="travelers" data-step-delta="1" aria-label="Increase travelers">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="planner-date-suggestions" id="planner-date-suggestions" hidden></div>
+
+            <div class="planner-block">
+              <h3 class="planner-label" data-i18n="planner.stayHeading">Stay Collection</h3>
+              <div class="stay-grid" id="planner-stay-grid"></div>
+              <div class="planner-hotel-star-wrap" id="planner-hotel-star-wrap" hidden>
+                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;">HOTEL STAR RATING</span>
+                <div class="planner-hotel-star-pills" id="planner-hotel-star-pills"></div>
+              </div>
+              <div class="planner-hotel-star-wrap" id="planner-villa-tier-wrap" hidden>
+                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;">VILLA TIER</span>
+                <div class="planner-hotel-star-pills" id="planner-villa-tier-pills"></div>
+              </div>
+              <div class="planner-other-wrap" id="planner-stay-other-wrap" hidden>
+                <input type="text" id="pln-stay-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherStayPlaceholder" placeholder="e.g. Homestead, Airbnb, Ayurveda retreat..." aria-label="Custom stay preference" />
+              </div>
+            </div>
+
+            <div class="planner-block">
+              <h3 class="planner-label" data-i18n="planner.transportHeading">How would you like to travel?</h3>
+              <div class="transport-pills" id="planner-transport-pills"></div>
+              <div class="planner-other-wrap" id="planner-transport-other-wrap" hidden>
+                <input type="text" id="pln-transport-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherTransportPlaceholder" placeholder="e.g. Private van, tuk-tuk, domestic flight..." aria-label="Custom transport preference" />
+              </div>
+            </div>
+
+            <div class="planner-block">
+              <h3 class="planner-label" data-i18n="planner.foodHeading">Where &amp; What to Eat</h3>
+              <div class="quick-tags" id="planner-food-tags"></div>
+              <div class="planner-other-wrap" id="planner-food-other-wrap" hidden>
+                <input type="text" id="pln-food-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherFoodPlaceholder" placeholder="e.g. Halal, gluten-free, vegan, fine dining..." aria-label="Custom dining preference" />
+              </div>
+            </div>
+
+            <div class="planner-block">
+              <h3 class="planner-label" data-i18n="planner.interestsHeading">What do you love most?</h3>
+              <div class="quick-tags" id="planner-interest-tags"></div>
+              <div class="planner-other-wrap" id="planner-interest-other-wrap" hidden>
+                <input type="text" id="pln-interest-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherInterestPlaceholder" placeholder="e.g. Surfing, wellness, photography..." aria-label="Custom trip interests" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Visual Route, Sights, Dining & Transfers Builder -->
+          <div class="planner-step-pane" id="planner-pane-2" hidden>
+            <div class="planner-block">
+              <div class="planner-block__head">
+                <h3 class="planner-label" id="planner-dest-heading">Select Destinations</h3>
+                <div class="planner-presets" id="planner-presets"></div>
+              </div>
+              <div class="planner-dest-filters" id="planner-dest-filters"></div>
+              <div class="planner-stop-hotels" id="planner-stop-hotels" hidden></div>
+              <div class="planner-dest-grid" id="planner-dest-grid"></div>
+            </div>
+
+            <div class="planner-route-builder" id="planner-route-builder">
+              <div class="planner-block__head">
+                <h3 class="planner-label" data-i18n="planner.routeOrderHeading">Locations, Stays &amp; Transfers</h3>
+              </div>
+              <div class="planner-route-cards" id="planner-route-cards"></div>
+            </div>
+          </div>
+
+          <!-- Step 3: Day-by-Day Blueprint Review + Cloud Save / Concierge Form -->
+          <div class="planner-step-pane" id="planner-pane-3" hidden>
+            <div class="planner-send-intro">
+              <h3 data-i18n="planner.saveConciergeHeading">Send your trip request</h3>
+              <p data-i18n="planner.sendIntro">Add your name and email, then press the button below. No payment is taken on this website.</p>
+            </div>
+            <form id="planner-form" class="planner-form">
+              <div class="form-group">
+                <label for="pln-name" data-i18n="planner.nameLabel">Full Name</label>
+                <input id="pln-name" name="name" type="text" maxlength="120" autocomplete="name" data-i18n-placeholder="contact.namePlaceholder" placeholder="Kavinda Perera" required />
+              </div>
+
+              <div class="form-group">
+                <label for="pln-email" data-i18n="planner.emailLabel">Email Address</label>
+                <input id="pln-email" name="email" type="email" maxlength="160" autocomplete="email" data-i18n-placeholder="contact.emailPlaceholder" placeholder="you@domain.com" required />
+              </div>
+
+              <div class="form-group field-full">
+                <label for="pln-origin" data-i18n="planner.originLabel">Flying From (Optional)</label>
+                <input id="pln-origin" name="origin" type="text" maxlength="120" autocomplete="country-name" data-i18n-placeholder="planner.originPlaceholder" placeholder="London / Dubai / Singapore" />
+              </div>
+
+              <div class="form-group field-full">
+                <label for="pln-notes" data-i18n="planner.notesLabel">Special Notes</label>
+                <textarea id="pln-notes" name="notes" maxlength="1000" data-i18n-placeholder="planner.notesPlaceholder" placeholder="Honeymoon suites, wildlife focus, dietary notes..."></textarea>
+              </div>
+            </form>
+            <div id="planner-next-steps"></div>
+            <div class="planner-auth-hint" id="planner-auth-hint" hidden></div>
+            <div class="planner-day-review" id="planner-mobile-review"></div>
+          </div>
+
+          <!-- Confirmed Blueprint View -->
+          <div class="planner-confirmed" id="planner-confirmed" hidden></div>
+        </div>
+
+        <!-- Right Live Blueprint Sidebar -->
+        <aside class="planner-aside" id="planner-aside" aria-label="Live Route Blueprint">
+          <div class="planner-aside__head">
+            <h3 class="display-serif" style="margin:0; font-size:1.3rem;" data-i18n="planner.summaryTitle">Route Blueprint</h3>
+            <span class="mono-label planner-aside__count" id="planner-aside-count"></span>
+          </div>
+          <div class="planner-aside__transit-bar" id="planner-aside-transit"></div>
+
+          <div class="planner-aside__monsoon" id="planner-aside-monsoon"></div>
+          <div class="planner-aside__specs" id="planner-aside-specs"></div>
+
+          <p class="mono-label" style="color:var(--ink-muted); margin:1rem 0 0.45rem;" data-i18n="planner.summaryStops">Selected Stops</p>
+          <div class="planner-aside__stops" id="planner-aside-stops"></div>
+        </aside>
+      </div>
+
+      <footer class="planner-footer" id="planner-footer">
+        <div class="planner-footer__meta">
+          <span class="mono-label" id="planner-step-meta">Step 1 of 3</span>
+          <span class="planner-footer__mobile-summary" id="planner-mobile-summary"></span>
+        </div>
+        <div class="planner-footer__actions">
+          <button type="button" class="btn btn--outline" id="planner-back-btn" hidden data-i18n="planner.backBtn">Back</button>
+          <button type="button" class="btn btn--primary" id="planner-next-btn">
+            <span id="planner-next-label" data-i18n="planner.nextBtn">Continue</span>
+            <span class="arrow-icon" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-lockup" style="margin-bottom:0.85rem;">
+            <span class="brand-wordmark">SERENDIB</span>
+            <span class="brand-sinhala" style="display:inline;">ශ්‍රී ලංකා · இலங்கை</span>
+          </div>
+          <p style="max-width:38ch; color:var(--ink-on-dark-muted); font-size:0.9rem; margin:0 0 1rem;" data-i18n="footer.blurb"></p>
+          <p class="mono-label" style="color:var(--accent-brass); margin:0;" data-i18n="footer.greeting"></p>
+        </div>
+
+        <div>
+          <h3 class="mono-label footer-heading" data-i18n="footer.colExplore">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="./#atlas" data-i18n="nav.atlas">Places</a></li>
+            <li><a href="./#hotels">Hotels</a></li>
+            <li><a href="./#villas">Villas</a></li>
+            <li><a href="./#compass" data-i18n="nav.compass">Seasons</a></li>
+            <li><a href="./#itineraries" data-i18n="nav.itineraries">Routes</a></li>
+            <li><a href="./#field-notes" data-i18n="nav.fieldNotes">Tips</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="mono-label footer-heading" data-i18n="footer.colRegions">Key Regions</h3>
+          <ul class="footer-links">
+            <li><a href="./#atlas" data-jump-region="cultural" data-i18n="atlas.filters.cultural">Cultural Triangle</a></li>
+            <li><a href="./#atlas" data-jump-region="highlands" data-i18n="atlas.filters.highlands">Central Highlands</a></li>
+            <li><a href="./#atlas" data-jump-region="south" data-i18n="atlas.filters.south">Southern Coast</a></li>
+            <li><a href="./#atlas" data-jump-region="northeast" data-i18n="atlas.filters.northeast">North &amp; East</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="mono-label footer-heading" data-i18n="footer.colDesk">Travel Desk</h3>
+          <ul class="footer-links">
+            <li><a href="./#field-notes" data-i18n="nav.fieldNotes">Field Notes</a></li>
+            <li><a href="./plan" data-i18n="nav.planJourney">Plan Trip</a></li>
+          </ul>
+          <div class="footer-contact" id="footer-contact" hidden></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.copyright">&copy; 2026 Serendib Travels (Pvt) Ltd</span>
+        <span style="opacity:0.75; font-size:0.82rem;">
+          <a href="./privacy" style="color:var(--ink-on-dark-muted);">Privacy Policy</a>
+          &nbsp;&middot;&nbsp;
+          <a href="./terms" style="color:var(--ink-on-dark-muted);">Terms of Service</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Cookie Notice -->
+  <div id="cookie-banner" role="alertdialog" aria-label="Cookie notice" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#1E2E29;color:#F2EFE8;padding:13px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.86rem;border-top:1px solid rgba(242,239,232,0.14);">
+    <span style="flex:1;min-width:220px;">This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used. <a href="./privacy" style="color:#A9CFC6;">Privacy Policy</a></span>
+    <button id="cookie-accept" type="button" style="background:#EAE4D7;color:#1E2E29;border:none;border-radius:999px;padding:8px 18px;font-weight:600;cursor:pointer;white-space:nowrap;">OK, got it</button>
+  </div>
+
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="sheet-backdrop" hidden></div>
+
+  <!-- Destination Info Drawer -->
+  <aside class="sheet-panel" id="dossier-sheet" role="dialog" aria-modal="true" aria-labelledby="dossier-title" hidden>
+    <div class="sheet-header">
+      <span class="mono-label" id="dossier-kicker" style="color:var(--accent-terracotta);">DESTINATION INFO</span>
+      <button type="button" class="sheet-close" id="close-dossier" aria-label="Close">&times;</button>
+    </div>
+    <div class="sheet-body" id="dossier-body"></div>
+    <div class="sheet-footer">
+      <span class="mono-label" id="dossier-nights" style="color:var(--ink-muted);"></span>
+      <button type="button" class="btn btn--primary" id="dossier-save-btn"></button>
+    </div>
+  </aside>
+
+  <!-- Saved Route Shortlist Drawer / Mobile Bottom Sheet -->
+  <aside class="sheet-panel" id="route-sheet" role="dialog" aria-modal="true" aria-labelledby="route-sheet-title" hidden>
+    <div class="sheet-header">
+      <div>
+        <span class="mono-label" style="color:var(--accent-terracotta);" data-i18n="routeSheet.kicker">ROUTE SHORTLIST</span>
+        <h2 class="display-serif" id="route-sheet-title" style="margin:0.15rem 0 0; font-size:1.75rem;" data-i18n="routeSheet.title">
+          Your Sri Lanka Route
+        </h2>
+      </div>
+      <button type="button" class="sheet-close" id="close-route" aria-label="Close">&times;</button>
+    </div>
+    <div class="sheet-body" id="route-sheet-body"></div>
+    <div class="sheet-footer">
+      <div>
+        <span class="mono-label" style="display:block; color:var(--ink-muted);" data-i18n="routeSheet.recommendedPace">RECOMMENDED PACE</span>
+        <strong id="route-total-nights" style="font-size:0.95rem;">0 Nights</strong>
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <button type="button" class="btn btn--outline" id="clear-route-btn" data-i18n="routeSheet.clearBtn">Clear</button>
+        <button type="button" class="btn btn--primary" id="apply-route-to-form" data-i18n="routeSheet.sendBtn">Send to Desk &rarr;</button>
+      </div>
+    </div>
+  </aside>
+
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Print / PDF Dossier Container -->
+  <div id="print-dossier" class="print-dossier" aria-hidden="true"></div>
+
+  <!-- Custom Serendib Calendar Popover -->
+  <div class="serendib-cal" id="serendib-cal" role="dialog" aria-label="Choose date" hidden></div>
+
+  <script defer src="./scripts/contact.js"></script>
+  <script defer src="./scripts/data.js"></script>
+  <script defer src="./scripts/locales/index.js"></script>
+  <script defer src="./scripts/locales/en.js"></script>
+  <script defer src="./scripts/locales/en-gb.js"></script>
+  <script defer src="./scripts/locales/ta.js"></script>
+  <script defer src="./scripts/locales/hi.js"></script>
+  <script defer src="./scripts/locales/fr.js"></script>
+  <script defer src="./scripts/locales/de.js"></script>
+  <script defer src="./scripts/locales/es.js"></script>
+  <script defer src="./scripts/locales/it.js"></script>
+  <script defer src="./scripts/locales/nl.js"></script>
+  <script defer src="./scripts/locales/pt.js"></script>
+  <script defer src="./scripts/locales/ru.js"></script>
+  <script defer src="./scripts/locales/ja.js"></script>
+  <script defer src="./scripts/locales/ko.js"></script>
+  <script defer src="./scripts/locales/zh.js"></script>
+  <script defer src="./scripts/locales/ar.js"></script>
+  <script defer src="./scripts/locales/si.js"></script>
+  <script defer src="./scripts/locales/pl.js"></script>
+  <script defer src="./scripts/locales/tr.js"></script>
+  <script defer src="./scripts/locales/sv.js"></script>
+  <script defer src="./scripts/locales/th.js"></script>
+  <script defer src="./scripts/locales/id.js"></script>
+  <script defer src="./scripts/locales/vi.js"></script>
+  <script defer src="./scripts/locales/he.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1" crossorigin="anonymous"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
+  <script defer src="./scripts/firebase.js"></script>
+  <script defer src="./scripts/app.js"></script>
+</body>
+</html>

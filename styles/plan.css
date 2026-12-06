@@ -1,0 +1,132 @@
+/* Dedicated Plan a Trip Studio Page */
+
+.plan-page {
+  min-height: 100vh;
+  background-color: var(--bg-cream);
+}
+
+.plan-main {
+  padding-top: calc(var(--header-h, 72px) + 1.5rem);
+  padding-bottom: 4.5rem;
+}
+
+.plan-container {
+  max-width: 1240px;
+}
+
+.plan-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.plan-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--accent-tea);
+  text-decoration: none;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline);
+  background-color: var(--bg-paper);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.plan-back-link:hover {
+  border-color: var(--accent-tea);
+  transform: translateX(-2px);
+}
+
+/* Convert planner overlay shell into an inline dedicated page workspace */
+.plan-page-shell.planner-overlay {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  display: block;
+  padding: 0;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.plan-page-shell .planner-backdrop {
+  display: none;
+}
+
+.plan-page-shell .planner-dialog {
+  width: 100%;
+  height: auto;
+  min-height: calc(100dvh - 170px);
+  max-height: none;
+  transform: none;
+  border-radius: 20px;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 22px 60px rgba(10, 18, 14, 0.08);
+  overflow: visible;
+}
+
+.plan-page-shell .planner-header {
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  background-color: var(--bg-cream);
+}
+
+.plan-page-shell .planner-steps {
+  background-color: var(--bg-cream);
+}
+
+.plan-page-shell .planner-workspace {
+  overflow: visible;
+  align-items: start;
+}
+
+.plan-page-shell .planner-stage {
+  overflow-y: visible;
+}
+
+@media (min-width: 920px) {
+  .plan-page-shell .planner-aside {
+    position: sticky;
+    top: calc(var(--header-h, 72px) + 1rem);
+    align-self: start;
+    max-height: calc(100dvh - var(--header-h, 72px) - 5.5rem);
+    overflow-y: auto;
+  }
+}
+
+.plan-page-shell .planner-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  background-color: var(--bg-cream);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+@media (max-width: 640px) {
+  .plan-main {
+    padding-top: calc(var(--header-h, 64px) + 0.85rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .plan-page-shell .planner-dialog {
+    border-radius: 14px;
+  }
+
+  .plan-page-shell .planner-header {
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+  }
+
+  .plan-page-shell .planner-footer {
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+  }
+}

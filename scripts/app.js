@@ -763,6 +763,7 @@
   }
 
   function renderDestinations() {
+    if (!dom.atlasGrid) return;
     var all = getMergedDestinations();
     var q = String(state.atlasQuery || '').trim().toLowerCase();
     var filtered = state.activeRegion === 'all'
@@ -1343,14 +1344,20 @@
         }
       });
     });
-    dom.atlasPrev.addEventListener('click', function () {
-      var dirFactor = document.documentElement.dir === 'rtl' ? 1 : -1;
-      dom.atlasGrid.scrollBy({ left: dirFactor * window.innerWidth * 0.82, behavior: 'smooth' });
-    });
-    dom.atlasNext.addEventListener('click', function () {
-      var dirFactor = document.documentElement.dir === 'rtl' ? -1 : 1;
-      dom.atlasGrid.scrollBy({ left: dirFactor * window.innerWidth * 0.82, behavior: 'smooth' });
-    });
+    if (dom.atlasPrev) {
+      dom.atlasPrev.addEventListener('click', function () {
+        if (!dom.atlasGrid) return;
+        var dirFactor = document.documentElement.dir === 'rtl' ? 1 : -1;
+        dom.atlasGrid.scrollBy({ left: dirFactor * window.innerWidth * 0.82, behavior: 'smooth' });
+      });
+    }
+    if (dom.atlasNext) {
+      dom.atlasNext.addEventListener('click', function () {
+        if (!dom.atlasGrid) return;
+        var dirFactor = document.documentElement.dir === 'rtl' ? -1 : 1;
+        dom.atlasGrid.scrollBy({ left: dirFactor * window.innerWidth * 0.82, behavior: 'smooth' });
+      });
+    }
 
     if (dom.atlasExpandBtn) {
       dom.atlasExpandBtn.addEventListener('click', function () {
@@ -1395,7 +1402,9 @@
   }
 
   function syncRouteUI() {
-    dom.routeCount.textContent = String(state.savedStopIds.length);
+    if (dom.routeCount) {
+      dom.routeCount.textContent = String(state.savedStopIds.length);
+    }
     renderDestinations();
 
     var savedObjects = getSavedStopObjects();
@@ -1426,7 +1435,7 @@
     }
 
     if (state.activeDossierId) updateDossierFooter(state.activeDossierId);
-    if (!dom.routeSheet.hidden) renderRouteSheet();
+    if (dom.routeSheet && !dom.routeSheet.hidden) renderRouteSheet();
     if (state.planner.open) renderPlannerModal();
   }
 
@@ -1446,6 +1455,7 @@
   var ZONE_FILL = { optimal: '#F4A933', good: '#18A999', caution: '#607D8B' };
 
   function renderMonthButtons() {
+    if (!dom.monthGrid) return;
     dom.monthGrid.innerHTML = MONTH_CODES.map(function (code) {
       var active = code === state.activeMonth;
       return (
@@ -1493,6 +1503,7 @@
       Object.keys(levels).filter(function (z) { return levels[z] === 'good'; })[0] || 'cultural';
     var bestZoneLabel = state.locale.ui.atlas.filters[bestZone] || ui.zones[bestZone];
 
+    if (!dom.compassReadout) return;
     dom.compassReadout.innerHTML =
       '<span class="mono-label" style="color: var(--accent-tea); display:block; margin-bottom:0.3rem;">' +
       m.fullName + '</span>' +
@@ -1522,6 +1533,7 @@
      Curated Itineraries
      ------------------------------------------------------------------------ */
   function renderItineraries() {
+    if (!dom.itineraryTabs || !dom.itineraryStage) return;
     var keys = Object.keys(state.locale.itineraries);
     var t = state.locale.ui.itineraries;
 
@@ -1569,7 +1581,7 @@
       applyItineraryPreset(state.activeItineraryId);
       syncRouteUI();
       showToast(state.locale.ui.toasts.loadedRoute.replace('{title}', active.title));
-      openPlannerModal(1);
+      window.location.href = './plan';
     });
   }
 
@@ -1881,38 +1893,46 @@
   }
 
   function initSheets() {
-    dom.openRouteBtn.addEventListener('click', openRouteSheet);
-    dom.closeDossierBtn.addEventListener('click', closeAllSheets);
-    dom.closeRouteBtn.addEventListener('click', closeAllSheets);
-    dom.backdrop.addEventListener('click', closeAllSheets);
+    if (dom.openRouteBtn) dom.openRouteBtn.addEventListener('click', openRouteSheet);
+    if (dom.closeDossierBtn) dom.closeDossierBtn.addEventListener('click', closeAllSheets);
+    if (dom.closeRouteBtn) dom.closeRouteBtn.addEventListener('click', closeAllSheets);
+    if (dom.backdrop) dom.backdrop.addEventListener('click', closeAllSheets);
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         closeLangPopover();
-        closePlannerModal();
+        if (!isPlanPage()) closePlannerModal();
         closeAllSheets();
-        dom.mobileNav.classList.remove('is-open');
-        dom.mobileNav.setAttribute('aria-hidden', 'true');
-        dom.mobileMenuOpen.setAttribute('aria-expanded', 'false');
+        if (dom.mobileNav) {
+          dom.mobileNav.classList.remove('is-open');
+          dom.mobileNav.setAttribute('aria-hidden', 'true');
+        }
+        if (dom.mobileMenuOpen) dom.mobileMenuOpen.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('drawer-open');
       }
     });
 
-    dom.dossierSaveBtn.addEventListener('click', function () {
-      if (state.activeDossierId) toggleSavedStop(state.activeDossierId);
-    });
+    if (dom.dossierSaveBtn) {
+      dom.dossierSaveBtn.addEventListener('click', function () {
+        if (state.activeDossierId) toggleSavedStop(state.activeDossierId);
+      });
+    }
 
-    dom.clearRouteBtn.addEventListener('click', function () {
-      state.savedStopIds = [];
-      persistSavedStops();
-      syncRouteUI();
-      showToast(state.locale.ui.toasts.cleared);
-    });
+    if (dom.clearRouteBtn) {
+      dom.clearRouteBtn.addEventListener('click', function () {
+        state.savedStopIds = [];
+        persistSavedStops();
+        syncRouteUI();
+        showToast(state.locale.ui.toasts.cleared);
+      });
+    }
 
-    dom.applyRouteBtn.addEventListener('click', function () {
-      closeAllSheets();
-      openPlannerModal(1);
-    });
+    if (dom.applyRouteBtn) {
+      dom.applyRouteBtn.addEventListener('click', function () {
+        closeAllSheets();
+        window.location.href = './plan';
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -2523,7 +2543,15 @@
     return lines.join('\n');
   }
 
+  function isPlanPage() {
+    return Boolean(document.body && document.body.classList.contains('plan-page'));
+  }
+
   function openPlannerModal(startStep) {
+    if (!isPlanPage() && !dom.plannerModal) {
+      window.location.href = './plan';
+      return;
+    }
     state.planner.open = true;
     state.planner.confirmed = null;
     state.planner.step = startStep || 1;
@@ -2535,22 +2563,32 @@
       clearTimeout(toastTimer);
     }
 
-    dom.dossierSheet.classList.remove('is-open');
-    dom.routeSheet.classList.remove('is-open');
-    dom.dossierSheet.hidden = true;
-    dom.routeSheet.hidden = true;
-    dom.backdrop.classList.remove('is-open');
-    dom.backdrop.hidden = true;
+    if (dom.dossierSheet) {
+      dom.dossierSheet.classList.remove('is-open');
+      dom.dossierSheet.hidden = true;
+    }
+    if (dom.routeSheet) {
+      dom.routeSheet.classList.remove('is-open');
+      dom.routeSheet.hidden = true;
+    }
+    if (dom.backdrop) {
+      dom.backdrop.classList.remove('is-open');
+      dom.backdrop.hidden = true;
+    }
 
     renderPlannerModal();
+    if (!dom.plannerModal) return;
     dom.plannerModal.hidden = false;
     requestAnimationFrame(function () {
       dom.plannerModal.classList.add('is-open');
-      document.body.classList.add('drawer-open');
+      if (!isPlanPage()) {
+        document.body.classList.add('drawer-open');
+      }
     });
   }
 
   function closePlannerModal() {
+    if (isPlanPage()) return;
     if (!dom.plannerModal || dom.plannerModal.hidden) return;
     state.planner.open = false;
     dom.plannerModal.classList.remove('is-open');
@@ -3639,15 +3677,28 @@
     document.querySelectorAll('[data-open-planner]').forEach(function (trigger) {
       trigger.addEventListener('click', function (e) {
         e.preventDefault();
-        dom.mobileNav.classList.remove('is-open');
-        dom.mobileNav.setAttribute('aria-hidden', 'true');
-        dom.mobileMenuOpen.setAttribute('aria-expanded', 'false');
-        openPlannerModal(1);
+        if (dom.mobileNav) {
+          dom.mobileNav.classList.remove('is-open');
+          dom.mobileNav.setAttribute('aria-hidden', 'true');
+        }
+        if (dom.mobileMenuOpen) {
+          dom.mobileMenuOpen.setAttribute('aria-expanded', 'false');
+        }
+        if (isPlanPage()) {
+          setPlannerStep(1);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          window.location.href = './plan';
+        }
       });
     });
 
-    dom.closePlannerBtn.addEventListener('click', closePlannerModal);
-    dom.plannerBackdrop.addEventListener('click', closePlannerModal);
+    if (dom.closePlannerBtn && !isPlanPage()) {
+      dom.closePlannerBtn.addEventListener('click', closePlannerModal);
+    }
+    if (dom.plannerBackdrop && !isPlanPage()) {
+      dom.plannerBackdrop.addEventListener('click', closePlannerModal);
+    }
 
     dom.plannerSteps.querySelectorAll('[data-planner-nav]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -4754,14 +4805,24 @@
     }
     try {
       var urlParams = new URLSearchParams(window.location.search || '');
-      if (urlParams.get('editTrip') === '1') {
-        var rawEdit = sessionStorage.getItem('serendib_edit_trip_v1');
-        if (rawEdit) {
-          sessionStorage.removeItem('serendib_edit_trip_v1');
-          loadTripIntoPlanner(JSON.parse(rawEdit));
+      if (isPlanPage()) {
+        if (urlParams.get('editTrip') === '1') {
+          var rawEdit = sessionStorage.getItem('serendib_edit_trip_v1');
+          if (rawEdit) {
+            sessionStorage.removeItem('serendib_edit_trip_v1');
+            loadTripIntoPlanner(JSON.parse(rawEdit));
+          } else {
+            openPlannerModal(1);
+          }
+        } else {
+          openPlannerModal(1);
         }
+      } else if (urlParams.get('editTrip') === '1') {
+        window.location.replace('./plan?editTrip=1');
+        return;
       } else if (urlParams.get('plan') === '1') {
-        setTimeout(function () { openPlannerModal(1); }, 120);
+        window.location.replace('./plan');
+        return;
       } else if (urlParams.get('place')) {
         setTimeout(function () { openDossierSheet(urlParams.get('place')); }, 120);
       }

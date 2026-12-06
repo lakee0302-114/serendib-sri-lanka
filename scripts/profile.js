@@ -448,7 +448,7 @@
 
   function openTripInPlanner(trip) {
     try { sessionStorage.setItem(EDIT_TRIP_KEY, JSON.stringify(trip)); } catch (e) {}
-    window.location.href = './?editTrip=1';
+    window.location.href = './plan?editTrip=1';
   }
 
   function renderTripDetail(trip) {

@@ -10,6 +10,10 @@
       "destination": "https://serendib-sri-lanka.firebaseapp.com/__/firebase/init.json"
     },
     {
+      "source": "/plan",
+      "destination": "/plan.html"
+    },
+    {
       "source": "/profile",
       "destination": "/profile.html"
     },
