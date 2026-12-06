@@ -86,11 +86,10 @@
 
 @media (min-width: 920px) {
   .plan-page-shell .planner-aside {
-    position: sticky;
-    top: 5.5rem;
-    align-self: start;
-    max-height: calc(100dvh - 10rem);
-    overflow-y: auto;
+    position: static;
+    align-self: stretch;
+    max-height: none;
+    overflow-y: visible;
   }
 }
 
