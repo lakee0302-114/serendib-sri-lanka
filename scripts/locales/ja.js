@@ -19,7 +19,12 @@
       "myRoute": "ルート",
       "planJourney": "旅程作成",
       "openRouteMobile": "保存ルートを見る",
-      "deskCoord": "コロンボ案内窓口 · スリランカ"
+      "deskCoord": "コロンボ案内窓口 · スリランカ",
+      "hotels": "ホテル",
+      "villas": "ヴィラ",
+      "culture": "食文化と伝統",
+      "backExplorer": "← トップへ戻る",
+      "skipToContent": "本文へスキップ"
     },
     "theme": {
       "toDark": "ナイトモードへ",
@@ -95,7 +100,12 @@
       "savedStop": "✓ 保存済",
       "nightsUnit": "泊",
       "showAllBtn": "全{count}カ所を見る",
-      "showLessBtn": "最初の行に戻す"
+      "showLessBtn": "最初の行に戻す",
+      "subHint": "Tap any place for photos, travel tips & nearby hotels — or add stops to build your custom route.",
+      "searchPlaceholder": "スポットや地域を検索...",
+      "emptyTitle": "No places matched \"{query}\"",
+      "emptySub": "Try another region or reset your filters to view all {count} places.",
+      "resetBtn": "すべて表示"
     },
     "compass": {
       "eyebrow": "03 / モンスーン羅針盤",
@@ -113,7 +123,9 @@
         "highlands": "紅茶高原",
         "cultural": "文化三角地帯",
         "northeast": "北・東海岸"
-      }
+      },
+      "tapHint": "Tap any zone on the map or cards to browse matching places.",
+      "exploreJump": "スポットを見る"
     },
     "itineraries": {
       "eyebrow": "04 / おすすめ旅程",
@@ -223,6 +235,10 @@
         "honest": {
           "title": "小規模ブティックステイ",
           "sub": "温かな隠れ家宿と海辺のエコロッジ"
+        },
+        "hotels": {
+          "title": "Hotels (3★ / 4★ / 5★)",
+          "sub": "Curated 3, 4 & 5-star hotels near each place"
         }
       },
       "transportHeading": "移動手段",
@@ -290,7 +306,49 @@
       "otherStayPlaceholder": "例：ホームステイ、Airbnb、アーユルヴェーダ滞在...",
       "otherTransportPlaceholder": "例：専用バン、トゥクトゥク、国内線...",
       "otherFoodPlaceholder": "例：ハラール、ヴィーガン、グルテンフリー...",
-      "otherInterestPlaceholder": "例：サーフィン、スパ、写真撮影..."
+      "otherInterestPlaceholder": "例：サーフィン、スパ、写真撮影...",
+      "otherHubPlaceholder": "e.g. Ella, Sigiriya, Trincomalee...",
+      "datePlaceholder": "日付を選択",
+      "hotelStarLabel": "HOTEL STAR RATING",
+      "starAll": "All (3★–5★)",
+      "star5": "★ 5-Star",
+      "star4": "★ 4-Star",
+      "star3": "★ 3-Star",
+      "villaTierLabel": "VILLA TIER",
+      "villaAll": "All Villas",
+      "villaLuxury": "★ Luxury",
+      "villaSemi": "★ Semi-Luxury",
+      "villaBudget": "★ Budget",
+      "paceHeading": "ご希望の旅のペースは？",
+      "paceRelaxed": "ゆったり",
+      "paceBalanced": "バランス重視",
+      "paceExplorer": "アクティブ周遊",
+      "paceShortRelaxed": "Relaxed pace",
+      "paceShortBalanced": "Balanced pace",
+      "paceShortExplorer": "Explorer pace",
+      "groupHeading": "ご旅行のスタイルは？",
+      "groupCouple": "カップル・夫婦",
+      "groupFamily": "家族",
+      "groupFriends": "友人グループ",
+      "groupSolo": "ひとり旅",
+      "suggestKicker": "回答に合わせたおすすめルート",
+      "suggestDefaultInterests": "Best seasonal highlights",
+      "suggestSub": "Swap any stop below, adjust nights, remove places, or tap + in the destination grid to add more.",
+      "refreshSuggestBtn": "↻ おすすめを再作成",
+      "addPlacesBtn": "+ スポットを追加",
+      "swapWithLabel": "入れ替え候補:",
+      "bookLabel": "Book",
+      "otherNearby": "Other available nearby",
+      "reorderHint": "Drag or use ↑ ↓ to reorder",
+      "autoOrderBtn": "Auto-Order",
+      "dateSuggestKicker": "SUGGESTED FOR {nights} {nightsLabel} · {month}",
+      "dateSuggestSub": "Best weather & fit for your dates — tap + Add to choose any place.",
+      "stayPickerHotelsHead": "RECOMMENDED HOTELS FOR YOUR STOPS (TAP TO SELECT)",
+      "stayPickerVillasHead": "RECOMMENDED VILLAS FOR YOUR STOPS (TAP TO SELECT)",
+      "stayPickerTapHotel": "Tap a hotel below",
+      "stayPickerTapVilla": "Tap a villa below",
+      "stopHotelsPrefix": "HOTELS NEAR ",
+      "stopVillasPrefix": "VILLAS NEAR "
     },
     "account": {
       "navSignIn": "ログイン",
@@ -330,7 +388,18 @@
       "savePendingBanner": "ログインまたは登録するとこのプランをいつでも見返せます。",
       "savePendingBtn": "ログインして保存",
       "signedInAutoSave": "{email} としてログイン中 — 自動保存されます。",
-      "viewInMyTripsBtn": "マイトリップで見る"
+      "viewInMyTripsBtn": "マイトリップで見る",
+      "savedPlacesTab": "Saved Places",
+      "savedPlacesTitle": "Your Saved Sri Lanka Places",
+      "savedPlacesSub": "Places you added to your route shortlist while browsing the explorer.",
+      "browsePlacesBtn": "Browse Places",
+      "planWithRouteBtn": "Plan Trip with Route",
+      "noSavedPlacesTitle": "No saved places yet",
+      "noSavedPlacesSub": "Explore Sri Lanka destinations and click \"+ Add\" on any place to build your custom shortlist here.",
+      "profileHint": "Your contact details and travel style preferences are pre-filled when planning new trips.",
+      "resetEmailBtn": "Send Password Reset Email",
+      "showPw": "Show",
+      "hidePw": "Hide"
     },
     "footer": {
       "blurb": "季節風と景観から編むスリランカ旅アトラス。",
@@ -339,7 +408,11 @@
       "colRegions": "地域",
       "colDesk": "案内",
       "deskNote": "コロンボ · ゴール · キャンディ",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd"
+      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "privacy": "プライバシーポリシー",
+      "terms": "利用規約",
+      "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
+      "cookieOk": "了解"
     },
     "dossier": {
       "kickerPrefix": "詳細メモ",
@@ -352,7 +425,10 @@
       "etiquette": "作法：",
       "nightsRec": "泊推奨",
       "addBtn": "+ ルートに追加",
-      "removeBtn": "✓ 保存済（削除）"
+      "removeBtn": "✓ 保存済（削除）",
+      "locationHeading": "地図",
+      "openGoogleMaps": "Google マップ",
+      "openAppleMaps": "Apple マップ"
     },
     "routeSheet": {
       "kicker": "ルート",
@@ -378,6 +454,148 @@
       "copyFallback": "先に場所を保存してください",
       "compiled": "プラン {ref} 作成完了",
       "langChanged": "日本語に切り替えました"
+    },
+    "hotels": {
+      "eyebrow": "カテゴリー別ホテル",
+      "titleStart": "3つ星・4つ星・5つ星ホテル",
+      "titleEm": "各スポット周辺",
+      "subHint": "Search by hotel or destination, filter by stars, or check live dates directly on Booking.com & maps.",
+      "searchPlaceholder": "ホテル名・地名で検索...",
+      "filterAll": "すべて",
+      "filter5": "5つ星ラグジュアリー",
+      "filter4": "4つ星ブティック",
+      "filter3": "3つ星コンフォート",
+      "allDestinations": "すべての目的地 ({count})",
+      "star5": "5-Star",
+      "star4": "4-Star",
+      "star3": "3-Star",
+      "nearPlace": "{place} 周辺",
+      "checkBooking": "Booking.comで確認",
+      "showAll": "全 {count} 軒のホテルを表示",
+      "showLess": "閉じる",
+      "emptyTitle": "No hotels matched your current filter",
+      "emptySub": "Try switching star rating, choosing All Destinations, or clearing your search text.",
+      "resetBtn": "Reset Hotel Filters",
+      "browseNear": "Browse Hotels Near {place}"
+    },
+    "villas": {
+      "eyebrow": "プライベートヴィラ",
+      "titleStart": "ラグジュアリー・セミラグジュアリー・バジェットヴィラ",
+      "titleEm": "各スポット周辺",
+      "subHint": "Handpicked Sri Lankan villas verified on Booking.com — filter by tier or destination, or check live dates.",
+      "searchPlaceholder": "ヴィラ名・地名で検索...",
+      "filterAll": "すべてのヴィラ",
+      "filterLuxury": "ラグジュアリー",
+      "filterSemi": "セミラグジュアリー",
+      "filterBudget": "バジェット",
+      "badgeLuxury": "Luxury Villa",
+      "badgeSemi": "Semi-Luxury Villa",
+      "badgeBudget": "Budget Villa",
+      "showAll": "全 {count} 軒のヴィラを表示",
+      "showLess": "閉じる",
+      "emptyTitle": "No villas matched your current filter",
+      "emptySub": "Try switching villa tier, choosing All Destinations, or clearing your search text.",
+      "resetBtn": "Reset Villa Filters"
+    },
+    "culture": {
+      "eyebrow": "食と文化遺産",
+      "titleStart": "スリランカの伝統料理",
+      "titleEm": "と受け継がれる伝統工芸",
+      "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
+      "filterAll": "すべて (16)",
+      "filterFood": "伝統料理 (8)",
+      "filterHeritage": "伝統文化・工芸 (8)",
+      "foodGroupNum": "01 · CULINARY HERITAGE",
+      "foodGroupTitle": "スリランカの代表的な伝統料理",
+      "foodGroupCount": "8 Signature Dishes",
+      "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
+      "heritageGroupTitle": "受け継がれる伝統芸能と工芸",
+      "heritageGroupCount": "8 Living Traditions",
+      "badgeFood": "伝統料理",
+      "badgeHeritage": "伝統文化",
+      "explorePlace": "Explore {place}",
+      "items": {
+        "rice-and-curry": {
+          "title": "Clay-Pot Rice & Curry",
+          "description": "Steaming heirloom or red rice served with slow-simmered dhal (parippu), young jackfruit (polos), tempered okra, and freshly ground coconut pol sambol.",
+          "whereLabel": "Best in Colombo, Kandy & Galle"
+        },
+        "hoppers": {
+          "title": "Crispy Hoppers & Egg Hoppers",
+          "description": "Bowl-shaped fermented rice-flour and coconut-milk pancakes with lacy edges and a soft-set egg center, paired with sweet caramelized seeni sambol.",
+          "whereLabel": "Best in Colombo, Galle & Ella"
+        },
+        "kottu-roti": {
+          "title": "Griddle-Chopped Kottu Roti",
+          "description": "Sri Lanka's iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.",
+          "whereLabel": "Best in Colombo, Kandy & Weligama"
+        },
+        "lamprais": {
+          "title": "Banana-Leaf Baked Lamprais",
+          "description": "Dutch-Burgher heritage parcel slow-baked in a scorched banana leaf with stock-infused samba rice, spiced frikkadel meatballs, brinjal pahi, and blachan.",
+          "whereLabel": "Best in Colombo & Galle Fort"
+        },
+        "kiribath": {
+          "title": "Ceremonial Milk Rice",
+          "description": "Rich rice cooked in thick coconut milk and cut into auspicious diamonds for dawn breakfasts and Sinhala & Tamil New Year, served with fiery onion-chili lunumiris.",
+          "whereLabel": "Best in Kandy & Anuradhapura"
+        },
+        "string-hoppers": {
+          "title": "String Hoppers & Kiri Hodi",
+          "description": "Delicate steamed rice-flour nests woven on bamboo mats and served warm with saffron-tinted coconut milk gravy (kiri hodi) and spicy sambol.",
+          "whereLabel": "Best in Galle, Nuwara Eliya & Jaffna"
+        },
+        "jaffna-crab": {
+          "title": "Jaffna Lagoon Crab Curry",
+          "description": "Fiery northern Tamil seafood specialty simmered with roasted Jaffna curry spices, drumstick leaves, tamarind, and palmyrah root flour.",
+          "whereLabel": "Best in Jaffna & Trincomalee"
+        },
+        "curd-treacle-tea": {
+          "title": "Buffalo Curd, Kithul Treacle & Ceylon Tea",
+          "description": "Velvety Ruhuna clay-pot curd drizzled with smoky kithul palm treacle, alongside golden king coconut (thambili) and hand-picked high-grown Ceylon tea.",
+          "whereLabel": "Best in Nuwara Eliya, Ella & Yala"
+        },
+        "kandyan-dance": {
+          "title": "Kandyan Dance & Esala Perahera",
+          "description": "Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.",
+          "whereLabel": "Experience in Kandy"
+        },
+        "kolam-masks": {
+          "title": "Ambalangoda Hand-Carved Masks",
+          "description": "Lightweight Kaduru wood masks carved by southern coastal guilds and painted with natural mineral pigments for folk theatre and traditional blessings.",
+          "whereLabel": "Experience near Galle Coast"
+        },
+        "beeralu-lace": {
+          "title": "Beeralu Pillow Lace Weaving",
+          "description": "Intricate hand-knotted bobbin lace crafted on cylindrical pillows using dozens of wooden bobbins — a living coastal artisan tradition since the 16th century.",
+          "whereLabel": "Experience in Galle Fort & Weligama"
+        },
+        "ceylon-cinnamon": {
+          "title": "True Ceylon Cinnamon Peeling",
+          "description": "World-renowned sweet Cinnamomum verum hand-peeled from young shoots with brass rods and rolled into delicate golden quills along southern estates.",
+          "whereLabel": "Experience in Galle & Matale"
+        },
+        "dumbara-weaving": {
+          "title": "Dumbara Weaving & Ceylon Batik",
+          "description": "UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.",
+          "whereLabel": "Experience in Kandy & Matale"
+        },
+        "pottery-brass": {
+          "title": "Traditional Clay Pottery & Brassware",
+          "description": "Wheel-thrown red clay cooking pots (chatti) fired in village kilns and lost-wax cast brass oil lamps (pahana) crafted by central highland guilds.",
+          "whereLabel": "Experience in Kandy & Cultural Triangle"
+        },
+        "stilt-fishing": {
+          "title": "Southern Stilt Fishing",
+          "description": "Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.",
+          "whereLabel": "Experience in Weligama & Ahangama"
+        },
+        "ayurveda-hela": {
+          "title": "Traditional Sri Lankan Ayurveda",
+          "description": "Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka's medicinal flora.",
+          "whereLabel": "Experience in Bentota, Kandy & Colombo"
+        }
+      }
     }
   },
   "destinations": {

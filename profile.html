@@ -33,9 +33,9 @@
 
       <nav class="header-nav" aria-label="Primary sections">
         <a href="./#atlas" data-i18n="nav.atlas">Places</a>
-        <a href="./#hotels">Hotels</a>
-        <a href="./#villas">Villas</a>
-        <a href="./#culture">Food &amp; Traditions</a>
+        <a href="./#hotels" data-i18n="nav.hotels">Hotels</a>
+        <a href="./#villas" data-i18n="nav.villas">Villas</a>
+        <a href="./#culture" data-i18n="nav.culture">Food &amp; Traditions</a>
         <a href="./#compass" data-i18n="nav.compass">When to Go</a>
         <a href="./#itineraries" data-i18n="nav.itineraries">Sample Trips</a>
       </nav>
@@ -113,8 +113,8 @@
 
     <nav class="mobile-nav__links" aria-label="Mobile sections">
       <a href="./#atlas"><em style="font-style:normal;" data-i18n="nav.atlas">Places</em> <span>01</span></a>
-      <a href="./#hotels"><em style="font-style:normal;">Hotels</em> <span>02</span></a>
-      <a href="./#villas"><em style="font-style:normal;">Villas</em> <span>03</span></a>
+      <a href="./#hotels"><em style="font-style:normal;" data-i18n="nav.hotels">Hotels</em> <span>02</span></a>
+      <a href="./#villas"><em style="font-style:normal;" data-i18n="nav.villas">Villas</em> <span>03</span></a>
       <a href="./#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>04</span></a>
       <a href="./#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>05</span></a>
       <a href="./plan"><em style="font-style:normal;" data-i18n="nav.planJourney">Plan Trip</em> <span>06</span></a>
@@ -129,7 +129,7 @@
   <main class="profile-main">
     <div class="container profile-container">
       <div class="profile-breadcrumb">
-        <a href="./" class="profile-back-link">&larr; <span>Back to Explorer</span></a>
+        <a href="./" class="profile-back-link">&larr; <span data-i18n="nav.backExplorer">&larr; Back to Explorer</span></a>
       </div>
 
       <!-- Signed-Out Auth Gate -->
@@ -182,7 +182,7 @@
             </div>
             <div class="account-pw-wrap">
               <input id="acc-password" type="password" minlength="6" maxlength="128" autocomplete="current-password" placeholder="••••••" required />
-              <button type="button" class="account-pw-toggle" id="acc-pw-toggle" aria-label="Show password">Show</button>
+              <button type="button" class="account-pw-toggle" id="acc-pw-toggle" aria-label="Show password" data-i18n="account.showPw">Show</button>
             </div>
           </div>
 
@@ -215,7 +215,7 @@
             <span class="profile-tab-badge" id="profile-trips-badge">0</span>
           </button>
           <button type="button" class="profile-subnav__btn" data-profile-tab="places">
-            <span>Saved Places</span>
+            <span data-i18n="account.savedPlacesTab">Saved Places</span>
             <span class="profile-tab-badge" id="profile-places-badge">0</span>
           </button>
           <button type="button" class="profile-subnav__btn" data-profile-tab="settings">
@@ -241,18 +241,18 @@
         <div class="profile-tab-pane" id="tab-pane-places" hidden>
           <div class="profile-places-head">
             <div>
-              <h2 class="display-serif profile-sub-title">Your Saved Sri Lanka Places</h2>
-              <p class="profile-sub-desc">Places you added to your route shortlist while browsing the explorer.</p>
+              <h2 class="display-serif profile-sub-title" data-i18n="account.savedPlacesTitle">Your Saved Sri Lanka Places</h2>
+              <p class="profile-sub-desc" data-i18n="account.savedPlacesSub">Places you added to your route shortlist while browsing the explorer.</p>
             </div>
             <div class="profile-places-actions">
-              <a href="./#atlas" class="btn btn--outline">Browse Places</a>
-              <a href="./plan" class="btn btn--primary" id="places-plan-btn">Plan Trip with Route &rarr;</a>
+              <a href="./#atlas" class="btn btn--outline" data-i18n="account.browsePlacesBtn">Browse Places</a>
+              <a href="./plan" class="btn btn--primary" id="places-plan-btn" data-i18n="account.planWithRouteBtn">Plan Trip with Route</a>
             </div>
           </div>
           <div class="account-empty" id="profile-places-empty" hidden>
-            <h3 class="display-serif">No saved places yet</h3>
-            <p>Explore Sri Lanka destinations and click "Add to Route" on any place to build your custom shortlist here.</p>
-            <a href="./#atlas" class="btn btn--primary" style="margin-top:0.85rem;">Explore Places</a>
+            <h3 class="display-serif" data-i18n="account.noSavedPlacesTitle">No saved places yet</h3>
+            <p data-i18n="account.noSavedPlacesSub">Explore Sri Lanka destinations and click "+ Add" on any place to build your custom shortlist here.</p>
+            <a href="./#atlas" class="btn btn--primary" style="margin-top:0.85rem;" data-i18n="account.browsePlacesBtn">Explore Places</a>
           </div>
           <div class="profile-places-grid" id="profile-places-grid"></div>
         </div>
@@ -262,7 +262,7 @@
           <form id="account-profile-editor" class="profile-settings-card" novalidate>
             <div class="profile-settings-head">
               <h2 class="display-serif profile-sub-title" data-i18n="account.editProfileBtn">Profile Settings</h2>
-              <p class="profile-sub-desc">Your contact details and travel style preferences are pre-filled when planning new trips.</p>
+              <p class="profile-sub-desc" data-i18n="account.profileHint">Your contact details and travel style preferences are pre-filled when planning new trips.</p>
             </div>
             <div class="account-profile-editor__grid">
               <div class="form-group">
@@ -285,7 +285,7 @@
             <div class="account-alert" id="acc-prof-error" role="alert" hidden></div>
             <div class="account-notice" id="acc-prof-notice" role="status" hidden></div>
             <div class="account-profile-editor__actions">
-              <button type="button" class="btn btn--outline" id="acc-prof-resetpw-btn">Send Password Reset Email</button>
+              <button type="button" class="btn btn--outline" id="acc-prof-resetpw-btn" data-i18n="account.resetEmailBtn">Send Password Reset Email</button>
               <button type="submit" class="btn btn--primary" id="acc-prof-save-btn" data-i18n="account.saveProfileBtn">Save Profile</button>
             </div>
           </form>

@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="./styles/plan.css" />
 </head>
 <body class="plan-page">
-  <a class="skip-link" href="#top">Skip to main content</a>
+  <a class="skip-link" href="#top" data-i18n="nav.skipToContent">Skip to main content</a>
   <!-- Site Header -->
   <header class="site-header is-scrolled" id="site-header">
     <div class="container header-inner">
@@ -47,9 +47,9 @@
 
       <nav class="header-nav" aria-label="Primary Navigation">
         <a href="./#atlas" data-i18n="nav.atlas">Places</a>
-        <a href="./#hotels">Hotels</a>
-        <a href="./#villas">Villas</a>
-        <a href="./#culture">Food &amp; Traditions</a>
+        <a href="./#hotels" data-i18n="nav.hotels">Hotels</a>
+        <a href="./#villas" data-i18n="nav.villas">Villas</a>
+        <a href="./#culture" data-i18n="nav.culture">Food &amp; Traditions</a>
         <a href="./#compass" data-i18n="nav.compass">When to Go</a>
         <a href="./#itineraries" data-i18n="nav.itineraries">Sample Trips</a>
       </nav>
@@ -157,8 +157,8 @@
 
     <nav class="mobile-nav__links" aria-label="Mobile sections">
       <a href="./#atlas"><em style="font-style:normal;" data-i18n="nav.atlas">Places</em> <span>01</span></a>
-      <a href="./#hotels"><em style="font-style:normal;">Hotels</em> <span>02</span></a>
-      <a href="./#villas"><em style="font-style:normal;">Villas</em> <span>03</span></a>
+      <a href="./#hotels"><em style="font-style:normal;" data-i18n="nav.hotels">Hotels</em> <span>02</span></a>
+      <a href="./#villas"><em style="font-style:normal;" data-i18n="nav.villas">Villas</em> <span>03</span></a>
       <a href="./#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>04</span></a>
       <a href="./#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>05</span></a>
       <a href="./plan" aria-current="page"><em style="font-style:normal;" data-i18n="nav.planJourney">Plan Trip</em> <span>06</span></a>
@@ -186,7 +186,7 @@
             Plan Your Sri Lanka Journey
           </h2>
         </div>
-        <a href="./" class="plan-back-link" id="close-planner">&larr; Back to Explorer</a>
+        <a href="./" class="plan-back-link" id="close-planner" data-i18n="nav.backExplorer">&larr; Back to Explorer</a>
       </header>
 
       <nav class="planner-steps" id="planner-steps" aria-label="Trip planner steps">
@@ -236,7 +236,7 @@
               <div class="stepper-card">
                 <label class="mono-label stepper-card__label" for="pln-date" data-i18n="planner.dateLabel">Arrival Date</label>
                 <div class="cal-field-wrap">
-                  <input type="text" readonly id="pln-date" name="arrivalDate" class="planner-date-input cal-trigger-input" placeholder="Select date" autocomplete="off" />
+                  <input type="text" readonly id="pln-date" name="arrivalDate" class="planner-date-input cal-trigger-input" data-i18n-placeholder="planner.datePlaceholder" placeholder="Select date" autocomplete="off" />
                   <svg class="cal-field-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 </div>
               </div>
@@ -244,7 +244,7 @@
               <div class="stepper-card">
                 <label class="mono-label stepper-card__label" for="pln-departure-date" data-i18n="planner.departureDateLabel">Departure Date</label>
                 <div class="cal-field-wrap">
-                  <input type="text" readonly id="pln-departure-date" name="departureDate" class="planner-date-input cal-trigger-input" placeholder="Select date" autocomplete="off" />
+                  <input type="text" readonly id="pln-departure-date" name="departureDate" class="planner-date-input cal-trigger-input" data-i18n-placeholder="planner.datePlaceholder" placeholder="Select date" autocomplete="off" />
                   <svg class="cal-field-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 </div>
                 <span class="stepper-hint" id="planner-nights-hint"></span>
@@ -266,11 +266,11 @@
               <h3 class="planner-label" data-i18n="planner.stayHeading">Stay Collection</h3>
               <div class="stay-grid" id="planner-stay-grid"></div>
               <div class="planner-hotel-star-wrap" id="planner-hotel-star-wrap" hidden>
-                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;">HOTEL STAR RATING</span>
+                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;" data-i18n="planner.hotelStarLabel">HOTEL STAR RATING</span>
                 <div class="planner-hotel-star-pills" id="planner-hotel-star-pills"></div>
               </div>
               <div class="planner-hotel-star-wrap" id="planner-villa-tier-wrap" hidden>
-                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;">VILLA TIER</span>
+                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;" data-i18n="planner.villaTierLabel">VILLA TIER</span>
                 <div class="planner-hotel-star-pills" id="planner-villa-tier-pills"></div>
               </div>
               <div class="planner-other-wrap" id="planner-stay-other-wrap" hidden>
@@ -304,11 +304,11 @@
 
             <div class="planner-context-grid">
               <div class="planner-block" style="margin-bottom:0;">
-                <h3 class="planner-label" style="margin-bottom:0.55rem;">How fast do you want to travel?</h3>
+                <h3 class="planner-label" style="margin-bottom:0.55rem;" data-i18n="planner.paceHeading">How fast do you want to travel?</h3>
                 <div class="planner-status-pills" id="planner-pace-pills"></div>
               </div>
               <div class="planner-block" style="margin-bottom:0;">
-                <h3 class="planner-label" style="margin-bottom:0.55rem;">Who is traveling?</h3>
+                <h3 class="planner-label" style="margin-bottom:0.55rem;" data-i18n="planner.groupHeading">Who is traveling?</h3>
                 <div class="planner-hub-pills" id="planner-group-pills"></div>
               </div>
             </div>
@@ -424,8 +424,8 @@
           <h3 class="mono-label footer-heading" data-i18n="footer.colExplore">Explore</h3>
           <ul class="footer-links">
             <li><a href="./#atlas" data-i18n="nav.atlas">Places</a></li>
-            <li><a href="./#hotels">Hotels</a></li>
-            <li><a href="./#villas">Villas</a></li>
+            <li><a href="./#hotels" data-i18n="nav.hotels">Hotels</a></li>
+            <li><a href="./#villas" data-i18n="nav.villas">Villas</a></li>
             <li><a href="./#compass" data-i18n="nav.compass">Seasons</a></li>
             <li><a href="./#itineraries" data-i18n="nav.itineraries">Routes</a></li>
             <li><a href="./#field-notes" data-i18n="nav.fieldNotes">Tips</a></li>
@@ -455,9 +455,9 @@
       <div class="footer-bottom">
         <span data-i18n="footer.copyright">&copy; 2026 Serendib Travels (Pvt) Ltd</span>
         <span style="opacity:0.75; font-size:0.82rem;">
-          <a href="./privacy" style="color:var(--ink-on-dark-muted);">Privacy Policy</a>
+          <a href="./privacy" style="color:var(--ink-on-dark-muted);" data-i18n="footer.privacy">Privacy Policy</a>
           &nbsp;&middot;&nbsp;
-          <a href="./terms" style="color:var(--ink-on-dark-muted);">Terms of Service</a>
+          <a href="./terms" style="color:var(--ink-on-dark-muted);" data-i18n="footer.terms">Terms of Service</a>
         </span>
       </div>
     </div>
@@ -466,8 +466,8 @@
 
   <!-- Cookie Notice -->
   <div id="cookie-banner" role="alertdialog" aria-label="Cookie notice" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#1E2E29;color:#F2EFE8;padding:13px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.86rem;border-top:1px solid rgba(242,239,232,0.14);">
-    <span style="flex:1;min-width:220px;">This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used. <a href="./privacy" style="color:#A9CFC6;">Privacy Policy</a></span>
-    <button id="cookie-accept" type="button" style="background:#EAE4D7;color:#1E2E29;border:none;border-radius:999px;padding:8px 18px;font-weight:600;cursor:pointer;white-space:nowrap;">OK, got it</button>
+    <span style="flex:1;min-width:220px;"><span data-i18n="footer.cookieText">This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.</span> <a href="./privacy" style="color:#A9CFC6;" data-i18n="footer.privacy">Privacy Policy</a></span>
+    <button id="cookie-accept" type="button" style="background:#EAE4D7;color:#1E2E29;border:none;border-radius:999px;padding:8px 18px;font-weight:600;cursor:pointer;white-space:nowrap;"><span data-i18n="footer.cookieOk">OK, got it</span></button>
   </div>
 
 
@@ -477,7 +477,7 @@
   <!-- Destination Info Drawer -->
   <aside class="sheet-panel" id="dossier-sheet" role="dialog" aria-modal="true" aria-labelledby="dossier-title" hidden>
     <div class="sheet-header">
-      <span class="mono-label" id="dossier-kicker" style="color:var(--accent-terracotta);">DESTINATION INFO</span>
+      <span class="mono-label" id="dossier-kicker" style="color:var(--accent-terracotta);" data-i18n="dossier.kickerPrefix">DESTINATION INFO</span>
       <button type="button" class="sheet-close" id="close-dossier" aria-label="Close">&times;</button>
     </div>
     <div class="sheet-body" id="dossier-body"></div>
@@ -574,7 +574,7 @@
               </div>
               <div class="account-pw-wrap">
                 <input id="acc-password" type="password" minlength="6" maxlength="128" autocomplete="current-password" placeholder="••••••" required />
-                <button type="button" class="account-pw-toggle" id="acc-pw-toggle" aria-label="Show password">Show</button>
+                <button type="button" class="account-pw-toggle" id="acc-pw-toggle" aria-label="Show password" data-i18n="account.showPw">Show</button>
               </div>
             </div>
 

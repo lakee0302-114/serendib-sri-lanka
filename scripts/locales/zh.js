@@ -19,7 +19,12 @@
       "myRoute": "行程单",
       "planJourney": "定制行程",
       "openRouteMobile": "查看我的路线",
-      "deskCoord": "科伦坡接待处 · 斯里兰卡"
+      "deskCoord": "科伦坡接待处 · 斯里兰卡",
+      "hotels": "酒店",
+      "villas": "别墅",
+      "culture": "美食与传统",
+      "backExplorer": "← 返回首页",
+      "skipToContent": "跳至主要内容"
     },
     "theme": {
       "toDark": "切换深色模式",
@@ -95,7 +100,12 @@
       "savedStop": "✓ 已存",
       "nightsUnit": "晚",
       "showAllBtn": "展开全部 {count} 个目的地",
-      "showLessBtn": "收起仅看首行"
+      "showLessBtn": "收起仅看首行",
+      "subHint": "Tap any place for photos, travel tips & nearby hotels — or add stops to build your custom route.",
+      "searchPlaceholder": "搜索景点或地区...",
+      "emptyTitle": "No places matched \"{query}\"",
+      "emptySub": "Try another region or reset your filters to view all {count} places.",
+      "resetBtn": "显示全部景点"
     },
     "compass": {
       "eyebrow": "03 / 季风罗盘",
@@ -113,7 +123,9 @@
         "highlands": "中部茶山",
         "cultural": "文化三角区",
         "northeast": "北与东海岸"
-      }
+      },
+      "tapHint": "Tap any zone on the map or cards to browse matching places.",
+      "exploreJump": "浏览景点"
     },
     "itineraries": {
       "eyebrow": "04 / 精选环线",
@@ -223,6 +235,10 @@
         "honest": {
           "title": "精致精品民宿",
           "sub": "格调主理人客栈与生态海景小屋"
+        },
+        "hotels": {
+          "title": "Hotels (3★ / 4★ / 5★)",
+          "sub": "Curated 3, 4 & 5-star hotels near each place"
         }
       },
       "transportHeading": "交通方式",
@@ -290,7 +306,49 @@
       "otherStayPlaceholder": "例：民宿、Airbnb、阿育吠陀度假村...",
       "otherTransportPlaceholder": "例：私人商务车、突突车、国内航班...",
       "otherFoodPlaceholder": "例：清真、素食、无麸质、精致料理...",
-      "otherInterestPlaceholder": "例：冲浪、水疗养生、摄影..."
+      "otherInterestPlaceholder": "例：冲浪、水疗养生、摄影...",
+      "otherHubPlaceholder": "e.g. Ella, Sigiriya, Trincomalee...",
+      "datePlaceholder": "选择日期",
+      "hotelStarLabel": "HOTEL STAR RATING",
+      "starAll": "All (3★–5★)",
+      "star5": "★ 5-Star",
+      "star4": "★ 4-Star",
+      "star3": "★ 3-Star",
+      "villaTierLabel": "VILLA TIER",
+      "villaAll": "All Villas",
+      "villaLuxury": "★ Luxury",
+      "villaSemi": "★ Semi-Luxury",
+      "villaBudget": "★ Budget",
+      "paceHeading": "您希望怎样的旅行节奏？",
+      "paceRelaxed": "悠闲慢游",
+      "paceBalanced": "劳逸结合",
+      "paceExplorer": "深度探索",
+      "paceShortRelaxed": "Relaxed pace",
+      "paceShortBalanced": "Balanced pace",
+      "paceShortExplorer": "Explorer pace",
+      "groupHeading": "同行旅伴？",
+      "groupCouple": "情侣/夫妻",
+      "groupFamily": "家庭亲子",
+      "groupFriends": "朋友结伴",
+      "groupSolo": "独自旅行",
+      "suggestKicker": "根据您的偏好定制推荐",
+      "suggestDefaultInterests": "Best seasonal highlights",
+      "suggestSub": "Swap any stop below, adjust nights, remove places, or tap + in the destination grid to add more.",
+      "refreshSuggestBtn": "↻ 重新生成推荐",
+      "addPlacesBtn": "+ 添加更多景点",
+      "swapWithLabel": "可替换为：",
+      "bookLabel": "Book",
+      "otherNearby": "Other available nearby",
+      "reorderHint": "Drag or use ↑ ↓ to reorder",
+      "autoOrderBtn": "Auto-Order",
+      "dateSuggestKicker": "SUGGESTED FOR {nights} {nightsLabel} · {month}",
+      "dateSuggestSub": "Best weather & fit for your dates — tap + Add to choose any place.",
+      "stayPickerHotelsHead": "RECOMMENDED HOTELS FOR YOUR STOPS (TAP TO SELECT)",
+      "stayPickerVillasHead": "RECOMMENDED VILLAS FOR YOUR STOPS (TAP TO SELECT)",
+      "stayPickerTapHotel": "Tap a hotel below",
+      "stayPickerTapVilla": "Tap a villa below",
+      "stopHotelsPrefix": "HOTELS NEAR ",
+      "stopVillasPrefix": "VILLAS NEAR "
     },
     "account": {
       "navSignIn": "登录",
@@ -330,7 +388,18 @@
       "savePendingBanner": "登录或创建免费账号即可随时查看此行程。",
       "savePendingBtn": "登录 / 保存行程",
       "signedInAutoSave": "已登录 {email} — 自动保存至我的行程。",
-      "viewInMyTripsBtn": "在我的行程中查看"
+      "viewInMyTripsBtn": "在我的行程中查看",
+      "savedPlacesTab": "Saved Places",
+      "savedPlacesTitle": "Your Saved Sri Lanka Places",
+      "savedPlacesSub": "Places you added to your route shortlist while browsing the explorer.",
+      "browsePlacesBtn": "Browse Places",
+      "planWithRouteBtn": "Plan Trip with Route",
+      "noSavedPlacesTitle": "No saved places yet",
+      "noSavedPlacesSub": "Explore Sri Lanka destinations and click \"+ Add\" on any place to build your custom shortlist here.",
+      "profileHint": "Your contact details and travel style preferences are pre-filled when planning new trips.",
+      "resetEmailBtn": "Send Password Reset Email",
+      "showPw": "Show",
+      "hidePw": "Hide"
     },
     "footer": {
       "blurb": "随季风与风光编排的斯里兰卡旅行图册。",
@@ -339,7 +408,11 @@
       "colRegions": "地区",
       "colDesk": "顾问台",
       "deskNote": "科伦坡 · 加勒 · 康提",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd"
+      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "privacy": "隐私政策",
+      "terms": "服务条款",
+      "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
+      "cookieOk": "知道了"
     },
     "dossier": {
       "kickerPrefix": "实地手记",
@@ -352,7 +425,10 @@
       "etiquette": "礼仪：",
       "nightsRec": "晚推荐",
       "addBtn": "+ 加入行程",
-      "removeBtn": "✓ 已在行程中（移除）"
+      "removeBtn": "✓ 已在行程中（移除）",
+      "locationHeading": "地图位置",
+      "openGoogleMaps": "Google 地图",
+      "openAppleMaps": "Apple 地图"
     },
     "routeSheet": {
       "kicker": "行程单",
@@ -378,6 +454,148 @@
       "copyFallback": "请先添加站点",
       "compiled": "方案 {ref} 已就绪",
       "langChanged": "已切换为中文"
+    },
+    "hotels": {
+      "eyebrow": "分级精选住宿",
+      "titleStart": "三星、四星与五星级酒店",
+      "titleEm": "毗邻各大目的地",
+      "subHint": "Search by hotel or destination, filter by stars, or check live dates directly on Booking.com & maps.",
+      "searchPlaceholder": "搜索酒店或目的地...",
+      "filterAll": "全部酒店",
+      "filter5": "五星豪华",
+      "filter4": "四星精品",
+      "filter3": "三星舒适",
+      "allDestinations": "全部目的地 ({count})",
+      "star5": "5-Star",
+      "star4": "4-Star",
+      "star3": "3-Star",
+      "nearPlace": "靠近 {place}",
+      "checkBooking": "在 Booking.com 查看",
+      "showAll": "显示全部 {count} 家酒店",
+      "showLess": "收起",
+      "emptyTitle": "No hotels matched your current filter",
+      "emptySub": "Try switching star rating, choosing All Destinations, or clearing your search text.",
+      "resetBtn": "Reset Hotel Filters",
+      "browseNear": "Browse Hotels Near {place}"
+    },
+    "villas": {
+      "eyebrow": "私人度假别墅",
+      "titleStart": "豪华、轻奢与高性价比别墅",
+      "titleEm": "毗邻各大目的地",
+      "subHint": "Handpicked Sri Lankan villas verified on Booking.com — filter by tier or destination, or check live dates.",
+      "searchPlaceholder": "搜索别墅或目的地...",
+      "filterAll": "全部别墅",
+      "filterLuxury": "豪华",
+      "filterSemi": "轻奢",
+      "filterBudget": "经济优选",
+      "badgeLuxury": "Luxury Villa",
+      "badgeSemi": "Semi-Luxury Villa",
+      "badgeBudget": "Budget Villa",
+      "showAll": "显示全部 {count} 栋别墅",
+      "showLess": "收起",
+      "emptyTitle": "No villas matched your current filter",
+      "emptySub": "Try switching villa tier, choosing All Destinations, or clearing your search text.",
+      "resetBtn": "Reset Villa Filters"
+    },
+    "culture": {
+      "eyebrow": "饮食与文化遗产",
+      "titleStart": "地道斯里兰卡美食",
+      "titleEm": "与非遗传承",
+      "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
+      "filterAll": "全部 (16)",
+      "filterFood": "传统美食 (8)",
+      "filterHeritage": "传统工艺与文化 (8)",
+      "foodGroupNum": "01 · CULINARY HERITAGE",
+      "foodGroupTitle": "斯里兰卡代表性传统美食",
+      "foodGroupCount": "8 Signature Dishes",
+      "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
+      "heritageGroupTitle": "活态文化与传统手工艺",
+      "heritageGroupCount": "8 Living Traditions",
+      "badgeFood": "传统美食",
+      "badgeHeritage": "文化传承",
+      "explorePlace": "Explore {place}",
+      "items": {
+        "rice-and-curry": {
+          "title": "Clay-Pot Rice & Curry",
+          "description": "Steaming heirloom or red rice served with slow-simmered dhal (parippu), young jackfruit (polos), tempered okra, and freshly ground coconut pol sambol.",
+          "whereLabel": "Best in Colombo, Kandy & Galle"
+        },
+        "hoppers": {
+          "title": "Crispy Hoppers & Egg Hoppers",
+          "description": "Bowl-shaped fermented rice-flour and coconut-milk pancakes with lacy edges and a soft-set egg center, paired with sweet caramelized seeni sambol.",
+          "whereLabel": "Best in Colombo, Galle & Ella"
+        },
+        "kottu-roti": {
+          "title": "Griddle-Chopped Kottu Roti",
+          "description": "Sri Lanka's iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.",
+          "whereLabel": "Best in Colombo, Kandy & Weligama"
+        },
+        "lamprais": {
+          "title": "Banana-Leaf Baked Lamprais",
+          "description": "Dutch-Burgher heritage parcel slow-baked in a scorched banana leaf with stock-infused samba rice, spiced frikkadel meatballs, brinjal pahi, and blachan.",
+          "whereLabel": "Best in Colombo & Galle Fort"
+        },
+        "kiribath": {
+          "title": "Ceremonial Milk Rice",
+          "description": "Rich rice cooked in thick coconut milk and cut into auspicious diamonds for dawn breakfasts and Sinhala & Tamil New Year, served with fiery onion-chili lunumiris.",
+          "whereLabel": "Best in Kandy & Anuradhapura"
+        },
+        "string-hoppers": {
+          "title": "String Hoppers & Kiri Hodi",
+          "description": "Delicate steamed rice-flour nests woven on bamboo mats and served warm with saffron-tinted coconut milk gravy (kiri hodi) and spicy sambol.",
+          "whereLabel": "Best in Galle, Nuwara Eliya & Jaffna"
+        },
+        "jaffna-crab": {
+          "title": "Jaffna Lagoon Crab Curry",
+          "description": "Fiery northern Tamil seafood specialty simmered with roasted Jaffna curry spices, drumstick leaves, tamarind, and palmyrah root flour.",
+          "whereLabel": "Best in Jaffna & Trincomalee"
+        },
+        "curd-treacle-tea": {
+          "title": "Buffalo Curd, Kithul Treacle & Ceylon Tea",
+          "description": "Velvety Ruhuna clay-pot curd drizzled with smoky kithul palm treacle, alongside golden king coconut (thambili) and hand-picked high-grown Ceylon tea.",
+          "whereLabel": "Best in Nuwara Eliya, Ella & Yala"
+        },
+        "kandyan-dance": {
+          "title": "Kandyan Dance & Esala Perahera",
+          "description": "Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.",
+          "whereLabel": "Experience in Kandy"
+        },
+        "kolam-masks": {
+          "title": "Ambalangoda Hand-Carved Masks",
+          "description": "Lightweight Kaduru wood masks carved by southern coastal guilds and painted with natural mineral pigments for folk theatre and traditional blessings.",
+          "whereLabel": "Experience near Galle Coast"
+        },
+        "beeralu-lace": {
+          "title": "Beeralu Pillow Lace Weaving",
+          "description": "Intricate hand-knotted bobbin lace crafted on cylindrical pillows using dozens of wooden bobbins — a living coastal artisan tradition since the 16th century.",
+          "whereLabel": "Experience in Galle Fort & Weligama"
+        },
+        "ceylon-cinnamon": {
+          "title": "True Ceylon Cinnamon Peeling",
+          "description": "World-renowned sweet Cinnamomum verum hand-peeled from young shoots with brass rods and rolled into delicate golden quills along southern estates.",
+          "whereLabel": "Experience in Galle & Matale"
+        },
+        "dumbara-weaving": {
+          "title": "Dumbara Weaving & Ceylon Batik",
+          "description": "UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.",
+          "whereLabel": "Experience in Kandy & Matale"
+        },
+        "pottery-brass": {
+          "title": "Traditional Clay Pottery & Brassware",
+          "description": "Wheel-thrown red clay cooking pots (chatti) fired in village kilns and lost-wax cast brass oil lamps (pahana) crafted by central highland guilds.",
+          "whereLabel": "Experience in Kandy & Cultural Triangle"
+        },
+        "stilt-fishing": {
+          "title": "Southern Stilt Fishing",
+          "description": "Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.",
+          "whereLabel": "Experience in Weligama & Ahangama"
+        },
+        "ayurveda-hela": {
+          "title": "Traditional Sri Lankan Ayurveda",
+          "description": "Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka's medicinal flora.",
+          "whereLabel": "Experience in Bentota, Kandy & Colombo"
+        }
+      }
     }
   },
   "destinations": {

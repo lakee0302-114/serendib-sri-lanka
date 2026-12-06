@@ -19,7 +19,12 @@
       "myRoute": "Route",
       "planJourney": "Plannen",
       "openRouteMobile": "Mijn Route",
-      "deskCoord": "KANTOOR COLOMBO · SRI LANKA"
+      "deskCoord": "KANTOOR COLOMBO · SRI LANKA",
+      "hotels": "Hotels",
+      "villas": "Villa’s",
+      "culture": "Keuken & Tradities",
+      "backExplorer": "← Terug naar overzicht",
+      "skipToContent": "Naar hoofdinhoud"
     },
     "theme": {
       "toDark": "Nachtmodus",
@@ -95,7 +100,12 @@
       "savedStop": "✓ Bewaard",
       "nightsUnit": "N",
       "showAllBtn": "Bekijk alle {count} locaties",
-      "showLessBtn": "Minder tonen"
+      "showLessBtn": "Minder tonen",
+      "subHint": "Tap any place for photos, travel tips & nearby hotels — or add stops to build your custom route.",
+      "searchPlaceholder": "Zoek plaats of regio...",
+      "emptyTitle": "No places matched \"{query}\"",
+      "emptySub": "Try another region or reset your filters to view all {count} places.",
+      "resetBtn": "Toon alle plaatsen"
     },
     "compass": {
       "eyebrow": "03 / Moessonkompas",
@@ -113,7 +123,9 @@
         "highlands": "Theelanden",
         "cultural": "Culturele Driehoek",
         "northeast": "Noord & Oost"
-      }
+      },
+      "tapHint": "Tap any zone on the map or cards to browse matching places.",
+      "exploreJump": "Explore places"
     },
     "itineraries": {
       "eyebrow": "04 / Routes",
@@ -223,6 +235,10 @@
         "honest": {
           "title": "Kleinschalig Boetiek",
           "sub": "Hartelijke gastenverblijven & eco-lodges"
+        },
+        "hotels": {
+          "title": "Hotels (3★ / 4★ / 5★)",
+          "sub": "Curated 3, 4 & 5-star hotels near each place"
         }
       },
       "transportHeading": "Vervoer",
@@ -290,7 +306,49 @@
       "otherStayPlaceholder": "bijv. Homestay, Airbnb, Ayurveda-retreat...",
       "otherTransportPlaceholder": "bijv. Privébusje, tuktuk, binnenlandse vlucht...",
       "otherFoodPlaceholder": "bijv. Halal, vegan, glutenvrij, fine dining...",
-      "otherInterestPlaceholder": "bijv. Surfen, wellness, fotografie..."
+      "otherInterestPlaceholder": "bijv. Surfen, wellness, fotografie...",
+      "otherHubPlaceholder": "e.g. Ella, Sigiriya, Trincomalee...",
+      "datePlaceholder": "Kies datum",
+      "hotelStarLabel": "HOTEL STAR RATING",
+      "starAll": "All (3★–5★)",
+      "star5": "★ 5-Star",
+      "star4": "★ 4-Star",
+      "star3": "★ 3-Star",
+      "villaTierLabel": "VILLA TIER",
+      "villaAll": "All Villas",
+      "villaLuxury": "★ Luxury",
+      "villaSemi": "★ Semi-Luxury",
+      "villaBudget": "★ Budget",
+      "paceHeading": "Welk reistempo past bij u?",
+      "paceRelaxed": "Ontspannen",
+      "paceBalanced": "Gebalanceerd",
+      "paceExplorer": "Ontdekker",
+      "paceShortRelaxed": "Relaxed pace",
+      "paceShortBalanced": "Balanced pace",
+      "paceShortExplorer": "Explorer pace",
+      "groupHeading": "Wie reist er mee?",
+      "groupCouple": "Stel",
+      "groupFamily": "Gezin",
+      "groupFriends": "Vrienden",
+      "groupSolo": "Solo",
+      "suggestKicker": "OP MAAT VOOR UW ANTWOORDEN",
+      "suggestDefaultInterests": "Best seasonal highlights",
+      "suggestSub": "Swap any stop below, adjust nights, remove places, or tap + in the destination grid to add more.",
+      "refreshSuggestBtn": "↻ Vernieuw suggesties",
+      "addPlacesBtn": "+ Plaatsen toevoegen",
+      "swapWithLabel": "Wissel met:",
+      "bookLabel": "Book",
+      "otherNearby": "Other available nearby",
+      "reorderHint": "Drag or use ↑ ↓ to reorder",
+      "autoOrderBtn": "Auto-Order",
+      "dateSuggestKicker": "SUGGESTED FOR {nights} {nightsLabel} · {month}",
+      "dateSuggestSub": "Best weather & fit for your dates — tap + Add to choose any place.",
+      "stayPickerHotelsHead": "RECOMMENDED HOTELS FOR YOUR STOPS (TAP TO SELECT)",
+      "stayPickerVillasHead": "RECOMMENDED VILLAS FOR YOUR STOPS (TAP TO SELECT)",
+      "stayPickerTapHotel": "Tap a hotel below",
+      "stayPickerTapVilla": "Tap a villa below",
+      "stopHotelsPrefix": "HOTELS NEAR ",
+      "stopVillasPrefix": "VILLAS NEAR "
     },
     "account": {
       "navSignIn": "Inloggen",
@@ -330,7 +388,18 @@
       "savePendingBanner": "Log in of maak een account aan om deze reis te bewaren.",
       "savePendingBtn": "Inloggen / Opslaan",
       "signedInAutoSave": "Ingelogd als {email} — automatisch opgeslagen.",
-      "viewInMyTripsBtn": "Bekijk in Mijn Reizen"
+      "viewInMyTripsBtn": "Bekijk in Mijn Reizen",
+      "savedPlacesTab": "Saved Places",
+      "savedPlacesTitle": "Your Saved Sri Lanka Places",
+      "savedPlacesSub": "Places you added to your route shortlist while browsing the explorer.",
+      "browsePlacesBtn": "Browse Places",
+      "planWithRouteBtn": "Plan Trip with Route",
+      "noSavedPlacesTitle": "No saved places yet",
+      "noSavedPlacesSub": "Explore Sri Lanka destinations and click \"+ Add\" on any place to build your custom shortlist here.",
+      "profileHint": "Your contact details and travel style preferences are pre-filled when planning new trips.",
+      "resetEmailBtn": "Send Password Reset Email",
+      "showPw": "Show",
+      "hidePw": "Hide"
     },
     "footer": {
       "blurb": "Onafhankelijke Sri Lanka-atlas rond moessons en landschappen.",
@@ -339,7 +408,11 @@
       "colRegions": "Regio’s",
       "colDesk": "Desk",
       "deskNote": "Colombo · Galle · Kandy",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd"
+      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "privacy": "Privacybeleid",
+      "terms": "Voorwaarden",
+      "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
+      "cookieOk": "Begrepen"
     },
     "dossier": {
       "kickerPrefix": "DOSSIER",
@@ -352,7 +425,10 @@
       "etiquette": "Etiquette:",
       "nightsRec": "NACHTEN ADV.",
       "addBtn": "+ Voeg toe",
-      "removeBtn": "✓ Bewaard (Wis)"
+      "removeBtn": "✓ Bewaard (Wis)",
+      "locationHeading": "LOCATIE",
+      "openGoogleMaps": "Google Maps",
+      "openAppleMaps": "Apple Kaarten"
     },
     "routeSheet": {
       "kicker": "ROUTE",
@@ -378,6 +454,148 @@
       "copyFallback": "Bewaar eerst stops",
       "compiled": "Plan {ref} klaar",
       "langChanged": "Taal: Nederlands"
+    },
+    "hotels": {
+      "eyebrow": "STAYS BY CATEGORY",
+      "titleStart": "3-, 4- & 5-sterrenhotels",
+      "titleEm": "bij elke bestemming",
+      "subHint": "Search by hotel or destination, filter by stars, or check live dates directly on Booking.com & maps.",
+      "searchPlaceholder": "Zoek hotel of plaats...",
+      "filterAll": "Alle hotels",
+      "filter5": "5-Star Luxury",
+      "filter4": "4-Star Boutique",
+      "filter3": "3-Star Comfort",
+      "allDestinations": "Alle bestemmingen ({count})",
+      "star5": "5-Star",
+      "star4": "4-Star",
+      "star3": "3-Star",
+      "nearPlace": "Bij {place}",
+      "checkBooking": "Bekijk op Booking.com",
+      "showAll": "Toon alle {count} hotels",
+      "showLess": "Toon minder",
+      "emptyTitle": "No hotels matched your current filter",
+      "emptySub": "Try switching star rating, choosing All Destinations, or clearing your search text.",
+      "resetBtn": "Reset Hotel Filters",
+      "browseNear": "Browse Hotels Near {place}"
+    },
+    "villas": {
+      "eyebrow": "PRIVATE VILLAS BY TIER",
+      "titleStart": "Luxe, Semi-Luxe & Budget Villa’s",
+      "titleEm": "bij elke bestemming",
+      "subHint": "Handpicked Sri Lankan villas verified on Booking.com — filter by tier or destination, or check live dates.",
+      "searchPlaceholder": "Zoek villa of plaats...",
+      "filterAll": "Alle villa’s",
+      "filterLuxury": "Luxury",
+      "filterSemi": "Semi-Luxury",
+      "filterBudget": "Budget",
+      "badgeLuxury": "Luxury Villa",
+      "badgeSemi": "Semi-Luxury Villa",
+      "badgeBudget": "Budget Villa",
+      "showAll": "Toon alle {count} villa’s",
+      "showLess": "Toon minder",
+      "emptyTitle": "No villas matched your current filter",
+      "emptySub": "Try switching villa tier, choosing All Destinations, or clearing your search text.",
+      "resetBtn": "Reset Villa Filters"
+    },
+    "culture": {
+      "eyebrow": "CULINARY & CULTURAL HERITAGE",
+      "titleStart": "Authentieke Sri Lankaanse gerechten",
+      "titleEm": "& levende tradities",
+      "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
+      "filterAll": "Alles (16)",
+      "filterFood": "Gerechten (8)",
+      "filterHeritage": "Erfgoed & Ambacht (8)",
+      "foodGroupNum": "01 · CULINARY HERITAGE",
+      "foodGroupTitle": "Traditionele Sri Lankaanse gerechten",
+      "foodGroupCount": "8 Signature Dishes",
+      "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
+      "heritageGroupTitle": "Levend erfgoed & ambachten",
+      "heritageGroupCount": "8 Living Traditions",
+      "badgeFood": "Traditional Cuisine",
+      "badgeHeritage": "Living Heritage",
+      "explorePlace": "Explore {place}",
+      "items": {
+        "rice-and-curry": {
+          "title": "Clay-Pot Rice & Curry",
+          "description": "Steaming heirloom or red rice served with slow-simmered dhal (parippu), young jackfruit (polos), tempered okra, and freshly ground coconut pol sambol.",
+          "whereLabel": "Best in Colombo, Kandy & Galle"
+        },
+        "hoppers": {
+          "title": "Crispy Hoppers & Egg Hoppers",
+          "description": "Bowl-shaped fermented rice-flour and coconut-milk pancakes with lacy edges and a soft-set egg center, paired with sweet caramelized seeni sambol.",
+          "whereLabel": "Best in Colombo, Galle & Ella"
+        },
+        "kottu-roti": {
+          "title": "Griddle-Chopped Kottu Roti",
+          "description": "Sri Lanka's iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.",
+          "whereLabel": "Best in Colombo, Kandy & Weligama"
+        },
+        "lamprais": {
+          "title": "Banana-Leaf Baked Lamprais",
+          "description": "Dutch-Burgher heritage parcel slow-baked in a scorched banana leaf with stock-infused samba rice, spiced frikkadel meatballs, brinjal pahi, and blachan.",
+          "whereLabel": "Best in Colombo & Galle Fort"
+        },
+        "kiribath": {
+          "title": "Ceremonial Milk Rice",
+          "description": "Rich rice cooked in thick coconut milk and cut into auspicious diamonds for dawn breakfasts and Sinhala & Tamil New Year, served with fiery onion-chili lunumiris.",
+          "whereLabel": "Best in Kandy & Anuradhapura"
+        },
+        "string-hoppers": {
+          "title": "String Hoppers & Kiri Hodi",
+          "description": "Delicate steamed rice-flour nests woven on bamboo mats and served warm with saffron-tinted coconut milk gravy (kiri hodi) and spicy sambol.",
+          "whereLabel": "Best in Galle, Nuwara Eliya & Jaffna"
+        },
+        "jaffna-crab": {
+          "title": "Jaffna Lagoon Crab Curry",
+          "description": "Fiery northern Tamil seafood specialty simmered with roasted Jaffna curry spices, drumstick leaves, tamarind, and palmyrah root flour.",
+          "whereLabel": "Best in Jaffna & Trincomalee"
+        },
+        "curd-treacle-tea": {
+          "title": "Buffalo Curd, Kithul Treacle & Ceylon Tea",
+          "description": "Velvety Ruhuna clay-pot curd drizzled with smoky kithul palm treacle, alongside golden king coconut (thambili) and hand-picked high-grown Ceylon tea.",
+          "whereLabel": "Best in Nuwara Eliya, Ella & Yala"
+        },
+        "kandyan-dance": {
+          "title": "Kandyan Dance & Esala Perahera",
+          "description": "Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.",
+          "whereLabel": "Experience in Kandy"
+        },
+        "kolam-masks": {
+          "title": "Ambalangoda Hand-Carved Masks",
+          "description": "Lightweight Kaduru wood masks carved by southern coastal guilds and painted with natural mineral pigments for folk theatre and traditional blessings.",
+          "whereLabel": "Experience near Galle Coast"
+        },
+        "beeralu-lace": {
+          "title": "Beeralu Pillow Lace Weaving",
+          "description": "Intricate hand-knotted bobbin lace crafted on cylindrical pillows using dozens of wooden bobbins — a living coastal artisan tradition since the 16th century.",
+          "whereLabel": "Experience in Galle Fort & Weligama"
+        },
+        "ceylon-cinnamon": {
+          "title": "True Ceylon Cinnamon Peeling",
+          "description": "World-renowned sweet Cinnamomum verum hand-peeled from young shoots with brass rods and rolled into delicate golden quills along southern estates.",
+          "whereLabel": "Experience in Galle & Matale"
+        },
+        "dumbara-weaving": {
+          "title": "Dumbara Weaving & Ceylon Batik",
+          "description": "UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.",
+          "whereLabel": "Experience in Kandy & Matale"
+        },
+        "pottery-brass": {
+          "title": "Traditional Clay Pottery & Brassware",
+          "description": "Wheel-thrown red clay cooking pots (chatti) fired in village kilns and lost-wax cast brass oil lamps (pahana) crafted by central highland guilds.",
+          "whereLabel": "Experience in Kandy & Cultural Triangle"
+        },
+        "stilt-fishing": {
+          "title": "Southern Stilt Fishing",
+          "description": "Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.",
+          "whereLabel": "Experience in Weligama & Ahangama"
+        },
+        "ayurveda-hela": {
+          "title": "Traditional Sri Lankan Ayurveda",
+          "description": "Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka's medicinal flora.",
+          "whereLabel": "Experience in Bentota, Kandy & Colombo"
+        }
+      }
     }
   },
   "destinations": {

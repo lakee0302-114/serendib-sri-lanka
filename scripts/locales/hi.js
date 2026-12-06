@@ -19,7 +19,12 @@
       "myRoute": "मेरा मार्ग",
       "planJourney": "योजना बनाएं",
       "openRouteMobile": "सहेजा मार्ग देखें",
-      "deskCoord": "कोलंबो कार्यालय · श्रीलंका"
+      "deskCoord": "कोलंबो कार्यालय · श्रीलंका",
+      "hotels": "होटल",
+      "villas": "विला",
+      "culture": "भोजन और परंपरा",
+      "backExplorer": "← वापस जाएँ",
+      "skipToContent": "मुख्य सामग्री पर जाएँ"
     },
     "theme": {
       "toDark": "नाइट मोड",
@@ -95,7 +100,12 @@
       "savedStop": "✓ सहेजा",
       "nightsUnit": "रा",
       "showAllBtn": "सभी {count} स्थान देखें",
-      "showLessBtn": "कम दिखाएं"
+      "showLessBtn": "कम दिखाएं",
+      "subHint": "फ़ोटो, यात्रा सुझाव और नज़दीकी होटल देखने के लिए किसी भी स्थान पर टैप करें।",
+      "searchPlaceholder": "स्थान या क्षेत्र खोजें...",
+      "emptyTitle": "No places matched \"{query}\"",
+      "emptySub": "Try another region or reset your filters to view all {count} places.",
+      "resetBtn": "सभी स्थान दिखाएँ"
     },
     "compass": {
       "eyebrow": "03 / मानसून दिशासूचक",
@@ -113,7 +123,9 @@
         "highlands": "चाय पहाड़ियाँ",
         "cultural": "सांस्कृतिक त्रिकोण",
         "northeast": "उत्तर और पूर्व"
-      }
+      },
+      "tapHint": "मिलते-जुलते स्थान देखने के लिए मानचित्र क्षेत्र पर टैप करें।",
+      "exploreJump": "स्थान देखें"
     },
     "itineraries": {
       "eyebrow": "04 / चुनिंदा मार्ग",
@@ -223,6 +235,10 @@
         "honest": {
           "title": "बूटिक गेस्टहाउस",
           "sub": "आत्मीय स्थानीय आवास और इको-स्टे"
+        },
+        "hotels": {
+          "title": "होटल (3★ / 4★ / 5★)",
+          "sub": "प्रत्येक स्थान के पास चुनिंदा होटल"
         }
       },
       "transportHeading": "यात्रा साधन",
@@ -290,7 +306,49 @@
       "otherStayPlaceholder": "जैसे: होमस्टे, एयरबीएनबी, आयुर्वेद रिट्रीट...",
       "otherTransportPlaceholder": "जैसे: प्राइवेट वैन, टुक-टुक, डोमेस्टिक फ्लाइट...",
       "otherFoodPlaceholder": "जैसे: हलाल, वीगन, ग्लूटेन-फ्री, फाइन डाइनिंग...",
-      "otherInterestPlaceholder": "जैसे: सर्फिंग, वेलनेस, फोटोग्राफी..."
+      "otherInterestPlaceholder": "जैसे: सर्फिंग, वेलनेस, फोटोग्राफी...",
+      "otherHubPlaceholder": "e.g. Ella, Sigiriya, Trincomalee...",
+      "datePlaceholder": "तारीख चुनें",
+      "hotelStarLabel": "HOTEL STAR RATING",
+      "starAll": "All (3★–5★)",
+      "star5": "★ 5-Star",
+      "star4": "★ 4-Star",
+      "star3": "★ 3-Star",
+      "villaTierLabel": "VILLA TIER",
+      "villaAll": "All Villas",
+      "villaLuxury": "★ Luxury",
+      "villaSemi": "★ Semi-Luxury",
+      "villaBudget": "★ Budget",
+      "paceHeading": "यात्रा की गति कैसी हो?",
+      "paceRelaxed": "आरामदायक",
+      "paceBalanced": "संतुलित",
+      "paceExplorer": "एक्सप्लोरर",
+      "paceShortRelaxed": "Relaxed pace",
+      "paceShortBalanced": "Balanced pace",
+      "paceShortExplorer": "Explorer pace",
+      "groupHeading": "कौन यात्रा कर रहा है?",
+      "groupCouple": "कपल",
+      "groupFamily": "परिवार",
+      "groupFriends": "दोस्त",
+      "groupSolo": "अकेले",
+      "suggestKicker": "आपकी पसंद के अनुसार सुझाव",
+      "suggestDefaultInterests": "Best seasonal highlights",
+      "suggestSub": "Swap any stop below, adjust nights, remove places, or tap + in the destination grid to add more.",
+      "refreshSuggestBtn": "↻ सुझाव अपडेट करें",
+      "addPlacesBtn": "+ स्थान जोड़ें",
+      "swapWithLabel": "बदलें:",
+      "bookLabel": "Book",
+      "otherNearby": "Other available nearby",
+      "reorderHint": "Drag or use ↑ ↓ to reorder",
+      "autoOrderBtn": "Auto-Order",
+      "dateSuggestKicker": "SUGGESTED FOR {nights} {nightsLabel} · {month}",
+      "dateSuggestSub": "Best weather & fit for your dates — tap + Add to choose any place.",
+      "stayPickerHotelsHead": "RECOMMENDED HOTELS FOR YOUR STOPS (TAP TO SELECT)",
+      "stayPickerVillasHead": "RECOMMENDED VILLAS FOR YOUR STOPS (TAP TO SELECT)",
+      "stayPickerTapHotel": "Tap a hotel below",
+      "stayPickerTapVilla": "Tap a villa below",
+      "stopHotelsPrefix": "HOTELS NEAR ",
+      "stopVillasPrefix": "VILLAS NEAR "
     },
     "account": {
       "navSignIn": "साइन इन",
@@ -330,7 +388,18 @@
       "savePendingBanner": "इस यात्रा को सेव करने और कभी भी देखने के लिए साइन इन या खाता बनाएं।",
       "savePendingBtn": "साइन इन / यात्रा सेव करें",
       "signedInAutoSave": "{email} से साइन इन — My Trips में ऑटोमैटिक सेव होगा।",
-      "viewInMyTripsBtn": "My Trips में देखें"
+      "viewInMyTripsBtn": "My Trips में देखें",
+      "savedPlacesTab": "सहेजे गए स्थान",
+      "savedPlacesTitle": "आपके सहेजे गए स्थान",
+      "savedPlacesSub": "Places you added to your route shortlist while browsing the explorer.",
+      "browsePlacesBtn": "स्थान देखें",
+      "planWithRouteBtn": "यात्रा प्लान करें",
+      "noSavedPlacesTitle": "No saved places yet",
+      "noSavedPlacesSub": "Explore Sri Lanka destinations and click \"+ Add\" on any place to build your custom shortlist here.",
+      "profileHint": "Your contact details and travel style preferences are pre-filled when planning new trips.",
+      "resetEmailBtn": "Send Password Reset Email",
+      "showPw": "Show",
+      "hidePw": "Hide"
     },
     "footer": {
       "blurb": "मौसम और प्राकृतिक परिदृश्यों पर आधारित श्रीलंका यात्रा एटलस।",
@@ -339,7 +408,11 @@
       "colRegions": "क्षेत्र",
       "colDesk": "डेस्क",
       "deskNote": "कोलंबो · गॉल · कैंडी",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd"
+      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "privacy": "गोपनीयता नीति",
+      "terms": "सेवा की शर्तें",
+      "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
+      "cookieOk": "ठीक है"
     },
     "dossier": {
       "kickerPrefix": "स्थल विवरण",
@@ -352,7 +425,10 @@
       "etiquette": "मर्यादा:",
       "nightsRec": "सुझावित रातें",
       "addBtn": "+ मार्ग में जोड़ें",
-      "removeBtn": "✓ सहेजा गया (हटाएं)"
+      "removeBtn": "✓ सहेजा गया (हटाएं)",
+      "locationHeading": "मानचित्र स्थान",
+      "openGoogleMaps": "Google Maps",
+      "openAppleMaps": "Apple Maps"
     },
     "routeSheet": {
       "kicker": "यात्रा मार्ग",
@@ -378,6 +454,148 @@
       "copyFallback": "पहले स्थान जोड़ें",
       "compiled": "विवरण {ref} तैयार",
       "langChanged": "भाषा: हिन्दी"
+    },
+    "hotels": {
+      "eyebrow": "श्रेणी अनुसार ठहराव",
+      "titleStart": "3-स्टार, 4-स्टार और 5-स्टार होटल",
+      "titleEm": "हर स्थान के पास",
+      "subHint": "होटल या गंतव्य से खोजें, स्टार रेटिंग से फ़िल्टर करें या Booking.com पर तारीखें देखें।",
+      "searchPlaceholder": "होटल या स्थान खोजें...",
+      "filterAll": "सभी होटल",
+      "filter5": "5-स्टार लक्ज़री",
+      "filter4": "4-स्टार बुटीक",
+      "filter3": "3-स्टार आरामदायक",
+      "allDestinations": "सभी गंतव्य ({count})",
+      "star5": "5-Star",
+      "star4": "4-Star",
+      "star3": "3-Star",
+      "nearPlace": "{place} के पास",
+      "checkBooking": "Booking.com पर देखें",
+      "showAll": "सभी {count} होटल दिखाएँ",
+      "showLess": "कम दिखाएँ",
+      "emptyTitle": "No hotels matched your current filter",
+      "emptySub": "Try switching star rating, choosing All Destinations, or clearing your search text.",
+      "resetBtn": "Reset Hotel Filters",
+      "browseNear": "Browse Hotels Near {place}"
+    },
+    "villas": {
+      "eyebrow": "निजी विला संग्रह",
+      "titleStart": "लक्ज़री, सेमी-लक्ज़री और बजट विला",
+      "titleEm": "हर स्थान के पास",
+      "subHint": "Booking.com पर सत्यापित श्रीलंकाई विला — श्रेणी या स्थान के अनुसार फ़िल्टर करें।",
+      "searchPlaceholder": "विला या स्थान खोजें...",
+      "filterAll": "सभी विला",
+      "filterLuxury": "लक्ज़री",
+      "filterSemi": "सेमी-लक्ज़री",
+      "filterBudget": "बजट",
+      "badgeLuxury": "लक्ज़री विला",
+      "badgeSemi": "सेमी-लक्ज़री विला",
+      "badgeBudget": "बजट विला",
+      "showAll": "सभी {count} विला दिखाएँ",
+      "showLess": "कम दिखाएँ",
+      "emptyTitle": "No villas matched your current filter",
+      "emptySub": "Try switching villa tier, choosing All Destinations, or clearing your search text.",
+      "resetBtn": "Reset Villa Filters"
+    },
+    "culture": {
+      "eyebrow": "पाक और सांस्कृतिक विरासत",
+      "titleStart": "प्रामाणिक श्रीलंकाई व्यंजन",
+      "titleEm": "और जीवंत परंपराएँ",
+      "subHint": "श्रीलंका के प्रसिद्ध पारंपरिक व्यंजन, हस्तशिल्प और सदियों पुरानी सांस्कृतिक विरासत।",
+      "filterAll": "सभी (16)",
+      "filterFood": "पारंपरिक व्यंजन (8)",
+      "filterHeritage": "विरासत और शिल्प (8)",
+      "foodGroupNum": "01 · CULINARY HERITAGE",
+      "foodGroupTitle": "पारंपरिक श्रीलंकाई व्यंजन",
+      "foodGroupCount": "8 Signature Dishes",
+      "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
+      "heritageGroupTitle": "जीवंत विरासत और शिल्प",
+      "heritageGroupCount": "8 Living Traditions",
+      "badgeFood": "पारंपरिक व्यंजन",
+      "badgeHeritage": "सांस्कृतिक विरासत",
+      "explorePlace": "Explore {place}",
+      "items": {
+        "rice-and-curry": {
+          "title": "Clay-Pot Rice & Curry",
+          "description": "Steaming heirloom or red rice served with slow-simmered dhal (parippu), young jackfruit (polos), tempered okra, and freshly ground coconut pol sambol.",
+          "whereLabel": "Best in Colombo, Kandy & Galle"
+        },
+        "hoppers": {
+          "title": "Crispy Hoppers & Egg Hoppers",
+          "description": "Bowl-shaped fermented rice-flour and coconut-milk pancakes with lacy edges and a soft-set egg center, paired with sweet caramelized seeni sambol.",
+          "whereLabel": "Best in Colombo, Galle & Ella"
+        },
+        "kottu-roti": {
+          "title": "Griddle-Chopped Kottu Roti",
+          "description": "Sri Lanka's iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.",
+          "whereLabel": "Best in Colombo, Kandy & Weligama"
+        },
+        "lamprais": {
+          "title": "Banana-Leaf Baked Lamprais",
+          "description": "Dutch-Burgher heritage parcel slow-baked in a scorched banana leaf with stock-infused samba rice, spiced frikkadel meatballs, brinjal pahi, and blachan.",
+          "whereLabel": "Best in Colombo & Galle Fort"
+        },
+        "kiribath": {
+          "title": "Ceremonial Milk Rice",
+          "description": "Rich rice cooked in thick coconut milk and cut into auspicious diamonds for dawn breakfasts and Sinhala & Tamil New Year, served with fiery onion-chili lunumiris.",
+          "whereLabel": "Best in Kandy & Anuradhapura"
+        },
+        "string-hoppers": {
+          "title": "String Hoppers & Kiri Hodi",
+          "description": "Delicate steamed rice-flour nests woven on bamboo mats and served warm with saffron-tinted coconut milk gravy (kiri hodi) and spicy sambol.",
+          "whereLabel": "Best in Galle, Nuwara Eliya & Jaffna"
+        },
+        "jaffna-crab": {
+          "title": "Jaffna Lagoon Crab Curry",
+          "description": "Fiery northern Tamil seafood specialty simmered with roasted Jaffna curry spices, drumstick leaves, tamarind, and palmyrah root flour.",
+          "whereLabel": "Best in Jaffna & Trincomalee"
+        },
+        "curd-treacle-tea": {
+          "title": "Buffalo Curd, Kithul Treacle & Ceylon Tea",
+          "description": "Velvety Ruhuna clay-pot curd drizzled with smoky kithul palm treacle, alongside golden king coconut (thambili) and hand-picked high-grown Ceylon tea.",
+          "whereLabel": "Best in Nuwara Eliya, Ella & Yala"
+        },
+        "kandyan-dance": {
+          "title": "Kandyan Dance & Esala Perahera",
+          "description": "Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.",
+          "whereLabel": "Experience in Kandy"
+        },
+        "kolam-masks": {
+          "title": "Ambalangoda Hand-Carved Masks",
+          "description": "Lightweight Kaduru wood masks carved by southern coastal guilds and painted with natural mineral pigments for folk theatre and traditional blessings.",
+          "whereLabel": "Experience near Galle Coast"
+        },
+        "beeralu-lace": {
+          "title": "Beeralu Pillow Lace Weaving",
+          "description": "Intricate hand-knotted bobbin lace crafted on cylindrical pillows using dozens of wooden bobbins — a living coastal artisan tradition since the 16th century.",
+          "whereLabel": "Experience in Galle Fort & Weligama"
+        },
+        "ceylon-cinnamon": {
+          "title": "True Ceylon Cinnamon Peeling",
+          "description": "World-renowned sweet Cinnamomum verum hand-peeled from young shoots with brass rods and rolled into delicate golden quills along southern estates.",
+          "whereLabel": "Experience in Galle & Matale"
+        },
+        "dumbara-weaving": {
+          "title": "Dumbara Weaving & Ceylon Batik",
+          "description": "UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.",
+          "whereLabel": "Experience in Kandy & Matale"
+        },
+        "pottery-brass": {
+          "title": "Traditional Clay Pottery & Brassware",
+          "description": "Wheel-thrown red clay cooking pots (chatti) fired in village kilns and lost-wax cast brass oil lamps (pahana) crafted by central highland guilds.",
+          "whereLabel": "Experience in Kandy & Cultural Triangle"
+        },
+        "stilt-fishing": {
+          "title": "Southern Stilt Fishing",
+          "description": "Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.",
+          "whereLabel": "Experience in Weligama & Ahangama"
+        },
+        "ayurveda-hela": {
+          "title": "Traditional Sri Lankan Ayurveda",
+          "description": "Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka's medicinal flora.",
+          "whereLabel": "Experience in Bentota, Kandy & Colombo"
+        }
+      }
     }
   },
   "destinations": {

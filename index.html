@@ -78,7 +78,7 @@
   <link rel="stylesheet" href="./styles/main.css" />
 </head>
 <body>
-  <a class="skip-link" href="#top">Skip to main content</a>
+  <a class="skip-link" href="#top" data-i18n="nav.skipToContent">Skip to main content</a>
   <!-- Site Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
@@ -89,9 +89,9 @@
 
       <nav class="header-nav" aria-label="Primary Navigation">
         <a href="#atlas" data-i18n="nav.atlas">Places</a>
-        <a href="#hotels">Hotels</a>
-        <a href="#villas">Villas</a>
-        <a href="#culture">Food &amp; Traditions</a>
+        <a href="#hotels" data-i18n="nav.hotels">Hotels</a>
+        <a href="#villas" data-i18n="nav.villas">Villas</a>
+        <a href="#culture" data-i18n="nav.culture">Food &amp; Traditions</a>
         <a href="#compass" data-i18n="nav.compass">When to Go</a>
         <a href="#itineraries" data-i18n="nav.itineraries">Sample Trips</a>
       </nav>
@@ -199,8 +199,8 @@
 
     <nav class="mobile-nav__links" aria-label="Mobile sections">
       <a href="#atlas"><em style="font-style:normal;" data-i18n="nav.atlas">Places</em> <span>01</span></a>
-      <a href="#hotels"><em style="font-style:normal;">Hotels</em> <span>02</span></a>
-      <a href="#villas"><em style="font-style:normal;">Villas</em> <span>03</span></a>
+      <a href="#hotels"><em style="font-style:normal;" data-i18n="nav.hotels">Hotels</em> <span>02</span></a>
+      <a href="#villas"><em style="font-style:normal;" data-i18n="nav.villas">Villas</em> <span>03</span></a>
       <a href="#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>04</span></a>
       <a href="#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>05</span></a>
       <a href="#contact" data-open-planner><em style="font-style:normal;" data-i18n="nav.planJourney">Plan Trip</em> <span>06</span></a>
@@ -325,7 +325,7 @@
               <span data-i18n="atlas.titleStart">Signature places across</span>
               <em data-i18n="atlas.titleEm">the island</em>
             </h2>
-            <p class="section-sub-hint">Tap any place for photos, travel tips &amp; nearby hotels — or add stops to build your custom route.</p>
+            <p class="section-sub-hint" data-i18n="atlas.subHint">Tap any place for photos, travel tips &amp; nearby hotels — or add stops to build your custom route.</p>
           </div>
           <div class="ux-search-wrap" role="search">
             <svg class="ux-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -362,12 +362,12 @@
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
-            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">STAYS BY CATEGORY</span>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;" data-i18n="hotels.eyebrow">STAYS BY CATEGORY</span>
             <h2 class="display-serif section-heading" id="hotels-heading">
-              <span>3-Star, 4-Star &amp; 5-Star Hotels</span>
-              <em>near each place</em>
+              <span data-i18n="hotels.titleStart">3-Star, 4-Star &amp; 5-Star Hotels</span>
+              <em data-i18n="hotels.titleEm">near each place</em>
             </h2>
-            <p class="section-sub-hint">Search by hotel or destination, filter by stars, or check live dates directly on Booking.com &amp; maps.</p>
+            <p class="section-sub-hint" data-i18n="hotels.subHint">Search by hotel or destination, filter by stars, or check live dates directly on Booking.com &amp; maps.</p>
           </div>
 
           <div class="hotels-controls">
@@ -376,14 +376,14 @@
                 <circle cx="11" cy="11" r="7.5"></circle>
                 <path d="M20 20l-4.2-4.2"></path>
               </svg>
-              <input type="search" id="hotels-search" class="ux-search-input" placeholder="Search hotel or place..." aria-label="Search hotels" autocomplete="off" />
+              <input type="search" id="hotels-search" class="ux-search-input" data-i18n-placeholder="hotels.searchPlaceholder" placeholder="Search hotel or place..." aria-label="Search hotels" autocomplete="off" />
               <button type="button" id="hotels-search-clear" class="ux-search-clear" aria-label="Clear hotel search" hidden>&times;</button>
             </div>
             <div class="filter-rail" id="hotels-filters" role="group" aria-label="Filter hotels by star rating">
-              <button type="button" class="filter-chip is-active" data-hotel-star="all">All Stays</button>
-              <button type="button" class="filter-chip" data-hotel-star="5">5-Star Luxury</button>
-              <button type="button" class="filter-chip" data-hotel-star="4">4-Star Boutique</button>
-              <button type="button" class="filter-chip" data-hotel-star="3">3-Star Comfort</button>
+              <button type="button" class="filter-chip is-active" data-hotel-star="all" data-i18n="hotels.filterAll">All Stays</button>
+              <button type="button" class="filter-chip" data-hotel-star="5" data-i18n="hotels.filter5">5-Star Luxury</button>
+              <button type="button" class="filter-chip" data-hotel-star="4" data-i18n="hotels.filter4">4-Star Boutique</button>
+              <button type="button" class="filter-chip" data-hotel-star="3" data-i18n="hotels.filter3">3-Star Comfort</button>
             </div>
             <select id="hotels-dest-select" class="hotels-select" aria-label="Filter hotels by destination">
               <option value="all">All Destinations</option>
@@ -404,12 +404,12 @@
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
-            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">PRIVATE VILLAS BY TIER</span>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;" data-i18n="villas.eyebrow">PRIVATE VILLAS BY TIER</span>
             <h2 class="display-serif section-heading" id="villas-heading">
-              <span>Luxury, Semi-Luxury &amp; Budget Villas</span>
-              <em>near each place</em>
+              <span data-i18n="villas.titleStart">Luxury, Semi-Luxury &amp; Budget Villas</span>
+              <em data-i18n="villas.titleEm">near each place</em>
             </h2>
-            <p class="section-sub-hint">Handpicked Sri Lankan villas verified on Booking.com — filter by tier or destination, or check live dates.</p>
+            <p class="section-sub-hint" data-i18n="villas.subHint">Handpicked Sri Lankan villas verified on Booking.com — filter by tier or destination, or check live dates.</p>
           </div>
 
           <div class="hotels-controls">
@@ -418,14 +418,14 @@
                 <circle cx="11" cy="11" r="7.5"></circle>
                 <path d="M20 20l-4.2-4.2"></path>
               </svg>
-              <input type="search" id="villas-search" class="ux-search-input" placeholder="Search villa or place..." aria-label="Search villas" autocomplete="off" />
+              <input type="search" id="villas-search" class="ux-search-input" data-i18n-placeholder="villas.searchPlaceholder" placeholder="Search villa or place..." aria-label="Search villas" autocomplete="off" />
               <button type="button" id="villas-search-clear" class="ux-search-clear" aria-label="Clear villa search" hidden>&times;</button>
             </div>
             <div class="filter-rail" id="villas-filters" role="group" aria-label="Filter villas by tier">
-              <button type="button" class="filter-chip is-active" data-villa-tier="all">All Villas</button>
-              <button type="button" class="filter-chip" data-villa-tier="luxury">Luxury</button>
-              <button type="button" class="filter-chip" data-villa-tier="semiLuxury">Semi-Luxury</button>
-              <button type="button" class="filter-chip" data-villa-tier="budget">Budget</button>
+              <button type="button" class="filter-chip is-active" data-villa-tier="all" data-i18n="villas.filterAll">All Villas</button>
+              <button type="button" class="filter-chip" data-villa-tier="luxury" data-i18n="villas.filterLuxury">Luxury</button>
+              <button type="button" class="filter-chip" data-villa-tier="semiLuxury" data-i18n="villas.filterSemi">Semi-Luxury</button>
+              <button type="button" class="filter-chip" data-villa-tier="budget" data-i18n="villas.filterBudget">Budget</button>
             </div>
             <select id="villas-dest-select" class="hotels-select" aria-label="Filter villas by destination">
               <option value="all">All Destinations</option>
@@ -446,19 +446,19 @@
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
-            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">CULINARY &amp; CULTURAL HERITAGE</span>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;" data-i18n="culture.eyebrow">CULINARY &amp; CULTURAL HERITAGE</span>
             <h2 class="display-serif section-heading" id="culture-heading">
-              <span>Authentic Sri Lankan Foods</span>
-              <em>&amp; Living Traditions</em>
+              <span data-i18n="culture.titleStart">Authentic Sri Lankan Foods</span>
+              <em data-i18n="culture.titleEm">&amp; Living Traditions</em>
             </h2>
-            <p class="section-sub-hint">Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.</p>
+            <p class="section-sub-hint" data-i18n="culture.subHint">Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.</p>
           </div>
 
           <div class="hotels-controls">
             <div class="filter-rail" id="culture-filters" role="group" aria-label="Filter Sri Lankan food and traditions">
-              <button type="button" class="filter-chip is-active" data-culture-cat="all">All (16)</button>
-              <button type="button" class="filter-chip" data-culture-cat="food">Traditional Foods (8)</button>
-              <button type="button" class="filter-chip" data-culture-cat="heritage">Heritage &amp; Crafts (8)</button>
+              <button type="button" class="filter-chip is-active" data-culture-cat="all" data-i18n="culture.filterAll">All (16)</button>
+              <button type="button" class="filter-chip" data-culture-cat="food" data-i18n="culture.filterFood">Traditional Foods (8)</button>
+              <button type="button" class="filter-chip" data-culture-cat="heritage" data-i18n="culture.filterHeritage">Heritage &amp; Crafts (8)</button>
             </div>
           </div>
         </div>
@@ -467,10 +467,10 @@
           <div class="culture-group" id="culture-food-group">
             <div class="culture-group__head">
               <div>
-                <span class="mono-label culture-group__num">01 · CULINARY HERITAGE</span>
-                <h3 class="display-serif culture-group__title">Traditional Sri Lankan Foods</h3>
+                <span class="mono-label culture-group__num" data-i18n="culture.foodGroupNum">01 · CULINARY HERITAGE</span>
+                <h3 class="display-serif culture-group__title" data-i18n="culture.foodGroupTitle">Traditional Sri Lankan Foods</h3>
               </div>
-              <span class="mono-label culture-group__count">8 Signature Dishes</span>
+              <span class="mono-label culture-group__count" data-i18n="culture.foodGroupCount">8 Signature Dishes</span>
             </div>
             <div class="culture-grid" id="culture-food-grid"></div>
           </div>
@@ -478,10 +478,10 @@
           <div class="culture-group" id="culture-heritage-group">
             <div class="culture-group__head">
               <div>
-                <span class="mono-label culture-group__num">02 · ARTS, CRAFTS &amp; RITUALS</span>
-                <h3 class="display-serif culture-group__title">Living Heritage &amp; Traditions</h3>
+                <span class="mono-label culture-group__num" data-i18n="culture.heritageGroupNum">02 · ARTS, CRAFTS &amp; RITUALS</span>
+                <h3 class="display-serif culture-group__title" data-i18n="culture.heritageGroupTitle">Living Heritage &amp; Traditions</h3>
               </div>
-              <span class="mono-label culture-group__count">8 Living Traditions</span>
+              <span class="mono-label culture-group__count" data-i18n="culture.heritageGroupCount">8 Living Traditions</span>
             </div>
             <div class="culture-grid" id="culture-heritage-grid"></div>
           </div>
@@ -568,7 +568,7 @@
                   <span class="legend-dot legend-dot--caution"></span>
                   <span data-i18n="compass.legendCaution">Monsoon rain</span>
                 </div>
-                <p class="map-tap-hint">Tap any zone on the map or cards to browse matching places.</p>
+                <p class="map-tap-hint" data-i18n="compass.tapHint">Tap any zone on the map or cards to browse matching places.</p>
               </div>
             </div>
           </div>
@@ -665,8 +665,8 @@
           <h3 class="mono-label footer-heading" data-i18n="footer.colExplore">Explore</h3>
           <ul class="footer-links">
             <li><a href="#atlas" data-i18n="nav.atlas">Places</a></li>
-            <li><a href="#hotels">Hotels</a></li>
-            <li><a href="#villas">Villas</a></li>
+            <li><a href="#hotels" data-i18n="nav.hotels">Hotels</a></li>
+            <li><a href="#villas" data-i18n="nav.villas">Villas</a></li>
             <li><a href="#compass" data-i18n="nav.compass">Seasons</a></li>
             <li><a href="#itineraries" data-i18n="nav.itineraries">Routes</a></li>
             <li><a href="#field-notes" data-i18n="nav.fieldNotes">Tips</a></li>
@@ -696,9 +696,9 @@
       <div class="footer-bottom">
         <span data-i18n="footer.copyright">&copy; 2026 Serendib Travels (Pvt) Ltd</span>
         <span style="opacity:0.75; font-size:0.82rem;">
-          <a href="./privacy" style="color:var(--ink-on-dark-muted);">Privacy Policy</a>
+          <a href="./privacy" style="color:var(--ink-on-dark-muted);" data-i18n="footer.privacy">Privacy Policy</a>
           &nbsp;&middot;&nbsp;
-          <a href="./terms" style="color:var(--ink-on-dark-muted);">Terms of Service</a>
+          <a href="./terms" style="color:var(--ink-on-dark-muted);" data-i18n="footer.terms">Terms of Service</a>
         </span>
       </div>
     </div>
@@ -706,8 +706,8 @@
 
   <!-- Cookie Notice -->
   <div id="cookie-banner" role="alertdialog" aria-label="Cookie notice" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#1E2E29;color:#F2EFE8;padding:13px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.86rem;border-top:1px solid rgba(242,239,232,0.14);">
-    <span style="flex:1;min-width:220px;">This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used. <a href="./privacy" style="color:#A9CFC6;">Privacy Policy</a></span>
-    <button id="cookie-accept" type="button" style="background:#EAE4D7;color:#1E2E29;border:none;border-radius:999px;padding:8px 18px;font-weight:600;cursor:pointer;white-space:nowrap;">OK, got it</button>
+    <span style="flex:1;min-width:220px;"><span data-i18n="footer.cookieText">This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.</span> <a href="./privacy" style="color:#A9CFC6;" data-i18n="footer.privacy">Privacy Policy</a></span>
+    <button id="cookie-accept" type="button" style="background:#EAE4D7;color:#1E2E29;border:none;border-radius:999px;padding:8px 18px;font-weight:600;cursor:pointer;white-space:nowrap;"><span data-i18n="footer.cookieOk">OK, got it</span></button>
   </div>
 
   <!-- Shared Backdrop -->
@@ -716,7 +716,7 @@
   <!-- Destination Info Drawer -->
   <aside class="sheet-panel" id="dossier-sheet" role="dialog" aria-modal="true" aria-labelledby="dossier-title" hidden>
     <div class="sheet-header">
-      <span class="mono-label" id="dossier-kicker" style="color:var(--accent-terracotta);">DESTINATION INFO</span>
+      <span class="mono-label" id="dossier-kicker" style="color:var(--accent-terracotta);" data-i18n="dossier.kickerPrefix">DESTINATION INFO</span>
       <button type="button" class="sheet-close" id="close-dossier" aria-label="Close">&times;</button>
     </div>
     <div class="sheet-body" id="dossier-body"></div>
@@ -813,7 +813,7 @@
               <div class="stepper-card">
                 <label class="mono-label stepper-card__label" for="pln-date" data-i18n="planner.dateLabel">Arrival Date</label>
                 <div class="cal-field-wrap">
-                  <input type="text" readonly id="pln-date" name="arrivalDate" class="planner-date-input cal-trigger-input" placeholder="Select date" autocomplete="off" />
+                  <input type="text" readonly id="pln-date" name="arrivalDate" class="planner-date-input cal-trigger-input" data-i18n-placeholder="planner.datePlaceholder" placeholder="Select date" autocomplete="off" />
                   <svg class="cal-field-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 </div>
               </div>
@@ -821,7 +821,7 @@
               <div class="stepper-card">
                 <label class="mono-label stepper-card__label" for="pln-departure-date" data-i18n="planner.departureDateLabel">Departure Date</label>
                 <div class="cal-field-wrap">
-                  <input type="text" readonly id="pln-departure-date" name="departureDate" class="planner-date-input cal-trigger-input" placeholder="Select date" autocomplete="off" />
+                  <input type="text" readonly id="pln-departure-date" name="departureDate" class="planner-date-input cal-trigger-input" data-i18n-placeholder="planner.datePlaceholder" placeholder="Select date" autocomplete="off" />
                   <svg class="cal-field-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 </div>
                 <span class="stepper-hint" id="planner-nights-hint"></span>
@@ -843,11 +843,11 @@
               <h3 class="planner-label" data-i18n="planner.stayHeading">Stay Collection</h3>
               <div class="stay-grid" id="planner-stay-grid"></div>
               <div class="planner-hotel-star-wrap" id="planner-hotel-star-wrap" hidden>
-                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;">HOTEL STAR RATING</span>
+                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;" data-i18n="planner.hotelStarLabel">HOTEL STAR RATING</span>
                 <div class="planner-hotel-star-pills" id="planner-hotel-star-pills"></div>
               </div>
               <div class="planner-hotel-star-wrap" id="planner-villa-tier-wrap" hidden>
-                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;">VILLA TIER</span>
+                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;" data-i18n="planner.villaTierLabel">VILLA TIER</span>
                 <div class="planner-hotel-star-pills" id="planner-villa-tier-pills"></div>
               </div>
               <div class="planner-other-wrap" id="planner-stay-other-wrap" hidden>
@@ -1030,7 +1030,7 @@
               </div>
               <div class="account-pw-wrap">
                 <input id="acc-password" type="password" minlength="6" maxlength="128" autocomplete="current-password" placeholder="••••••" required />
-                <button type="button" class="account-pw-toggle" id="acc-pw-toggle" aria-label="Show password">Show</button>
+                <button type="button" class="account-pw-toggle" id="acc-pw-toggle" aria-label="Show password" data-i18n="account.showPw">Show</button>
               </div>
             </div>
 

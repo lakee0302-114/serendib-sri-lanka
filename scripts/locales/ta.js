@@ -19,7 +19,12 @@
       "myRoute": "பாதை",
       "planJourney": "திட்டமிடு",
       "openRouteMobile": "சேமித்த பாதை",
-      "deskCoord": "கொழும்பு அலுவலகம் · இலங்கை"
+      "deskCoord": "கொழும்பு அலுவலகம் · இலங்கை",
+      "hotels": "ஹோட்டல்கள்",
+      "villas": "வில்லாக்கள்",
+      "culture": "உணவு & மரபு",
+      "backExplorer": "← முகப்புக்குத் திரும்பு",
+      "skipToContent": "முக்கிய பகுதிக்குச் செல்"
     },
     "theme": {
       "toDark": "இரவு முறை",
@@ -95,7 +100,12 @@
       "savedStop": "✓ சேமித்தோம்",
       "nightsUnit": "இ",
       "showAllBtn": "அனைத்து {count} இடங்களையும் பார்",
-      "showLessBtn": "சுருக்கமாகக் காட்டு"
+      "showLessBtn": "சுருக்கமாகக் காட்டு",
+      "subHint": "புகைப்படங்கள், பயண குறிப்புகள் மற்றும் அருகிலுள்ள ஹோட்டல்களைக் காண எந்த இடத்தையும் தட்டவும்.",
+      "searchPlaceholder": "இடம் அல்லது பகுதியைத் தேடுங்கள்...",
+      "emptyTitle": "\"{query}\" உடன் பொருந்தும் இடங்கள் இல்லை",
+      "emptySub": "Try another region or reset your filters to view all {count} places.",
+      "resetBtn": "அனைத்து இடங்களையும் காட்டு"
     },
     "compass": {
       "eyebrow": "03 / பருவக்காற்று திசைகாட்டி",
@@ -113,7 +123,9 @@
         "highlands": "தேயிலை மலை",
         "cultural": "கலாச்சார முக்கோணம்",
         "northeast": "வடக்கு & கிழக்கு"
-      }
+      },
+      "tapHint": "பொருத்தமான இடங்களைக் காண வரைபட மண்டலத்தைத் தட்டவும்.",
+      "exploreJump": "இடங்களைக் காண்க"
     },
     "itineraries": {
       "eyebrow": "04 / சுற்றுலா திட்டம்",
@@ -223,6 +235,10 @@
         "honest": {
           "title": "சிறிய பூட்டிக் இல்லங்கள்",
           "sub": "இதமான குடும்ப விருந்தினர் இல்லங்கள் & சூழல் தங்குமிடங்கள்"
+        },
+        "hotels": {
+          "title": "ஹோட்டல்கள் (3★ / 4★ / 5★)",
+          "sub": "தேர்ந்தெடுக்கப்பட்ட நட்சத்திர ஹோட்டல்கள்"
         }
       },
       "transportHeading": "பயண முறை",
@@ -290,7 +306,49 @@
       "otherStayPlaceholder": "உ-ம்: ஹோம்ஸ்டே, வில்லா, ஆயுர்வேத ரிசார்ட்...",
       "otherTransportPlaceholder": "உ-ம்: தனியார் வேன், துக்-துக், உள்நாட்டு விமானம்...",
       "otherFoodPlaceholder": "உ-ம்: ஹலால், சைவம், அலர்ஜி குறிப்புகள்...",
-      "otherInterestPlaceholder": "உ-ம்: சர்ஃபிங், ஆயுர்வேதம், புகைப்படம்..."
+      "otherInterestPlaceholder": "உ-ம்: சர்ஃபிங், ஆயுர்வேதம், புகைப்படம்...",
+      "otherHubPlaceholder": "e.g. Ella, Sigiriya, Trincomalee...",
+      "datePlaceholder": "தேதியைத் தேர்ந்தெடுக்கவும்",
+      "hotelStarLabel": "ஹோட்டல் தரம்",
+      "starAll": "All (3★–5★)",
+      "star5": "★ 5-Star",
+      "star4": "★ 4-Star",
+      "star3": "★ 3-Star",
+      "villaTierLabel": "வில்லா தரம்",
+      "villaAll": "All Villas",
+      "villaLuxury": "★ Luxury",
+      "villaSemi": "★ Semi-Luxury",
+      "villaBudget": "★ Budget",
+      "paceHeading": "பயண வேகம் எப்படி இருக்க வேண்டும்?",
+      "paceRelaxed": "நிதானமானது",
+      "paceBalanced": "சமநிலையானது",
+      "paceExplorer": "விரைவான தேடல்",
+      "paceShortRelaxed": "Relaxed pace",
+      "paceShortBalanced": "Balanced pace",
+      "paceShortExplorer": "Explorer pace",
+      "groupHeading": "யார் பயணம் செய்கிறார்கள்?",
+      "groupCouple": "தம்பதியர்",
+      "groupFamily": "குடும்பம்",
+      "groupFriends": "நண்பர்கள்",
+      "groupSolo": "தனியாக",
+      "suggestKicker": "உங்கள் பதில்களுக்கான பரிந்துரை",
+      "suggestDefaultInterests": "Best seasonal highlights",
+      "suggestSub": "Swap any stop below, adjust nights, remove places, or tap + in the destination grid to add more.",
+      "refreshSuggestBtn": "↻ புதிய பரிந்துரைகள்",
+      "addPlacesBtn": "+ இடங்களைச் சேர்",
+      "swapWithLabel": "மாற்றுக:",
+      "bookLabel": "Book",
+      "otherNearby": "Other available nearby",
+      "reorderHint": "Drag or use ↑ ↓ to reorder",
+      "autoOrderBtn": "Auto-Order",
+      "dateSuggestKicker": "SUGGESTED FOR {nights} {nightsLabel} · {month}",
+      "dateSuggestSub": "Best weather & fit for your dates — tap + Add to choose any place.",
+      "stayPickerHotelsHead": "RECOMMENDED HOTELS FOR YOUR STOPS (TAP TO SELECT)",
+      "stayPickerVillasHead": "RECOMMENDED VILLAS FOR YOUR STOPS (TAP TO SELECT)",
+      "stayPickerTapHotel": "Tap a hotel below",
+      "stayPickerTapVilla": "Tap a villa below",
+      "stopHotelsPrefix": "HOTELS NEAR ",
+      "stopVillasPrefix": "VILLAS NEAR "
     },
     "account": {
       "navSignIn": "உள்நுழைக",
@@ -330,7 +388,18 @@
       "savePendingBanner": "இந்தப் பயணத்தை எப்போது வேண்டுமானாலும் பார்க்க கணக்கில் உள்நுழையவும்.",
       "savePendingBtn": "உள்நுழை / பயணத்தைச் சேமி",
       "signedInAutoSave": "{email} ஆக உள்நுழைந்துள்ளீர்கள் — தானாகச் சேமிக்கப்படும்.",
-      "viewInMyTripsBtn": "என் பயணங்களில் பார்க்க"
+      "viewInMyTripsBtn": "என் பயணங்களில் பார்க்க",
+      "savedPlacesTab": "சேமித்த இடங்கள்",
+      "savedPlacesTitle": "நீங்கள் சேமித்த இடங்கள்",
+      "savedPlacesSub": "Places you added to your route shortlist while browsing the explorer.",
+      "browsePlacesBtn": "இடங்களைக் காண்க",
+      "planWithRouteBtn": "பயணம் திட்டமிடு",
+      "noSavedPlacesTitle": "No saved places yet",
+      "noSavedPlacesSub": "Explore Sri Lanka destinations and click \"+ Add\" on any place to build your custom shortlist here.",
+      "profileHint": "Your contact details and travel style preferences are pre-filled when planning new trips.",
+      "resetEmailBtn": "Send Password Reset Email",
+      "showPw": "காட்டு",
+      "hidePw": "மறை"
     },
     "footer": {
       "blurb": "பருவநிலையும் இயற்கையும் இணைந்த இலங்கை பயண வழிகாட்டி.",
@@ -339,7 +408,11 @@
       "colRegions": "பகுதிகள்",
       "colDesk": "தொடர்பு",
       "deskNote": "கொழும்பு · காலி · கண்டி",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd"
+      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "privacy": "தனியுரிமைக் கொள்கை",
+      "terms": "சேவை விதிமுறைகள்",
+      "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
+      "cookieOk": "சரி"
     },
     "dossier": {
       "kickerPrefix": "விவரக்குறிப்பு",
@@ -352,7 +425,10 @@
       "etiquette": "நடைமுறை:",
       "nightsRec": "பரிந்துரைத்த இரவுகள்",
       "addBtn": "+ பாதையில் சேர்",
-      "removeBtn": "✓ சேமித்தது (நீக்கு)"
+      "removeBtn": "✓ சேமித்தது (நீக்கு)",
+      "locationHeading": "வரைபட இடம்",
+      "openGoogleMaps": "Google Maps",
+      "openAppleMaps": "Apple Maps"
     },
     "routeSheet": {
       "kicker": "பாதை பட்டியல்",
@@ -378,6 +454,148 @@
       "copyFallback": "முதலில் இடங்களைச் சேர்க்கவும்",
       "compiled": "குறிப்பு {ref} தயார்",
       "langChanged": "தமிழ் தேர்ந்தெடுக்கப்பட்டது"
+    },
+    "hotels": {
+      "eyebrow": "நட்சத்திர தங்குமிடங்கள்",
+      "titleStart": "3, 4 & 5 நட்சத்திர ஹோட்டல்கள்",
+      "titleEm": "ஒவ்வொரு இடத்தின் அருகிலும்",
+      "subHint": "ஹோட்டல் அல்லது இடத்தின் மூலம் தேடுங்கள், நட்சத்திர தரத்தின்படி வடிகட்டுங்கள், Booking.com இல் சரிபார்க்கவும்.",
+      "searchPlaceholder": "ஹோட்டல் அல்லது இடத்தைத் தேடுங்கள்...",
+      "filterAll": "அனைத்தும்",
+      "filter5": "5-நட்சத்திர சொகுசு",
+      "filter4": "4-நட்சத்திர பூட்டிக்",
+      "filter3": "3-நட்சத்திர வசதி",
+      "allDestinations": "அனைத்து இடங்கள் ({count})",
+      "star5": "5-நட்சத்திரம்",
+      "star4": "4-நட்சத்திரம்",
+      "star3": "3-நட்சத்திரம்",
+      "nearPlace": "{place} அருகில்",
+      "checkBooking": "Booking.com இல் பார்க்க",
+      "showAll": "அனைத்து {count} ஹோட்டல்களையும் காட்டு",
+      "showLess": "குறைவாகக் காட்டு",
+      "emptyTitle": "No hotels matched your current filter",
+      "emptySub": "Try switching star rating, choosing All Destinations, or clearing your search text.",
+      "resetBtn": "Reset Hotel Filters",
+      "browseNear": "{place} அருகிலுள்ள ஹோட்டல்கள்"
+    },
+    "villas": {
+      "eyebrow": "தனியார் வில்லாக்கள்",
+      "titleStart": "சொகுசு, செமி-சொகுசு & பட்ஜெட் வில்லாக்கள்",
+      "titleEm": "ஒவ்வொரு இடத்தின் அருகிலும்",
+      "subHint": "Booking.com இல் சரிபார்க்கப்பட்ட இலங்கை வில்லாக்கள் — தரம் அல்லது இடத்தின்படி வடிகட்டவும்.",
+      "searchPlaceholder": "வில்லா அல்லது இடத்தைத் தேடுங்கள்...",
+      "filterAll": "அனைத்து வில்லாக்கள்",
+      "filterLuxury": "சொகுசு",
+      "filterSemi": "செமி-சொகுசு",
+      "filterBudget": "பட்ஜெட்",
+      "badgeLuxury": "சொகுசு வில்லா",
+      "badgeSemi": "செமி-சொகுசு வில்லா",
+      "badgeBudget": "பட்ஜெட் வில்லா",
+      "showAll": "அனைத்து {count} வில்லாக்களையும் காட்டு",
+      "showLess": "குறைவாகக் காட்டு",
+      "emptyTitle": "No villas matched your current filter",
+      "emptySub": "Try switching villa tier, choosing All Destinations, or clearing your search text.",
+      "resetBtn": "Reset Villa Filters"
+    },
+    "culture": {
+      "eyebrow": "உணவு & கலாச்சார பாரம்பரியம்",
+      "titleStart": "இலங்கை பாரம்பரிய உணவுகள்",
+      "titleEm": "& கலை மரபுகள்",
+      "subHint": "இலங்கையின் தனித்துவமான உணவுகள், கைவினைக் கலைகள் மற்றும் பாரம்பரிய சடங்குகள்.",
+      "filterAll": "அனைத்தும் (16)",
+      "filterFood": "பாரம்பரிய உணவுகள் (8)",
+      "filterHeritage": "மரபு & கைவினை (8)",
+      "foodGroupNum": "01 · உணவு பாரம்பரியம்",
+      "foodGroupTitle": "இலங்கை பாரம்பரிய உணவுகள்",
+      "foodGroupCount": "8 சிறப்பு உணவுகள்",
+      "heritageGroupNum": "02 · கலை & கைவினை",
+      "heritageGroupTitle": "வாழும் பாரம்பரியங்கள்",
+      "heritageGroupCount": "8 பாரம்பரியங்கள்",
+      "badgeFood": "பாரம்பரிய உணவு",
+      "badgeHeritage": "கலாச்சார மரபு",
+      "explorePlace": "{place} காண்க",
+      "items": {
+        "rice-and-curry": {
+          "title": "Clay-Pot Rice & Curry",
+          "description": "Steaming heirloom or red rice served with slow-simmered dhal (parippu), young jackfruit (polos), tempered okra, and freshly ground coconut pol sambol.",
+          "whereLabel": "Best in Colombo, Kandy & Galle"
+        },
+        "hoppers": {
+          "title": "Crispy Hoppers & Egg Hoppers",
+          "description": "Bowl-shaped fermented rice-flour and coconut-milk pancakes with lacy edges and a soft-set egg center, paired with sweet caramelized seeni sambol.",
+          "whereLabel": "Best in Colombo, Galle & Ella"
+        },
+        "kottu-roti": {
+          "title": "Griddle-Chopped Kottu Roti",
+          "description": "Sri Lanka's iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.",
+          "whereLabel": "Best in Colombo, Kandy & Weligama"
+        },
+        "lamprais": {
+          "title": "Banana-Leaf Baked Lamprais",
+          "description": "Dutch-Burgher heritage parcel slow-baked in a scorched banana leaf with stock-infused samba rice, spiced frikkadel meatballs, brinjal pahi, and blachan.",
+          "whereLabel": "Best in Colombo & Galle Fort"
+        },
+        "kiribath": {
+          "title": "Ceremonial Milk Rice",
+          "description": "Rich rice cooked in thick coconut milk and cut into auspicious diamonds for dawn breakfasts and Sinhala & Tamil New Year, served with fiery onion-chili lunumiris.",
+          "whereLabel": "Best in Kandy & Anuradhapura"
+        },
+        "string-hoppers": {
+          "title": "String Hoppers & Kiri Hodi",
+          "description": "Delicate steamed rice-flour nests woven on bamboo mats and served warm with saffron-tinted coconut milk gravy (kiri hodi) and spicy sambol.",
+          "whereLabel": "Best in Galle, Nuwara Eliya & Jaffna"
+        },
+        "jaffna-crab": {
+          "title": "Jaffna Lagoon Crab Curry",
+          "description": "Fiery northern Tamil seafood specialty simmered with roasted Jaffna curry spices, drumstick leaves, tamarind, and palmyrah root flour.",
+          "whereLabel": "Best in Jaffna & Trincomalee"
+        },
+        "curd-treacle-tea": {
+          "title": "Buffalo Curd, Kithul Treacle & Ceylon Tea",
+          "description": "Velvety Ruhuna clay-pot curd drizzled with smoky kithul palm treacle, alongside golden king coconut (thambili) and hand-picked high-grown Ceylon tea.",
+          "whereLabel": "Best in Nuwara Eliya, Ella & Yala"
+        },
+        "kandyan-dance": {
+          "title": "Kandyan Dance & Esala Perahera",
+          "description": "Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.",
+          "whereLabel": "Experience in Kandy"
+        },
+        "kolam-masks": {
+          "title": "Ambalangoda Hand-Carved Masks",
+          "description": "Lightweight Kaduru wood masks carved by southern coastal guilds and painted with natural mineral pigments for folk theatre and traditional blessings.",
+          "whereLabel": "Experience near Galle Coast"
+        },
+        "beeralu-lace": {
+          "title": "Beeralu Pillow Lace Weaving",
+          "description": "Intricate hand-knotted bobbin lace crafted on cylindrical pillows using dozens of wooden bobbins — a living coastal artisan tradition since the 16th century.",
+          "whereLabel": "Experience in Galle Fort & Weligama"
+        },
+        "ceylon-cinnamon": {
+          "title": "True Ceylon Cinnamon Peeling",
+          "description": "World-renowned sweet Cinnamomum verum hand-peeled from young shoots with brass rods and rolled into delicate golden quills along southern estates.",
+          "whereLabel": "Experience in Galle & Matale"
+        },
+        "dumbara-weaving": {
+          "title": "Dumbara Weaving & Ceylon Batik",
+          "description": "UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.",
+          "whereLabel": "Experience in Kandy & Matale"
+        },
+        "pottery-brass": {
+          "title": "Traditional Clay Pottery & Brassware",
+          "description": "Wheel-thrown red clay cooking pots (chatti) fired in village kilns and lost-wax cast brass oil lamps (pahana) crafted by central highland guilds.",
+          "whereLabel": "Experience in Kandy & Cultural Triangle"
+        },
+        "stilt-fishing": {
+          "title": "Southern Stilt Fishing",
+          "description": "Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.",
+          "whereLabel": "Experience in Weligama & Ahangama"
+        },
+        "ayurveda-hela": {
+          "title": "Traditional Sri Lankan Ayurveda",
+          "description": "Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka's medicinal flora.",
+          "whereLabel": "Experience in Bentota, Kandy & Colombo"
+        }
+      }
     }
   },
   "destinations": {

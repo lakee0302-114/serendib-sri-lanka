@@ -109,12 +109,23 @@
   }
 
   function applyStaticTranslations() {
+    var brandSub = document.getElementById('brand-sub');
+    if (brandSub && state.locale && state.locale.ui && state.locale.ui.brandSub) {
+      brandSub.textContent = state.locale.ui.brandSub;
+    }
     document.querySelectorAll('[data-i18n]').forEach(function (node) {
       var val = getLocaleValue(node.getAttribute('data-i18n'));
       if (typeof val === 'string' && val) {
         node.textContent = val;
       }
     });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (node) {
+      var val = getLocaleValue(node.getAttribute('data-i18n-placeholder'));
+      if (typeof val === 'string' && val) {
+        node.setAttribute('placeholder', val);
+      }
+    });
+    syncThemeUI();
   }
 
   function syncThemeUI() {
@@ -122,7 +133,8 @@
     document.documentElement.setAttribute('data-theme', state.theme);
     if (dom.metaThemeColor) dom.metaThemeColor.setAttribute('content', isDark ? '#131A18' : '#F7F5F0');
     if (dom.themeIcon) dom.themeIcon.innerHTML = isDark ? SVG_ICONS.sun : SVG_ICONS.moon;
-    if (dom.themeLabel) dom.themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    var tUi = (state.locale && state.locale.ui && state.locale.ui.theme) || {};
+    if (dom.themeLabel) dom.themeLabel.textContent = isDark ? (tUi.darkLabel || 'Night') : (tUi.lightLabel || 'Day');
     if (dom.themeToggle) dom.themeToggle.setAttribute('aria-pressed', String(isDark));
   }
 
