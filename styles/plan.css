@@ -2,11 +2,11 @@
 
 .plan-page {
   min-height: 100vh;
-  background-color: var(--bg-cream);
+  background-color: var(--bg-limestone);
 }
 
 .plan-main {
-  padding-top: calc(var(--header-h, 72px) + 1.5rem);
+  padding-top: 6.25rem;
   padding-bottom: 4.5rem;
 }
 
@@ -14,32 +14,25 @@
   max-width: 1240px;
 }
 
-.plan-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.1rem;
-  flex-wrap: wrap;
-}
-
 .plan-back-link {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--accent-tea);
+  font-weight: 600;
+  color: var(--accent-terracotta);
   text-decoration: none;
-  padding: 0.38rem 0.85rem;
+  padding: 0.45rem 0.95rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--hairline);
-  background-color: var(--bg-paper);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--bg-input);
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
 .plan-back-link:hover {
-  border-color: var(--accent-tea);
+  border-color: var(--accent-terracotta);
+  background-color: var(--bg-sandstone);
   transform: translateX(-2px);
 }
 
@@ -94,9 +87,9 @@
 @media (min-width: 920px) {
   .plan-page-shell .planner-aside {
     position: sticky;
-    top: calc(var(--header-h, 72px) + 1rem);
+    top: 5.5rem;
     align-self: start;
-    max-height: calc(100dvh - var(--header-h, 72px) - 5.5rem);
+    max-height: calc(100dvh - 10rem);
     overflow-y: auto;
   }
 }
@@ -112,7 +105,7 @@
 
 @media (max-width: 640px) {
   .plan-main {
-    padding-top: calc(var(--header-h, 64px) + 0.85rem);
+    padding-top: 5rem;
     padding-bottom: 2.5rem;
   }
 

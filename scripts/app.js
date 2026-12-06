@@ -520,7 +520,9 @@
     var applyAll = function () {
       document.documentElement.setAttribute('lang', locale.meta.code);
       document.documentElement.setAttribute('dir', locale.meta.dir);
-      document.title = locale.meta.pageTitle;
+      document.title = isPlanPage() && locale.ui && locale.ui.planner && locale.ui.planner.title
+        ? (locale.ui.planner.title + ' | Serendib Travels')
+        : locale.meta.pageTitle;
       dom.brandSub.textContent = locale.ui.brandSub;
 
       document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -609,7 +611,7 @@
     }).filter(function (item) { return Boolean(item.section); });
 
     var onScroll = function () {
-      dom.header.classList.toggle('is-scrolled', window.scrollY > 40);
+      dom.header.classList.toggle('is-scrolled', isPlanPage() || window.scrollY > 40);
       if (dom.backToTop) {
         dom.backToTop.classList.toggle('is-visible', window.scrollY > 520);
       }
@@ -715,6 +717,7 @@
      Destination Atlas & Spotlight Hover
      ------------------------------------------------------------------------ */
   function renderAtlasFilterRail() {
+    if (!dom.atlasFilterRail) return;
     var filters = state.locale.ui.atlas.filters;
     var order = ['all', 'cultural', 'highlands', 'south', 'wildlife', 'northeast'];
     var activeTotal = getMergedDestinations().length;
@@ -743,7 +746,9 @@
     state.atlasExpanded = false;
     renderAtlasFilterRail();
     renderDestinations();
-    dom.atlasGrid.scrollTo({ left: 0, behavior: 'smooth' });
+    if (dom.atlasGrid) {
+      dom.atlasGrid.scrollTo({ left: 0, behavior: 'smooth' });
+    }
   }
 
   function updateAtlasExpandUI(totalCount) {
@@ -1793,6 +1798,8 @@
           setTimeout(function () {
             hotelsSection.scrollIntoView({ behavior: 'smooth' });
           }, 120);
+        } else {
+          window.location.href = './#hotels';
         }
       });
     }
@@ -1844,7 +1851,14 @@
       if (emptyBtn) {
         emptyBtn.addEventListener('click', function () {
           closeAllSheets();
-          document.getElementById('atlas').scrollIntoView({ behavior: 'smooth' });
+          var atlasEl = document.getElementById('atlas');
+          if (atlasEl) {
+            atlasEl.scrollIntoView({ behavior: 'smooth' });
+          } else if (isPlanPage()) {
+            setPlannerStep(2);
+          } else {
+            window.location.href = './#atlas';
+          }
         });
       }
       return;
@@ -3482,7 +3496,13 @@
       document.getElementById('pln-edit-confirmed').addEventListener('click', function () { setPlannerStep(sent ? 1 : 3); });
       var retryBtn = document.getElementById('pln-retry');
       if (retryBtn) retryBtn.addEventListener('click', submitPlannerBrief);
-      document.getElementById('pln-done-confirmed').addEventListener('click', closePlannerModal);
+      document.getElementById('pln-done-confirmed').addEventListener('click', function () {
+        if (isPlanPage()) {
+          window.location.href = './';
+        } else {
+          closePlannerModal();
+        }
+      });
       var myTripsBtn = document.getElementById('pln-view-mytrips');
       if (myTripsBtn) {
         myTripsBtn.addEventListener('click', function () {
@@ -3960,18 +3980,20 @@
       });
     }
 
-    dom.copyBriefBtn.addEventListener('click', function () {
-      var text = buildBlueprintText(null);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          showToast(state.locale.ui.toasts.copied);
-        }).catch(function () {
+    if (dom.copyBriefBtn) {
+      dom.copyBriefBtn.addEventListener('click', function () {
+        var text = buildBlueprintText(null);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(state.locale.ui.toasts.copied);
+          }).catch(function () {
+            showToast(state.locale.ui.toasts.copyFallback);
+          });
+        } else {
           showToast(state.locale.ui.toasts.copyFallback);
-        });
-      } else {
-        showToast(state.locale.ui.toasts.copyFallback);
-      }
-    });
+        }
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
