@@ -1333,8 +1333,13 @@
 
   function renderCultureCard(item) {
     var badgeCls = item.category === 'food' ? 'culture-badge--food' : 'culture-badge--heritage';
+    var mediaHtml = item.image
+      ? '<div class="culture-card__media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" decoding="async" width="960" height="640" /></div>'
+      : '';
     return (
       '<article class="culture-card">' +
+      mediaHtml +
+      '<div class="culture-card__body">' +
       '<div class="culture-card__top">' +
       '<span class="culture-badge ' + badgeCls + '">' + escapeHtml(item.badge) + '</span>' +
       '<span class="mono-label culture-card__local">' + escapeHtml(item.localName) + '</span>' +
@@ -1343,6 +1348,7 @@
       '<p class="culture-card__desc">' + escapeHtml(item.description) + '</p>' +
       '<div class="culture-card__foot">' +
       '<button type="button" class="hotel-place-link" data-culture-place="' + escapeHtml(item.destId) + '">' + escapeHtml(item.whereLabel) + ' &rarr;</button>' +
+      '</div>' +
       '</div>' +
       '</article>'
     );

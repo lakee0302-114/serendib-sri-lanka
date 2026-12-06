@@ -1086,6 +1086,7 @@
       badge: 'Traditional Cuisine',
       localName: 'Bath & Curry',
       title: 'Clay-Pot Rice & Curry',
+      image: './assets/images/culture/rice-and-curry.jpg',
       description: 'Steaming heirloom or red rice served with slow-simmered dhal (parippu), young jackfruit (polos), tempered okra, and freshly ground coconut pol sambol.',
       whereLabel: 'Best in Colombo, Kandy & Galle',
       destId: 'kandy'
@@ -1096,6 +1097,7 @@
       badge: 'Traditional Cuisine',
       localName: 'Appa & Biththara Appa',
       title: 'Crispy Hoppers & Egg Hoppers',
+      image: './assets/images/culture/hoppers.jpg',
       description: 'Bowl-shaped fermented rice-flour and coconut-milk pancakes with lacy edges and a soft-set egg center, paired with sweet caramelized seeni sambol.',
       whereLabel: 'Best in Colombo, Galle & Ella',
       destId: 'colombo'
@@ -1106,6 +1108,7 @@
       badge: 'Traditional Cuisine',
       localName: 'Kottu Roti',
       title: 'Griddle-Chopped Kottu Roti',
+      image: './assets/images/culture/kottu-roti.jpg',
       description: 'Sri Lanka\'s iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.',
       whereLabel: 'Best in Colombo, Kandy & Weligama',
       destId: 'colombo'
@@ -1116,6 +1119,7 @@
       badge: 'Traditional Cuisine',
       localName: 'Lamprais',
       title: 'Banana-Leaf Baked Lamprais',
+      image: './assets/images/culture/lamprais.jpg',
       description: 'Dutch-Burgher heritage parcel slow-baked in a scorched banana leaf with stock-infused samba rice, spiced frikkadel meatballs, brinjal pahi, and blachan.',
       whereLabel: 'Best in Colombo & Galle Fort',
       destId: 'galle'
@@ -1126,6 +1130,7 @@
       badge: 'Traditional Cuisine',
       localName: 'Kiribath & Lunumiris',
       title: 'Ceremonial Milk Rice',
+      image: './assets/images/culture/kiribath.jpg',
       description: 'Rich rice cooked in thick coconut milk and cut into auspicious diamonds for dawn breakfasts and Sinhala & Tamil New Year, served with fiery onion-chili lunumiris.',
       whereLabel: 'Best in Kandy & Anuradhapura',
       destId: 'anuradhapura'
@@ -1136,6 +1141,7 @@
       badge: 'Traditional Cuisine',
       localName: 'Idiyappam',
       title: 'String Hoppers & Kiri Hodi',
+      image: './assets/images/culture/string-hoppers.jpg',
       description: 'Delicate steamed rice-flour nests woven on bamboo mats and served warm with saffron-tinted coconut milk gravy (kiri hodi) and spicy sambol.',
       whereLabel: 'Best in Galle, Nuwara Eliya & Jaffna',
       destId: 'nuwara-eliya'
@@ -1146,6 +1152,7 @@
       badge: 'Traditional Cuisine',
       localName: 'Jaffna Kool & Crab',
       title: 'Jaffna Lagoon Crab Curry',
+      image: './assets/images/culture/jaffna-crab.jpg',
       description: 'Fiery northern Tamil seafood specialty simmered with roasted Jaffna curry spices, drumstick leaves, tamarind, and palmyrah root flour.',
       whereLabel: 'Best in Jaffna & Trincomalee',
       destId: 'trinco-jaffna'
@@ -1156,6 +1163,7 @@
       badge: 'Traditional Cuisine',
       localName: 'Meekiri, Kithul & Ceylon Tea',
       title: 'Buffalo Curd, Kithul Treacle & Ceylon Tea',
+      image: './assets/images/culture/curd-treacle-tea.jpg',
       description: 'Velvety Ruhuna clay-pot curd drizzled with smoky kithul palm treacle, alongside golden king coconut (thambili) and hand-picked high-grown Ceylon tea.',
       whereLabel: 'Best in Nuwara Eliya, Ella & Yala',
       destId: 'ella'
@@ -1166,6 +1174,7 @@
       badge: 'Living Heritage',
       localName: 'Udarata Natum & Perahera',
       title: 'Kandyan Dance & Esala Perahera',
+      image: './assets/images/culture/kandyan-dance.jpg',
       description: 'Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.',
       whereLabel: 'Experience in Kandy',
       destId: 'kandy'
@@ -1176,6 +1185,7 @@
       badge: 'Living Heritage',
       localName: 'Raksha & Kolam Wes Muhunu',
       title: 'Ambalangoda Hand-Carved Masks',
+      image: './assets/images/culture/kolam-masks.jpg',
       description: 'Lightweight Kaduru wood masks carved by southern coastal guilds and painted with natural mineral pigments for folk theatre and traditional blessings.',
       whereLabel: 'Experience near Galle Coast',
       destId: 'galle'
@@ -1186,6 +1196,7 @@
       badge: 'Living Heritage',
       localName: 'Beeralu Renda',
       title: 'Beeralu Pillow Lace Weaving',
+      image: './assets/images/culture/beeralu-lace.jpg',
       description: 'Intricate hand-knotted bobbin lace crafted on cylindrical pillows using dozens of wooden bobbins — a living coastal artisan tradition since the 16th century.',
       whereLabel: 'Experience in Galle Fort & Weligama',
       destId: 'weligama'
@@ -1196,6 +1207,7 @@
       badge: 'Living Heritage',
       localName: 'Kurundu',
       title: 'True Ceylon Cinnamon Peeling',
+      image: './assets/images/culture/ceylon-cinnamon.jpg',
       description: 'World-renowned sweet Cinnamomum verum hand-peeled from young shoots with brass rods and rolled into delicate golden quills along southern estates.',
       whereLabel: 'Experience in Galle & Matale',
       destId: 'galle'
@@ -1206,6 +1218,7 @@
       badge: 'Living Heritage',
       localName: 'Dumbara Rata & Batik',
       title: 'Dumbara Weaving & Ceylon Batik',
+      image: './assets/images/culture/dumbara-weaving.jpg',
       description: 'UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.',
       whereLabel: 'Experience in Kandy & Matale',
       destId: 'matale'
@@ -1216,6 +1229,7 @@
       badge: 'Living Heritage',
       localName: 'Walan & Pittala',
       title: 'Traditional Clay Pottery & Brassware',
+      image: './assets/images/culture/pottery-brass.jpg',
       description: 'Wheel-thrown red clay cooking pots (chatti) fired in village kilns and lost-wax cast brass oil lamps (pahana) crafted by central highland guilds.',
       whereLabel: 'Experience in Kandy & Cultural Triangle',
       destId: 'kandy'
@@ -1226,6 +1240,7 @@
       badge: 'Living Heritage',
       localName: 'Ritipanna',
       title: 'Southern Stilt Fishing',
+      image: './assets/images/culture/stilt-fishing.jpg',
       description: 'Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.',
       whereLabel: 'Experience in Weligama & Ahangama',
       destId: 'weligama'
@@ -1236,6 +1251,7 @@
       badge: 'Living Heritage',
       localName: 'Hela Wedakama & Ayurveda',
       title: 'Traditional Sri Lankan Ayurveda',
+      image: './assets/images/culture/ayurveda-hela.jpg',
       description: 'Over 2,500 years of indigenous herbal healing, warm oil shirodhara therapies, and spice-infused steam baths rooted in Sri Lanka\'s medicinal flora.',
       whereLabel: 'Experience in Bentota, Kandy & Colombo',
       destId: 'colombo'
