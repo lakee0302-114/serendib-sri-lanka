@@ -505,19 +505,22 @@
       "titleStart": "Otantik Sri Lanka Lezzetleri",
       "titleEm": "ve Yaşayan Gelenekler",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Tümü (24)",
+      "filterAll": "Tümü (25)",
       "filterFood": "Geleneksel Yemekler (12)",
-      "filterHeritage": "Miras ve El Sanatları (12)",
+      "filterHeritage": "Miras ve El Sanatları (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Geleneksel Sri Lanka Yemekleri",
       "foodGroupCount": "12 Özgün Lezzet",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Yaşayan Kültür ve El Sanatları",
-      "heritageGroupCount": "12 Yaşayan Gelenek",
+      "heritageGroupCount": "13 Yaşayan Gelenek",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
       "explorePlace": "{place} bölgesini keşfet",
       "items": {
+        "dalada-perahera": {
+          "description": "Kandy’de ışıklarla süslenmiş tapınak filinin meşaleler ve geleneksel davullar eşliğinde altın Kutsal Diş Emaneti muhafazasını taşıdığı görkemli geçit töreni."
+        },
         "rice-and-curry": {
           "description": "Toprak güveçte pişmiş pilav, mercimek dhal, genç jak meyvesi köri ve taze hindistancevizi sambolü."
         },
@@ -543,7 +546,7 @@
           "description": "Toprak kapta manda yoğurdu, kithul palmiye pekmezi, kral hindistancevizi ve yüksek rakım Seylan çayı."
         },
         "kandyan-dance": {
-          "description": "Geta Bera davulları ve gümüş başlıklarla icra edilen asırlık Kandyan dansı ve Esala Perahera geçidi."
+          "description": "Gümüş Ves başlıkları ve güçlü Geta Bera davulları eşliğinde icra edilen yüzyıllık kutsal Kandy saray dansı."
         },
         "kolam-masks": {
           "description": "Ambalangoda’da hafif kaduru ağacından elde oyulup doğal boyalarla renklendirilen geleneksel maskeler."

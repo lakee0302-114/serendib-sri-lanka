@@ -502,19 +502,22 @@
       "titleStart": "Comida auténtica de Sri Lanka",
       "titleEm": "y tradiciones vivas",
       "subHint": "Platos típicos de la isla, artesanía centenaria y tradiciones culturales.",
-      "filterAll": "Todo (24)",
+      "filterAll": "Todo (25)",
       "filterFood": "Platos tradicionales (12)",
-      "filterHeritage": "Patrimonio y artesanía (12)",
+      "filterHeritage": "Patrimonio y artesanía (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Platos tradicionales de Sri Lanka",
       "foodGroupCount": "12 platos emblemáticos",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Patrimonio vivo y artesanía",
-      "heritageGroupCount": "12 tradiciones vivas",
+      "heritageGroupCount": "13 tradiciones vivas",
       "badgeFood": "Cocina tradicional",
       "badgeHeritage": "Patrimonio vivo",
       "explorePlace": "Explorar {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "La gran procesión sagrada de Kandy, donde el elefante real iluminado porta el relicario dorado del Diente de Buda entre antorchas de copra y tambores tradicionales."
+        },
         "rice-and-curry": {
           "description": "Arroz tradicional servido en cazuela de barro con dhal de lentejas, yaca tierna especiada y sambol fresco de coco."
         },
@@ -540,7 +543,7 @@
           "description": "Cuajada artesanal en vasija de barro con miel de palma kithul, coco real y té puro de Ceilán de altura."
         },
         "kandyan-dance": {
-          "description": "Danza ceremonial centenaria con tambores Geta Bera, tocados de plata y el gran desfile anual de Kandy."
+          "description": "Danza ceremonial centenaria de las tierras altas ejecutada con tocados de plata Ves y el ritmo vibrante de los tambores Geta Bera."
         },
         "kolam-masks": {
           "description": "Máscaras tradicionales talladas a mano en madera ligera y pintadas con pigmentos naturales en Ambalangoda."

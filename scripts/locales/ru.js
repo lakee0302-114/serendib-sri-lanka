@@ -502,19 +502,22 @@
       "titleStart": "Традиционная кухня Шри-Ланки",
       "titleEm": "и живые традиции",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Все (24)",
+      "filterAll": "Все (25)",
       "filterFood": "Традиционные блюда (12)",
-      "filterHeritage": "Наследие и ремёсла (12)",
+      "filterHeritage": "Наследие и ремёсла (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Традиционные блюда Шри-Ланки",
       "foodGroupCount": "12 знаковых блюд",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Живое наследие и ремёсла",
-      "heritageGroupCount": "12 живых традиций",
+      "heritageGroupCount": "13 живых традиций",
       "badgeFood": "Традиционная кухня",
       "badgeHeritage": "Живое наследие",
       "explorePlace": "Открыть {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "Главное священное шествие Шри-Ланки в Канди, где украшенный огнями храмовый слон несёт золотой ларец Зуба Будды в окружении факелоносцев и барабанщиков."
+        },
         "rice-and-curry": {
           "description": "Ароматный рис из глиняного горшочка с чечевичным далом, молодым джекфрутом со специями и свежим кокосовым самболом."
         },
@@ -540,7 +543,7 @@
           "description": "Густой буйволиный йогурт в глиняном горшочке с пальмовым сиропом китул, королевским кокосом и высокогорным чаем."
         },
         "kandyan-dance": {
-          "description": "Многовековой храмовый танец под бой барабанов Гета-Бера и торжественное шествие Эсала Перахера в Канди."
+          "description": "Многовековой ритуальный танец нагорья с серебряными головными уборами Вес и мощным ритмом барабанов Гета-Бера."
         },
         "kolam-masks": {
           "description": "Лёгкие деревянные маски ручной резьбы из Амбалангоды, расписанные натуральными минеральными красками."

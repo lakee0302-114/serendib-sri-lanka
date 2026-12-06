@@ -502,19 +502,22 @@
       "titleStart": "地道斯里兰卡美食",
       "titleEm": "与非遗传承",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "全部 (24)",
+      "filterAll": "全部 (25)",
       "filterFood": "传统美食 (12)",
-      "filterHeritage": "文化与工艺 (12)",
+      "filterHeritage": "文化与工艺 (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "斯里兰卡代表性传统美食",
       "foodGroupCount": "12 道招牌美食",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "活态文化与传统手工艺",
-      "heritageGroupCount": "12 项活态传承",
+      "heritageGroupCount": "13 项活态传承",
       "badgeFood": "传统美食",
       "badgeHeritage": "文化传承",
       "explorePlace": "探索 {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "斯里兰卡最盛大的康提佛牙节圣象巡游：华灯盛装的佛牙寺主象驮着黄金佛牙舍利匣，伴随火把队与传统鼓乐庄严前行。"
+        },
         "rice-and-curry": {
           "description": "陶锅蒸煮的红米或传统米饭，搭配慢炖扁豆咖喱、嫩菠萝蜜咖喱与鲜磨椰丝辣酱（Pol Sambol）。"
         },
@@ -540,7 +543,7 @@
           "description": "鲁胡纳陶罐水牛酸奶淋上孔雀椰花蜜，配黄金帝王椰水与高地手采锡兰红茶。"
         },
         "kandyan-dance": {
-          "description": "伴随传统鼓乐与银饰头冠的百年康提宫廷舞，以及一年一度盛大的佛牙节巡游。"
+          "description": "源自古老祈福仪式的康提古典宫廷舞，舞者佩戴银质头冠与胸饰，伴随铿锵有力的传统双面鼓起舞。"
         },
         "kolam-masks": {
           "description": "安巴兰戈德工匠以轻质木材手工雕刻、天然矿物颜料彩绘的传统祈福与戏剧面具。"

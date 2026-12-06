@@ -502,19 +502,22 @@
       "titleStart": "스리랑카 전통 음식",
       "titleEm": "& 살아있는 전통 유산",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "전체 (24)",
+      "filterAll": "전체 (25)",
       "filterFood": "전통 음식 (12)",
-      "filterHeritage": "전통 문화·공예 (12)",
+      "filterHeritage": "전통 문화·공예 (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "스리랑카 대표 전통 요리",
       "foodGroupCount": "대표 전통 요리 12선",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "전통 예술과 공예 유산",
-      "heritageGroupCount": "살아있는 전통 12선",
+      "heritageGroupCount": "살아있는 전통 13선",
       "badgeFood": "전통 요리",
       "badgeHeritage": "전통 유산",
       "explorePlace": "{place} 둘러보기",
       "items": {
+        "dalada-perahera": {
+          "description": "화려한 조명으로 장식된 사원 코끼리가 황금 불치 사리함을 모시고 횃불 행렬과 전통 북소리와 함께 행진하는 캔디 최대의 성스러운 축제."
+        },
         "rice-and-curry": {
           "description": "뚝배기에 지은 쌀밥에 렌틸콩 달, 잭프루트 커리, 신선한 코코넛 폴 삼볼을 곁들이는 정통 가정식."
         },
@@ -540,7 +543,7 @@
           "description": "토기 그릇에 담긴 물소 요거트(미키리)와 키툴 야자 시럽, 킹코코넛, 고산지대 실론 홍차."
         },
         "kandyan-dance": {
-          "description": "게타베라 북소리와 은빛 머리 장식이 어우러진 전통 캔디안 댄스와 성대한 에살라 페라헤라 축제."
+          "description": "은빛 베스 머리장식과 전통 장신구를 갖추고 웅장한 게타 베라 북장단에 맞춰 추는 수백 년 역사의 고산 전통 무용."
         },
         "kolam-masks": {
           "description": "가벼운 카두루 나무를 손으로 조각하고 천연 안료로 채색한 남부 암발랑고다 전통 탈."

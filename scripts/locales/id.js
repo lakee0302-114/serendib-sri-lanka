@@ -505,19 +505,22 @@
       "titleStart": "Kuliner Asli Sri Lanka",
       "titleEm": "& Tradisi Hidup",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Semua (24)",
+      "filterAll": "Semua (25)",
       "filterFood": "Kuliner Tradisional (12)",
-      "filterHeritage": "Warisan & Kerajinan (12)",
+      "filterHeritage": "Warisan & Kerajinan (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Hidangan Tradisional Sri Lanka",
       "foodGroupCount": "12 Hidangan Khas",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Warisan Budaya & Kerajinan",
-      "heritageGroupCount": "12 Tradisi Hidup",
+      "heritageGroupCount": "13 Tradisi Hidup",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
       "explorePlace": "Jelajahi {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "Prosesi suci terbesar Sri Lanka di Kandy, saat gajah kuil berhias cahaya membawa peti emas Relik Gigi Suci diiringi pembawa obor dan penabuh genderang."
+        },
         "rice-and-curry": {
           "description": "Nasi hangat dari periuk tanah liat dengan dhal lentil, sayur nangka muda berbumbu, dan sambol kelapa segar."
         },
@@ -543,7 +546,7 @@
           "description": "Dadih susu kerbau dalam pot tanah liat dengan sirup nira kithul, kelapa raja, dan teh Ceylon dataran tinggi."
         },
         "kandyan-dance": {
-          "description": "Tarian istana berusia ratusan tahun dengan tabuhan gendang Geta Bera dan pawai akbar Esala Perahera di Kandy."
+          "description": "Tarian sakral dataran tinggi berusia berabad-abad dengan mahkota perak Ves dan tabuhan gendang Geta Bera yang mengentak."
         },
         "kolam-masks": {
           "description": "Topeng kayu kaduru ringan ukiran tangan khas Ambalangoda yang diwarnai dengan pigmen mineral alami."

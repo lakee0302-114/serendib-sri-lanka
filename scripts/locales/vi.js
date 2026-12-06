@@ -505,19 +505,22 @@
       "titleStart": "Ẩm thực Sri Lanka đích thực",
       "titleEm": "& Di sản sống",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Tất cả (24)",
+      "filterAll": "Tất cả (25)",
       "filterFood": "Món ăn truyền thống (12)",
-      "filterHeritage": "Di sản & Thủ công (12)",
+      "filterHeritage": "Di sản & Thủ công (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Món ăn truyền thống Sri Lanka",
       "foodGroupCount": "12 Món ăn đặc trưng",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Di sản văn hóa & Thủ công",
-      "heritageGroupCount": "12 Truyền thống sống",
+      "heritageGroupCount": "13 Truyền thống sống",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
       "explorePlace": "Khám phá {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "Đại lễ rước Xá lợi Răng Phật linh thiêng lớn nhất tại Kandy, nơi voi chúa rực sáng rước tháp vàng giữa đoàn đuốc copra và tiếng trống truyền thống."
+        },
         "rice-and-curry": {
           "description": "Cơm nấu nồi đất truyền thống dùng kèm đậu lăng dhal, mít non hầm gia vị và dừa nạo trộn ớt tươi Pol Sambol."
         },
@@ -543,7 +546,7 @@
           "description": "Sữa chua trâu ủ hũ đất rưới mật thốt nốt kithul, dừa xiêm vàng và trà đen Ceylon vùng cao nguyên."
         },
         "kandyan-dance": {
-          "description": "Vũ điệu cung đình hàng trăm năm tuổi cùng trống Geta Bera, mũ bạc và lễ rước Esala Perahera tráng lệ tại Kandy."
+          "description": "Điệu múa cung đình vùng cao nguyên cổ xưa với mũ bạc Ves lộng lẫy cùng nhịp trống Geta Bera rộn ràng."
         },
         "kolam-masks": {
           "description": "Mặt nạ gỗ kaduru nhẹ chạm khắc thủ công và vẽ màu khoáng tự nhiên nổi tiếng vùng biển Ambalangoda."

@@ -502,19 +502,22 @@
       "titleStart": "Piatti autentici dello Sri Lanka",
       "titleEm": "e tradizioni vive",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Tutti (24)",
+      "filterAll": "Tutti (25)",
       "filterFood": "Piatti tradizionali (12)",
-      "filterHeritage": "Patrimonio e artigianato (12)",
+      "filterHeritage": "Patrimonio e artigianato (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Cucina tradizionale dello Sri Lanka",
       "foodGroupCount": "12 piatti simbolo",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Patrimonio vivente e artigianato",
-      "heritageGroupCount": "12 tradizioni vive",
+      "heritageGroupCount": "13 tradizioni vive",
       "badgeFood": "Cucina tradizionale",
       "badgeHeritage": "Patrimonio vivo",
       "explorePlace": "Esplora {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "La più solenne processione buddhista di Kandy, in cui l’elefante reale illuminato trasporta lo scrigno d’oro della Reliquia del Dente tra tedofori e tamburi tradizionali."
+        },
         "rice-and-curry": {
           "description": "Riso tradizionale servito in tegame di terracotta con dhal di lenticchie, jackfruit speziato e sambol fresco al cocco."
         },
@@ -540,7 +543,7 @@
           "description": "Cagliata di bufala in terracotta con sciroppo di palma kithul, cocco reale e pregiato tè di Ceylon d’alta quota."
         },
         "kandyan-dance": {
-          "description": "Antica danza cerimoniale accompagnata dai tamburi Geta Bera, copricapi d’argento e la processione di Kandy."
+          "description": "Antica danza sacra degli altipiani eseguita con copricapi d’argento Ves, ornamenti cerimoniali e il ritmo dei tamburi Geta Bera."
         },
         "kolam-masks": {
           "description": "Maschere tradizionali intagliate a mano in legno leggero e dipinte con pigmenti naturali ad Ambalangoda."

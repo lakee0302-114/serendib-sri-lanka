@@ -505,19 +505,22 @@
       "titleStart": "อาหารศรีลังกาต้นตำรับ",
       "titleEm": "และมรดกทางวัฒนธรรม",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "ทั้งหมด (24)",
+      "filterAll": "ทั้งหมด (25)",
       "filterFood": "อาหารพื้นเมือง (12)",
-      "filterHeritage": "มรดกและงานช่าง (12)",
+      "filterHeritage": "มรดกและงานช่าง (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "อาหารศรีลังกาต้นตำรับ",
       "foodGroupCount": "12 เมนูเอกลักษณ์",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "มรดกทางวัฒนธรรมและงานฝีมือ",
-      "heritageGroupCount": "12 ประเพณีมีชีวิต",
+      "heritageGroupCount": "13 ประเพณีมีชีวิต",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
       "explorePlace": "สำรวจ {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "ขบวนแห่พระเขี้ยวแก้วอันศักดิ์สิทธิ์และยิ่งใหญ่ที่สุดในเมืองแคนดี ช้างทรงประดับไฟอัญเชิญผอบทองคำบนผ้าขาวท่ามกลางคบเพลิงและเสียงกลองโบราณ"
+        },
         "rice-and-curry": {
           "description": "ข้าวหุงหม้อดินเสิร์ฟพร้อมแกงถั่วดาล แกงขนุนอ่อน และน้ำพริกมะพร้าวขูดสด Pol Sambol รสจัดจ้าน"
         },
@@ -543,7 +546,7 @@
           "description": "โยเกิร์ตนมควายในหม้อดินเผาราดน้ำหวานตาลคิทุล มะพร้าวน้ำหอมสีทอง และชาซีลอนแท้จากยอดเขา"
         },
         "kandyan-dance": {
-          "description": "นาฏศิลป์ราชสำนักโบราณพร้อมกลอง Geta Bera เครื่องประดับเงิน และขบวนแห่พระเขี้ยวแก้วประจำปี"
+          "description": "นาฏศิลป์ราชสำนักโบราณแห่งเมืองแคนดี สวมเครื่องศิราภรณ์เงินและร่ายรำตามจังหวะกลองเกตาเบราอันทรงพลัง"
         },
         "kolam-masks": {
           "description": "หน้ากากไม้แกะสลักมือน้ำหนักเบาจากเมืองอัมบาลังโกดา แต้มสีแร่ธรรมชาติสำหรับละครพื้นบ้าน"

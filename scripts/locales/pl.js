@@ -505,19 +505,22 @@
       "titleStart": "Autentyczna kuchnia Sri Lanki",
       "titleEm": "i żywe tradycje",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Wszystko (24)",
+      "filterAll": "Wszystko (25)",
       "filterFood": "Tradycyjne potrawy (12)",
-      "filterHeritage": "Dziedzictwo i rzemiosło (12)",
+      "filterHeritage": "Dziedzictwo i rzemiosło (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Tradycyjne potrawy Sri Lanki",
       "foodGroupCount": "12 popisowych dań",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Żywe dziedzictwo i rzemiosło",
-      "heritageGroupCount": "12 żywych tradycji",
+      "heritageGroupCount": "13 żywych tradycji",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
       "explorePlace": "Odkryj {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "Największa święta procesja w Kandy, podczas której rozświetlony słoń świątynny niesie złoty relikwiarz Zęba Buddy wśród pochodni i bębnów."
+        },
         "rice-and-curry": {
           "description": "Tradycyjny ryż z glinianego garnka podawany z soczewicą dhal, młodym chlebowcem i świeżym kokosowym sambolem."
         },
@@ -543,7 +546,7 @@
           "description": "Gęsty jogurt bawoli w glinianym naczyniu z syropem palmowym kithul, królewskim kokosem i herbatą cejlońską."
         },
         "kandyan-dance": {
-          "description": "Wielowiekowy taniec ceremonialny z bębnami Geta Bera i wielka parada Esala Perahera w Kandy."
+          "description": "Wielowiekowy rytualny taniec dworski z gór wykonywany w srebrnych nakryciach głowy Ves przy rytmie bębnów Geta Bera."
         },
         "kolam-masks": {
           "description": "Ręcznie rzeźbione lekkie drewniane maski z Ambalangody malowane naturalnymi pigmentami."

@@ -502,19 +502,24 @@
       "titleStart": "Authentic Sri Lankan Foods",
       "titleEm": "& Living Traditions",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "All (24)",
+      "filterAll": "All (25)",
       "filterFood": "Traditional Foods (12)",
-      "filterHeritage": "Heritage & Crafts (12)",
+      "filterHeritage": "Heritage & Crafts (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Traditional Sri Lankan Foods",
       "foodGroupCount": "12 Signature Dishes",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Living Heritage & Traditions",
-      "heritageGroupCount": "12 Living Traditions",
+      "heritageGroupCount": "13 Living Traditions",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
       "explorePlace": "Explore {place}",
       "items": {
+        "dalada-perahera": {
+          "title": "Kandy Sri Dalada Esala Perahera",
+          "description": "Sri Lanka's grandest sacred Buddhist festival in Kandy, where the illuminated Maligawa tusker carries the golden Tooth Relic casket on white pawada cloth amid whip-crackers, copra torchbearers, and traditional drummers.",
+          "whereLabel": "Experience in Kandy"
+        },
         "rice-and-curry": {
           "title": "Clay-Pot Rice & Curry",
           "description": "Steaming heirloom or red rice served with slow-simmered dhal (parippu), young jackfruit (polos), tempered okra, and freshly ground coconut pol sambol.",
@@ -556,8 +561,8 @@
           "whereLabel": "Best in Nuwara Eliya, Ella & Yala"
         },
         "kandyan-dance": {
-          "title": "Kandyan Dance & Esala Perahera",
-          "description": "Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.",
+          "title": "Kandyan Ves Dance & Geta Bera",
+          "description": "Centuries-old sacred hill-country court dance originating from the Kohomba Kankariya ritual, performed with silver Ves headdresses, chest ornaments, and thunderous Geta Bera drumming.",
           "whereLabel": "Experience in Kandy"
         },
         "kolam-masks": {

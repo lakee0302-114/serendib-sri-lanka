@@ -502,19 +502,22 @@
       "titleStart": "Authentische Küche Sri Lankas",
       "titleEm": "& gelebte Traditionen",
       "subHint": "Typische Inselgerichte, jahrhundertealtes Kunsthandwerk und lebendige Rituale.",
-      "filterAll": "Alle (24)",
+      "filterAll": "Alle (25)",
       "filterFood": "Traditionelle Küche (12)",
-      "filterHeritage": "Kultur & Handwerk (12)",
+      "filterHeritage": "Kultur & Handwerk (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Traditionelle Gerichte Sri Lankas",
       "foodGroupCount": "12 typische Gerichte",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Lebendiges Erbe & Handwerk",
-      "heritageGroupCount": "12 lebendige Traditionen",
+      "heritageGroupCount": "13 lebendige Traditionen",
       "badgeFood": "Traditionelle Küche",
       "badgeHeritage": "Kulturerbe",
       "explorePlace": "{place} entdecken",
       "items": {
+        "dalada-perahera": {
+          "description": "Sri Lankas prächtigste heilige Prozession in Kandy, bei der der festlich beleuchtete Tempeltusker den goldenen Zahnreliquien-Schrein inmitten von Fackelträgern und Trommlern trägt."
+        },
         "rice-and-curry": {
           "description": "Gedämpfter roter oder traditioneller Reis aus dem Tontopf mit Linsen-Dhal, junger Jackfrucht und frischem Kokos-Sambol."
         },
@@ -540,7 +543,7 @@
           "description": "Cremiger Büffelmilch-Joghurt aus dem Tontopf mit Kithul-Palmsirup, Königskokosnuss und Hochland-Ceylon-Tee."
         },
         "kandyan-dance": {
-          "description": "Jahrhundertealter Tempeltanz mit Geta-Bera-Trommeln, Silberschmuck und der großen Esala-Perahera-Prozession."
+          "description": "Jahrhundertealter ritueller Hochlandtanz mit silbernem Ves-Kopfschmuck, Brustornamenten und kraftvollen Geta-Bera-Trommeln."
         },
         "kolam-masks": {
           "description": "Handgeschnitzte leichte Holzmasken aus Ambalangoda, bemalt mit natürlichen Pigmenten für Volkstheater und Rituale."

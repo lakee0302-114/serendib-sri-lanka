@@ -505,19 +505,22 @@
       "titleStart": "המטבח הסרי לנקי האותנטי",
       "titleEm": "ומסורות חיות",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "הכל (24)",
+      "filterAll": "הכל (25)",
       "filterFood": "מאכלים מסורתיים (12)",
-      "filterHeritage": "מורשת ומלאכות יד (12)",
+      "filterHeritage": "מורשת ומלאכות יד (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "מאכלים סרי לנקיים מסורתיים",
       "foodGroupCount": "12 מנות דגל",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "מורשת חיה ואומנויות",
-      "heritageGroupCount": "12 מסורות חיות",
+      "heritageGroupCount": "13 מסורות חיות",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
       "explorePlace": "גלו את {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "התהלוכה הקדושה והמפוארת ביותר בקנדי, שבה פיל המקדש המואר נושא את תיבת הזהב של שריד השן לצד נושאי לפידים ומתופפים מסורתיים."
+        },
         "rice-and-curry": {
           "description": "אורז מסורתי בסיר חרס המוגש עם עדשים (דאל), תבשיל ג׳קפרוט מתובל וסמבול קוקוס טרי."
         },
@@ -543,7 +546,7 @@
           "description": "יוגורט באפלו סמיך בקערת חרס עם סירופ דקל קיתול, קוקוס מלכותי ותה ציילון משובח מההרים."
         },
         "kandyan-dance": {
-          "description": "ריקוד קנדי טקסי עתיק יומין בליווי תופי גטה-ברה, כתרי כסף ותהלוכת אסאלה פרהרה המרהיבה."
+          "description": "ריקוד חצר הררי עתיק יומין המבוצע עם כתרי כסף מסורתיים ומקצבי תופי גטה-ברה עוצמתיים."
         },
         "kolam-masks": {
           "description": "מסכות עץ קלות משקל המגולפות ביד באמבלנגודה ונצבעות בפיגמנטים טבעיים לתיאטרון מסורתי."

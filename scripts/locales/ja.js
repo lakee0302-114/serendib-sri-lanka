@@ -502,19 +502,22 @@
       "titleStart": "スリランカの伝統料理",
       "titleEm": "と受け継がれる伝統工芸",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "すべて (24)",
+      "filterAll": "すべて (25)",
       "filterFood": "伝統料理 (12)",
-      "filterHeritage": "伝統文化・工芸 (12)",
+      "filterHeritage": "伝統文化・工芸 (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "スリランカの代表的な伝統料理",
       "foodGroupCount": "代表的な伝統料理 12選",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "受け継がれる伝統芸能と工芸",
-      "heritageGroupCount": "受け継がれる伝統 12選",
+      "heritageGroupCount": "受け継がれる伝統 13選",
       "badgeFood": "伝統料理",
       "badgeHeritage": "伝統文化",
       "explorePlace": "{place} を詳しく見る",
       "items": {
+        "dalada-perahera": {
+          "description": "光り輝く装飾をまとった佛歯寺の奉納象が黄金の仏歯舎利容器を運び、松明や太鼓隊が夜の古都を彩るキャンディ最大の聖なる祭礼。"
+        },
         "rice-and-curry": {
           "description": "土鍋で炊いた赤米や伝統米に、レンズ豆のダール、若いジャックフルーツ、削りたてのココナッツサンボルを添えた定番料理。"
         },
@@ -540,7 +543,7 @@
           "description": "素焼き鉢入りの濃厚な水牛カードとキトゥル椰子の蜜、キングココナッツ、香り高い高地産セイロンティー。"
         },
         "kandyan-dance": {
-          "description": "ゲタベラ太鼓と銀の頭飾りが彩る伝統のキャンディアンダンスと、年に一度の壮麗なエサラ・ペラヘラ祭。"
+          "description": "銀のヴェス頭飾りと胸飾りをまとい、力強いゲタベラ太鼓のリズムに合わせて舞う中央高地の古典宮廷舞踊。"
         },
         "kolam-masks": {
           "description": "軽いカドゥル材を手彫りし、天然顔料で鮮やかに彩られた南部アンバランゴダの伝統仮面。"

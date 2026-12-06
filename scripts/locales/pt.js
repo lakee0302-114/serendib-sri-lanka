@@ -502,19 +502,22 @@
       "titleStart": "Cozinha autêntica do Sri Lanka",
       "titleEm": "e tradições vivas",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Tudo (24)",
+      "filterAll": "Tudo (25)",
       "filterFood": "Pratos tradicionais (12)",
-      "filterHeritage": "Património e artes (12)",
+      "filterHeritage": "Património e artes (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Pratos tradicionais do Sri Lanka",
       "foodGroupCount": "12 pratos emblemáticos",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Património vivo e artesanato",
-      "heritageGroupCount": "12 tradições vivas",
+      "heritageGroupCount": "13 tradições vivas",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
       "explorePlace": "Explorar {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "A mais grandiosa procissão sagrada de Kandy, onde o elefante real iluminado transporta o relicário dourado do Dente Sagrado entre tochas e tambores tradicionais."
+        },
         "rice-and-curry": {
           "description": "Arroz tradicional cozido em panela de barro com dhal de lentilhas, jaca verde condimentada e sambol fresco de coco."
         },
@@ -540,7 +543,7 @@
           "description": "Coalhada artesanal em barro com mel de palmeira kithul, coco-rei e chá puro do Ceilão de altitude."
         },
         "kandyan-dance": {
-          "description": "Dança cerimonial secular acompanhada por tambores Geta Bera, toucados de prata e a procissão de Kandy."
+          "description": "Dança cerimonial secular das terras altas realizada com toucados de prata Ves e o som marcante dos tambores Geta Bera."
         },
         "kolam-masks": {
           "description": "Máscaras tradicionais esculpidas à mão em madeira leve e pintadas com pigmentos naturais em Ambalangoda."

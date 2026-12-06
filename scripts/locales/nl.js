@@ -502,19 +502,22 @@
       "titleStart": "Authentieke Sri Lankaanse gerechten",
       "titleEm": "& levende tradities",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Alles (24)",
+      "filterAll": "Alles (25)",
       "filterFood": "Traditionele gerechten (12)",
-      "filterHeritage": "Erfgoed & ambacht (12)",
+      "filterHeritage": "Erfgoed & ambacht (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Traditionele Sri Lankaanse gerechten",
       "foodGroupCount": "12 kenmerkende gerechten",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Levend erfgoed & ambachten",
-      "heritageGroupCount": "12 levende tradities",
+      "heritageGroupCount": "13 levende tradities",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
       "explorePlace": "Ontdek {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "Sri Lanka’s grootste heilige processie in Kandy, waarbij de verlichte tempelolifant het gouden schrijn van de Tandrelikwie draagt tussen fakkeldragers en drummers."
+        },
         "rice-and-curry": {
           "description": "Gestoomde rode of traditionele rijst uit kleipotten met linzen-dhal, jonge jackfruit en verse kokos-sambol."
         },
@@ -540,7 +543,7 @@
           "description": "Romige buffelyoghurt uit kleipot met kithul-palmsiroop, koningskokosnoot en hoogland Ceylon-thee."
         },
         "kandyan-dance": {
-          "description": "Eeuwenoude tempeldans met Geta Bera-trommels, zilveren hoofdtooien en de jaarlijkse Perahera-processie."
+          "description": "Eeuwenoude heilige hofdans uit het hoogland met zilveren Ves-hoofdtooien en krachtige Geta Bera-trommels."
         },
         "kolam-masks": {
           "description": "Handgesneden lichte houten maskers uit Ambalangoda, beschilderd met natuurlijke pigmenten."

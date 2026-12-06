@@ -502,19 +502,22 @@
       "titleStart": "Cuisine sri-lankaise authentique",
       "titleEm": "& traditions vivantes",
       "subHint": "Plats emblématiques de l’île, artisanat ancestral et rituels vivants à découvrir au Sri Lanka.",
-      "filterAll": "Tout (24)",
+      "filterAll": "Tout (25)",
       "filterFood": "Plats traditionnels (12)",
-      "filterHeritage": "Artisanat & Patrimoine (12)",
+      "filterHeritage": "Artisanat & Patrimoine (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Spécialités culinaires sri-lankaises",
       "foodGroupCount": "12 plats emblématiques",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Patrimoine vivant & artisanat",
-      "heritageGroupCount": "12 traditions vivantes",
+      "heritageGroupCount": "13 traditions vivantes",
       "badgeFood": "Cuisine traditionnelle",
       "badgeHeritage": "Patrimoine vivant",
       "explorePlace": "Découvrir {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "La plus grande procession bouddhiste sacrée de Kandy, où l’éléphant royal illuminé porte la châsse d’or de la Relique de la Dent entouré de porteurs de flambeaux et de tambours."
+        },
         "rice-and-curry": {
           "description": "Riz rouge ou ancien servi en pot de terre avec dhal mijoté, jeune jacquier (polos), gombos et sambol de coco frais."
         },
@@ -540,7 +543,7 @@
           "description": "Caillé de bufflonne en pot d’argile nappé de sirop de palme kithul, noix de coco royale et thé de Ceylan d’altitude."
         },
         "kandyan-dance": {
-          "description": "Danse sacrée séculaire accompagnée des tambours Geta Bera, coiffes d’argent et grande procession annuelle de Kandy."
+          "description": "Danse sacrée séculaire des hautes terres issue du rituel Kohomba Kankariya, exécutée avec coiffes d’argent Ves et tambours Geta Bera."
         },
         "kolam-masks": {
           "description": "Masques légers en bois de kaduru sculptés à la main et peints aux pigments naturels sur la côte d’Ambalangoda."

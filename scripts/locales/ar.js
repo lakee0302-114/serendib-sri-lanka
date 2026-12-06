@@ -502,19 +502,22 @@
       "titleStart": "أطباق سريلانكية أصيلة",
       "titleEm": "وتقاليد عريقة",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "الكل (24)",
+      "filterAll": "الكل (25)",
       "filterFood": "أطباق تقليدية (12)",
-      "filterHeritage": "التراث والحرف (12)",
+      "filterHeritage": "التراث والحرف (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "أشهر المأكولات السريلانكية التقليدية",
       "foodGroupCount": "12 طبقاً مميزاً",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "التراث الحي والحرف التقليدية",
-      "heritageGroupCount": "12 تقليداً حياً",
+      "heritageGroupCount": "13 تقليداً حياً",
       "badgeFood": "مطبخ تقليدي",
       "badgeHeritage": "تراث حي",
       "explorePlace": "استكشف {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "أعظم موكب بوذي مقدس في كاندي، حيث يحمل فيل المعبد المضيء الصندوق الذهبي المقدس وسط حاملي المشاعل وقرع الطبول التقليدية."
+        },
         "rice-and-curry": {
           "description": "أرز تقليدي مطهو في أوانٍ فخارية يُقدّم مع عدس الدال وجاك فروت متبّل وسامبول جوز الهند الطازج."
         },
@@ -540,7 +543,7 @@
           "description": "لبن رائب كثيف في وعاء فخاري مع عسل نخيل كيثول وجوز الهند الملكي وشاي سيلان الجبلي الفاخر."
         },
         "kandyan-dance": {
-          "description": "رقصة كاندي الاحتفالية العريقة على إيقاع طبول غيتا بيرا والتيجان الفضية وموكب إيسالا بيراهيرا السنوي."
+          "description": "رقصة بلاط جبلية مقدسة تمتد لقرون وتُؤدى بتيجان فيس الفضية وإيقاعات طبول غيتا بيرا القوية."
         },
         "kolam-masks": {
           "description": "أقنعة خشبية تقليدية منحوتة يدوياً في أمبالانغودا وملوّنة بأصباغ معدنية طبيعية للفنون الشعبية."

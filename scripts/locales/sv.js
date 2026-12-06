@@ -505,19 +505,22 @@
       "titleStart": "Autentisk lankesisk mat",
       "titleEm": "& levande traditioner",
       "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
-      "filterAll": "Alla (24)",
+      "filterAll": "Alla (25)",
       "filterFood": "Traditionell mat (12)",
-      "filterHeritage": "Kulturarv & hantverk (12)",
+      "filterHeritage": "Kulturarv & hantverk (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Traditionella rätter från Sri Lanka",
       "foodGroupCount": "12 signaturrätter",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Levande kulturarv & hantverk",
-      "heritageGroupCount": "12 levande traditioner",
+      "heritageGroupCount": "13 levande traditioner",
       "badgeFood": "Traditional Cuisine",
       "badgeHeritage": "Living Heritage",
       "explorePlace": "Utforska {place}",
       "items": {
+        "dalada-perahera": {
+          "description": "Sri Lankas mest storslagna heliga procession i Kandy där den upplysta tempelelefanten bär det gyllene tandrelikskrinet bland fackelbärare och trummor."
+        },
         "rice-and-curry": {
           "description": "Ångande rött eller traditionellt ris ur lergryta med linsdhal, ung jackfrukt och färsk kokossambol."
         },
@@ -543,7 +546,7 @@
           "description": "Krämig buffelyoghurt i lerkruka med kithul-palmsirap, kungskokosnöt och höglandsodlat Ceylonte."
         },
         "kandyan-dance": {
-          "description": "Sekelgammal ceremoniell dans till Geta Bera-trummor och den storslagna Esala Perahera-processionen i Kandy."
+          "description": "Sekelgammal ceremoniell höglandsdans med silverprydda Ves-huvudbonader och kraftfulla Geta Bera-trummor."
         },
         "kolam-masks": {
           "description": "Handsnidna lätta trämasker från Ambalangoda målade med naturliga mineralpigment."

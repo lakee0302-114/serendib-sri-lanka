@@ -1213,13 +1213,24 @@
       destId: 'colombo'
     },
     {
+      id: 'dalada-perahera',
+      category: 'heritage',
+      badge: 'Living Heritage',
+      localName: 'Sri Dalada Esala Perahera',
+      title: 'Kandy Sri Dalada Esala Perahera',
+      image: './assets/images/culture/dalada-perahera.jpg',
+      description: 'Sri Lanka\'s grandest sacred Buddhist festival in Kandy, where the illuminated Maligawa tusker carries the golden Tooth Relic casket on white pawada cloth amid whip-crackers, copra torchbearers, and traditional drummers.',
+      whereLabel: 'Experience in Kandy',
+      destId: 'kandy'
+    },
+    {
       id: 'kandyan-dance',
       category: 'heritage',
       badge: 'Living Heritage',
-      localName: 'Udarata Natum & Perahera',
-      title: 'Kandyan Dance & Esala Perahera',
+      localName: 'Udarata Ves Natum',
+      title: 'Kandyan Ves Dance & Geta Bera',
       image: './assets/images/culture/kandyan-dance.jpg',
-      description: 'Centuries-old ceremonial court dance accompanied by Geta Bera drums, silver Ves headdresses, and the grand annual Temple of the Tooth pageant.',
+      description: 'Centuries-old sacred hill-country court dance originating from the Kohomba Kankariya ritual, performed with silver Ves headdresses, chest ornaments, and thunderous Geta Bera drumming.',
       whereLabel: 'Experience in Kandy',
       destId: 'kandy'
     },
