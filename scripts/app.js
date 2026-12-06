@@ -226,7 +226,10 @@
     villasExpandWrap: document.getElementById('villas-expand-wrap'),
     villasExpandBtn: document.getElementById('villas-expand-btn'),
     cultureFilters: document.getElementById('culture-filters'),
-    cultureGrid: document.getElementById('culture-grid'),
+    cultureFoodGroup: document.getElementById('culture-food-group'),
+    cultureFoodGrid: document.getElementById('culture-food-grid'),
+    cultureHeritageGroup: document.getElementById('culture-heritage-group'),
+    cultureHeritageGrid: document.getElementById('culture-heritage-grid'),
     atlasExpandLabel: document.getElementById('atlas-expand-label'),
     atlasPrev: document.getElementById('atlas-prev'),
     atlasNext: document.getElementById('atlas-next'),
@@ -1328,33 +1331,43 @@
     }
   }
 
+  function renderCultureCard(item) {
+    var badgeCls = item.category === 'food' ? 'culture-badge--food' : 'culture-badge--heritage';
+    return (
+      '<article class="culture-card">' +
+      '<div class="culture-card__top">' +
+      '<span class="culture-badge ' + badgeCls + '">' + escapeHtml(item.badge) + '</span>' +
+      '<span class="mono-label culture-card__local">' + escapeHtml(item.localName) + '</span>' +
+      '</div>' +
+      '<h4 class="culture-card__title">' + escapeHtml(item.title) + '</h4>' +
+      '<p class="culture-card__desc">' + escapeHtml(item.description) + '</p>' +
+      '<div class="culture-card__foot">' +
+      '<button type="button" class="hotel-place-link" data-culture-place="' + escapeHtml(item.destId) + '">' + escapeHtml(item.whereLabel) + ' &rarr;</button>' +
+      '</div>' +
+      '</article>'
+    );
+  }
+
   function renderCultureSection() {
-    if (!dom.cultureGrid) return;
+    if (!dom.cultureFoodGrid || !dom.cultureHeritageGrid) return;
     var items = Array.isArray(data.HERITAGE_CULTURE) ? data.HERITAGE_CULTURE : [];
-    var filtered = state.cultureCategory === 'all'
-      ? items
-      : items.filter(function (item) { return item.category === state.cultureCategory; });
+    var foods = items.filter(function (item) { return item.category === 'food'; });
+    var heritage = items.filter(function (item) { return item.category === 'heritage'; });
 
-    dom.cultureGrid.innerHTML = filtered.map(function (item) {
-      var badgeCls = item.category === 'food' ? 'culture-badge--food' : 'culture-badge--heritage';
-      return (
-        '<article class="culture-card">' +
-        '<div class="culture-card__top">' +
-        '<span class="culture-badge ' + badgeCls + '">' + escapeHtml(item.badge) + '</span>' +
-        '<span class="mono-label culture-card__local">' + escapeHtml(item.localName) + '</span>' +
-        '</div>' +
-        '<h3 class="culture-card__title">' + escapeHtml(item.title) + '</h3>' +
-        '<p class="culture-card__desc">' + escapeHtml(item.description) + '</p>' +
-        '<div class="culture-card__foot">' +
-        '<button type="button" class="hotel-place-link" data-culture-place="' + escapeHtml(item.destId) + '">' + escapeHtml(item.whereLabel) + ' &rarr;</button>' +
-        '</div>' +
-        '</article>'
-      );
-    }).join('');
+    var showFood = state.cultureCategory === 'all' || state.cultureCategory === 'food';
+    var showHeritage = state.cultureCategory === 'all' || state.cultureCategory === 'heritage';
 
-    dom.cultureGrid.querySelectorAll('[data-culture-place]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        openDossierSheet(btn.dataset.culturePlace);
+    if (dom.cultureFoodGroup) dom.cultureFoodGroup.hidden = !showFood;
+    if (dom.cultureHeritageGroup) dom.cultureHeritageGroup.hidden = !showHeritage;
+
+    dom.cultureFoodGrid.innerHTML = showFood ? foods.map(renderCultureCard).join('') : '';
+    dom.cultureHeritageGrid.innerHTML = showHeritage ? heritage.map(renderCultureCard).join('') : '';
+
+    [dom.cultureFoodGrid, dom.cultureHeritageGrid].forEach(function (grid) {
+      grid.querySelectorAll('[data-culture-place]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openDossierSheet(btn.dataset.culturePlace);
+        });
       });
     });
   }

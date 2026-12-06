@@ -6001,3 +6001,40 @@
   padding-top: 0.65rem;
   border-top: 1px dashed var(--hairline);
 }
+.culture-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.culture-group[hidden] {
+  display: none;
+}
+
+.culture-group__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.culture-group__num {
+  display: block;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.25rem;
+}
+
+.culture-group__title {
+  margin: 0;
+  font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.7rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.culture-group__count {
+  color: var(--ink-muted);
+}
