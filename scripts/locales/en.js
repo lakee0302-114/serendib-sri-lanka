@@ -24,7 +24,8 @@
       "villas": "Villas",
       "culture": "Food & Traditions",
       "backExplorer": "← Back to Explorer",
-      "skipToContent": "Skip to main content"
+      "skipToContent": "Skip to main content",
+      "travelInfo": "Travel Info"
     },
     "theme": {
       "toDark": "Switch to night mode",
@@ -645,6 +646,85 @@
       "showLessFood": "Show Fewer Foods",
       "showAllHeritage": "Show All {count} Living Traditions",
       "showLessHeritage": "Show Fewer Traditions"
+    },
+    "practicalInfo": {
+      "eyebrow": "PRACTICAL TRAVEL HANDBOOK",
+      "titleStart": "Sri Lanka Essentials",
+      "titleEm": "Before You Fly",
+      "subHint": "Visa & ETA entry rules, airport SIM & eSIM cards, LKR cash & tipping, 230V power plugs, trains/PickMe/Uber, and 24/7 emergency helplines.",
+      "ctaTitle": "Build Your Custom Sri Lanka Blueprint",
+      "ctaSub": "Combine monsoon-matched beaches, scenic hill trains, private villas, and a real-time trip budget estimate.",
+      "ctaPlanBtn": "Open Trip Planner →",
+      "ctaHomeBtn": "Back to Home",
+      "emergencyHeading": "24/7 Emergency & Official Contacts",
+      "items": [
+        {
+          "id": "visa",
+          "icon": "🛂",
+          "badge": "Required Before Flight",
+          "title": "Visa & ETA Entry",
+          "points": [
+            "Apply online at the official portal eta.gov.lk before departure (30-day tourist ETA).",
+            "Passport must have at least 6 months validity from arrival with a confirmed return ticket.",
+            "Citizens of 40 eligible countries receive a fee-free 30-day tourist ETA (online approval still required)."
+          ]
+        },
+        {
+          "id": "sim",
+          "icon": "📶",
+          "badge": "Airport Arrival Hall",
+          "title": "SIM Cards & 4G/5G eSIM",
+          "points": [
+            "Dialog and Mobitel counters inside Bandaranaike Airport (CMB) arrivals lobby are open 24/7.",
+            "Tourist SIM / eSIM packs (~$6–$12 USD) include 30–50 GB high-speed data valid for 30 days.",
+            "Dialog offers the strongest coverage across Yala, Ella, Sigiriya, and hill-country rail routes."
+          ]
+        },
+        {
+          "id": "money",
+          "icon": "💳",
+          "badge": "Sri Lankan Rupee (LKR)",
+          "title": "Currency, ATMs & Tipping",
+          "points": [
+            "Visa/Mastercard work widely at hotels & cafés; carry LKR cash for tuk-tuks, local eateries, and temples.",
+            "Commercial Bank, Sampath, and HNB ATMs are reliable island-wide.",
+            "Tipping: 10% at restaurants if no service charge is included; LKR 1,500–3,000/day for a private chauffeur-guide."
+          ]
+        },
+        {
+          "id": "transport",
+          "icon": "🚂",
+          "badge": "PickMe · Uber · Rail",
+          "title": "Getting Around: Trains, Tuk-Tuks & Cars",
+          "points": [
+            "Use PickMe or Uber in Colombo, Kandy, and Galle for metered tuk-tuk and car fares.",
+            "Hill roads average 35–40 km/h: a private A/C car with chauffeur-guide is the fastest way between towns.",
+            "Reserve Kandy–Ella train seats 30 days ahead via Sri Lanka Railways or our Colombo desk."
+          ]
+        },
+        {
+          "id": "plugs",
+          "icon": "🔌",
+          "badge": "230V · Type D / M / G",
+          "title": "Power Plugs, Water & Dress Code",
+          "points": [
+            "Sri Lanka uses 230V / 50Hz with Type G (UK 3-pin square) and Type D/M (3-pin round) sockets — pack a universal adapter.",
+            "Drink sealed bottled or hotel-filtered water; avoid tap water.",
+            "Temples require shoulders and knees covered plus removing shoes & hats (carry light socks for hot stone floors)."
+          ]
+        },
+        {
+          "id": "safety",
+          "icon": "🛟",
+          "badge": "24/7 Tourist Helplines",
+          "title": "Safety & Emergency Numbers",
+          "points": [
+            "Tourist Police (24/7 English): 1912  |  Police Emergency: 119.",
+            "Free Island-wide Ambulance (Suwa Seriya): 1990.",
+            "Heed red flags on beaches during monsoon swells, keep valuables in hotel safes, and use mosquito repellent at dusk."
+          ]
+        }
+      ]
     }
   },
   "destinations": {

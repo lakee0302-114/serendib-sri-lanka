@@ -24,7 +24,8 @@
       "villas": "Villen",
       "culture": "Küche & Traditionen",
       "backExplorer": "← Zurück zur Übersicht",
-      "skipToContent": "Zum Hauptinhalt springen"
+      "skipToContent": "Zum Hauptinhalt springen",
+      "travelInfo": "Reiseinfos"
     },
     "theme": {
       "toDark": "Nachtmodus",
@@ -619,6 +620,85 @@
         "pool": "Tropische {tier} mit privatem Pool nahe {place}.",
         "garden": "Ruhige Garten-{tier} in grüner Umgebung nahe {place}."
       }
+    },
+    "practicalInfo": {
+      "eyebrow": "PRAKTISCHER REISERATGEBER",
+      "titleStart": "Sri Lanka Basiswissen",
+      "titleEm": "vor der Reise",
+      "subHint": "ETA-Visum, SIM-Karte, Trinkgeld, Sicherheit, Steckdosen, Notrufnummern (1912/1990) & Transport (Zug, Tuk-Tuk, PickMe/Uber).",
+      "ctaTitle": "Planen Sie Ihre Sri-Lanka-Route",
+      "ctaSub": "Passend zur Monsunsaison, mit Panoramazug und Live-Budgetrechner.",
+      "ctaPlanBtn": "Reiseplaner öffnen →",
+      "ctaHomeBtn": "Zur Startseite",
+      "emergencyHeading": "Notrufnummern & offizielle Kontakte (24/7)",
+      "items": [
+        {
+          "id": "visa",
+          "icon": "🛂",
+          "badge": "Vor Abflug nötig",
+          "title": "Visum & ETA-Einreise",
+          "points": [
+            "Vor Abflug online unter eta.gov.lk (30-Tage-ETA) beantragen.",
+            "Reisepass muss bei Einreise noch mindestens 6 Monate gültig sein.",
+            "Für Staatsbürger aus 40 Ländern ist die ETA-Gebühr erlassen (Antrag weiterhin nötig)."
+          ]
+        },
+        {
+          "id": "sim",
+          "icon": "📶",
+          "badge": "Flughafen CMB 24/7",
+          "title": "SIM-Karten & 4G/5G eSIM",
+          "points": [
+            "Dialog- und Mobitel-Schalter in der Ankunftshalle Colombo (CMB) rund um die Uhr geöffnet.",
+            "Touristenpakete (~6–12 USD) mit 30–50 GB Datenvolumen für 30 Tage.",
+            "Dialog bietet die beste Netzabdeckung im Hochland und nahe Yala."
+          ]
+        },
+        {
+          "id": "money",
+          "icon": "💳",
+          "badge": "Sri-Lanka-Rupie (LKR)",
+          "title": "Währung, Geldautomaten & Trinkgeld",
+          "points": [
+            "Karten in Hotels weit verbreitet; Bargeld in LKR für Tuk-Tuks und Garküchen mitführen.",
+            "Zuverlässige Geldautomaten: Commercial Bank, Sampath, HNB.",
+            "Trinkgeld: ca. 10 % im Restaurant; 1.500–3.000 LKR/Tag für Privatchauffeur."
+          ]
+        },
+        {
+          "id": "transport",
+          "icon": "🚂",
+          "badge": "PickMe · Uber · Zug",
+          "title": "Unterwegs: Zug, Tuk-Tuk & Privatwagen",
+          "points": [
+            "PickMe oder Uber in Colombo, Kandy und Galle für faire Festpreise nutzen.",
+            "Privatwagen mit Chauffeur spart auf Bergstraßen (35–40 km/h) viel Zeit.",
+            "Zugsitze Kandy–Ella exakt 30 Tage im Voraus reservieren."
+          ]
+        },
+        {
+          "id": "plugs",
+          "icon": "🔌",
+          "badge": "230V · Typ D / M / G",
+          "title": "Steckdosen, Wasser & Kleiderordnung",
+          "points": [
+            "230V / 50Hz mit Typ G (UK 3-polig) & Typ D/M — Universaladapter einpacken.",
+            "Nur versiegeltes Flaschen- oder gefiltertes Wasser trinken.",
+            "In Tempeln Schultern und Knie bedecken sowie Schuhe ausziehen."
+          ]
+        },
+        {
+          "id": "safety",
+          "icon": "🛟",
+          "badge": "24/7 Notfallhilfe",
+          "title": "Sicherheit & Notrufnummern",
+          "points": [
+            "Touristenpolizei: 1912  |  Polizei-Notruf: 119.",
+            "Kostenloser Krankenwagen (Suwa Seriya): 1990.",
+            "Rote Badeflaggen während des Monsuns stets beachten."
+          ]
+        }
+      ]
     }
   },
   "destinations": {

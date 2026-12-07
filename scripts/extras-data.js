@@ -459,13 +459,204 @@
     }
   ];
 
+  // Property-specific nightly starting rates (USD base, converted in real-time via live FX)
+  var HOTEL_PRICES_USD = {
+    // Sigiriya
+    'Water Garden Sigiriya': 395,
+    'Aliya Resort & Spa': 185,
+    'Jetwing Vil Uyana': 360,
+    'Camellia Resort & Spa': 115,
+    'Hotel Sigiriya': 105,
+    'Sigiriya Village': 82,
+    // Kandy
+    'Theva Residency': 195,
+    "Earl's Regency": 168,
+    'Cinnamon Citadel Kandy': 132,
+    'Mahaweli Reach Hotel': 138,
+    "Queen's Hotel Kandy": 78,
+    'Hotel Suisse': 72,
+    // Ella
+    '98 Acres Resort & Spa': 310,
+    'EKHO Ella': 190,
+    'Mountain Heavens Ella': 125,
+    'Ella Jungle Resort': 110,
+    'Ella Mount Heaven': 76,
+    'Zion View Ella': 64,
+    // Trincomalee & Jaffna
+    'Trinco Blu by Cinnamon': 175,
+    'Amaranthe Bay Resort': 160,
+    'Anantamaa Hotel': 118,
+    'Jetwing Jaffna': 128,
+    'JKAB Beach Resort': 74,
+    'Pigeon Island Beach Resort': 82,
+    // Nilaveli
+    'Uga Jungle Beach': 340,
+    'Nilaveli Beach Resort': 142,
+    'Cardamon Hotel Nilaveli': 108,
+    'Nilaveli Beach Hotel': 86,
+    'Sea Lotus Park': 58,
+    // Galle
+    'Amangalla': 780,
+    'Jetwing Lighthouse': 225,
+    'Tamarind Hill': 165,
+    'Le Grand Galle': 210,
+    'The Fort Printers': 155,
+    'Deco on 44': 112,
+    // Unawatuna
+    'Araliya Beach Resort & Spa': 195,
+    'Thaproban Pavilion Waves': 178,
+    'Cantaloupe Aqua': 128,
+    'Coco Bay Unawatuna': 148,
+    'Thaproban Beach House': 88,
+    'Flower Garden Hotel': 66,
+    // Mirissa
+    'Sri Sharavi Beach Villas & Spa': 275,
+    'Lantern Boutique Hotel': 245,
+    'Mandara Resort Mirissa': 145,
+    'Triple O Six': 132,
+    'Paradise Beach Club': 84,
+    'Somerset Mirissa Blue': 68,
+    // Weligama
+    'Cape Weligama': 640,
+    'Weligama Bay Marriott Resort': 235,
+    'W15 Weligama': 165,
+    'Twenty-Two Weligambay': 124,
+    'Weligama Bay Resort': 96,
+    'Hangtime Hostel & Rooms': 42,
+    // Nuwara Eliya
+    'The Grand Hotel': 215,
+    'Heritance Tea Factory': 228,
+    'Araliya Green Hills': 138,
+    'The Golden Ridge Hotel': 152,
+    "Jetwing St. Andrew's": 122,
+    'Araliya Red': 78,
+    // Yala
+    'Wild Coast Tented Lodge': 890,
+    'Cinnamon Wild Yala': 235,
+    'DoubleTree by Hilton Weerawila': 155,
+    'EKHO Safari Tissa': 118,
+    'Jetwing Yala': 198,
+    'Chaarya Resort & Spa': 82,
+    // Udawalawe
+    'Grand Udawalawe Safari Resort': 158,
+    "Kalu's Hideaway": 142,
+    'Centauria Lake Resort': 96,
+    'Kottawatta River Bank Resort': 108,
+    'Centauria Wild': 78,
+    'Athgira River Camp': 85,
+    // Anuradhapura
+    'Ulagalla by Uga Escapes': 460,
+    'Forest Rock Garden Resort': 195,
+    'Rajarata Hotel': 88,
+    'Miridiya Lake Resort': 84,
+    'Heritage Hotel Anuradhapura': 68,
+    'Palm Garden Village': 64,
+    // Dambulla
+    'Heritance Kandalama': 220,
+    'Jetwing Lake': 185,
+    'Amaya Lake Dambulla': 138,
+    'Occidental Paradise Dambulla': 122,
+    'Sundaras Resort & Spa': 74,
+    'Pelwehera Village Resort': 62,
+    // Arugam Bay
+    'Jetwing Surf': 245,
+    'Karpaha Sands': 295,
+    'The Spice Trail': 135,
+    'Paper Moon Kudils': 118,
+    'Stardust Beach Hotel': 76,
+    'Bay Vista Hotel': 58,
+    // Colombo
+    'Galle Face Hotel': 175,
+    'Shangri-La Colombo': 235,
+    'Cinnamon Red Colombo': 92,
+    'Jetwing Colombo Seven': 118,
+    'Fairway Colombo': 68,
+    'ME Colombo': 76,
+    // Kitulgala
+    'Palmstone Retreat': 245,
+    'Moksha at Kitulgala': 265,
+    'Aramya Riverfront Boutique Resort Kitulgala': 128,
+    'Wanakaset Forest Glamping': 112,
+    'Kitulgala Rest House': 64,
+    "Rafter's Retreat": 54,
+    // Thalpe
+    'Owl and the Pussycat': 295,
+    'Eraeliya Villas & Gardens': 340,
+    'Sielen Diva': 210,
+    'Ishq Talpe': 380,
+    'Wijaya Beach': 92,
+    'Talpe Paradise': 68,
+    // Hiriketiya
+    'Anantara Peace Haven Tangalle': 430,
+    'Halcyon Mawella': 315,
+    'La Playa Hiriketiya': 158,
+    'Dickwella Resort & Spa': 132,
+    'Salt House Hiriketiya': 95,
+    'Dots Bay House': 62
+  };
+
+  var VILLA_PRICES_USD = {
+    'Aarawild Luxury Villas Sigiriya': 320,
+    'Vainika Wild Sigiriya': 142,
+    'Sigiri Dilu Villa': 48,
+    'Sati Wellness Kandy': 265,
+    'Hebron Gardens House': 128,
+    'Ranthilaka Villas': 46,
+    'O2 Villas Ella': 245,
+    'Harmony Hills Boutique Villa': 135,
+    'Shambala Retreat Ella': 54,
+    'Stafford Bungalow': 365,
+    'The Edgware Cabana': 138,
+    'C I Residence': 52,
+    'The Merchant': 275,
+    'Villa de Jojo': 148,
+    'Southern Bless Inn': 45,
+    'Ivory House Talpe': 460,
+    'Woradi Solitude Bungalow': 155,
+    'Coco Breeze Villa': 58,
+    'The Six Weligama': 390,
+    'The Castle by Scenic Weligama': 145,
+    'Foozoo Mantra Weligama': 52,
+    'Kadju House Tangalle': 490,
+    'South Coast Villas by Mandala': 168,
+    'Sunbeam Villa': 49,
+    'Mayur Lodge by Nyne Hotels': 385,
+    'YalaWay Nature Villa': 132,
+    'Kumbuk Tree House Yala Safari Place': 56,
+    'Ceylon Villa Nilaveli': 260,
+    'Uppuveli Beach by DSK': 126,
+    'So-J Beach Villa': 48,
+    'Jetwing Kottukal Beach House': 310,
+    'Domestic Villa': 118,
+    'Ulla Arugam Bay': 54,
+    'Villa Lagoonscape': 410,
+    'Palms Villa': 128,
+    'Sujeewani Villa': 46
+  };
+
+  // Authentic Sri Lankan dish prices in LKR [min, max] (local eatery to heritage restaurant), converted live via real-time FX
+  var FOOD_PRICES_LKR = {
+    'rice-and-curry': [950, 2400],
+    'hoppers': [450, 1200],
+    'kottu-roti': [850, 1950],
+    'lamprais': [1650, 3200],
+    'kiribath': [550, 1350],
+    'string-hoppers': [500, 1250],
+    'jaffna-crab': [3800, 7500],
+    'curd-treacle-tea': [650, 1500],
+    'watalappan': [550, 1300],
+    'konda-kavum': [350, 900],
+    'kokis': [300, 800],
+    'hot-butter-cuttlefish': [2200, 4200]
+  };
+
   // Pricing baselines (USD) for the live Plan Page Price Estimator
   var PRICE_RATES_USD = {
     staysPerNightPerRoom: {
-      hotels: { all: 115, '3': 65, '4': 125, '5': 260 },
-      boutique: { all: 135, budget: 60, semi: 130, luxury: 290 },
-      teaSanctuary: { all: 220 },
-      other: { all: 110 }
+      hotels: { all: 135, '3': 74, '4': 136, '5': 275 },
+      boutique: { all: 145, budget: 50, semi: 138, luxury: 345 },
+      teaSanctuary: { all: 240 },
+      other: { all: 120 }
     },
     transportPerDay: {
       chauffeur: 68,
@@ -487,6 +678,9 @@
     REVIEWS: REVIEWS,
     GALLERY_ITEMS: GALLERY_ITEMS,
     PRACTICAL_INFO: PRACTICAL_INFO,
+    HOTEL_PRICES_USD: HOTEL_PRICES_USD,
+    VILLA_PRICES_USD: VILLA_PRICES_USD,
+    FOOD_PRICES_LKR: FOOD_PRICES_LKR,
     PRICE_RATES_USD: PRICE_RATES_USD
   });
 })();

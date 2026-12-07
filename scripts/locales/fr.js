@@ -24,7 +24,8 @@
       "villas": "Villas",
       "culture": "Cuisine & Traditions",
       "backExplorer": "← Retour à l’accueil",
-      "skipToContent": "Aller au contenu principal"
+      "skipToContent": "Aller au contenu principal",
+      "travelInfo": "Infos Pratiques"
     },
     "theme": {
       "toDark": "Mode nuit",
@@ -619,6 +620,85 @@
         "pool": "{tier} tropicale avec piscine privée près de {place}.",
         "garden": "{tier} entourée d’un jardin luxuriant près de {place}."
       }
+    },
+    "practicalInfo": {
+      "eyebrow": "GUIDE PRATIQUE SRI LANKA",
+      "titleStart": "L’essentiel au Sri Lanka",
+      "titleEm": "avant de partir",
+      "subHint": "Visa ETA, carte SIM, pourboires, sécurité, prises 230V, numéros d’urgence (1912/1990) et transports (train, PickMe, Uber).",
+      "ctaTitle": "Concevez votre itinéraire sur mesure",
+      "ctaSub": "Plages selon la mousson, train panoramique et estimation budgétaire en direct.",
+      "ctaPlanBtn": "Ouvrir le Planificateur →",
+      "ctaHomeBtn": "Retour à l’accueil",
+      "emergencyHeading": "Numéros d’urgence & officiels 24h/24",
+      "items": [
+        {
+          "id": "visa",
+          "icon": "🛂",
+          "badge": "Avant le départ",
+          "title": "Visa & Autorisation ETA",
+          "points": [
+            "Demandez l’ETA touristique (30 jours) sur eta.gov.lk avant le vol.",
+            "Passeport valide 6 mois après l’arrivée et billet de retour requis.",
+            "ETA gratuit pour 40 pays éligibles (demande en ligne toujours obligatoire)."
+          ]
+        },
+        {
+          "id": "sim",
+          "icon": "📶",
+          "badge": "Aéroport CMB 24/7",
+          "title": "Cartes SIM & eSIM 4G/5G",
+          "points": [
+            "Comptoirs Dialog et Mobitel ouverts 24h/24 dans le hall des arrivées à Colombo.",
+            "Forfaits touristes (~6–12 $) avec 30 à 50 Go valables 30 jours.",
+            "Dialog offre la meilleure couverture à Yala, Ella et Sigiriya."
+          ]
+        },
+        {
+          "id": "money",
+          "icon": "💳",
+          "badge": "Roupie sri-lankaise (LKR)",
+          "title": "Monnaie, DAB & Pourboires",
+          "points": [
+            "Cartes acceptées dans les hôtels ; gardez des espèces LKR pour tuk-tuks et marchés.",
+            "Distributeurs fiables : Commercial Bank, Sampath, HNB.",
+            "Pourboires : 10 % au restaurant sans service inclus ; 1 500–3 000 LKR/jour pour un chauffeur-guide."
+          ]
+        },
+        {
+          "id": "transport",
+          "icon": "🚂",
+          "badge": "PickMe · Uber · Train",
+          "title": "Transports : Train, Tuk-Tuk & Voiture",
+          "points": [
+            "Utilisez PickMe ou Uber à Colombo, Kandy et Galle pour des tarifs transparents.",
+            "Une voiture climatisée avec chauffeur est idéale entre régions (35–40 km/h en montagne).",
+            "Réservez les billets de train Kandy–Ella 30 jours à l’avance."
+          ]
+        },
+        {
+          "id": "plugs",
+          "icon": "🔌",
+          "badge": "230V · Type D / M / G",
+          "title": "Prises électriques, Eau & Tenue",
+          "points": [
+            "Tension 230V / 50Hz, prises Type G (UK 3 broches) et D/M : prévoyez un adaptateur universel.",
+            "Buvez uniquement de l’eau en bouteille scellée ou filtrée.",
+            "Temples : épaules et genoux couverts, chaussures et chapeaux retirés."
+          ]
+        },
+        {
+          "id": "safety",
+          "icon": "🛟",
+          "badge": "Assistance 24/7",
+          "title": "Sécurité & Numéros d’urgence",
+          "points": [
+            "Police touristique : 1912  |  Police : 119.",
+            "Ambulance gratuite (Suwa Seriya) : 1990.",
+            "Respectez les drapeaux rouges sur les plages pendant la mousson."
+          ]
+        }
+      ]
     }
   },
   "destinations": {

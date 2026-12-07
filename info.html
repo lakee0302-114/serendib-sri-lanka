@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="./styles/extras.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="nav.skipToContent">Skip to main content</a>
   <header class="site-header is-scrolled" id="site-header">
     <div class="container header-inner">
       <a href="./" class="brand-lockup" aria-label="Serendib Sri Lanka Home">
@@ -34,15 +34,32 @@
         <span class="brand-sinhala" id="brand-sub" aria-hidden="true">ශ්‍රී ලංකා</span>
       </a>
       <nav class="header-nav" aria-label="Primary Navigation">
-        <a href="./#atlas">Places</a>
-        <a href="./#hotels">Hotels</a>
-        <a href="./#villas">Villas</a>
-        <a href="./#culture">Food &amp; Traditions</a>
-        <a href="./#compass">Weather</a>
-        <a href="./info" aria-current="page">Travel Info</a>
+        <a href="./#atlas" data-i18n="nav.atlas">Places</a>
+        <a href="./#hotels" data-i18n="nav.hotels">Hotels</a>
+        <a href="./#villas" data-i18n="nav.villas">Villas</a>
+        <a href="./#culture" data-i18n="nav.culture">Food &amp; Traditions</a>
+        <a href="./#compass" data-i18n="nav.compass">Weather</a>
+        <a href="./#itineraries" data-i18n="nav.itineraries">Sample Trips</a>
+        <a href="./info" aria-current="page" class="is-nav-active" data-i18n="nav.travelInfo">Travel Info</a>
       </nav>
       <div class="header-actions">
-        <a href="./plan" class="btn btn--primary" style="min-height:38px; padding:0.4rem 0.95rem; font-size:0.82rem;">Plan Trip &rarr;</a>
+        <button type="button" class="icon-pill-btn" id="theme-toggle" aria-label="Toggle Day / Night theme" title="Toggle Day / Night theme">
+          <span id="theme-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span class="theme-label" id="theme-label">Day</span>
+        </button>
+
+        <div class="lang-wrap">
+          <button type="button" class="icon-pill-btn" id="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="lang-popover" aria-label="Select language">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"></circle>
+              <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"></path>
+            </svg>
+            <span id="lang-badge">EN</span>
+          </button>
+          <div class="lang-popover" id="lang-popover" role="menu" aria-label="Language Selector" hidden></div>
+        </div>
+
+        <a href="./plan" class="btn btn--primary" style="min-height:38px; padding:0.4rem 0.95rem; font-size:0.82rem;" data-i18n="nav.planJourney">Plan Trip &rarr;</a>
       </div>
     </div>
   </header>
@@ -50,29 +67,50 @@
   <main id="main-content" style="padding-top:5.5rem;">
     <section class="section">
       <div class="container">
-        <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.45rem;">PRACTICAL TRAVEL HANDBOOK</span>
+        <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.45rem;" data-i18n="practicalInfo.eyebrow">PRACTICAL TRAVEL HANDBOOK</span>
         <h1 class="display-serif section-heading" style="margin-bottom:0.65rem;">
-          Sri Lanka Essentials <em>Before You Fly</em>
+          <span data-i18n="practicalInfo.titleStart">Sri Lanka Essentials</span>
+          <em data-i18n="practicalInfo.titleEm">Before You Fly</em>
         </h1>
-        <p class="section-sub-hint" style="max-width:66ch; margin-bottom:2rem;">
-          Up-to-date guidance from our Colombo travel desk covering ETA entry visas, airport SIM &amp; eSIM cards, LKR cash &amp; tipping etiquette, power plugs, scenic trains, PickMe/Uber, and 24/7 emergency numbers.
+        <p class="section-sub-hint" style="max-width:68ch; margin-bottom:1.75rem;" data-i18n="practicalInfo.subHint">
+          Visa &amp; ETA entry rules, airport SIM &amp; eSIM cards, LKR cash &amp; tipping, 230V power plugs, trains/PickMe/Uber, and 24/7 emergency helplines.
         </p>
+
+        <h2 class="mono-label" style="color:var(--ink-muted); margin:0 0 0.65rem;" data-i18n="practicalInfo.emergencyHeading">24/7 Emergency &amp; Official Contacts</h2>
+        <div class="info-emergency-strip">
+          <div class="info-emergency-pill">
+            <div><span class="mono-label" style="font-size:0.7rem;color:var(--ink-muted);display:block;">Tourist Police (24/7)</span><span>English Support</span></div>
+            <strong>1912</strong>
+          </div>
+          <div class="info-emergency-pill">
+            <div><span class="mono-label" style="font-size:0.7rem;color:var(--ink-muted);display:block;">Ambulance (Free)</span><span>Suwa Seriya</span></div>
+            <strong>1990</strong>
+          </div>
+          <div class="info-emergency-pill">
+            <div><span class="mono-label" style="font-size:0.7rem;color:var(--ink-muted);display:block;">Police Emergency</span><span>Island-wide</span></div>
+            <strong>119</strong>
+          </div>
+          <div class="info-emergency-pill">
+            <div><span class="mono-label" style="font-size:0.7rem;color:var(--ink-muted);display:block;">Official Visa Portal</span><span>Electronic Travel Auth</span></div>
+            <a href="https://eta.gov.lk" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-weight:600;color:var(--accent-terracotta);">eta.gov.lk &rarr;</a>
+          </div>
+        </div>
 
         <div class="extras-grid extras-grid--3" id="practical-info-grid"></div>
 
-        <div class="newsletter-box" style="margin-top:2.5rem;">
+        <div class="info-cta-banner">
           <div>
-            <span class="mono-label" style="color:var(--accent-brass); display:block; margin-bottom:0.4rem;">READY TO DESIGN YOUR ROUTE?</span>
-            <h2 class="display-serif" style="margin:0 0 0.45rem; font-size:clamp(1.45rem, 2.5vw, 2rem); color:#fff;">
+            <span class="mono-label" style="color:var(--accent-brass); display:block; margin-bottom:0.4rem;">SERENDIB ROUTE STUDIO</span>
+            <h2 class="display-serif" style="margin:0 0 0.45rem; font-size:clamp(1.45rem, 2.5vw, 2rem); color:#fff;" data-i18n="practicalInfo.ctaTitle">
               Build Your Custom Sri Lanka Blueprint
             </h2>
-            <p style="margin:0; color:var(--ink-on-dark-muted); font-size:0.92rem;">
-              Combine monsoon-matched beaches, scenic hill trains, private villas, and an instant live budget estimate.
+            <p style="margin:0; color:var(--ink-on-dark-muted); font-size:0.92rem;" data-i18n="practicalInfo.ctaSub">
+              Combine monsoon-matched beaches, scenic hill trains, private villas, and a real-time trip budget estimate.
             </p>
           </div>
           <div style="display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:flex-end;">
-            <a href="./plan" class="btn btn--primary">Open Trip Planner &rarr;</a>
-            <a href="./" class="btn btn--outline" style="color:#fff; border-color:rgba(255,255,255,0.35);">Back to Home</a>
+            <a href="./plan" class="btn btn--primary" data-i18n="practicalInfo.ctaPlanBtn">Open Trip Planner &rarr;</a>
+            <a href="./" class="btn btn--outline" style="color:#fff; border-color:rgba(255,255,255,0.35);" data-i18n="practicalInfo.ctaHomeBtn">Back to Home</a>
           </div>
         </div>
       </div>
@@ -93,8 +131,32 @@
     </div>
   </footer>
 
-  <script src="./scripts/contact.js"></script>
-  <script src="./scripts/extras-data.js"></script>
-  <script src="./scripts/extras.js"></script>
+  <script defer src="./scripts/contact.js"></script>
+  <script defer src="./scripts/locales/index.js"></script>
+  <script defer src="./scripts/locales/en.js"></script>
+  <script defer src="./scripts/locales/en-gb.js"></script>
+  <script defer src="./scripts/locales/si.js"></script>
+  <script defer src="./scripts/locales/ta.js"></script>
+  <script defer src="./scripts/locales/hi.js"></script>
+  <script defer src="./scripts/locales/fr.js"></script>
+  <script defer src="./scripts/locales/de.js"></script>
+  <script defer src="./scripts/locales/es.js"></script>
+  <script defer src="./scripts/locales/it.js"></script>
+  <script defer src="./scripts/locales/nl.js"></script>
+  <script defer src="./scripts/locales/pt.js"></script>
+  <script defer src="./scripts/locales/ru.js"></script>
+  <script defer src="./scripts/locales/ja.js"></script>
+  <script defer src="./scripts/locales/ko.js"></script>
+  <script defer src="./scripts/locales/zh.js"></script>
+  <script defer src="./scripts/locales/ar.js"></script>
+  <script defer src="./scripts/locales/pl.js"></script>
+  <script defer src="./scripts/locales/tr.js"></script>
+  <script defer src="./scripts/locales/sv.js"></script>
+  <script defer src="./scripts/locales/th.js"></script>
+  <script defer src="./scripts/locales/id.js"></script>
+  <script defer src="./scripts/locales/vi.js"></script>
+  <script defer src="./scripts/locales/he.js"></script>
+  <script defer src="./scripts/extras-data.js"></script>
+  <script defer src="./scripts/extras.js"></script>
 </body>
 </html>

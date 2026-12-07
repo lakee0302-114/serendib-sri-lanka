@@ -96,6 +96,7 @@
         <a href="#culture" data-i18n="nav.culture">Food &amp; Traditions</a>
         <a href="#compass" data-i18n="nav.compass">When to Go</a>
         <a href="#itineraries" data-i18n="nav.itineraries">Sample Trips</a>
+        <a href="./info" data-i18n="nav.travelInfo">Travel Info</a>
       </nav>
 
       <div class="header-actions">
@@ -205,8 +206,9 @@
       <a href="#villas"><em style="font-style:normal;" data-i18n="nav.villas">Villas</em> <span>03</span></a>
       <a href="#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>04</span></a>
       <a href="#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>05</span></a>
-      <a href="#contact" data-open-planner><em style="font-style:normal;" data-i18n="nav.planJourney">Plan Trip</em> <span>06</span></a>
-      <a href="./profile" id="mobile-account-trigger"><em style="font-style:normal;" data-i18n="account.navAccountMobile">My Profile &amp; Sign In</em> <span>07</span></a>
+      <a href="./info"><em style="font-style:normal;" data-i18n="nav.travelInfo">Travel Info</em> <span>06</span></a>
+      <a href="#contact" data-open-planner><em style="font-style:normal;" data-i18n="nav.planJourney">Plan Trip</em> <span>07</span></a>
+      <a href="./profile" id="mobile-account-trigger"><em style="font-style:normal;" data-i18n="account.navAccountMobile">My Profile &amp; Sign In</em> <span>08</span></a>
     </nav>
 
     <div class="mobile-nav__footer">
@@ -783,6 +785,18 @@
 
         <div class="accordion-list" id="accordion-list"></div>
       </div>
+      <div class="container" style="margin-top:2.5rem;" data-reveal>
+        <div class="section-header-split" style="margin-bottom:1.25rem;">
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.35rem;" data-i18n="practicalInfo.eyebrow">PRACTICAL TRAVEL HANDBOOK</span>
+            <h3 class="display-serif section-heading" style="font-size:clamp(1.45rem, 2.4vw, 2rem);">
+              <span data-i18n="practicalInfo.titleStart">Sri Lanka Essentials</span> 
+              <em data-i18n="practicalInfo.titleEm">Before You Fly</em>
+            </h3>
+          </div>
+        </div>
+        <div class="extras-grid extras-grid--3" id="practical-info-grid"></div>
+      </div>
     </section>
 
     <!-- Trip Builder Launch -->
@@ -814,26 +828,6 @@
                 Copy Route
               </button>
             </div>
-          </div>
-        </div>
-
-        <!-- Newsletter & Free 10-Day Sri Lanka PDF Blueprint -->
-        <div class="newsletter-box" data-reveal>
-          <div>
-            <span class="mono-label" style="color:var(--accent-brass); display:block; margin-bottom:0.35rem;">FREE DOWNLOADABLE GUIDE</span>
-            <h3 class="display-serif" style="margin:0 0 0.4rem; font-size:clamp(1.35rem, 2.2vw, 1.85rem); color:#FFFFFF;">
-              Get Our Free 10-Day Sri Lanka Itinerary PDF
-            </h3>
-            <p style="margin:0; font-size:0.9rem; color:var(--ink-on-dark-muted);">
-              Includes day-by-day drive times, train booking windows, monsoon beach swaps, and Colombo emergency contacts.
-            </p>
-          </div>
-          <div>
-            <form class="newsletter-form" id="newsletter-form">
-              <input type="email" required placeholder="Enter your email address..." aria-label="Email address for free Sri Lanka itinerary PDF" />
-              <button type="submit" class="btn btn--primary">Unlock Free PDF &rarr;</button>
-            </form>
-            <div id="newsletter-status" hidden style="margin-top:0.75rem; font-size:0.86rem; color:#D8F3DC;"></div>
           </div>
         </div>
       </div>

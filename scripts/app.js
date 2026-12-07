@@ -594,6 +594,9 @@
       if (state.account.open) {
         renderAccountModal();
       }
+      try {
+        window.dispatchEvent(new CustomEvent('serendib:lang-change', { detail: { code: locale.meta.code } }));
+      } catch (e) {}
     };
 
     applyAll();
@@ -1138,7 +1141,7 @@
       var imgUrl = getHotelImage(item.hotel.name, item.dest);
       var nearTxt = (hUi.nearPlace || 'Near {place}').replace('{place}', item.dest.name);
       return (
-        '<article class="hotel-card">' +
+        '<article class="hotel-card" data-hotel-card-name="' + escapeHtml(item.hotel.name) + '" data-hotel-stars="' + escapeHtml(String(item.stars)) + '">' +
         '<div class="hotel-card__media">' +
         '<img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(item.hotel.name) + '" loading="lazy" decoding="async" />' +
         '</div>' +
@@ -1302,7 +1305,7 @@
       var imgUrl = item.villa.image || (item.dest ? item.dest.image : './assets/images/galle-fort.jpg');
       var nearTxt = (hUi.nearPlace || 'Near {place}').replace('{place}', item.dest.name);
       return (
-        '<article class="hotel-card">' +
+        '<article class="hotel-card" data-villa-card-name="' + escapeHtml(item.villa.name) + '" data-villa-tier="' + escapeHtml(item.tier) + '">' +
         '<div class="hotel-card__media">' +
         '<img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(item.villa.name) + '" loading="lazy" decoding="async" />' +
         '</div>' +
@@ -1399,7 +1402,7 @@
       ? '<div class="culture-card__media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(titleTxt) + '" loading="lazy" decoding="async" width="960" height="640" /></div>'
       : '';
     return (
-      '<article class="culture-card">' +
+      '<article class="culture-card" data-culture-id="' + escapeHtml(item.id) + '" data-culture-type="' + escapeHtml(item.category) + '">' +
       mediaHtml +
       '<div class="culture-card__body">' +
       '<div class="culture-card__top">' +

@@ -1,5 +1,8 @@
 /* ==========================================================================
-   SERENDIB TRAVELS — Extended Travel Suite Controller (Features 1–16)
+   SERENDIB TRAVELS — Extended Travel Suite Controller
+   Real-Time Live FX Pricing (Hotels, Villas, Traditional Foods, Activities &
+   Planner), Live Weather, Leaflet Map, Festivals, Guides, Gallery, Reviews,
+   Share Link, PDF Export & PWA
    ========================================================================== */
 (function () {
   'use strict';
@@ -8,12 +11,14 @@
   if (!EXTRAS) return;
 
   var CURRENCY_STORAGE_KEY = 'serendib_currency_v1';
-  var RATES_CACHE_KEY = 'serendib_fx_rates_v1';
+  var RATES_CACHE_KEY = 'serendib_fx_rates_v2';
   var WEATHER_CACHE_PREFIX = 'serendib_wx_v1_';
 
   var state = {
     currency: loadCurrency(),
     rates: cloneRates(EXTRAS.CURRENCIES),
+    fxLive: false,
+    fxUpdatedTs: 0,
     weatherHub: 'colombo',
     activityCat: 'all',
     activitiesExpanded: false,
@@ -50,50 +55,136 @@
       .replace(/'/g, '&#39;');
   }
 
-  function formatPrice(usdAmount) {
+  var ZERO_DECIMAL_CURRENCIES = { LKR: true, INR: true, JPY: true };
+
+  function formatPrice(usdAmount, allowCents) {
     var cur = state.rates[state.currency] || state.rates.USD;
-    var converted = Math.round(Number(usdAmount || 0) * cur.rate);
+    var raw = Number(usdAmount || 0) * cur.rate;
+    var useCents = Boolean(allowCents) && !ZERO_DECIMAL_CURRENCIES[cur.code] && raw < 25;
+    if (useCents) {
+      var fixed = (Math.round(raw * 20) / 20).toFixed(2);
+      return cur.symbol + fixed;
+    }
+    var rounded = cur.code === 'LKR' ? Math.round(raw / 50) * 50 : Math.round(raw);
+    if (rounded <= 0 && raw > 0) rounded = Math.max(1, Math.round(raw));
     try {
-      return cur.symbol + converted.toLocaleString('en-US');
+      return cur.symbol + rounded.toLocaleString('en-US');
     } catch (e) {
-      return cur.symbol + String(converted);
+      return cur.symbol + String(rounded);
     }
   }
 
-  function refreshLiveRates() {
-    try {
-      var cached = JSON.parse(localStorage.getItem(RATES_CACHE_KEY) || 'null');
-      if (cached && cached.ts && Date.now() - cached.ts < 6 * 3600 * 1000 && cached.rates) {
-        applyRatesMap(cached.rates);
-        return;
-      }
-    } catch (e) {}
-
-    if (typeof fetch !== 'function') return;
-    fetch('https://open.er-api.com/v6/latest/USD')
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (json) {
-        if (!json || !json.rates) return;
-        applyRatesMap(json.rates);
-        try {
-          localStorage.setItem(RATES_CACHE_KEY, JSON.stringify({ ts: Date.now(), rates: json.rates }));
-        } catch (e) {}
-        onCurrencyUpdated();
-      })
-      .catch(function () {});
+  function formatLkrRange(minLkr, maxLkr) {
+    var lkrRate = (state.rates.LKR && state.rates.LKR.rate) || 298;
+    var cur = state.rates[state.currency] || state.rates.USD;
+    if (cur.code === 'LKR') {
+      return 'Rs ' + Number(minLkr).toLocaleString('en-US') + ' – ' + Number(maxLkr).toLocaleString('en-US');
+    }
+    var minUsd = Number(minLkr) / lkrRate;
+    var maxUsd = Number(maxLkr) / lkrRate;
+    return formatPrice(minUsd, true) + ' – ' + formatPrice(maxUsd, true);
   }
 
-  function applyRatesMap(ratesObj) {
+  function getHotelUsd(name, starsFallback) {
+    if (name && EXTRAS.HOTEL_PRICES_USD && EXTRAS.HOTEL_PRICES_USD[name]) {
+      return EXTRAS.HOTEL_PRICES_USD[name];
+    }
+    var R = EXTRAS.PRICE_RATES_USD.staysPerNightPerRoom.hotels;
+    return R[String(starsFallback)] || R.all;
+  }
+
+  function getVillaUsd(name, tierFallback) {
+    if (name && EXTRAS.VILLA_PRICES_USD && EXTRAS.VILLA_PRICES_USD[name]) {
+      return EXTRAS.VILLA_PRICES_USD[name];
+    }
+    var R = EXTRAS.PRICE_RATES_USD.staysPerNightPerRoom.boutique;
+    var key = tierFallback === 'semiLuxury' ? 'semi' : tierFallback;
+    return R[key] || R.all;
+  }
+
+  function getStayUsdByName(name) {
+    if (!name) return 0;
+    if (EXTRAS.HOTEL_PRICES_USD && EXTRAS.HOTEL_PRICES_USD[name]) return EXTRAS.HOTEL_PRICES_USD[name];
+    if (EXTRAS.VILLA_PRICES_USD && EXTRAS.VILLA_PRICES_USD[name]) return EXTRAS.VILLA_PRICES_USD[name];
+    return 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     #1 Real-Time Live FX Rate Engine + Header Currency Switcher
+     ------------------------------------------------------------------------ */
+  function refreshLiveRates(forceNetwork) {
+    if (!forceNetwork) {
+      try {
+        var cached = JSON.parse(localStorage.getItem(RATES_CACHE_KEY) || 'null');
+        if (cached && cached.ts && cached.rates) {
+          applyRatesMap(cached.rates, cached.ts);
+          // Still fetch fresh rates if cache is older than 15 minutes
+          if (Date.now() - cached.ts < 15 * 60 * 1000) {
+            onCurrencyUpdated();
+            return;
+          }
+        }
+      } catch (e) {}
+    }
+
+    if (typeof fetch !== 'function') return;
+
+    fetch('https://open.er-api.com/v6/latest/USD')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('primary fx failed')); })
+      .then(function (json) {
+        if (!json || !json.rates) throw new Error('invalid fx payload');
+        saveAndApplyLiveRates(json.rates);
+      })
+      .catch(function () {
+        // Secondary live FX fallback (ECB / Frankfurter)
+        fetch('https://api.frankfurter.dev/v1/latest?base=USD')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (json) {
+            if (json && json.rates) saveAndApplyLiveRates(json.rates);
+          })
+          .catch(function () {});
+      });
+  }
+
+  function saveAndApplyLiveRates(ratesObj) {
+    var now = Date.now();
+    applyRatesMap(ratesObj, now);
+    try {
+      localStorage.setItem(RATES_CACHE_KEY, JSON.stringify({ ts: now, rates: ratesObj }));
+    } catch (e) {}
+    updateCurrencyHeaderBadge();
+    renderCurrencyOptions(document.getElementById('currency-popover'));
+    onCurrencyUpdated();
+  }
+
+  function applyRatesMap(ratesObj, ts) {
     Object.keys(state.rates).forEach(function (code) {
       if (typeof ratesObj[code] === 'number' && ratesObj[code] > 0) {
         state.rates[code].rate = ratesObj[code];
       }
     });
+    state.fxLive = true;
+    state.fxUpdatedTs = ts || Date.now();
   }
 
-  /* ------------------------------------------------------------------------
-     #1 Currency Switcher in Header
-     ------------------------------------------------------------------------ */
+  function getFxStatusLine() {
+    var lkr = (state.rates.LKR && state.rates.LKR.rate) ? state.rates.LKR.rate.toFixed(1) : '298.0';
+    if (!state.fxLive) return 'FX · 1 USD ≈ Rs ' + lkr;
+    var mins = Math.max(0, Math.round((Date.now() - state.fxUpdatedTs) / 60000));
+    var ago = mins <= 1 ? 'live now' : (mins + 'm ago');
+    return 'Live FX (' + ago + ') · 1 USD = Rs ' + lkr;
+  }
+
+  function updateCurrencyHeaderBadge() {
+    var badge = document.getElementById('currency-badge');
+    if (badge) badge.textContent = state.currency;
+    var dot = document.getElementById('currency-live-dot');
+    if (dot) {
+      dot.classList.toggle('is-live', state.fxLive);
+      dot.title = getFxStatusLine();
+    }
+  }
+
   function initCurrencySwitcher() {
     var actions = document.querySelector('.header-actions');
     if (!actions || document.getElementById('currency-trigger')) return;
@@ -101,7 +192,8 @@
     var wrap = document.createElement('div');
     wrap.className = 'currency-wrap';
     wrap.innerHTML =
-      '<button type="button" class="icon-pill-btn" id="currency-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="currency-popover" aria-label="Select currency" title="Currency Converter">' +
+      '<button type="button" class="icon-pill-btn" id="currency-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="currency-popover" aria-label="Select currency" title="Real-Time Currency Converter">' +
+      '<span class="live-fx-dot" id="currency-live-dot" aria-hidden="true"></span>' +
       '<span id="currency-badge">' + esc(state.currency) + '</span>' +
       '</button>' +
       '<div class="currency-popover" id="currency-popover" role="menu" aria-label="Currency Selector" hidden></div>';
@@ -122,6 +214,7 @@
       var open = popover.hidden;
       popover.hidden = !open;
       trigger.setAttribute('aria-expanded', String(open));
+      if (open) renderCurrencyOptions(popover);
     });
 
     document.addEventListener('click', function (e) {
@@ -141,7 +234,7 @@
 
   function renderCurrencyOptions(popover) {
     if (!popover) return;
-    popover.innerHTML = Object.keys(state.rates).map(function (code) {
+    var optsHtml = Object.keys(state.rates).map(function (code) {
       var c = state.rates[code];
       var active = code === state.currency ? ' is-active' : '';
       return '<button type="button" class="currency-option' + active + '" data-pick-currency="' + esc(code) + '" role="menuitem">' +
@@ -150,12 +243,27 @@
         '</button>';
     }).join('');
 
+    popover.innerHTML =
+      '<div class="currency-fx-bar">' +
+      '<span><span class="live-fx-dot ' + (state.fxLive ? 'is-live' : '') + '"></span> ' + esc(getFxStatusLine()) + '</span>' +
+      '<button type="button" class="currency-fx-refresh" id="currency-fx-refresh" title="Refresh live exchange rates">↻</button>' +
+      '</div>' +
+      optsHtml;
+
+    var refBtn = popover.querySelector('#currency-fx-refresh');
+    if (refBtn) {
+      refBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        refBtn.textContent = '…';
+        refreshLiveRates(true);
+      });
+    }
+
     popover.querySelectorAll('[data-pick-currency]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.currency = btn.dataset.pickCurrency;
         try { localStorage.setItem(CURRENCY_STORAGE_KEY, state.currency); } catch (e) {}
-        var badge = document.getElementById('currency-badge');
-        if (badge) badge.textContent = state.currency;
+        updateCurrencyHeaderBadge();
         renderCurrencyOptions(popover);
         popover.hidden = true;
         var trigger = document.getElementById('currency-trigger');
@@ -166,43 +274,108 @@
   }
 
   function onCurrencyUpdated() {
+    updateRealTimeCatalogPrices();
     renderActivities();
     renderPlanPriceEstimator();
-    updateStayPriceHints();
     try {
       window.dispatchEvent(new CustomEvent('serendib:currency-change', { detail: { currency: state.currency } }));
     } catch (e) {}
   }
 
-  function updateStayPriceHints() {
-    // Enhance hotel & villa cards with live-converted approximate nightly rate badges
-    var rates = EXTRAS.PRICE_RATES_USD.staysPerNightPerRoom;
+  /* ------------------------------------------------------------------------
+     Real-Time Live Prices on Hotels, Villas, Traditional Foods, Dossier & Planner
+     ------------------------------------------------------------------------ */
+  function updateRealTimeCatalogPrices() {
+    var fxTip = getFxStatusLine();
+
+    // 1. Hotels Section (#hotels-grid)
     document.querySelectorAll('#hotels-grid .hotel-card').forEach(function (card) {
-      var starsEl = card.querySelector('.hotel-stars');
-      var txt = starsEl ? starsEl.textContent : '';
-      var usd = txt.indexOf('5') !== -1 ? rates.hotels['5'] : (txt.indexOf('4') !== -1 ? rates.hotels['4'] : rates.hotels['3']);
-      upsertPriceTag(card, 'From ~' + formatPrice(usd) + ' / night');
+      var hName = card.getAttribute('data-hotel-card-name') || (card.querySelector('.hotel-card__title') ? card.querySelector('.hotel-card__title').textContent.trim() : '');
+      var stars = card.getAttribute('data-hotel-stars') || '4';
+      var usd = getHotelUsd(hName, stars);
+      var priceStr = formatPrice(usd);
+      upsertMediaPricePill(card.querySelector('.hotel-card__media'), 'From ' + priceStr + ' / night', fxTip);
+      upsertBodyPriceLine(card.querySelector('.hotel-card__body'), '.hotel-card__links', 'From ' + priceStr + ' / night', 'Live rate (' + state.currency + ')');
     });
+
+    // 2. Villas Section (#villas-grid)
     document.querySelectorAll('#villas-grid .hotel-card').forEach(function (card) {
-      var badgeEl = card.querySelector('.hotel-stars');
-      var txt = (badgeEl ? badgeEl.textContent : '').toLowerCase();
-      var usd = txt.indexOf('luxury') !== -1 && txt.indexOf('semi') === -1
-        ? rates.boutique.luxury
-        : (txt.indexOf('budget') !== -1 ? rates.boutique.budget : rates.boutique.semi);
-      upsertPriceTag(card, 'From ~' + formatPrice(usd) + ' / night');
+      var vName = card.getAttribute('data-villa-card-name') || (card.querySelector('.hotel-card__title') ? card.querySelector('.hotel-card__title').textContent.trim() : '');
+      var tier = card.getAttribute('data-villa-tier') || 'semiLuxury';
+      var usd = getVillaUsd(vName, tier);
+      var priceStr = formatPrice(usd);
+      upsertMediaPricePill(card.querySelector('.hotel-card__media'), 'From ' + priceStr + ' / night', fxTip);
+      upsertBodyPriceLine(card.querySelector('.hotel-card__body'), '.hotel-card__links', 'From ' + priceStr + ' / night', 'Live rate (' + state.currency + ')');
+    });
+
+    // 3. Traditional Sri Lankan Foods Section (#culture-food-grid)
+    document.querySelectorAll('#culture-food-grid .culture-card').forEach(function (card) {
+      var foodId = card.getAttribute('data-culture-id');
+      var range = foodId && EXTRAS.FOOD_PRICES_LKR ? EXTRAS.FOOD_PRICES_LKR[foodId] : null;
+      if (!range) return;
+      var rangeStr = formatLkrRange(range[0], range[1]);
+      upsertMediaPricePill(card.querySelector('.culture-card__media'), rangeStr, fxTip);
+      upsertBodyPriceLine(card.querySelector('.culture-card__body'), '.culture-card__foot', rangeStr, 'Typical dish price');
+    });
+
+    // 4. Destination Dossier Sheet (#dossier-body) hotel items
+    document.querySelectorAll('#dossier-body .dossier-hotel-item').forEach(function (row) {
+      var strong = row.querySelector('strong');
+      if (!strong) return;
+      var rawName = strong.getAttribute('data-orig-name') || strong.textContent.trim();
+      strong.setAttribute('data-orig-name', rawName);
+      var usd = getStayUsdByName(rawName);
+      if (usd > 0) {
+        var tag = row.querySelector('.dossier-live-price');
+        if (!tag) {
+          tag = document.createElement('span');
+          tag.className = 'dossier-live-price';
+          strong.insertAdjacentElement('afterend', tag);
+        }
+        tag.textContent = ' · ~' + formatPrice(usd) + '/night';
+      }
+    });
+
+    // 5. /plan Step 2 Stay Picker Chips
+    document.querySelectorAll('[data-top-hotel-name], [data-stop-hotel-name]').forEach(function (chip) {
+      var sName = chip.getAttribute('data-top-hotel-name') || chip.getAttribute('data-stop-hotel-name');
+      var usd = getStayUsdByName(sName);
+      if (!usd) return;
+      var priceSpan = chip.querySelector('.stop-chip-price');
+      if (!priceSpan) {
+        priceSpan = document.createElement('span');
+        priceSpan.className = 'stop-chip-price';
+        chip.appendChild(priceSpan);
+      }
+      priceSpan.textContent = ' · ' + formatPrice(usd) + '/n';
     });
   }
 
-  function upsertPriceTag(card, label) {
-    var media = card.querySelector('.hotel-card__media');
-    if (!media) return;
-    var tag = media.querySelector('.extra-card__price-pill');
-    if (!tag) {
-      tag = document.createElement('span');
-      tag.className = 'extra-card__price-pill';
-      media.appendChild(tag);
+  function upsertMediaPricePill(mediaEl, text, tooltip) {
+    if (!mediaEl) return;
+    var pill = mediaEl.querySelector('.extra-card__price-pill');
+    if (!pill) {
+      pill = document.createElement('span');
+      pill.className = 'extra-card__price-pill';
+      mediaEl.appendChild(pill);
     }
-    tag.textContent = label;
+    pill.title = tooltip || '';
+    pill.innerHTML = '<span class="live-fx-dot ' + (state.fxLive ? 'is-live' : '') + '"></span> ' + esc(text);
+  }
+
+  function upsertBodyPriceLine(bodyEl, beforeSelector, mainPrice, subNote) {
+    if (!bodyEl) return;
+    var row = bodyEl.querySelector('.card-inline-price');
+    if (!row) {
+      row = document.createElement('div');
+      row.className = 'card-inline-price';
+      var ref = beforeSelector ? bodyEl.querySelector(beforeSelector) : null;
+      if (ref) bodyEl.insertBefore(row, ref);
+      else bodyEl.appendChild(row);
+    }
+    row.innerHTML =
+      '<strong class="card-inline-price__val">' + esc(mainPrice) + '</strong>' +
+      '<span class="card-inline-price__meta"><span class="live-fx-dot ' + (state.fxLive ? 'is-live' : '') + '"></span> ' + esc(subNote) + '</span>';
   }
 
   /* ------------------------------------------------------------------------
@@ -400,8 +573,8 @@
     var data = window.SERENDIB_DATA || {};
     var geo = data.DEST_GEO || {};
     var metas = data.DESTINATIONS_META || [];
-    var hotels = data.HOTELS_GUIDE || [];
-    var villas = data.VILLAS_GUIDE || [];
+    var hotelsGuide = data.HOTELS_GUIDE || {};
+    var villasGuide = data.VILLAS_GUIDE || {};
 
     var savedRoute = [];
     try {
@@ -442,31 +615,38 @@
         }
       }
     } else if (state.mapLayer === 'hotels' || state.mapLayer === 'villas') {
-      var list = state.mapLayer === 'hotels' ? hotels : villas;
-      var jitter = {};
-      list.slice(0, 60).forEach(function (item) {
-        var g = geo[item.destId];
+      var sourceObj = state.mapLayer === 'hotels' ? hotelsGuide : villasGuide;
+      Object.keys(sourceObj).forEach(function (destId) {
+        var g = geo[destId];
         if (!g) return;
-        var n = (jitter[item.destId] = (jitter[item.destId] || 0) + 1);
-        var angle = n * 2.1;
-        var rad = 0.015 * Math.sqrt(n);
-        var lat = g.lat + Math.cos(angle) * rad;
-        var lng = g.lng + Math.sin(angle) * rad;
-        var marker = window.L.circleMarker([lat, lng], {
-          radius: 6,
-          color: '#FFFFFF',
-          weight: 1.5,
-          fillColor: state.mapLayer === 'hotels' ? '#B8893A' : '#18796C',
-          fillOpacity: 0.92
+        var group = sourceObj[destId] || {};
+        var flat = [];
+        Object.keys(group).forEach(function (k) {
+          (group[k] || []).forEach(function (it) { flat.push(it); });
         });
-        marker.bindPopup(
-          '<div style="min-width:180px; font-family:Plus Jakarta Sans,sans-serif;">' +
-          '<strong>' + esc(item.name) + '</strong><br>' +
-          '<span style="font-size:0.78rem; color:#555;">' + esc(item.place || item.destId) + '</span><br>' +
-          '<a href="' + esc(item.bookingUrl || './plan') + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:5px;color:#1B4D3E;font-weight:600;">Check availability &rarr;</a>' +
-          '</div>'
-        );
-        marker.addTo(state.leafletLayerGroup);
+        flat.forEach(function (item, idx) {
+          var angle = (idx + 1) * 2.1;
+          var rad = 0.015 * Math.sqrt(idx + 1);
+          var lat = g.lat + Math.cos(angle) * rad;
+          var lng = g.lng + Math.sin(angle) * rad;
+          var usd = getStayUsdByName(item.name);
+          var marker = window.L.circleMarker([lat, lng], {
+            radius: 6,
+            color: '#FFFFFF',
+            weight: 1.5,
+            fillColor: state.mapLayer === 'hotels' ? '#B8893A' : '#18796C',
+            fillOpacity: 0.92
+          });
+          marker.bindPopup(
+            '<div style="min-width:185px; font-family:Plus Jakarta Sans,sans-serif;">' +
+            '<strong>' + esc(item.name) + '</strong><br>' +
+            (usd ? '<span style="font-size:0.8rem; color:#C85A32; font-weight:600;">From ' + esc(formatPrice(usd)) + ' / night</span><br>' : '') +
+            '<span style="font-size:0.76rem; color:#555;">' + esc(item.note || destId) + '</span><br>' +
+            '<a href="./plan?dest=' + encodeURIComponent(destId) + '" style="display:inline-block;margin-top:5px;color:#1B4D3E;font-weight:600;">Add to Trip Plan &rarr;</a>' +
+            '</div>'
+          );
+          marker.addTo(state.leafletLayerGroup);
+        });
       });
     }
   }
@@ -511,7 +691,7 @@
         '<article class="extra-card">' +
         '<div class="extra-card__media">' +
         '<img src="' + esc(a.image) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async" width="960" height="640" />' +
-        '<span class="extra-card__price-pill">From ' + esc(formatPrice(a.priceUsd)) + '</span>' +
+        '<span class="extra-card__price-pill"><span class="live-fx-dot ' + (state.fxLive ? 'is-live' : '') + '"></span> From ' + esc(formatPrice(a.priceUsd)) + '</span>' +
         '</div>' +
         '<div class="extra-card__body">' +
         '<div class="extra-card__meta">' +
@@ -795,73 +975,27 @@
   }
 
   /* ------------------------------------------------------------------------
-     #9 Newsletter / Free Sri Lanka Itinerary PDF Capture
+     #3 Practical Info Handbook (renders on index.html & info.html in 23 locales)
      ------------------------------------------------------------------------ */
-  function initNewsletter() {
-    var form = document.getElementById('newsletter-form');
-    var status = document.getElementById('newsletter-status');
-    if (!form || !status) return;
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var input = form.querySelector('input[type="email"]');
-      var email = input ? input.value.trim() : '';
-      if (!email || email.indexOf('@') === -1) return;
-
-      try { localStorage.setItem('serendib_newsletter_email', email); } catch (err) {}
-
-      // If contact email is configured, quietly forward subscription via FormSubmit
-      var contact = window.SERENDIB_CONTACT || {};
-      if (contact.email && typeof fetch === 'function') {
-        fetch('https://formsubmit.co/ajax/' + encodeURIComponent(contact.email), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ _subject: 'Serendib Free PDF Itinerary Request', email: email })
-        }).catch(function () {});
-      }
-
-      status.hidden = false;
-      status.innerHTML =
-        '✓ Unlocked for <strong>' + esc(email) + '</strong> — ' +
-        '<button type="button" class="btn btn--outline" id="download-free-pdf-btn" style="margin-left:0.5rem; border-color:rgba(255,255,255,0.45); color:#fff; padding:0.3rem 0.8rem; font-size:0.8rem;">Download / Print 10-Day PDF &rarr;</button>';
-      if (input) input.value = '';
-
-      var pdfBtn = document.getElementById('download-free-pdf-btn');
-      if (pdfBtn) {
-        pdfBtn.addEventListener('click', openPrintableFreePdf);
-      }
-    });
+  function getActiveLangCode() {
+    var attr = document.documentElement.getAttribute('lang');
+    if (attr && window.SERENDIB_LOCALES && window.SERENDIB_LOCALES[attr]) return attr;
+    try {
+      var saved = localStorage.getItem('serendib_lang_v2');
+      if (saved && window.SERENDIB_LOCALES && window.SERENDIB_LOCALES[saved]) return saved;
+    } catch (e) {}
+    return 'en';
   }
 
-  function openPrintableFreePdf() {
-    var win = window.open('', '_blank', 'width=860,height=920');
-    if (!win) { window.location.href = './plan'; return; }
-    win.document.write(
-      '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Serendib Free 10-Day Sri Lanka Itinerary</title>' +
-      '<style>body{font-family:Georgia,serif;max-width:740px;margin:32px auto;padding:0 20px;color:#1b2622;line-height:1.6}h1{margin-bottom:4px}h2{border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:24px}.tag{font-family:monospace;font-size:12px;color:#b85a32;text-transform:uppercase}</style>' +
-      '</head><body>' +
-      '<p class="tag">SERENDIB TRAVELS · FREE 10-DAY SRI LANKA BLUEPRINT</p>' +
-      '<h1>Classic Sri Lanka: Culture, Tea Country, Safari &amp; Coast</h1>' +
-      '<p><strong>Best Months:</strong> Dec – Apr (South Coast) &middot; May – Sep (swap Galle for Trincomalee / Nilaveli)</p>' +
-      '<h2>Days 1–2 · Sigiriya &amp; Dambulla</h2><p>Climb Sigiriya Rock Fortress at 7:00 AM before midday heat, visit Dambulla painted cave temples, and enjoy an afternoon Minneriya elephant safari.</p>' +
-      '<h2>Days 3–4 · Kandy</h2><p>Experience evening drumming at the Temple of the Sacred Tooth Relic, Royal Botanical Gardens Peradeniya, and Kandyan heritage crafts.</p>' +
-      '<h2>Days 5–6 · Nuwara Eliya &amp; Ella (Scenic Train)</h2><p>Tour a misty highland tea estate, then ride the 3-hour Nanu Oya → Ella mountain train while your driver delivers your bags ahead. Walk Nine Arch Bridge &amp; Little Adam’s Peak.</p>' +
-      '<h2>Days 7–8 · Yala National Park</h2><p>6:00 AM open-jeep leopard &amp; elephant safari across Yala Block I or quieter Block V.</p>' +
-      '<h2>Days 9–10 · Galle Fort &amp; South Coast</h2><p>Sunset stroll on Galle Fort Dutch ramparts, swim at Unawatuna or Mirissa, and expressway transfer to CMB Airport.</p>' +
-      '<h2>Essential Numbers &amp; Tips</h2><p>ETA Visa: eta.gov.lk &middot; Tourist Police: 1912 &middot; Ambulance: 1990 &middot; SIM: Dialog/Mobitel at CMB Arrivals.</p>' +
-      '<p style="margin-top:28px;"><button onclick="window.print()" style="padding:10px 18px;font-size:14px;cursor:pointer;">Save as PDF / Print</button></p>' +
-      '</body></html>'
-    );
-    win.document.close();
-  }
-
-  /* ------------------------------------------------------------------------
-     #3 Practical Info Handbook (renders on info.html & preview strip)
-     ------------------------------------------------------------------------ */
   function renderPracticalInfo() {
     var grid = document.getElementById('practical-info-grid');
     if (!grid) return;
-    grid.innerHTML = EXTRAS.PRACTICAL_INFO.map(function (sec) {
+    var lang = getActiveLangCode();
+    var loc = window.SERENDIB_LOCALES && (window.SERENDIB_LOCALES[lang] || window.SERENDIB_LOCALES.en);
+    var pUi = (loc && loc.ui && loc.ui.practicalInfo) || null;
+    var listItems = (pUi && Array.isArray(pUi.items) && pUi.items.length) ? pUi.items : EXTRAS.PRACTICAL_INFO;
+
+    grid.innerHTML = listItems.map(function (sec) {
       var list = sec.points.map(function (pt) { return '<li>' + esc(pt) + '</li>'; }).join('');
       return (
         '<article class="info-handbook-card">' +
@@ -876,16 +1010,94 @@
     }).join('');
   }
 
+  function initStandaloneHeaderControls() {
+    // Only run on standalone pages where app.js is NOT loaded (e.g. info.html)
+    if (window.SERENDIB_DATA) return;
+
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeIcon = document.getElementById('theme-icon');
+    var themeLabel = document.getElementById('theme-label');
+    var syncTheme = function () {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (themeLabel) themeLabel.textContent = isDark ? 'Night' : 'Day';
+      if (themeIcon) {
+        themeIcon.innerHTML = isDark
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      }
+    };
+    if (themeBtn) {
+      syncTheme();
+      themeBtn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('serendib_theme', next); } catch (e) {}
+        syncTheme();
+      });
+    }
+
+    var locales = window.SERENDIB_LOCALES;
+    var list = window.SERENDIB_LOCALE_LIST;
+    var langBtn = document.getElementById('lang-trigger');
+    var langBadge = document.getElementById('lang-badge');
+    var langPopover = document.getElementById('lang-popover');
+    if (!locales || !list || !langBtn || !langPopover) return;
+
+    var applyLang = function (code) {
+      var loc = locales[code] || locales.en;
+      if (!loc) return;
+      document.documentElement.setAttribute('lang', loc.meta.code);
+      document.documentElement.setAttribute('dir', loc.meta.dir || 'ltr');
+      try { localStorage.setItem('serendib_lang_v2', loc.meta.code); } catch (e) {}
+      var entry = list.filter(function (x) { return x.code === loc.meta.code; })[0];
+      if (langBadge) langBadge.textContent = (entry && entry.badge) || loc.meta.code.toUpperCase();
+
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var keys = el.dataset.i18n.split('.');
+        var cur = loc.ui;
+        for (var i = 0; i < keys.length && cur; i++) cur = cur[keys[i]];
+        if (typeof cur === 'string') el.textContent = cur;
+      });
+      renderPracticalInfo();
+      langPopover.innerHTML = list.map(function (item) {
+        var active = item.code === loc.meta.code ? ' is-active' : '';
+        return '<button type="button" class="lang-option' + active + '" data-lang-pick="' + esc(item.code) + '" role="menuitem">' +
+          '<span class="lang-option__native">' + esc(item.native) + '</span>' +
+          (active ? '<span class="lang-option__check">&#10003;</span>' : '') +
+          '</button>';
+      }).join('');
+      langPopover.querySelectorAll('[data-lang-pick]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          langPopover.hidden = true;
+          langBtn.setAttribute('aria-expanded', 'false');
+          applyLang(b.dataset.langPick);
+        });
+      });
+    };
+
+    langBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = langPopover.hidden;
+      langPopover.hidden = !open;
+      langBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (e) {
+      if (!langPopover.hidden && !langPopover.contains(e.target) && e.target !== langBtn) {
+        langPopover.hidden = true;
+        langBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    applyLang(getActiveLangCode());
+  }
+
   /* ------------------------------------------------------------------------
-     #7 Plan Page Price Estimator + #16 Share Link & PDF Export
+     #7 Plan Page Real-Time Price Estimator + #16 Share Link & PDF Export
      ------------------------------------------------------------------------ */
   function initPlanEnhancements() {
     if (!document.body.classList.contains('plan-page')) return;
 
-    // 1. Restore shared itinerary from ?share=... or ?month=...&dest=...
     restoreSharedPlanFromUrl();
 
-    // 2. Inject Live Price Estimator & Share/PDF bar inside #planner-aside
     var aside = document.getElementById('planner-aside');
     if (aside && !document.getElementById('plan-price-estimator')) {
       var est = document.createElement('div');
@@ -901,22 +1113,27 @@
       aside.appendChild(bar);
 
       var shareBtn = document.getElementById('plan-share-link-btn');
-      if (shareBtn) {
-        shareBtn.addEventListener('click', copyShareablePlanUrl);
-      }
+      if (shareBtn) shareBtn.addEventListener('click', copyShareablePlanUrl);
       var pdfBtn = document.getElementById('plan-export-pdf-btn');
-      if (pdfBtn) {
-        pdfBtn.addEventListener('click', function () { window.print(); });
-      }
+      if (pdfBtn) pdfBtn.addEventListener('click', function () { window.print(); });
     }
 
     renderPlanPriceEstimator();
 
-    // Re-calculate whenever user clicks or changes any planner control
     var modal = document.getElementById('planner-modal');
     if (modal) {
-      modal.addEventListener('click', function () { setTimeout(renderPlanPriceEstimator, 60); });
-      modal.addEventListener('change', function () { setTimeout(renderPlanPriceEstimator, 60); });
+      modal.addEventListener('click', function () {
+        setTimeout(function () {
+          updateRealTimeCatalogPrices();
+          renderPlanPriceEstimator();
+        }, 60);
+      });
+      modal.addEventListener('change', function () {
+        setTimeout(function () {
+          updateRealTimeCatalogPrices();
+          renderPlanPriceEstimator();
+        }, 60);
+      });
     }
   }
 
@@ -978,38 +1195,59 @@
       nightsMap = JSON.parse(localStorage.getItem('serendib_nights_v1') || '{}');
     } catch (e) {}
 
-    var totalNights = 0;
-    stops.forEach(function (id) { totalNights += Math.max(1, parseInt(nightsMap[id], 10) || 2); });
-    if (totalNights === 0) totalNights = 7;
-
     var travEl = document.getElementById('planner-travelers-val');
     var guests = travEl ? Math.max(1, parseInt(travEl.textContent, 10) || 2) : 2;
     var rooms = Math.max(1, Math.ceil(guests / 2));
 
     var stayBtn = document.querySelector('#planner-stay-grid .is-active');
-    var stayTier = (stayBtn && stayBtn.dataset.stay) || 'hotels';
+    var stayTier = (stayBtn && stayBtn.dataset.plnStay) || 'hotels';
     var starBtn = document.querySelector('#planner-hotel-star-pills .is-active');
-    var starKey = (starBtn && starBtn.dataset.hotelStar) || 'all';
+    var starKey = (starBtn && starBtn.dataset.plnHotelStar) || 'all';
     var villaBtn = document.querySelector('#planner-villa-tier-pills .is-active');
-    var villaKey = (villaBtn && villaBtn.dataset.villaTier) || 'all';
+    var villaKey = (villaBtn && villaBtn.dataset.plnVillaTier) || 'all';
     var trBtn = document.querySelector('#planner-transport-pills .is-active');
-    var trKey = (trBtn && trBtn.dataset.transport) || 'chauffeur';
+    var trKey = (trBtn && trBtn.dataset.plnTransport) || 'chauffeur';
 
     var R = EXTRAS.PRICE_RATES_USD;
-    var nightlyRate = stayTier === 'boutique'
-      ? (R.staysPerNightPerRoom.boutique[villaKey] || R.staysPerNightPerRoom.boutique.all)
+    var defaultNightlyUsd = stayTier === 'boutique'
+      ? (R.staysPerNightPerRoom.boutique[villaKey === 'semiLuxury' ? 'semi' : villaKey] || R.staysPerNightPerRoom.boutique.all)
       : (stayTier === 'teaSanctuary'
         ? R.staysPerNightPerRoom.teaSanctuary.all
         : (R.staysPerNightPerRoom.hotels[starKey] || R.staysPerNightPerRoom.hotels.all));
 
-    var stayUsd = nightlyRate * rooms * totalNights;
+    // Read any specific hotels/villas selected by the user per stop in Step 2!
+    var pickedByStop = {};
+    document.querySelectorAll('.stop-hotel-chip.is-picked').forEach(function (chip) {
+      var sid = chip.getAttribute('data-top-hotel-id') || chip.getAttribute('data-stop-hotel-id');
+      var sname = chip.getAttribute('data-top-hotel-name') || chip.getAttribute('data-stop-hotel-name');
+      if (sid && sname) pickedByStop[sid] = sname;
+    });
+
+    var totalNights = 0;
+    var stayUsd = 0;
+    if (stops.length) {
+      stops.forEach(function (id) {
+        var n = Math.max(1, parseInt(nightsMap[id], 10) || 2);
+        totalNights += n;
+        var chosenName = pickedByStop[id];
+        var exactUsd = chosenName ? getStayUsdByName(chosenName) : 0;
+        stayUsd += (exactUsd || defaultNightlyUsd) * rooms * n;
+      });
+    } else {
+      totalNights = 7;
+      stayUsd = defaultNightlyUsd * rooms * totalNights;
+    }
+
     var transportUsd = (R.transportPerDay[trKey] || 68) * (totalNights + 1);
     var expUsd = R.experiencePerPersonPerDay * guests * totalNights;
     var totalUsd = stayUsd + transportUsd + expUsd;
     var perPersonUsd = Math.round(totalUsd / guests);
 
     el.innerHTML =
-      '<span class="mono-label" style="color:var(--accent-terracotta);">ESTIMATED TRIP BUDGET (' + esc(state.currency) + ')</span>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">' +
+      '<span class="mono-label" style="color:var(--accent-terracotta);">LIVE TRIP ESTIMATE (' + esc(state.currency) + ')</span>' +
+      '<span class="live-fx-dot ' + (state.fxLive ? 'is-live' : '') + '" title="' + esc(getFxStatusLine()) + '"></span>' +
+      '</div>' +
       '<div class="price-estimator-card__total">' + esc(formatPrice(totalUsd)) + '</div>' +
       '<div style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.55rem;">~' + esc(formatPrice(perPersonUsd)) + ' per guest · ' + totalNights + ' nights · ' + guests + ' guests (' + rooms + ' room' + (rooms > 1 ? 's' : '') + ')</div>' +
       '<div class="price-estimator-rows">' +
@@ -1020,39 +1258,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     #6 Floating WhatsApp Chat Button
-     ------------------------------------------------------------------------ */
-  function initWhatsAppFab() {
-    if (document.getElementById('whatsapp-fab')) return;
-    var contact = window.SERENDIB_CONTACT || {};
-    var num = (contact.whatsapp || '').replace(/[^\d]/g, '');
-
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'whatsapp-fab';
-    btn.className = 'whatsapp-fab';
-    btn.setAttribute('aria-label', 'Chat on WhatsApp with Serendib Colombo Desk');
-    btn.innerHTML =
-      '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.44 9.88-9.9 9.88zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>' +
-      '<span class="whatsapp-fab__label">WhatsApp Desk</span>';
-
-    btn.addEventListener('click', function () {
-      var stops = [];
-      try { stops = JSON.parse(localStorage.getItem('serendib_route_v2') || '[]'); } catch (e) {}
-      var msg = 'Ayubowan Serendib Travels! I would love help planning a Sri Lanka trip' +
-        (stops.length ? ' covering: ' + stops.join(', ') + '.' : '.');
-      if (num) {
-        window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
-      } else {
-        window.location.href = './plan';
-      }
-    });
-
-    document.body.appendChild(btn);
-  }
-
-  /* ------------------------------------------------------------------------
-     #13 PWA Service Worker Registration & Offline Indicator
+     #13 PWA Service Worker Registration
      ------------------------------------------------------------------------ */
   function initPwa() {
     if ('serviceWorker' in navigator && window.location.protocol.indexOf('http') === 0) {
@@ -1061,11 +1267,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     Boot All Extended Features
+     Boot All Active Features
      ------------------------------------------------------------------------ */
   function boot() {
     initCurrencySwitcher();
-    refreshLiveRates();
+    refreshLiveRates(false);
+    // Keep FX rates fresh in real time while browsing
+    setInterval(function () { refreshLiveRates(true); }, 5 * 60 * 1000);
+
     initLiveWeather();
     initInteractiveMap();
     initActivities();
@@ -1074,27 +1283,46 @@
     initGuides();
     renderReviews();
     initGallery();
-    initNewsletter();
+    initStandaloneHeaderControls();
     renderPracticalInfo();
     initPlanEnhancements();
-    initWhatsAppFab();
     initPwa();
 
-    // Refresh price badges on hotel/villa cards after app.js renders them
-    setTimeout(updateStayPriceHints, 120);
-    var hotelsGrid = document.getElementById('hotels-grid');
-    var villasGrid = document.getElementById('villas-grid');
+    window.addEventListener('serendib:lang-change', function () {
+      renderPracticalInfo();
+    });
+
+    setTimeout(updateRealTimeCatalogPrices, 60);
+
     if (window.MutationObserver) {
-      [hotelsGrid, villasGrid].forEach(function (g) {
-        if (!g) return;
-        new MutationObserver(function () { updateStayPriceHints(); }).observe(g, { childList: true });
+      [
+        document.getElementById('hotels-grid'),
+        document.getElementById('villas-grid'),
+        document.getElementById('culture-food-grid'),
+        document.getElementById('dossier-body'),
+        document.getElementById('planner-stop-hotels'),
+        document.getElementById('planner-route-cards')
+      ].forEach(function (target) {
+        if (!target) return;
+        var applying = false;
+        new MutationObserver(function () {
+          if (applying) return;
+          applying = true;
+          setTimeout(function () {
+            updateRealTimeCatalogPrices();
+            applying = false;
+          }, 20);
+        }).observe(target, { childList: true });
       });
     }
   }
 
   window.SerendibExtras = {
     formatPrice: formatPrice,
+    formatLkrRange: formatLkrRange,
     getCurrency: function () { return state.currency; },
+    refreshLiveRates: refreshLiveRates,
+    refreshPrices: updateRealTimeCatalogPrices,
     refreshEstimator: renderPlanPriceEstimator
   };
 
