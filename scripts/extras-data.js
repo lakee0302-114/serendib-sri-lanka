@@ -1,0 +1,492 @@
+/* ==========================================================================
+   SERENDIB TRAVELS — Extended Travel Suite Data
+   Covers: Currency Converter, Live Weather Hubs, Practical Info, Reviews,
+   Travel Guides, Festival Calendar, Activities, Wildlife Safari & Gallery
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var CURRENCIES = {
+    USD: { code: 'USD', symbol: '$', name: 'US Dollar', rate: 1, decimals: 0 },
+    LKR: { code: 'LKR', symbol: 'Rs ', name: 'Sri Lankan Rupee', rate: 298, decimals: 0 },
+    EUR: { code: 'EUR', symbol: '€', name: 'Euro', rate: 0.92, decimals: 0 },
+    GBP: { code: 'GBP', symbol: '£', name: 'British Pound', rate: 0.79, decimals: 0 },
+    AUD: { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', rate: 1.53, decimals: 0 },
+    INR: { code: 'INR', symbol: '₹', name: 'Indian Rupee', rate: 84, decimals: 0 },
+    JPY: { code: 'JPY', symbol: '¥', name: 'Japanese Yen', rate: 154, decimals: 0 },
+    AED: { code: 'AED', symbol: 'AED ', name: 'UAE Dirham', rate: 3.67, decimals: 0 }
+  };
+
+  var WEATHER_HUBS = [
+    { id: 'colombo', name: 'Colombo', region: 'West Coast', lat: 6.9271, lon: 79.8612, best: 'Dec – Mar' },
+    { id: 'kandy', name: 'Kandy', region: 'Hill Capital', lat: 7.2906, lon: 80.6337, best: 'Jan – Apr' },
+    { id: 'sigiriya', name: 'Sigiriya', region: 'Cultural Triangle', lat: 7.9570, lon: 80.7603, best: 'Jan – Apr & Jul – Sep' },
+    { id: 'ella', name: 'Ella', region: 'Central Highlands', lat: 6.8667, lon: 81.0466, best: 'Jan – May' },
+    { id: 'nuwara-eliya', name: 'Nuwara Eliya', region: 'Tea Country', lat: 6.9497, lon: 80.7891, best: 'Feb – Apr' },
+    { id: 'galle', name: 'Galle', region: 'South Coast', lat: 6.0535, lon: 80.2210, best: 'Dec – Apr' },
+    { id: 'yala', name: 'Yala', region: 'Deep South Safari', lat: 6.3728, lon: 81.5169, best: 'Feb – Jul' },
+    { id: 'trincomalee', name: 'Trincomalee', region: 'East Coast', lat: 8.5874, lon: 81.2152, best: 'May – Sep' }
+  ];
+
+  var FESTIVALS = [
+    {
+      id: 'duruthu-perahera',
+      monthIndex: 0,
+      monthLabel: 'January',
+      dateHint: 'Full Moon (Duruthu Poya)',
+      title: 'Kelaniya Duruthu Maha Perahera',
+      location: 'Kelaniya & Colombo',
+      destId: 'colombo',
+      tag: 'Buddhist Pageant',
+      description: 'Colombo’s grandest night procession celebrating the Buddha’s first visit to Sri Lanka with whip-crackers, fire dancers, and caparisoned elephants.'
+    },
+    {
+      id: 'thai-pongal',
+      monthIndex: 0,
+      monthLabel: 'January',
+      dateHint: 'Jan 14–15',
+      title: 'Thai Pongal Harvest Festival',
+      location: 'Jaffna, Trincomalee & Hill Estates',
+      destId: 'trinco-jaffna',
+      tag: 'Tamil Harvest',
+      description: 'Joyous sun-gratitude celebration where sweet milk rice (pongal) boils over clay pots at dawn amid colorful kolam rice-flour threshold art.'
+    },
+    {
+      id: 'avurudu',
+      monthIndex: 3,
+      monthLabel: 'April',
+      dateHint: 'Apr 13–14',
+      title: 'Sinhala & Tamil New Year (Avurudu)',
+      location: 'Island-wide',
+      destId: 'kandy',
+      tag: 'National Festival',
+      description: 'Auspicious hearth-lighting, boiling milk, traditional sweet tables of kavum and kokis, and lively village games across every town and valley.'
+    },
+    {
+      id: 'vesak',
+      monthIndex: 4,
+      monthLabel: 'May',
+      dateHint: 'May Full Moon (Vesak Poya)',
+      title: 'Vesak Festival of Lanterns',
+      location: 'Colombo, Kandy & Island-wide',
+      destId: 'colombo',
+      tag: 'Lanterns & Dansal',
+      description: 'Streets glow with bamboo Vesak lanterns, towering illuminated pandols (thorana), and free community food stalls (dansal) welcoming everyone.'
+    },
+    {
+      id: 'poson',
+      monthIndex: 5,
+      monthLabel: 'June',
+      dateHint: 'June Full Moon (Poson Poya)',
+      title: 'Mihintale & Anuradhapura Poson Poya',
+      location: 'Anuradhapura & Mihintale',
+      destId: 'anuradhapura',
+      tag: 'Sacred Pilgrimage',
+      description: 'Thousands of white-clad pilgrims ascend the 1,840 granite steps of Mihintale at dawn to honor the arrival of Buddhism in Sri Lanka.'
+    },
+    {
+      id: 'esala-perahera',
+      monthIndex: 7,
+      monthLabel: 'August',
+      dateHint: 'Late Jul – Aug (10 Nights)',
+      title: 'Kandy Sri Dalada Esala Perahera',
+      location: 'Kandy (Temple of the Tooth)',
+      destId: 'kandy',
+      tag: 'World-Famous',
+      description: 'Asia’s most iconic sacred pageant featuring the illuminated Maligawa tusker carrying the golden relic casket, Kandyan Ves dancers, and torchbearers.'
+    },
+    {
+      id: 'nallur',
+      monthIndex: 7,
+      monthLabel: 'August',
+      dateHint: 'Aug (25 Days)',
+      title: 'Nallur Kandaswamy Kovil Festival',
+      location: 'Jaffna',
+      destId: 'trinco-jaffna',
+      tag: 'Hindu Chariot Festival',
+      description: 'Devotional 25-day festival culminating in the golden Ther chariot procession pulled by thousands through the ochre-striped streets of Nallur.'
+    },
+    {
+      id: 'deepavali',
+      monthIndex: 10,
+      monthLabel: 'November',
+      dateHint: 'Oct – Nov (New Moon)',
+      title: 'Deepavali Festival of Lights',
+      location: 'Colombo, Jaffna & Nuwara Eliya',
+      destId: 'nuwara-eliya',
+      tag: 'Festival of Lights',
+      description: 'Homes and kovils shimmer with rows of clay oil lamps (pahana), festive sweets, and fireworks celebrating light triumphing over darkness.'
+    }
+  ];
+
+  var ACTIVITIES = [
+    {
+      id: 'whale-watching',
+      category: 'ocean',
+      badge: 'Ocean Safari',
+      title: 'Mirissa Blue Whale & Dolphin Cruise',
+      location: 'Mirissa & Weligama',
+      destId: 'mirissa',
+      duration: '3.5 – 4 hrs (Dawn)',
+      bestSeason: 'Nov – Apr',
+      priceUsd: 55,
+      image: './assets/images/mirissa-bay.jpg',
+      description: 'Board a licensed eco-compliant boat off Sri Lanka’s deep continental shelf to spot blue whales, sperm whales, and pods of spinner dolphins.'
+    },
+    {
+      id: 'leopard-safari',
+      category: 'wildlife',
+      badge: 'Wildlife Safari',
+      title: 'Yala & Udawalawe Private 4x4 Safari',
+      location: 'Yala & Udawalawe',
+      destId: 'yala',
+      duration: 'Half / Full Day',
+      bestSeason: 'Feb – Jul',
+      priceUsd: 85,
+      image: './assets/images/yala-leopard.jpg',
+      description: 'Enter national park gates at 6:00 AM with an experienced tracker-driver in an open-sided 4x4 to track Sri Lankan leopards, elephants, and sloth bears.'
+    },
+    {
+      id: 'scenic-train',
+      category: 'highlands',
+      badge: 'Iconic Rail',
+      title: 'Kandy to Ella Blue Mountain Train',
+      location: 'Nanu Oya → Ella',
+      destId: 'ella',
+      duration: '3 – 4 hrs (Best Leg)',
+      bestSeason: 'Year-round',
+      priceUsd: 22,
+      image: './assets/images/ella-train.jpg',
+      description: 'Glide past emerald tea estates, misty waterfalls, and the Nine Arch Bridge while your private driver transfers your luggage directly to your hotel.'
+    },
+    {
+      id: 'kitulgala-rafting',
+      category: 'adventure',
+      badge: 'River Adventure',
+      title: 'Kitulgala Kelani White-Water Rafting',
+      location: 'Kitulgala Rainforest',
+      destId: 'kitulgala',
+      duration: '2.5 hrs (Grade 2–3)',
+      bestSeason: 'May – Nov',
+      priceUsd: 40,
+      image: './assets/images/kitulgala-rafting.jpg',
+      description: 'Paddle five thrilling rapids along the jungle-lined Kelani River with certified guides, followed by rainforest canyoning and waterfall jumps.'
+    },
+    {
+      id: 'surf-lesson',
+      category: 'ocean',
+      badge: 'Surf Culture',
+      title: 'Weligama & Arugam Bay Surf Coaching',
+      location: 'Weligama / Arugam Bay',
+      destId: 'weligama',
+      duration: '2 hrs (Board Included)',
+      bestSeason: 'Dec–Apr (S) · May–Sep (E)',
+      priceUsd: 35,
+      image: './assets/images/arugam-passikudah.jpg',
+      description: 'Warm tropical beach breaks in Weligama for beginners or world-class right-hand point breaks in Arugam Bay with ISA-certified local instructors.'
+    },
+    {
+      id: 'tea-estate-tour',
+      category: 'highlands',
+      badge: 'Tea Heritage',
+      title: 'Highland Tea Plucking & Tasting Tour',
+      location: 'Nuwara Eliya & Haputale',
+      destId: 'nuwara-eliya',
+      duration: '2.5 hrs',
+      bestSeason: 'Jan – May',
+      priceUsd: 30,
+      image: './assets/images/culture/tea-plucking.jpg',
+      description: 'Walk misty 1,800m estates, learn traditional leaf-picking, tour a colonial 19th-century tea factory, and taste Silver Tips and Orange Pekoe.'
+    },
+    {
+      id: 'cooking-class',
+      category: 'culture',
+      badge: 'Culinary Craft',
+      title: 'Village Clay-Pot Curry Cooking Class',
+      location: 'Galle, Kandy & Sigiriya',
+      destId: 'galle',
+      duration: '3 hrs + Market Walk',
+      bestSeason: 'Year-round',
+      priceUsd: 45,
+      image: './assets/images/culture/rice-and-curry.jpg',
+      description: 'Shop local spice markets, scrape fresh coconut, and slow-cook six authentic Sri Lankan curries in earthen pots over a cinnamon-wood hearth.'
+    },
+    {
+      id: 'pigeon-snorkel',
+      category: 'ocean',
+      badge: 'Coral Reef',
+      title: 'Pigeon Island Marine Park Snorkeling',
+      location: 'Nilaveli, Trincomalee',
+      destId: 'trinco-jaffna',
+      duration: '3 hrs (Boat + Gear)',
+      bestSeason: 'May – Sep',
+      priceUsd: 48,
+      image: './assets/images/east-coast-trinco.jpg',
+      description: 'Short boat hop from Nilaveli beach to swim alongside hawksbill turtles and harmless blacktip reef sharks over shallow coral gardens.'
+    }
+  ];
+
+  var WILDLIFE_PARKS = [
+    {
+      id: 'park-yala',
+      name: 'Yala National Park',
+      region: 'Deep South · Block I & V',
+      destId: 'yala',
+      peakSeason: 'Feb – Jul (Dry Season)',
+      closedNote: 'Usually closed Sep for annual drought rest',
+      signatureSpecies: ['Sri Lankan Leopard', 'Sloth Bear', 'Asian Elephant', 'Painted Stork'],
+      tip: 'Book a 5:45 AM departure for the 6:00 AM gate opening; Block V offers quieter leopard trails.',
+      image: './assets/images/yala-leopard.jpg'
+    },
+    {
+      id: 'park-udawalawe',
+      name: 'Udawalawe National Park',
+      region: 'Southern Plains',
+      destId: 'udawalawe',
+      peakSeason: 'Year-round (Best Dec – Apr)',
+      closedNote: 'Open all 12 months',
+      signatureSpecies: ['Large Elephant Herds', 'Water Buffalo', 'Changeable Hawk-Eagle', 'Jackal'],
+      tip: 'Unmatched for guaranteed wild elephant herds against open reservoir grasslands — combine with the Elephant Transit Home.',
+      image: './assets/images/udawalawe-elephants.jpg'
+    },
+    {
+      id: 'park-minneriya',
+      name: 'Minneriya & Kaudulla',
+      region: 'Cultural Triangle (Near Sigiriya)',
+      destId: 'sigiriya',
+      peakSeason: 'Jul – Oct ("The Gathering")',
+      closedNote: 'Elephants shift between Minneriya & Kaudulla',
+      signatureSpecies: ['200+ Gathering Elephants', 'Toque Macaque', 'Sambar Deer', 'Cormorants'],
+      tip: 'Go for the 2:30 PM afternoon safari when herds emerge from the forest to drink at the ancient Minneriya tank.',
+      image: './assets/images/hero-sigiriya.jpg'
+    },
+    {
+      id: 'park-mirissa',
+      name: 'Mirissa & Trinco Marine Corridor',
+      region: 'South & East Indian Ocean',
+      destId: 'mirissa',
+      peakSeason: 'Nov – Apr (South) · May – Sep (East)',
+      closedNote: 'Weather-dependent sea conditions',
+      signatureSpecies: ['Blue Whale', 'Sperm Whale', 'Spinner Dolphins', 'Green Sea Turtles'],
+      tip: 'Choose an ethical operator that maintains a 100m buffer and never chases pods; take motion-sickness tablets 45 min prior.',
+      image: './assets/images/mirissa-bay.jpg'
+    }
+  ];
+
+  var TRAVEL_GUIDES = [
+    {
+      id: 'guide-ella-3-days',
+      tag: 'Hill Country Guide',
+      readTime: '5 min read',
+      title: 'Ella in 3 Days: Nine Arch Bridge, Tea Trails & Sunrise Peaks',
+      excerpt: 'How to time the iconic blue train crossing, beat the crowds on Little Adam’s Peak, and discover quiet estate viewpoints beyond the main street.',
+      image: './assets/images/ella-train.jpg',
+      destIds: ['ella', 'nuwara-eliya'],
+      sections: [
+        { heading: 'Day 1: Nine Arch Bridge & Demodara Loop', body: 'Arrive by the scenic Kandy–Ella train into Ella station. Walk the shaded forest shortcut to Nine Arch Bridge around 9:15 AM or 3:30 PM to photograph the blue mountain train curving across the nine stone arches.' },
+        { heading: 'Day 2: Little Adam’s Peak at Dawn & Tea Factory', body: 'Start at 6:00 AM before valley mist clears for a gentle 40-minute ridge walk to Little Adam’s Peak. Pair the afternoon with a guided tasting at Halpewatte Tea Factory and sunset over Ella Gap.' },
+        { heading: 'Day 3: Ravana Falls, Diyaluma or Lipton’s Seat', body: 'Drive 45 minutes toward Haputale for Lipton’s Seat panoramic morning views over five provinces, or head down to Upper Diyaluma’s natural infinity rock pools.' }
+      ]
+    },
+    {
+      id: 'guide-train-tickets',
+      tag: 'Rail Logistics',
+      readTime: '4 min read',
+      title: 'Sri Lanka Scenic Train Guide: Kandy to Ella Seats & Booking',
+      excerpt: 'Which stretch is actually worth riding, how 30-day advance reserved tickets work, and the smart driver-baggage trick that saves 5 hours.',
+      image: './assets/images/tea-highlands.jpg',
+      destIds: ['kandy', 'nuwara-eliya', 'ella'],
+      sections: [
+        { heading: 'Skip Colombo–Kandy; Ride Nanu Oya to Ella', body: 'The full Colombo to Ella ride takes 9+ hours. Instead, have your chauffeur drive you to Nanu Oya (or Kandy) and ride the 3-hour highland stretch from Nanu Oya to Ella while your bags travel comfortably in the car.' },
+        { heading: 'Choosing the Best Class & Side', body: 'Second Class Reserved offers openable windows for breeze and photography; First Class offers air-conditioned panoramic glass. Sit on the right side from Kandy to Nanu Oya, and the left side from Nanu Oya into Ella.' },
+        { heading: 'When to Book Tickets', body: 'Sri Lanka Railways opens reserved seats 30 days ahead at 10:00 AM Sri Lanka time. High-season tickets (Dec–Apr & Jul–Aug) sell out within minutes — book early or let our Colombo desk secure them.' }
+      ]
+    },
+    {
+      id: 'guide-monsoon-coasts',
+      tag: 'Weather Strategy',
+      readTime: '4 min read',
+      title: 'South Coast vs East Coast: Picking the Right Beach Any Month',
+      excerpt: 'Sri Lanka’s twin monsoons mean one coastline is always sunny and swimmable. Here is the exact month-by-month beach cheat sheet.',
+      image: './assets/images/galle-fort.jpg',
+      destIds: ['galle', 'mirissa', 'trinco-jaffna'],
+      sections: [
+        { heading: 'December to April: Galle, Weligama, Mirissa & Hiriketiya', body: 'The southwest coast enjoys glassy turquoise seas, ideal beginner surf, and prime blue whale watching off Mirissa. Pair effortlessly with Yala safaris and Ella.' },
+        { heading: 'May to September: Trincomalee, Nilaveli & Arugam Bay', body: 'When southwest swells rise, the northeast turns calm and dry. Snorkel Pigeon Island off Nilaveli or catch world-class point-break surf in Arugam Bay.' },
+        { heading: 'October & November: Cultural Triangle & Flexible Days', body: 'Inter-monsoon months bring sunny mornings and brief afternoon showers — ideal for Sigiriya, Polonnaruwa, Kandy, and boutique tea bungalows with fewer crowds.' }
+      ]
+    },
+    {
+      id: 'guide-first-timer-10d',
+      tag: 'Route Blueprint',
+      readTime: '6 min read',
+      title: 'First-Timer’s 10-Day Sri Lanka Itinerary: Culture, Tea & Coast',
+      excerpt: 'The balanced classic loop linking Sigiriya Rock, Kandy’s Temple of the Tooth, highland tea estates, Yala wildlife, and Galle Fort without rushing.',
+      image: './assets/images/hero-sigiriya.jpg',
+      destIds: ['sigiriya', 'kandy', 'ella', 'yala', 'galle'],
+      sections: [
+        { heading: 'Days 1–3: Cultural Triangle Base (Sigiriya & Dambulla)', body: 'Recover from your flight near Sigiriya. Climb Lion Rock at 7:00 AM, explore Dambulla’s painted cave temples, and enjoy an afternoon Minneriya elephant safari.' },
+        { heading: 'Days 4–6: Kandy & Misty Tea Country (Nuwara Eliya / Ella)', body: 'Visit the Temple of the Sacred Tooth Relic during evening drumming, then ascend into cool tea plantations and take the scenic blue train into Ella.' },
+        { heading: 'Days 7–10: Yala Leopard Safari & Galle Fort Coast', body: 'Descend to Yala for a dawn jeep safari, then finish with three unhurried nights exploring Galle Fort’s Dutch ramparts and southern beaches before the expressway back to CMB airport.' }
+      ]
+    }
+  ];
+
+  var REVIEWS = [
+    {
+      id: 'rev-1',
+      name: 'Hannah & Oliver Reid',
+      origin: 'London, UK',
+      flag: '🇬🇧',
+      rating: 5,
+      trip: '11-Day Classic Arc & South Coast',
+      month: 'February 2026',
+      quote: 'Having our driver handle all luggage while we rode the Nanu Oya to Ella train was seamless. Every boutique villa and 6 AM Yala safari gate entry ran like clockwork.'
+    },
+    {
+      id: 'rev-2',
+      name: 'Lukas & Clara Weber',
+      origin: 'Munich, Germany',
+      flag: '🇩🇪',
+      rating: 5,
+      trip: '14-Day Family Wildlife & Beach',
+      month: 'January 2026',
+      quote: 'Traveling with two kids across Sigiriya, Kandy, Udawalawe, and Weligama felt effortless. Our chauffeur knew every quiet rice-and-curry spot and kept drive legs relaxed.'
+    },
+    {
+      id: 'rev-3',
+      name: 'Kenji Takahashi',
+      origin: 'Tokyo, Japan',
+      flag: '🇯🇵',
+      rating: 5,
+      trip: '9-Day Heritage, Tea & Photography',
+      month: 'August 2026',
+      quote: 'Timing our route for the Kandy Esala Perahera and calm Nilaveli beaches in August was unforgettable. The monsoon guide saved us from booking the rainy coast.'
+    },
+    {
+      id: 'rev-4',
+      name: 'Priya & Arjun Mehta',
+      origin: 'Mumbai, India',
+      flag: '🇮🇳',
+      rating: 5,
+      trip: '7-Day Luxury Tea & Galle Escape',
+      month: 'March 2026',
+      quote: 'From clay-pot hoppers in Colombo to private tea bungalows in Hatton and sunset walks on Galle Fort ramparts — authentic Sri Lankan hospitality at every stop.'
+    }
+  ];
+
+  var GALLERY_ITEMS = [
+    { id: 'gal-1', cat: 'heritage', title: 'Sigiriya Rock Fortress at Dawn', place: 'Sigiriya', image: './assets/images/hero-sigiriya.jpg' },
+    { id: 'gal-2', cat: 'culture', title: 'Kandy Sri Dalada Esala Perahera', place: 'Kandy', image: './assets/images/culture/dalada-perahera.jpg' },
+    { id: 'gal-3', cat: 'highlands', title: 'Nine Arch Bridge & Tea Hills', place: 'Ella', image: './assets/images/ella-train.jpg' },
+    { id: 'gal-4', cat: 'coast', title: 'Galle Fort Dutch Ramparts', place: 'Galle', image: './assets/images/galle-fort.jpg' },
+    { id: 'gal-5', cat: 'wildlife', title: 'Yala Wild Leopard Territory', place: 'Yala', image: './assets/images/yala-leopard.jpg' },
+    { id: 'gal-6', cat: 'coast', title: 'Mirissa Palm Cove & Indian Ocean', place: 'Mirissa', image: './assets/images/mirissa-bay.jpg' },
+    { id: 'gal-7', cat: 'highlands', title: 'Highland Hand-Plucked Ceylon Tea', place: 'Nuwara Eliya', image: './assets/images/culture/tea-plucking.jpg' },
+    { id: 'gal-8', cat: 'culture', title: 'Southern Stilt Fishermen at Dusk', place: 'Weligama', image: './assets/images/culture/stilt-fishing.jpg' },
+    { id: 'gal-9', cat: 'heritage', title: 'Dambulla Painted Cave Murals', place: 'Dambulla', image: './assets/images/culture/temple-murals.jpg' },
+    { id: 'gal-10', cat: 'wildlife', title: 'Udawalawe Elephant Herds', place: 'Udawalawe', image: './assets/images/udawalawe-elephants.jpg' },
+    { id: 'gal-11', cat: 'coast', title: 'Nilaveli & Trincomalee Bay', place: 'Trincomalee', image: './assets/images/east-coast-trinco.jpg' },
+    { id: 'gal-12', cat: 'culture', title: 'Authentic Clay-Pot Rice & Curry', place: 'Colombo & Kandy', image: './assets/images/culture/rice-and-curry.jpg' }
+  ];
+
+  var PRACTICAL_INFO = [
+    {
+      id: 'visa',
+      icon: '🛂',
+      title: 'Visa & ETA Entry',
+      badge: 'Required Before Flight',
+      points: [
+        'Apply online at the official portal eta.gov.lk before departure (30-day tourist ETA).',
+        'Passport must have at least 6 months validity from your arrival date and a confirmed return ticket.',
+        'Citizens of 40 eligible countries receive a fee-free 30-day tourist ETA (still requires online approval).'
+      ]
+    },
+    {
+      id: 'sim',
+      icon: '📶',
+      title: 'SIM Cards & 4G/5G eSIM',
+      badge: 'Airport Arrival Hall',
+      points: [
+        'Dialog and Mobitel counters inside Bandaranaike Airport (CMB) arrivals lobby are open 24/7.',
+        'Tourist SIM / eSIM packs (~$6–$12 USD) include 30–50 GB of high-speed 4G data valid for 30 days.',
+        'Dialog has the widest rural coverage across Yala, Ella, Sigiriya, and hill-country train routes.'
+      ]
+    },
+    {
+      id: 'money',
+      icon: '💳',
+      title: 'Currency, ATMs & Tipping',
+      badge: 'Sri Lankan Rupee (LKR)',
+      points: [
+        'Cards (Visa/Mastercard) are widely accepted at hotels and cafés; carry LKR cash for tuk-tuks, local eateries, and temple donations.',
+        'Commercial Bank, Sampath, and HNB ATMs are reliable island-wide.',
+        'Tipping guide: 10% at restaurants if service charge isn’t added; LKR 1,500–3,000/day for a private chauffeur-guide.'
+      ]
+    },
+    {
+      id: 'transport',
+      icon: '🚂',
+      title: 'Getting Around: Trains, Tuk-Tuks & Cars',
+      badge: 'PickMe · Uber · Chauffeur',
+      points: [
+        'Use PickMe or Uber in Colombo, Kandy, and Galle for transparent metered tuk-tuk and car fares.',
+        'Mountain roads average 35–40 km/h: a private air-conditioned car with chauffeur-guide is the fastest, safest way between towns.',
+        'Reserve Kandy–Ella train seats 30 days in advance via Sri Lanka Railways or through our travel desk.'
+      ]
+    },
+    {
+      id: 'plugs',
+      icon: '🔌',
+      title: 'Power Plugs, Water & Dress Code',
+      badge: '230V · Type D / M / G',
+      points: [
+        'Sri Lanka uses 230V / 50Hz with Type G (UK 3-pin square) and Type D/M (3-pin round) sockets — bring a universal adapter.',
+        'Drink sealed bottled or hotel-filtered water; carry a reusable insulated bottle.',
+        'Temples require shoulders and knees covered plus removing shoes & hats (pack light socks for hot stone courtyards).'
+      ]
+    },
+    {
+      id: 'safety',
+      icon: '🛟',
+      title: 'Safety & Emergency Numbers',
+      badge: '24/7 Tourist Helplines',
+      points: [
+        'Tourist Police (24/7 English): 1912  |  Police Emergency: 119.',
+        'Free Island-wide Ambulance (Suwa Seriya): 1990.',
+        'Sri Lanka is warm and welcoming; keep valuables in hotel safes, heed red beach flags during monsoon swells, and use mosquito repellent at dusk.'
+      ]
+    }
+  ];
+
+  // Pricing baselines (USD) for the live Plan Page Price Estimator
+  var PRICE_RATES_USD = {
+    staysPerNightPerRoom: {
+      hotels: { all: 115, '3': 65, '4': 125, '5': 260 },
+      boutique: { all: 135, budget: 60, semi: 130, luxury: 290 },
+      teaSanctuary: { all: 220 },
+      other: { all: 110 }
+    },
+    transportPerDay: {
+      chauffeur: 68,
+      suv: 95,
+      trainCar: 75,
+      seaplane: 290,
+      other: 70
+    },
+    experiencePerPersonPerDay: 24
+  };
+
+  window.SERENDIB_EXTRAS = Object.freeze({
+    CURRENCIES: CURRENCIES,
+    WEATHER_HUBS: WEATHER_HUBS,
+    FESTIVALS: FESTIVALS,
+    ACTIVITIES: ACTIVITIES,
+    WILDLIFE_PARKS: WILDLIFE_PARKS,
+    TRAVEL_GUIDES: TRAVEL_GUIDES,
+    REVIEWS: REVIEWS,
+    GALLERY_ITEMS: GALLERY_ITEMS,
+    PRACTICAL_INFO: PRACTICAL_INFO,
+    PRICE_RATES_USD: PRICE_RATES_USD
+  });
+})();

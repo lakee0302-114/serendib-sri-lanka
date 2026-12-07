@@ -1,0 +1,18 @@
+{
+  "name": "Serendib Travels — Sri Lanka Tours & Route Planner",
+  "short_name": "Serendib",
+  "description": "Private Sri Lanka route planner, monsoon weather guide, hotels, villas, traditional cuisine, and offline itinerary viewer.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#163029",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,719 @@
+/* ==========================================================================
+   SERENDIB TRAVELS — Extended Travel Suite Styles
+   Light + Dark Theme polished, Mobile-First, Accessible, Print/PDF ready
+   ========================================================================== */
+
+/* Header Currency Switcher */
+.currency-wrap {
+  position: relative;
+}
+
+.currency-popover {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  min-width: 196px;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  padding: 0.4rem;
+  box-shadow: var(--shadow-elevated);
+  z-index: 900;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.2rem;
+}
+
+.currency-popover[hidden] {
+  display: none !important;
+}
+
+.currency-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 0.82rem;
+  padding: 0.48rem 0.68rem;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--transition-fast);
+}
+
+.currency-option:hover,
+.currency-option.is-active {
+  background-color: var(--bg-sandstone);
+  font-weight: 600;
+}
+
+.currency-option__sym {
+  font-family: var(--font-mono);
+  color: var(--accent-terracotta);
+  font-size: 0.76rem;
+}
+
+/* Live Weather Widget inside #compass */
+.live-weather-box {
+  margin-bottom: 2rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: clamp(1rem, 2.5vw, 1.45rem);
+  color: var(--ink-on-dark);
+}
+
+.live-weather-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.live-weather-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.weather-city-btn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  padding: 0.34rem 0.78rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.weather-city-btn:hover,
+.weather-city-btn.is-active {
+  background: var(--accent-brass);
+  border-color: var(--accent-brass);
+  color: #10201C;
+  font-weight: 600;
+}
+
+.live-weather-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .live-weather-grid {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+.live-weather-now {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+}
+
+.live-weather-now__temp {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  line-height: 1.05;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.3rem 0;
+}
+
+.live-weather-now__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--ink-on-dark-muted);
+  margin-top: 0.55rem;
+}
+
+.live-weather-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 0.5rem;
+}
+
+.weather-day-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.65rem 0.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.weather-day-card__dow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-on-dark-muted);
+  text-transform: uppercase;
+}
+
+.weather-day-card__ico {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.weather-day-card__hi {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.weather-day-card__lo {
+  font-size: 0.72rem;
+  color: var(--ink-on-dark-muted);
+}
+
+/* Interactive Leaflet Island Map */
+.island-leaflet-shell {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--bg-sandstone);
+  box-shadow: var(--shadow-card);
+}
+
+.island-map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  background-color: var(--bg-cream);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.island-map-canvas {
+  width: 100%;
+  height: clamp(360px, 54vh, 520px);
+  z-index: 1;
+}
+
+[data-theme="dark"] .island-map-canvas .leaflet-tile-pane {
+  filter: brightness(0.82) contrast(1.06) saturate(0.88);
+}
+
+/* Activities, Wildlife, Festivals, Guides, Reviews & Practical Info Grids */
+.extras-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .extras-grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .extras-grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .extras-grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .extras-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .extras-grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.extra-card {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.extra-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-elevated);
+  border-color: var(--hairline-strong);
+}
+
+.extra-card__media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: var(--bg-sandstone);
+}
+
+.extra-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease-smooth);
+}
+
+.extra-card:hover .extra-card__media img {
+  transform: scale(1.04);
+}
+
+.extra-card__price-pill {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  background: rgba(16, 32, 28, 0.84);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+.extra-card__body {
+  padding: 1.15rem 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.extra-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.extra-card__title {
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 0.45rem;
+  color: var(--ink-primary);
+}
+
+.extra-card__desc {
+  margin: 0 0 0.9rem;
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.extra-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.extra-tag {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--bg-sandstone);
+  color: var(--ink-secondary);
+  border: 1px solid var(--hairline);
+}
+
+.extra-card__foot {
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Festival Card */
+.festival-card {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.festival-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.festival-card__month {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-terracotta);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Reviews Section */
+.reviews-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.review-stars {
+  color: #D98A1A;
+  letter-spacing: 0.06em;
+}
+
+.review-card {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.review-card__quote {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--ink-primary);
+  flex: 1;
+}
+
+.review-card__author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.8rem;
+}
+
+/* Photo Gallery & Lightbox */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+}
+
+.gallery-tile {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  padding: 0;
+  cursor: pointer;
+  background: var(--bg-sandstone);
+  text-align: left;
+}
+
+.gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease-smooth);
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-tile__cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.6rem 0.75rem 0.65rem;
+  background: linear-gradient(to top, rgba(10, 20, 17, 0.85), transparent);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  background: rgba(8, 15, 13, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  backdrop-filter: blur(8px);
+}
+
+.lightbox-modal[hidden] {
+  display: none !important;
+}
+
+.lightbox-inner {
+  max-width: 960px;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.lightbox-inner img {
+  max-height: 76vh;
+  max-width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+
+/* Guide Reader Modal */
+.guide-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1350;
+  background: rgba(12, 22, 19, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.guide-modal[hidden] {
+  display: none !important;
+}
+
+.guide-modal__card {
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 18px;
+  max-width: 720px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Newsletter Lead Capture Box */
+.newsletter-box {
+  background: linear-gradient(135deg, var(--bg-forest) 0%, #17342C 100%);
+  color: var(--ink-on-dark);
+  border-radius: 20px;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+@media (min-width: 820px) {
+  .newsletter-box {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+
+.newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.newsletter-form input[type="email"] {
+  flex: 1 1 220px;
+  min-height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  padding: 0.65rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.newsletter-form input[type="email"]::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Plan Page Price Estimator & Share/PDF Toolbar */
+.price-estimator-card {
+  margin-top: 1rem;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  padding: 0.95rem 1.05rem;
+}
+
+.price-estimator-card__total {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+  margin: 0.2rem 0 0.5rem;
+}
+
+.price-estimator-rows {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  border-top: 1px dashed var(--hairline);
+  padding-top: 0.55rem;
+}
+
+.price-estimator-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.plan-share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.plan-share-bar .btn {
+  min-height: 36px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.78rem;
+}
+
+/* Floating WhatsApp Chat Button */
+.whatsapp-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 5.15rem;
+  z-index: 880;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #25D366;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 0.68rem 1rem;
+  font-weight: 600;
+  font-size: 0.84rem;
+  box-shadow: 0 10px 28px rgba(18, 140, 66, 0.36);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.whatsapp-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(18, 140, 66, 0.45);
+  color: #FFFFFF;
+}
+
+@media (max-width: 640px) {
+  .whatsapp-fab__label {
+    display: none;
+  }
+  .whatsapp-fab {
+    padding: 0.78rem;
+    right: 1rem;
+    bottom: 4.8rem;
+  }
+}
+
+/* Practical Info Cards */
+.info-handbook-card {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.info-handbook-card ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+/* Accessibility focus rings & Print / PDF Export */
+:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 2px;
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .whatsapp-fab,
+  .back-to-top,
+  #cookie-banner,
+  .planner-footer,
+  .planner-steps,
+  .plan-share-bar,
+  .planner-presets,
+  .planner-dest-filters,
+  .planner-dest-grid {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+  .planner-body {
+    display: block !important;
+  }
+  .planner-aside {
+    display: block !important;
+    border: 1px solid #CCCCCC !important;
+    margin-top: 1rem !important;
+  }
+}

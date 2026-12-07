@@ -13,7 +13,8 @@
   <!-- Canonical URL -->
   <link rel="canonical" href="https://serendib-sri-lanka-three.vercel.app/" />
 
-  <!-- Favicon -->
+  <!-- Favicon & PWA Manifest -->
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/x-icon" href="./favicon.ico" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
@@ -76,6 +77,7 @@
   />
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/extras.css" />
 </head>
 <body>
   <a class="skip-link" href="#top" data-i18n="nav.skipToContent">Skip to main content</a>
@@ -495,6 +497,73 @@
       </div>
     </section>
 
+    <!-- Interactive Island Map (Leaflet + OpenStreetMap) -->
+    <section class="section section--sand" id="island-map" aria-labelledby="island-map-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">INTERACTIVE ISLAND MAP</span>
+            <h2 class="display-serif section-heading" id="island-map-heading">
+              Explore Sri Lanka <em>on the map</em>
+            </h2>
+            <p class="section-sub-hint">Toggle places, curated hotels, private villas, or preview your saved route path across the island.</p>
+          </div>
+          <div class="filter-rail" id="island-map-filters" role="group" aria-label="Map layers">
+            <button type="button" class="filter-chip is-active" data-map-layer="places">Places (20)</button>
+            <button type="button" class="filter-chip" data-map-layer="hotels">Hotels</button>
+            <button type="button" class="filter-chip" data-map-layer="villas">Villas</button>
+            <button type="button" class="filter-chip" data-map-layer="route">My Route</button>
+          </div>
+        </div>
+        <div class="island-leaflet-shell" data-reveal>
+          <div id="island-map-canvas" class="island-map-canvas" aria-label="Interactive map of Sri Lanka destinations"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activities & Experiences -->
+    <section class="section" id="activities" aria-labelledby="activities-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">CURATED EXPERIENCES</span>
+            <h2 class="display-serif section-heading" id="activities-heading">
+              Unforgettable <em>Island Activities</em>
+            </h2>
+            <p class="section-sub-hint">Whale watching, 4x4 leopard safaris, scenic blue trains, rainforest rafting, surf coaching, and tea estate tastings.</p>
+          </div>
+          <div class="filter-rail" id="activities-filters" role="group" aria-label="Filter activities">
+            <button type="button" class="filter-chip is-active" data-act-cat="all">All (8)</button>
+            <button type="button" class="filter-chip" data-act-cat="ocean">Ocean</button>
+            <button type="button" class="filter-chip" data-act-cat="wildlife">Wildlife</button>
+            <button type="button" class="filter-chip" data-act-cat="highlands">Highlands</button>
+            <button type="button" class="filter-chip" data-act-cat="adventure">Adventure</button>
+            <button type="button" class="filter-chip" data-act-cat="culture">Culture</button>
+          </div>
+        </div>
+        <div class="extras-grid extras-grid--4" id="activities-grid" aria-live="polite"></div>
+        <div class="atlas-expand-wrap" id="activities-expand-wrap" hidden>
+          <button type="button" class="btn btn--outline atlas-expand-btn" id="activities-expand-btn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wildlife & Safari Guide -->
+    <section class="section section--sand" id="wildlife" aria-labelledby="wildlife-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">WILDLIFE &amp; SAFARI GUIDE</span>
+            <h2 class="display-serif section-heading" id="wildlife-heading">
+              National Parks &amp; <em>Peak Sightings</em>
+            </h2>
+            <p class="section-sub-hint">Compare Sri Lanka’s premier leopard, wild elephant, and blue whale sanctuaries by season and local ranger tips.</p>
+          </div>
+        </div>
+        <div class="extras-grid extras-grid--4" id="wildlife-grid"></div>
+      </div>
+    </section>
+
     <!-- Seasonal Weather -->
     <section class="section section--forest" id="compass" aria-labelledby="compass-heading">
       <div class="container">
@@ -504,6 +573,20 @@
               <span data-i18n="compass.titleStart">Best seasons</span>
               <em data-i18n="compass.titleEm">month by month</em>
             </h2>
+          </div>
+        </div>
+
+        <!-- Live Weather & 7-Day Forecast Widget -->
+        <div class="live-weather-box" id="live-weather-box" data-reveal>
+          <div class="live-weather-head">
+            <div>
+              <span class="mono-label" style="color:var(--accent-brass); display:block;">LIVE ISLAND WEATHER &amp; 7-DAY FORECAST</span>
+            </div>
+            <div class="live-weather-tabs" id="live-weather-tabs" role="tablist" aria-label="Select Sri Lankan city for live weather"></div>
+          </div>
+          <div class="live-weather-grid">
+            <div class="live-weather-now" id="live-weather-now"></div>
+            <div class="live-weather-days" id="live-weather-days"></div>
           </div>
         </div>
 
@@ -584,6 +667,28 @@
       </div>
     </section>
 
+    <!-- Sri Lanka Festival Calendar -->
+    <section class="section section--sand" id="festivals" aria-labelledby="festivals-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">CULTURAL CALENDAR</span>
+            <h2 class="display-serif section-heading" id="festivals-heading">
+              Sri Lanka <em>Festival Calendar</em>
+            </h2>
+            <p class="section-sub-hint">Time your journey around Esala Perahera, Vesak lanterns, Avurudu New Year, Poson, or Nallur chariot processions.</p>
+          </div>
+          <div class="filter-rail" id="festival-filters" role="group" aria-label="Filter festivals by season">
+            <button type="button" class="filter-chip is-active" data-fest-q="all">All Year (8)</button>
+            <button type="button" class="filter-chip" data-fest-q="q1">Jan – Apr</button>
+            <button type="button" class="filter-chip" data-fest-q="q2">May – Jul</button>
+            <button type="button" class="filter-chip" data-fest-q="q3">Aug – Dec</button>
+          </div>
+        </div>
+        <div class="extras-grid extras-grid--4" id="festivals-grid"></div>
+      </div>
+    </section>
+
     <!-- Sample Itineraries -->
     <section class="section" id="itineraries" aria-labelledby="itineraries-heading">
       <div class="container">
@@ -601,8 +706,66 @@
       </div>
     </section>
 
+    <!-- Travel Guides / Blog -->
+    <section class="section section--sand" id="guides" aria-labelledby="guides-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">COLOMBO DESK GUIDES</span>
+            <h2 class="display-serif section-heading" id="guides-heading">
+              In-Depth <em>Travel Guides</em>
+            </h2>
+            <p class="section-sub-hint">Practical blueprints written by local specialists — train seat tips, 3-day Ella plans, and coast-by-season guides.</p>
+          </div>
+        </div>
+        <div class="extras-grid extras-grid--4" id="guides-grid"></div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="section" id="gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">ISLAND GALLERY</span>
+            <h2 class="display-serif section-heading" id="gallery-heading">
+              Sri Lanka <em>in Photographs</em>
+            </h2>
+          </div>
+          <div class="filter-rail" id="gallery-filters" role="group" aria-label="Filter gallery photos">
+            <button type="button" class="filter-chip is-active" data-gal-cat="all">All</button>
+            <button type="button" class="filter-chip" data-gal-cat="heritage">Heritage</button>
+            <button type="button" class="filter-chip" data-gal-cat="highlands">Highlands</button>
+            <button type="button" class="filter-chip" data-gal-cat="coast">Coast</button>
+            <button type="button" class="filter-chip" data-gal-cat="wildlife">Wildlife</button>
+            <button type="button" class="filter-chip" data-gal-cat="culture">Culture</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Verified Traveler Reviews -->
+    <section class="section section--sand" id="reviews" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">TRAVELER STORIES</span>
+            <h2 class="display-serif section-heading" id="reviews-heading">
+              Loved by <em>Private Travelers</em>
+            </h2>
+          </div>
+          <div class="reviews-summary">
+            <span class="review-stars" aria-hidden="true">★★★★★</span>
+            <span>4.9 / 5 · Verified Private Tours</span>
+          </div>
+        </div>
+        <div class="extras-grid extras-grid--4" id="reviews-grid"></div>
+      </div>
+    </section>
+
     <!-- Practical Tips -->
-    <section class="section section--sand" id="field-notes" aria-labelledby="notes-heading">
+    <section class="section" id="field-notes" aria-labelledby="notes-heading">
       <div class="container notes-layout" data-reveal>
         <div>
           <h2 class="display-serif section-heading" id="notes-heading">
@@ -613,6 +776,9 @@
             <h3 class="entry-info__title" data-i18n="entry.heading">Before you fly: visa and entry</h3>
             <div data-entry-info></div>
           </div>
+          <p style="margin-top:1.1rem;">
+            <a href="./info" class="btn btn--outline">Open Practical Info Handbook (SIM, Plugs, Safety &amp; Trains) &rarr;</a>
+          </p>
         </div>
 
         <div class="accordion-list" id="accordion-list"></div>
@@ -648,6 +814,26 @@
                 Copy Route
               </button>
             </div>
+          </div>
+        </div>
+
+        <!-- Newsletter & Free 10-Day Sri Lanka PDF Blueprint -->
+        <div class="newsletter-box" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-brass); display:block; margin-bottom:0.35rem;">FREE DOWNLOADABLE GUIDE</span>
+            <h3 class="display-serif" style="margin:0 0 0.4rem; font-size:clamp(1.35rem, 2.2vw, 1.85rem); color:#FFFFFF;">
+              Get Our Free 10-Day Sri Lanka Itinerary PDF
+            </h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--ink-on-dark-muted);">
+              Includes day-by-day drive times, train booking windows, monsoon beach swaps, and Colombo emergency contacts.
+            </p>
+          </div>
+          <div>
+            <form class="newsletter-form" id="newsletter-form">
+              <input type="email" required placeholder="Enter your email address..." aria-label="Email address for free Sri Lanka itinerary PDF" />
+              <button type="submit" class="btn btn--primary">Unlock Free PDF &rarr;</button>
+            </form>
+            <div id="newsletter-status" hidden style="margin-top:0.75rem; font-size:0.86rem; color:#D8F3DC;"></div>
           </div>
         </div>
       </div>
@@ -692,6 +878,9 @@
         <div>
           <h3 class="mono-label footer-heading" data-i18n="footer.colDesk">Travel Desk</h3>
           <ul class="footer-links">
+            <li><a href="./info">Practical Travel Info</a></li>
+            <li><a href="#festivals">Festival Calendar</a></li>
+            <li><a href="#guides">Travel Guides</a></li>
             <li><a href="#field-notes" data-i18n="nav.fieldNotes">Field Notes</a></li>
             <li><a href="#contact" data-open-planner data-i18n="nav.planJourney">Plan Trip</a></li>
           </ul>
@@ -1127,11 +1316,32 @@
   <!-- Print / PDF Dossier Container -->
   <div id="print-dossier" class="print-dossier" aria-hidden="true"></div>
 
+  <!-- Travel Guide Reader Modal -->
+  <div class="guide-modal" id="guide-modal" role="dialog" aria-modal="true" aria-label="Travel guide article" hidden>
+    <div class="guide-modal__card" id="guide-modal-body"></div>
+  </div>
+
+  <!-- Photo Gallery Lightbox -->
+  <div class="lightbox-modal" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox" hidden>
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-controls">
+        <button type="button" class="btn btn--outline" id="lb-prev" style="color:#fff; border-color:rgba(255,255,255,0.35);">&larr; Prev</button>
+        <span id="lb-cap" style="font-size:0.9rem;"></span>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn btn--outline" id="lb-next" style="color:#fff; border-color:rgba(255,255,255,0.35);">Next &rarr;</button>
+          <button type="button" class="btn btn--primary" data-lb-close>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Custom Serendib Calendar Popover -->
   <div class="serendib-cal" id="serendib-cal" role="dialog" aria-label="Choose date" hidden></div>
 
   <script defer src="./scripts/contact.js"></script>
   <script defer src="./scripts/data.js"></script>
+  <script defer src="./scripts/extras-data.js"></script>
   <script defer src="./scripts/locales/index.js"></script>
   <script defer src="./scripts/locales/en.js"></script>
   <script defer src="./scripts/locales/en-gb.js"></script>
@@ -1161,5 +1371,6 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
   <script defer src="./scripts/app.js"></script>
+  <script defer src="./scripts/extras.js"></script>
 </body>
 </html>
