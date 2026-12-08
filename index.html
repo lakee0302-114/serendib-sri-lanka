@@ -72,7 +72,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Naskh+Arabic:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Naskh+Arabic:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles/tokens.css" />
@@ -326,7 +326,7 @@
         <div class="section-header-split" data-reveal>
           <div>
             <h2 class="display-serif section-heading" id="atlas-heading">
-              <span data-i18n="atlas.titleStart">Signature places across</span>
+              <span data-i18n="atlas.titleStart">Places to see across</span>
               <em data-i18n="atlas.titleEm">the island</em>
             </h2>
             <p class="section-sub-hint" data-i18n="atlas.subHint">Tap any place for photos, travel tips &amp; nearby hotels — or add stops to build your custom route.</p>
@@ -413,7 +413,7 @@
               <span data-i18n="villas.titleStart">Luxury, Semi-Luxury &amp; Budget Villas</span>
               <em data-i18n="villas.titleEm">near each place</em>
             </h2>
-            <p class="section-sub-hint" data-i18n="villas.subHint">Handpicked Sri Lankan villas verified on Booking.com — filter by tier or destination, or check live dates.</p>
+            <p class="section-sub-hint" data-i18n="villas.subHint">Sri Lankan villas listed on Booking.com. Filter by tier or area, or check live dates.</p>
           </div>
 
           <div class="hotels-controls">
@@ -455,7 +455,7 @@
               <span data-i18n="culture.titleStart">Authentic Sri Lankan Foods</span>
               <em data-i18n="culture.titleEm">&amp; Living Traditions</em>
             </h2>
-            <p class="section-sub-hint" data-i18n="culture.subHint">Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.</p>
+            <p class="section-sub-hint" data-i18n="culture.subHint">Local dishes, traditional crafts and festivals to try and see across Sri Lanka.</p>
           </div>
 
           <div class="hotels-controls">
@@ -474,7 +474,7 @@
                 <span class="mono-label culture-group__num" data-i18n="culture.foodGroupNum">01 · CULINARY HERITAGE</span>
                 <h3 class="display-serif culture-group__title" data-i18n="culture.foodGroupTitle">Traditional Sri Lankan Foods</h3>
               </div>
-              <span class="mono-label culture-group__count" data-i18n="culture.foodGroupCount">12 Signature Dishes</span>
+              <span class="mono-label culture-group__count" data-i18n="culture.foodGroupCount">12 Local Dishes</span>
             </div>
             <div class="culture-grid" id="culture-food-grid"></div>
             <div class="atlas-expand-wrap" id="culture-food-expand-wrap" hidden>
@@ -508,7 +508,7 @@
             <h2 class="display-serif section-heading" id="island-map-heading">
               Explore Sri Lanka <em>on the map</em>
             </h2>
-            <p class="section-sub-hint">Toggle places, curated hotels, private villas, or preview your saved route path across the island.</p>
+            <p class="section-sub-hint">Switch between places, hotels and villas, or see your saved route on the map.</p>
           </div>
           <div class="filter-rail" id="island-map-filters" role="group" aria-label="Map layers">
             <button type="button" class="filter-chip is-active" data-map-layer="places">Places (20)</button>
@@ -528,9 +528,9 @@
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
-            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">CURATED EXPERIENCES</span>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">THINGS TO DO</span>
             <h2 class="display-serif section-heading" id="activities-heading">
-              Unforgettable <em>Island Activities</em>
+              Things to Do <em>Around the Island</em>
             </h2>
             <p class="section-sub-hint">Whale watching, 4x4 leopard safaris, scenic blue trains, rainforest rafting, surf coaching, and tea estate tastings.</p>
           </div>
@@ -559,7 +559,7 @@
             <h2 class="display-serif section-heading" id="wildlife-heading">
               National Parks &amp; <em>Peak Sightings</em>
             </h2>
-            <p class="section-sub-hint">Compare Sri Lanka’s premier leopard, wild elephant, and blue whale sanctuaries by season and local ranger tips.</p>
+            <p class="section-sub-hint">Compare the best parks for leopards, wild elephants and blue whales, by season, with tips from local rangers.</p>
           </div>
         </div>
         <div class="extras-grid extras-grid--4" id="wildlife-grid"></div>
@@ -1126,9 +1126,9 @@
         </div>
 
         <!-- Right Live Blueprint Sidebar -->
-        <aside class="planner-aside" id="planner-aside" aria-label="Live Route Blueprint">
+        <aside class="planner-aside" id="planner-aside" aria-label="Your route so far">
           <div class="planner-aside__head">
-            <h3 class="display-serif" style="margin:0; font-size:1.3rem;" data-i18n="planner.summaryTitle">Route Blueprint</h3>
+            <h3 class="display-serif" style="margin:0; font-size:1.3rem;" data-i18n="planner.summaryTitle">Your Route</h3>
             <span class="mono-label planner-aside__count" id="planner-aside-count"></span>
           </div>
           <div class="planner-aside__transit-bar" id="planner-aside-transit"></div>

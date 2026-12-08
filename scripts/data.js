@@ -457,7 +457,7 @@
       { style: 'seafood', spot: 'A Minute by Tuk Tuk Galle', detail: 'Ocean-view seafood & cocktails inside the Old Dutch Hospital' }
     ],
     unawatuna: [
-      { style: 'seafood', spot: 'Kingfisher Unawatuna', detail: 'Iconic beachfront restaurant for grilled snapper, prawns & sunset drinks' },
+      { style: 'seafood', spot: 'Kingfisher Unawatuna', detail: 'Long-running beachfront restaurant for grilled snapper, prawns & sunset drinks' },
       { style: 'cafe', spot: "SkinnyTom's Deli", detail: 'Popular Australian-style café for smoothie bowls, sourdough & specialty coffee' }
     ],
     mirissa: [
@@ -465,7 +465,7 @@
       { style: 'seafood', spot: 'Zephyr Restaurant & Bar', detail: 'Stylish beachfront dining for grilled catch-of-the-day & cocktails' }
     ],
     weligama: [
-      { style: 'cafe', spot: 'Ceylon Sliders', detail: 'Iconic rooftop surf café overlooking Weligama Bay for brunch & espresso' },
+      { style: 'cafe', spot: 'Ceylon Sliders', detail: 'Rooftop surf café overlooking Weligama Bay for brunch & espresso' },
       { style: 'cafe', spot: 'Nomad Cafe & Boutique', detail: 'Traveler-favorite tropical café for smoothie bowls, tacos & cold brew' }
     ],
     'nuwara-eliya': [
@@ -477,7 +477,7 @@
       { style: 'seafood', spot: 'The Flavors Tissamaharama', detail: 'Popular traveler restaurant for grilled seafood, kottu & Sri Lankan platters' }
     ],
     kumana: [
-      { style: 'cafe', spot: 'Salty Swamis Cafe & Surf Shop', detail: 'Iconic surf café for specialty coffee, smoothie bowls & coastal lunches' },
+      { style: 'cafe', spot: 'Salty Swamis Cafe & Surf Shop', detail: 'Surf café for specialty coffee, smoothie bowls & coastal lunches' },
       { style: 'seafood', spot: 'Hideaway Resort Restaurant', detail: 'Beloved garden restaurant in Arugam Bay for seafood & wood-fired pizza' }
     ],
     udawalawe: [
@@ -501,7 +501,7 @@
       { style: 'cafe', spot: 'Break Point Tangalle', detail: 'Laid-back coastal café for fresh seafood, smoothie bowls & coffee' }
     ],
     'trinco-jaffna': [
-      { style: 'seafood', spot: "Fernando's Beach Bar", detail: 'Iconic Uppuveli beachfront bar for grilled fish, cocktails & sunset vibes' },
+      { style: 'seafood', spot: "Fernando's Beach Bar", detail: 'Uppuveli beachfront bar for grilled fish, cocktails & sunset vibes' },
       { style: 'cafe', spot: 'Cafe on the 18th', detail: 'Top-rated Uppuveli café for breakfast, specialty coffee & seafood' }
     ],
     nilaveli: [
@@ -514,7 +514,7 @@
     ],
     colombo: [
       { style: 'seafood', spot: 'Ministry of Crab', detail: 'World-famous lagoon crab restaurant in Colombo Old Dutch Hospital' },
-      { style: 'cafe', spot: 'The Gallery Cafe', detail: "Geoffrey Bawa's iconic candlelit courtyard restaurant & bar in Colombo 03" },
+      { style: 'cafe', spot: 'The Gallery Cafe', detail: "Geoffrey Bawa's former office, now a candlelit courtyard restaurant & bar in Colombo 03" },
       { style: 'local', spot: "Upali's by Nawaloka", detail: 'Renowned Colombo restaurant for authentic Sri Lankan rice & curry' }
     ],
     'sri-pada': [
@@ -554,8 +554,8 @@
       { style: 'local', spot: 'Ranweli Spice Garden Restaurant', detail: 'Garden dining amid nutmeg & clove trees with spice-infused lunch' }
     ],
     thalpe: [
-      { style: 'seafood', spot: 'Wijaya Beach Restaurant', detail: 'Iconic Thalpe beachfront restaurant for wood-fired pizza & seafood' },
-      { style: 'cafe', spot: 'Owl and the Pussycat Restaurant', detail: 'Vibrant oceanfront dining on Thalpe reef for cocktails & coastal plates' }
+      { style: 'seafood', spot: 'Wijaya Beach Restaurant', detail: 'Thalpe beachfront restaurant for wood-fired pizza & seafood' },
+      { style: 'cafe', spot: 'Owl and the Pussycat Restaurant', detail: 'Oceanfront dining on the Thalpe reef for cocktails & coastal plates' }
     ],
     kitulgala: [
       { style: 'local', spot: 'Kitulgala Rest House Restaurant', detail: 'Historic Kelani riverside veranda famous for traditional curry lunches' },
@@ -566,7 +566,7 @@
       { style: 'cafe', spot: 'Cafe Chill Ella', detail: 'Ella town’s top-rated traveler hangout just 10 minutes uphill' }
     ],
     'devon-ella': [
-      { style: 'cafe', spot: 'Mlesna Tea Castle St. Clair', detail: 'Iconic stone-castle tea lounge overlooking the St. Clair & Devon valley' },
+      { style: 'cafe', spot: 'Mlesna Tea Castle St. Clair', detail: 'Stone-castle tea lounge overlooking the St. Clair & Devon valley' },
       { style: 'local', spot: 'Devon View Restaurant', detail: 'Roadside viewpoint restaurant facing Devon Falls for tea & hot snacks' }
     ],
     ambewela: [
@@ -579,7 +579,7 @@
     ],
     hiriketiya: [
       { style: 'seafood', spot: 'Smoke & Bitters', detail: "Asia's 50 Best acclaimed smokehouse & cocktail bar by Hiriketiya" },
-      { style: 'cafe', spot: 'Dots Bay House', detail: 'Iconic beachfront café & restaurant right on Hiriketiya horseshoe bay' }
+      { style: 'cafe', spot: 'Dots Bay House', detail: 'Beachfront café & restaurant right on Hiriketiya horseshoe bay' }
     ]
   };
 
@@ -627,7 +627,7 @@
         { name: 'Aliya Resort & Spa', note: 'Infinity pool overlooking Sigiriya & Pidurangala ridges' }
       ],
       fourStar: [
-        { name: 'Jetwing Vil Uyana', note: 'Elevated wetland & paddy-field eco dwellings near Sigiriya' },
+        { name: 'Jetwing Vil Uyana', note: 'Wetland & paddy-field villas near Sigiriya' },
         { name: 'Camellia Resort & Spa', note: 'Spacious chalets & pool 10 minutes from the Lion Rock' }
       ],
       threeStar: [
@@ -637,7 +637,7 @@
     },
     kandy: {
       fiveStar: [
-        { name: 'Theva Residency', note: 'Boutique hilltop sanctuary with panoramic Kandy views' },
+        { name: 'Theva Residency', note: 'Boutique hilltop hotel with views over Kandy' },
         { name: "Earl's Regency", note: 'Riverside 5-star resort near Tennekumbura' }
       ],
       fourStar: [
@@ -651,7 +651,7 @@
     },
     ella: {
       fiveStar: [
-        { name: '98 Acres Resort & Spa', note: "Iconic tea-estate chalets facing Little Adam's Peak" },
+        { name: '98 Acres Resort & Spa', note: "Tea-estate chalets facing Little Adam's Peak" },
         { name: 'EKHO Ella', note: 'Cliffside suites with sweeping Ella Gap views' }
       ],
       fourStar: [
@@ -749,12 +749,12 @@
     },
     'nuwara-eliya': {
       fiveStar: [
-        { name: 'The Grand Hotel', note: 'Iconic colonial 5-star heritage estate & gardens' },
+        { name: 'The Grand Hotel', note: 'Colonial-era 5-star hotel with gardens' },
         { name: 'Heritance Tea Factory', note: 'Converted 19th-century tea factory in Kandapola' }
       ],
       fourStar: [
         { name: 'Araliya Green Hills', note: 'Heated indoor pool & highland views near town' },
-        { name: 'The Golden Ridge Hotel', note: 'Elevated mountain-ridge suites overlooking the valley' }
+        { name: 'The Golden Ridge Hotel', note: 'Mountain-ridge suites overlooking the valley' }
       ],
       threeStar: [
         { name: "Jetwing St. Andrew's", note: 'Tudor-style country house near Victoria Park' },
@@ -763,7 +763,7 @@
     },
     yala: {
       fiveStar: [
-        { name: 'Wild Coast Tented Lodge', note: 'Iconic cocoon tents beside Yala beach & dunes' },
+        { name: 'Wild Coast Tented Lodge', note: 'Cocoon-shaped tents beside Yala beach & dunes' },
         { name: 'Cinnamon Wild Yala', note: 'Luxury chalets bordering Yala Block I' }
       ],
       fourStar: [
@@ -778,7 +778,7 @@
     udawalawe: {
       fiveStar: [
         { name: 'Grand Udawalawe Safari Resort', note: 'Luxury safari lodge minutes from the park gate' },
-        { name: "Kalu's Hideaway", note: 'Serene riverside sanctuary in Udawalawe' }
+        { name: "Kalu's Hideaway", note: 'Quiet riverside lodge in Udawalawe' }
       ],
       fourStar: [
         { name: 'Centauria Lake Resort', note: 'Lakeside rooms & pool near Udawalawe Reservoir' },
@@ -792,7 +792,7 @@
     anuradhapura: {
       fiveStar: [
         { name: 'Ulagalla by Uga Escapes', note: '150-year-old mansion & private pool villas' },
-        { name: 'Forest Rock Garden Resort', note: 'Elevated jungle suites near the heritage zone' }
+        { name: 'Forest Rock Garden Resort', note: 'Jungle suites near the heritage zone' }
       ],
       fourStar: [
         { name: 'Rajarata Hotel', note: 'Contemporary 4-star stay close to the Sacred City' },
@@ -805,7 +805,7 @@
     },
     dambulla: {
       fiveStar: [
-        { name: 'Heritance Kandalama', note: "Geoffrey Bawa's iconic cliffside eco-hotel" },
+        { name: 'Heritance Kandalama', note: "Geoffrey Bawa's cliffside eco-hotel" },
         { name: 'Jetwing Lake', note: 'Contemporary lakeside resort in Dambulla' }
       ],
       fourStar: [
@@ -833,7 +833,7 @@
     },
     colombo: {
       fiveStar: [
-        { name: 'Galle Face Hotel', note: 'Iconic 1864 oceanfront heritage hotel' },
+        { name: 'Galle Face Hotel', note: 'Oceanfront heritage hotel, open since 1864' },
         { name: 'Shangri-La Colombo', note: 'Modern 5-star tower overlooking Galle Face Green' }
       ],
       fourStar: [
@@ -852,7 +852,7 @@
       ],
       fourStar: [
         { name: 'Aramya Riverfront Boutique Resort Kitulgala', note: 'High-end riverfront boutique resort near the Kelani rapids' },
-        { name: 'Wanakaset Forest Glamping', note: 'Top-rated mountain & garden glamping sanctuary in Kitulgala' }
+        { name: 'Wanakaset Forest Glamping', note: 'Top-rated mountain & garden glamping in Kitulgala' }
       ],
       threeStar: [
         { name: 'Kitulgala Rest House', note: 'Historic Kelani riverside veranda' },
@@ -869,7 +869,7 @@
         { name: 'Ishq Talpe', note: 'Intimate coastal villa-hotel on Thalpe golden beach' }
       ],
       threeStar: [
-        { name: 'Wijaya Beach', note: 'Iconic reef-pool beachfront rooms & dining' },
+        { name: 'Wijaya Beach', note: 'Beachfront rooms & dining by the reef pool' },
         { name: 'Talpe Paradise', note: 'Highly rated beachfront rooms along the Talpe reef coast' }
       ]
     },
@@ -974,7 +974,7 @@
         { name: 'Ivory House Talpe', note: '4-bedroom private pool estate with personal chef & paddy views', image: './assets/images/villas/ivory-house-talpe.jpg' }
       ],
       semiLuxury: [
-        { name: 'Woradi Solitude Bungalow', note: 'Private stone-deck pool bungalow nestled in Talpe', image: './assets/images/villas/woradi-solitude.jpg' }
+        { name: 'Woradi Solitude Bungalow', note: 'Private bungalow with a stone-deck pool in Talpe', image: './assets/images/villas/woradi-solitude.jpg' }
       ],
       budget: [
         { name: 'Coco Breeze Villa', note: 'Relaxed tropical veranda villa minutes from Talpe Beach', image: './assets/images/villas/coco-breeze-villa.jpg' }
@@ -1109,7 +1109,7 @@
       localName: 'Kottu Roti',
       title: 'Griddle-Chopped Kottu Roti',
       image: './assets/images/culture/kottu-roti.jpg',
-      description: 'Sri Lanka\'s iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.',
+      description: 'Sri Lanka\'s favorite evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.',
       whereLabel: 'Best in Colombo, Kandy & Weligama',
       destId: 'colombo'
     },
@@ -1186,7 +1186,7 @@
       localName: 'Konda Kavum',
       title: 'Traditional Avurudu Konda Kavum',
       image: './assets/images/culture/konda-kavum.jpg',
-      description: 'Festive New Year oil cakes crafted from roasted rice flour and warm kithul treacle, skillfully shaped with a signature topknot crown in sizzling coconut oil.',
+      description: 'Festive New Year oil cakes crafted from roasted rice flour and warm kithul treacle, shaped with its distinctive topknot in sizzling coconut oil.',
       whereLabel: 'Best in Kandy & Southern Villages',
       destId: 'kandy'
     },
@@ -1274,7 +1274,7 @@
       localName: 'Dumbara Rata & Batik',
       title: 'Dumbara Weaving & Ceylon Batik',
       image: './assets/images/culture/dumbara-weaving.jpg',
-      description: 'UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.',
+      description: 'UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside colorful wax-resist batik workshops.',
       whereLabel: 'Experience in Kandy & Matale',
       destId: 'matale'
     },
@@ -1296,7 +1296,7 @@
       localName: 'Ritipanna',
       title: 'Southern Stilt Fishing',
       image: './assets/images/culture/stilt-fishing.jpg',
-      description: 'Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.',
+      description: 'A traditional method where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.',
       whereLabel: 'Experience in Weligama & Ahangama',
       destId: 'weligama'
     },

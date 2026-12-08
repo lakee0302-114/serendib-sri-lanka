@@ -93,7 +93,7 @@
       location: 'Kandy (Temple of the Tooth)',
       destId: 'kandy',
       tag: 'World-Famous',
-      description: 'Asia’s most iconic sacred pageant featuring the illuminated Maligawa tusker carrying the golden relic casket, Kandyan Ves dancers, and torchbearers.'
+      description: 'One of Asia’s oldest Buddhist processions, with the illuminated Maligawa tusker carrying the golden relic casket, Kandyan Ves dancers, and torchbearers.'
     },
     {
       id: 'nallur',
@@ -149,7 +149,7 @@
     {
       id: 'scenic-train',
       category: 'highlands',
-      badge: 'Iconic Rail',
+      badge: 'Scenic Rail',
       title: 'Kandy to Ella Blue Mountain Train',
       location: 'Nanu Oya → Ella',
       destId: 'ella',
@@ -183,7 +183,7 @@
       bestSeason: 'Dec–Apr (S) · May–Sep (E)',
       priceUsd: 35,
       image: './assets/images/arugam-passikudah.jpg',
-      description: 'Warm tropical beach breaks in Weligama for beginners or world-class right-hand point breaks in Arugam Bay with ISA-certified local instructors.'
+      description: 'Warm tropical beach breaks in Weligama for beginners or Arugam Bay’s well-known right-hand point break with ISA-certified local instructors.'
     },
     {
       id: 'tea-estate-tour',
@@ -279,7 +279,7 @@
       tag: 'Hill Country Guide',
       readTime: '5 min read',
       title: 'Ella in 3 Days: Nine Arch Bridge, Tea Trails & Sunrise Peaks',
-      excerpt: 'How to time the iconic blue train crossing, beat the crowds on Little Adam’s Peak, and discover quiet estate viewpoints beyond the main street.',
+      excerpt: 'How to time the blue train crossing, beat the crowds on Little Adam’s Peak, and discover quiet estate viewpoints beyond the main street.',
       image: './assets/images/ella-train.jpg',
       destIds: ['ella', 'nuwara-eliya'],
       sections: [
@@ -311,14 +311,14 @@
       image: './assets/images/galle-fort.jpg',
       destIds: ['galle', 'mirissa', 'trinco-jaffna'],
       sections: [
-        { heading: 'December to April: Galle, Weligama, Mirissa & Hiriketiya', body: 'The southwest coast enjoys glassy turquoise seas, ideal beginner surf, and prime blue whale watching off Mirissa. Pair effortlessly with Yala safaris and Ella.' },
-        { heading: 'May to September: Trincomalee, Nilaveli & Arugam Bay', body: 'When southwest swells rise, the northeast turns calm and dry. Snorkel Pigeon Island off Nilaveli or catch world-class point-break surf in Arugam Bay.' },
+        { heading: 'December to April: Galle, Weligama, Mirissa & Hiriketiya', body: 'The southwest coast enjoys glassy turquoise seas, ideal beginner surf, and prime blue whale watching off Mirissa. Easy to combine with Yala safaris and Ella.' },
+        { heading: 'May to September: Trincomalee, Nilaveli & Arugam Bay', body: 'When southwest swells rise, the northeast turns calm and dry. Snorkel Pigeon Island off Nilaveli or surf the point break at Arugam Bay.' },
         { heading: 'October & November: Cultural Triangle & Flexible Days', body: 'Inter-monsoon months bring sunny mornings and brief afternoon showers — ideal for Sigiriya, Polonnaruwa, Kandy, and boutique tea bungalows with fewer crowds.' }
       ]
     },
     {
       id: 'guide-first-timer-10d',
-      tag: 'Route Blueprint',
+      tag: 'Sample Route',
       readTime: '6 min read',
       title: 'First-Timer’s 10-Day Sri Lanka Itinerary: Culture, Tea & Coast',
       excerpt: 'The balanced classic loop linking Sigiriya Rock, Kandy’s Temple of the Tooth, highland tea estates, Yala wildlife, and Galle Fort without rushing.',

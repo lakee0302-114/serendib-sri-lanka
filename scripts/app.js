@@ -1724,7 +1724,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Curated Itineraries
+     Sample Itineraries
      ------------------------------------------------------------------------ */
   function renderItineraries() {
     if (!dom.itineraryTabs || !dom.itineraryStage) return;
@@ -2599,7 +2599,7 @@
       '<div>' +
       '<div class="pd-kicker">SERENDIB TRAVELS \u00B7 \u0DC1\u0DCA\u200D\u0DBB\u0DD3 \u0DBD\u0D82\u0D9A\u0DCF</div>' +
       '<h1 class="pd-title">' + escapeHtml(opts.title || 'Sri Lanka Private Journey') + '</h1>' +
-      '<p class="pd-subtitle">' + escapeHtml(opts.subtitle || 'Bespoke Day-by-Day Travel Blueprint') + '</p>' +
+      '<p class="pd-subtitle">' + escapeHtml(opts.subtitle || 'Day-by-Day Travel Plan') + '</p>' +
       '</div>' +
       '<div class="pd-badge-box">' +
       (opts.refCode ? '<div class="pd-ref">' + escapeHtml(opts.refCode) + '</div>' : '') +
@@ -2643,7 +2643,7 @@
 
     renderPrintDossierHtml({
       title: p.title || 'Your Sri Lanka Journey',
-      subtitle: m.headline || 'Bespoke Day-by-Day Travel Blueprint',
+      subtitle: m.headline || 'Day-by-Day Travel Plan',
       refCode: refCode || '',
       originLine: statusLabel + ' \u00B7 ' + hubLabel,
       timingLine: m.fullName + ' (' + dateSummary + ')',
@@ -2686,7 +2686,7 @@
 
     renderPrintDossierHtml({
       title: p.title || 'Your Sri Lanka Journey',
-      subtitle: m.headline || 'Saved Travel Blueprint',
+      subtitle: m.headline || 'Saved Travel Plan',
       refCode: trip.refCode || '',
       originLine: hubLabel,
       timingLine: (m.fullName || trip.month || '') + ' (' + dateSummary + ')',
@@ -2725,7 +2725,7 @@
     if (state.planner.departureDate) dateParts.push(p.departureDateLabel + ': ' + state.planner.departureDate);
 
     var lines = [
-      'SERENDIB SRI LANKA — DAY-BY-DAY TRIP BLUEPRINT' + (refCode ? ' (' + refCode + ')' : ''),
+      'SERENDIB SRI LANKA — DAY-BY-DAY TRIP PLAN' + (refCode ? ' (' + refCode + ')' : ''),
       statusLabel + ' · ' + p.startHubLabel + ': ' + hubLabel,
       'Month: ' + m.fullName + ' (' + m.headline + ')' + (dateParts.length ? ' · ' + dateParts.join(' · ') : ''),
       'Guests & Stay: ' + state.planner.travelers + ' ' + p.summaryMetaTravelers + ' · ' + p.summaryMetaNights + ': ' + formatNights(nights) + ' · ' + stayTitle,
@@ -3133,7 +3133,7 @@
       var item = key === 'other'
         ? { title: p.otherOption || 'Other', sub: p.otherStaySub || 'Type your custom stay preference' }
         : (key === 'hotels'
-          ? (p.stays.hotels || { title: 'Hotels (3\u2605 / 4\u2605 / 5\u2605)', sub: 'Curated 3, 4 & 5-star hotels near each place' })
+          ? (p.stays.hotels || { title: 'Hotels (3\u2605 / 4\u2605 / 5\u2605)', sub: '3, 4 & 5-star hotels near each place' })
           : p.stays[key]);
       var active = state.planner.stayTier === key;
       return (
@@ -4079,7 +4079,7 @@
       var thankYouText =
         'Dear ' + name + ',\n\n' +
         'Thank you for planning your Sri Lanka journey with Serendib Travels!\n\n' +
-        'We have received your trip blueprint (' + refCode + ') for ' + routeSummary +
+        'We have received your trip plan (' + refCode + ') for ' + routeSummary +
         (activeNights ? ' (' + activeNights + ' nights)' : '') + '.\n' +
         'Our travel specialists will review your itinerary and get back to you within 24 hours.\n\n' +
         'Warm regards,\nSerendib Travels Team';

@@ -85,7 +85,7 @@
     },
     "atlas": {
       "eyebrow": "DESTINATIONS",
-      "titleStart": "Signature places across",
+      "titleStart": "Places to see across",
       "titleEm": "the island",
       "subcopy": "Open any destination for drive times, dining notes, and season tips.",
       "filters": {
@@ -240,11 +240,11 @@
       "stays": {
         "hotels": {
           "title": "Hotels (3★ / 4★ / 5★)",
-          "sub": "Curated 3, 4 & 5-star hotels near each place"
+          "sub": "3, 4 & 5-star hotels near each place"
         },
         "boutique": {
           "title": "Villas (Luxury / Semi / Budget)",
-          "sub": "Curated private pool, semi-luxury & budget villas"
+          "sub": "Private-pool, mid-range & budget villas"
         },
         "teaSanctuary": {
           "title": "Tea & Safari Lodges",
@@ -276,7 +276,7 @@
       "dayPrefix": "Day",
       "scenicRailBadge": "Scenic Train",
       "roadBadge": "Road",
-      "reviewHeading": "Day-by-Day Travel Blueprint",
+      "reviewHeading": "Day-by-Day Travel Plan",
       "saveConciergeHeading": "Send your trip request",
       "nameLabel": "Your Name",
       "emailLabel": "Email Address",
@@ -483,7 +483,7 @@
       "eyebrow": "PRIVATE VILLAS BY TIER",
       "titleStart": "Luxury, Semi-Luxury & Budget Villas",
       "titleEm": "near each place",
-      "subHint": "Handpicked Sri Lankan villas verified on Booking.com — filter by tier or destination, or check live dates.",
+      "subHint": "Sri Lankan villas listed on Booking.com. Filter by tier or area, or check live dates.",
       "searchPlaceholder": "Search villa or place...",
       "filterAll": "All Villas",
       "filterLuxury": "Luxury",
@@ -502,13 +502,13 @@
       "eyebrow": "CULINARY & CULTURAL HERITAGE",
       "titleStart": "Authentic Sri Lankan Foods",
       "titleEm": "& Living Traditions",
-      "subHint": "Signature island dishes, centuries-old crafts, and timeless rituals to taste and witness across Sri Lanka.",
+      "subHint": "Local dishes, traditional crafts and festivals to try and see across Sri Lanka.",
       "filterAll": "All (25)",
       "filterFood": "Traditional Foods (12)",
       "filterHeritage": "Heritage & Crafts (13)",
       "foodGroupNum": "01 · CULINARY HERITAGE",
       "foodGroupTitle": "Traditional Sri Lankan Foods",
-      "foodGroupCount": "12 Signature Dishes",
+      "foodGroupCount": "12 Local Dishes",
       "heritageGroupNum": "02 · ARTS, CRAFTS & RITUALS",
       "heritageGroupTitle": "Living Heritage & Traditions",
       "heritageGroupCount": "13 Living Traditions",
@@ -533,7 +533,7 @@
         },
         "kottu-roti": {
           "title": "Griddle-Chopped Kottu Roti",
-          "description": "Sri Lanka's iconic evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.",
+          "description": "Sri Lanka's favorite evening street dish: flaky godamba roti rhythmically chopped on a hot iron griddle with aromatic curry gravy, vegetables, egg, or roast chicken.",
           "whereLabel": "Best in Colombo, Kandy & Weligama"
         },
         "lamprais": {
@@ -583,7 +583,7 @@
         },
         "dumbara-weaving": {
           "title": "Dumbara Weaving & Ceylon Batik",
-          "description": "UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside vibrant wax-resist Ceylon batik workshops.",
+          "description": "UNESCO-recognized geometric handloom textiles and hemp mats woven in the Dumbara valley, alongside colorful wax-resist batik workshops.",
           "whereLabel": "Experience in Kandy & Matale"
         },
         "pottery-brass": {
@@ -593,7 +593,7 @@
         },
         "stilt-fishing": {
           "title": "Southern Stilt Fishing",
-          "description": "Iconic coastal technique where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.",
+          "description": "A traditional method where fishermen balance quietly on wooden crossbars (petta) planted in shallow coral surf at sunrise and dusk.",
           "whereLabel": "Experience in Weligama & Ahangama"
         },
         "ayurveda-hela": {
@@ -608,7 +608,7 @@
         },
         "konda-kavum": {
           "title": "Traditional Avurudu Konda Kavum",
-          "description": "Festive New Year oil cakes crafted from roasted rice flour and warm kithul treacle, skillfully shaped with a signature topknot crown in sizzling coconut oil.",
+          "description": "Festive New Year oil cakes crafted from roasted rice flour and warm kithul treacle, shaped with its distinctive topknot in sizzling coconut oil.",
           "whereLabel": "Best in Kandy & Southern Villages"
         },
         "kokis": {
@@ -652,7 +652,7 @@
       "titleStart": "Sri Lanka Essentials",
       "titleEm": "Before You Fly",
       "subHint": "Visa & ETA entry rules, airport SIM & eSIM cards, LKR cash & tipping, 230V power plugs, trains/PickMe/Uber, and 24/7 emergency helplines.",
-      "ctaTitle": "Build Your Custom Sri Lanka Blueprint",
+      "ctaTitle": "Plan Your Own Sri Lanka Route",
       "ctaSub": "Combine monsoon-matched beaches, scenic hill trains, private villas, and a real-time trip budget estimate.",
       "ctaPlanBtn": "Open Trip Planner →",
       "ctaHomeBtn": "Back to Home",
@@ -1211,7 +1211,7 @@
       "driveFromColombo": "2h 30m",
       "bestTime": "Year-round (Dec–Apr · Aug)",
       "daylightWindow": "08:30 – 15:30",
-      "summary": "Sri Lanka’s premier white-water rafting hub along the lush Kelani River gorge, famous for Grade II–III rapids, emerald jungle canopy, and Bridge on the River Kwai filming history.",
+      "summary": "Sri Lanka’s main white-water rafting center along the lush Kelani River gorge, famous for Grade II–III rapids, emerald jungle canopy, and Bridge on the River Kwai filming history.",
       "highlights": [
         "Paddle seven lively Grade II–III white-water rapids along the sunlit Kelani Ganga.",
         "Try cliff jumps, natural rock slides, and canyoning inside Kataran Oya streams.",
@@ -1228,7 +1228,7 @@
       "driveFromColombo": "5h 30m",
       "bestTime": "Nov–Apr · Jul–Sep",
       "daylightWindow": "07:00 – 11:00 & 16:00",
-      "summary": "Iconic three-tier rocky cascade tumbling down misty granite cliffs 6km south of Ella beside the legendary cave of King Ravana.",
+      "summary": "A three-tier waterfall dropping down granite cliffs 6km south of Ella beside the legendary cave of King Ravana.",
       "highlights": [
         "Watch morning sunlight hit frothy white water tumbling over dark terraced boulders.",
         "Explore the steep forest stairway up to historic Ravana Ella Cave nearby.",
@@ -1296,7 +1296,7 @@
       "driveFromColombo": "5h 00m",
       "bestTime": "Feb–May · Aug–Sep",
       "daylightWindow": "07:30 – 11:30 & 15:30",
-      "summary": "Sri Lanka’s second-oldest botanical garden perched beneath towering Hakgala cliff face, famed for vibrant spring rose beds, giant tree ferns, and cool mountain cedar groves.",
+      "summary": "Sri Lanka’s second-oldest botanical garden perched beneath towering Hakgala cliff face, known for its spring rose beds, giant tree ferns, and cool mountain cedar groves.",
       "highlights": [
         "Walk terraced blooming flower borders, fragrant rose gardens, and rare orchid glasshouses.",
         "Spot endemic Bear Monkeys swinging through ancient cloud-forest cypresses above.",
