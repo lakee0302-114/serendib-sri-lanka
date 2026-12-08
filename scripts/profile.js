@@ -192,27 +192,40 @@
 
     dom.langPopover.querySelectorAll('[data-lang-pick]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var next = btn.dataset.langPick;
-        if (!LOCALES[next]) return;
-        state.lang = next;
-        state.locale = LOCALES[next];
-        try { localStorage.setItem(LANG_KEY, next); } catch (e) {}
-        document.documentElement.setAttribute('lang', next);
-        document.documentElement.setAttribute('dir', (next === 'ar' || next === 'he') ? 'rtl' : 'ltr');
         dom.langPopover.hidden = true;
         if (dom.langTrigger) dom.langTrigger.setAttribute('aria-expanded', 'false');
-        applyStaticTranslations();
-        renderLanguageMenus();
-        renderProfilePage();
+        pickLanguage(btn.dataset.langPick);
       });
     });
   }
 
+  // Non-English locales are fetched on demand (see boot.js).
+  function pickLanguage(next) {
+    if (!LOCALES[next]) {
+      if (window.SERENDIB_LOAD_LOCALE) {
+        window.SERENDIB_LOAD_LOCALE(next, function (ok) { if (ok) pickLanguage(next); });
+      }
+      return;
+    }
+    if (window.SERENDIB_ENSURE_SCRIPT_FONT) window.SERENDIB_ENSURE_SCRIPT_FONT(next);
+    state.lang = next;
+    state.locale = LOCALES[next];
+    try { localStorage.setItem(LANG_KEY, next); } catch (e) {}
+    document.documentElement.setAttribute('lang', next);
+    document.documentElement.setAttribute('dir', (next === 'ar' || next === 'he') ? 'rtl' : 'ltr');
+    applyStaticTranslations();
+    renderLanguageMenus();
+    renderProfilePage();
+  }
+
   function initLanguage() {
+    var pending = null;
     try {
       var saved = localStorage.getItem(LANG_KEY);
       if (saved && LOCALES[saved]) state.lang = saved;
+      else if (saved && saved !== 'en') pending = saved;
     } catch (e) {}
+    if (pending) pickLanguage(pending);
     state.locale = LOCALES[state.lang] || LOCALES.en || {};
     document.documentElement.setAttribute('lang', state.lang);
     document.documentElement.setAttribute('dir', (state.lang === 'ar' || state.lang === 'he') ? 'rtl' : 'ltr');

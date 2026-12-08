@@ -581,14 +581,22 @@
       savedRoute = JSON.parse(localStorage.getItem('serendib_route_v2') || '[]');
     } catch (e) {}
 
+    // DEST_GEO stores positions as coords: [lat, lng].
+    var latLngOf = function (id) {
+      var g = geo[id];
+      if (g && Array.isArray(g.coords) && g.coords.length === 2) return g.coords;
+      if (g && typeof g.lat === 'number' && typeof g.lng === 'number') return [g.lat, g.lng];
+      return null;
+    };
+
     if (state.mapLayer === 'places' || state.mapLayer === 'route') {
       var coords = [];
       metas.forEach(function (m) {
-        var g = geo[m.id];
-        if (!g) return;
+        var pos = latLngOf(m.id);
+        if (!pos) return;
         var inRoute = savedRoute.indexOf(m.id) !== -1;
         if (state.mapLayer === 'route' && !inRoute) return;
-        var marker = window.L.circleMarker([g.lat, g.lng], {
+        var marker = window.L.circleMarker(pos, {
           radius: inRoute ? 9 : 7,
           color: '#FFFFFF',
           weight: 2,
@@ -608,7 +616,8 @@
 
       if (savedRoute.length >= 2) {
         savedRoute.forEach(function (id) {
-          if (geo[id]) coords.push([geo[id].lat, geo[id].lng]);
+          var pos = latLngOf(id);
+          if (pos) coords.push(pos);
         });
         if (coords.length >= 2) {
           window.L.polyline(coords, { color: '#C85A32', weight: 3, dashArray: '6 6', opacity: 0.9 }).addTo(state.leafletLayerGroup);
@@ -617,8 +626,8 @@
     } else if (state.mapLayer === 'hotels' || state.mapLayer === 'villas') {
       var sourceObj = state.mapLayer === 'hotels' ? hotelsGuide : villasGuide;
       Object.keys(sourceObj).forEach(function (destId) {
-        var g = geo[destId];
-        if (!g) return;
+        var pos = latLngOf(destId);
+        if (!pos) return;
         var group = sourceObj[destId] || {};
         var flat = [];
         Object.keys(group).forEach(function (k) {
@@ -627,8 +636,8 @@
         flat.forEach(function (item, idx) {
           var angle = (idx + 1) * 2.1;
           var rad = 0.015 * Math.sqrt(idx + 1);
-          var lat = g.lat + Math.cos(angle) * rad;
-          var lng = g.lng + Math.sin(angle) * rad;
+          var lat = pos[0] + Math.cos(angle) * rad;
+          var lng = pos[1] + Math.sin(angle) * rad;
           var usd = getStayUsdByName(item.name);
           var marker = window.L.circleMarker([lat, lng], {
             radius: 6,
@@ -1075,7 +1084,16 @@
     var langPopover = document.getElementById('lang-popover');
     if (!locales || !list || !langBtn || !langPopover) return;
 
+    var applied = false;
     var applyLang = function (code) {
+      // Non-English locales are fetched on demand (see boot.js).
+      if (code && !locales[code] && window.SERENDIB_LOAD_LOCALE) {
+        window.SERENDIB_LOAD_LOCALE(code, function (ok) { if (ok) applyLang(code); });
+        if (applied) return;
+        code = 'en';
+      }
+      applied = true;
+      if (window.SERENDIB_ENSURE_SCRIPT_FONT) window.SERENDIB_ENSURE_SCRIPT_FONT(code);
       var loc = locales[code] || locales.en;
       if (!loc) return;
       document.documentElement.setAttribute('lang', loc.meta.code);
@@ -1119,7 +1137,9 @@
         langBtn.setAttribute('aria-expanded', 'false');
       }
     });
-    applyLang(getActiveLangCode());
+    var wanted = document.documentElement.getAttribute('lang');
+    var known = list.some(function (x) { return x.code === wanted; });
+    applyLang(known ? wanted : getActiveLangCode());
   }
 
   /* ------------------------------------------------------------------------
@@ -1317,6 +1337,11 @@
     initGallery();
     initStandaloneHeaderControls();
     renderPracticalInfo();
+    // The saved locale may still be downloading (see boot.js); re-render once it lands.
+    var pageLang = document.documentElement.getAttribute('lang');
+    if (pageLang && window.SERENDIB_LOCALES && !window.SERENDIB_LOCALES[pageLang] && window.SERENDIB_LOAD_LOCALE) {
+      window.SERENDIB_LOAD_LOCALE(pageLang, function (ok) { if (ok) renderPracticalInfo(); });
+    }
     initPlanEnhancements();
     initPwa();
 

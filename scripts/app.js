@@ -529,6 +529,17 @@
   }
 
   function switchLanguage(code, notify) {
+    // Non-English locales are fetched on demand (see boot.js). Keep showing
+    // the current language until the requested one arrives.
+    if (code && !LOCALES[code] && window.SERENDIB_LOAD_LOCALE) {
+      window.SERENDIB_LOAD_LOCALE(code, function (ok) {
+        if (ok) switchLanguage(code, notify);
+      });
+      if (state.locale) return;
+      code = 'en';
+    }
+    if (window.SERENDIB_ENSURE_SCRIPT_FONT) window.SERENDIB_ENSURE_SCRIPT_FONT(code);
+
     var locale = LOCALES[code] || LOCALES.en;
     if (!locale) return;
 
@@ -842,7 +853,7 @@
       var priceLabel = dest.pricePerNightUsd ? ' · $' + escapeHtml(dest.pricePerNightUsd) + '/nt' : '';
       return (
         '<article class="dest-card" data-dest-id="' + dest.id + '">' +
-        '<div class="dest-card__media" data-open-dossier="' + dest.id + '" role="button" tabindex="0" aria-label="' + dest.name + '">' + badgeHtml + '<img src="' + dest.image + '" alt="' + dest.imageAlt + '" decoding="async" /></div>' +
+        '<div class="dest-card__media" data-open-dossier="' + dest.id + '" role="button" tabindex="0" aria-label="' + dest.name + '">' + badgeHtml + '<img src="' + dest.image + '" alt="' + dest.imageAlt + '" loading="lazy" decoding="async" /></div>' +
         '<div class="dest-card__body">' +
         '<div class="dest-card__meta">' +
         '<span class="mono-label">' + dest.region + '</span>' +
@@ -4456,9 +4467,20 @@
     var timer = null;
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Slides after the first carry data-src so they don't compete with the
+    // first paint; load each one just before it is shown.
+    function ensureSlideLoaded(i) {
+      var img = slides[(i + slides.length) % slides.length].querySelector('img[data-src]');
+      if (!img) return;
+      img.src = img.getAttribute('data-src');
+      img.removeAttribute('data-src');
+    }
+
     function goTo(index) {
       var next = (index + slides.length) % slides.length;
       if (next === current) return;
+      ensureSlideLoaded(next);
+      ensureSlideLoaded(next + 1);
       slides[current].classList.remove('is-active');
       if (dots[current]) {
         dots[current].classList.remove('is-active');
@@ -4507,6 +4529,10 @@
       if (document.hidden) stopAuto();
       else startAuto();
     });
+
+    // Warm up the second slide once the page itself has finished loading.
+    if (document.readyState === 'complete') ensureSlideLoaded(1);
+    else window.addEventListener('load', function () { ensureSlideLoaded(1); }, { once: true });
 
     startAuto();
   }
