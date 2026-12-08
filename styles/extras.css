@@ -730,6 +730,79 @@
   }
 }
 
+.info-handbook-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--accent-terracotta);
+  background-color: var(--accent-soft-amber);
+}
+
+[data-theme="dark"] .info-handbook-card__icon {
+  color: var(--accent-tea);
+}
+
+.info-handbook-card__sources {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.info-handbook-card__sources-title {
+  margin: 0 0 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.info-handbook-card .info-handbook-card__sources ul {
+  list-style: none;
+  padding: 0;
+  gap: 0.15rem;
+}
+
+.info-handbook-card__sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 30px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--accent-terracotta);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--transition-fast);
+}
+
+[data-theme="dark"] .info-handbook-card__sources a {
+  color: var(--accent-tea);
+}
+
+.info-handbook-card__sources a:hover {
+  text-decoration-color: currentColor;
+}
+
+.info-handbook-card__sources a svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.info-checked-note {
+  margin: 1.1rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.info-checked-note:empty {
+  display: none;
+}
+
 /* Accessibility focus rings & Print / PDF Export */
 :focus-visible {
   outline: 2px solid var(--accent-terracotta);

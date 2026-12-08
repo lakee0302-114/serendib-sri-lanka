@@ -390,71 +390,94 @@
     { id: 'gal-12', cat: 'culture', title: 'Authentic Clay-Pot Rice & Curry', place: 'Colombo & Kandy', image: './assets/images/culture/rice-and-curry.jpg' }
   ];
 
+  // Facts and links verified against the official sources on 8 Dec 2026.
+  // Re-check them (especially ETA fees and SIM prices) before changing.
+  var PRACTICAL_INFO_CHECKED_ON = 'December 2026';
+
   var PRACTICAL_INFO = [
     {
       id: 'visa',
-      icon: '🛂',
       title: 'Visa & ETA Entry',
-      badge: 'Required Before Flight',
+      badge: 'Required before you fly',
       points: [
-        'Apply online at the official portal eta.gov.lk before departure (30-day tourist ETA).',
-        'Passport must have at least 6 months validity from your arrival date and a confirmed return ticket.',
-        'Citizens of 40 eligible countries receive a fee-free 30-day tourist ETA (still requires online approval).'
+        'Every visitor needs an Electronic Travel Authorization (ETA). Apply only on the government portal, eta.gov.lk.',
+        'Since 25 May 2026, nationals of 40 listed countries (including the UK, USA, Australia, India and Japan) get a free 30-day, double-entry tourist ETA. You still have to apply.',
+        'Your passport must be valid for at least 6 months from arrival, and you need an onward or return ticket.'
+      ],
+      links: [
+        { label: 'Apply for an ETA', url: 'https://eta.gov.lk/slvisa/' },
+        { label: 'ETA rules & free-ETA countries', url: 'https://eta.gov.lk/slvisa/visainfo/center.jsp?locale=en_US' },
+        { label: 'Department of Immigration & Emigration', url: 'https://www.immigration.gov.lk/' }
       ]
     },
     {
       id: 'sim',
-      icon: '📶',
-      title: 'SIM Cards & 4G/5G eSIM',
-      badge: 'Airport Arrival Hall',
+      title: 'SIM Cards & eSIM',
+      badge: 'Airport arrival lobby',
       points: [
-        'Dialog and Mobitel counters inside Bandaranaike Airport (CMB) arrivals lobby are open 24/7.',
-        'Tourist SIM / eSIM packs (~$6–$12 USD) include 30–50 GB of high-speed 4G data valid for 30 days.',
-        'Dialog has the widest rural coverage across Yala, Ella, Sigiriya, and hill-country train routes.'
+        'Dialog and SLT-Mobitel sell tourist SIMs and eSIMs in the Bandaranaike Airport (CMB) arrival lobby, just past customs. Bring your passport.',
+        'Tourist data plans cost about LKR 1,400–2,500 (roughly US$5–8) for 20–50 GB, valid for 30 days.',
+        'Both networks cover the main touring routes. Dialog is generally stronger in rural areas such as Yala and the hill country.'
+      ],
+      links: [
+        { label: 'Dialog tourist SIM & eSIM', url: 'https://dialog.lk/buy-best-tourist-sim-plan-in-sri-lanka' },
+        { label: 'SLT-Mobitel for visitors', url: 'https://www.sltmobitel.lk/visiting-sri-lanka' }
       ]
     },
     {
       id: 'money',
-      icon: '💳',
       title: 'Currency, ATMs & Tipping',
       badge: 'Sri Lankan Rupee (LKR)',
       points: [
-        'Cards (Visa/Mastercard) are widely accepted at hotels and cafés; carry LKR cash for tuk-tuks, local eateries, and temple donations.',
-        'Commercial Bank, Sampath, and HNB ATMs are reliable island-wide.',
-        'Tipping guide: 10% at restaurants if service charge isn’t added; LKR 1,500–3,000/day for a private chauffeur-guide.'
+        'Visa and Mastercard are widely accepted at hotels and cafés. Carry LKR cash for tuk-tuks, local eateries and temple donations.',
+        'Commercial Bank, Sampath and HNB ATMs are reliable island-wide.',
+        'Tipping: 10% at restaurants if no service charge is added; LKR 1,500–3,000 a day for a private chauffeur-guide.'
+      ],
+      links: [
+        { label: 'Official exchange rates (Central Bank)', url: 'https://www.cbsl.gov.lk/en/rates-and-indicators/exchange-rates' }
       ]
     },
     {
       id: 'transport',
-      icon: '🚂',
-      title: 'Getting Around: Trains, Tuk-Tuks & Cars',
-      badge: 'PickMe · Uber · Chauffeur',
+      title: 'Trains, Tuk-Tuks & Cars',
+      badge: 'Rail · PickMe · Chauffeur',
       points: [
-        'Use PickMe or Uber in Colombo, Kandy, and Galle for transparent metered tuk-tuk and car fares.',
-        'Mountain roads average 35–40 km/h: a private air-conditioned car with chauffeur-guide is the fastest, safest way between towns.',
-        'Reserve Kandy–Ella train seats 30 days in advance via Sri Lanka Railways or through our travel desk.'
+        'Use the PickMe or Uber apps in Colombo, Kandy and Galle for upfront tuk-tuk and car fares.',
+        'Hill roads average 35–40 km/h, so a private air-conditioned car with a chauffeur-guide is the fastest way between towns.',
+        'Reserved train seats (including Kandy–Ella) open 30 days ahead on the Sri Lanka Railways booking site: up to 5 seats per booking, paid by card.'
+      ],
+      links: [
+        { label: 'Book train seats (Sri Lanka Railways)', url: 'https://seatreservation.railway.gov.lk/' },
+        { label: 'PickMe', url: 'https://pickme.lk/' }
       ]
     },
     {
       id: 'plugs',
-      icon: '🔌',
-      title: 'Power Plugs, Water & Dress Code',
-      badge: '230V · Type D / M / G',
+      title: 'Power, Water & Dress Code',
+      badge: '230 V · Type D / G / M',
       points: [
-        'Sri Lanka uses 230V / 50Hz with Type G (UK 3-pin square) and Type D/M (3-pin round) sockets — bring a universal adapter.',
-        'Drink sealed bottled or hotel-filtered water; carry a reusable insulated bottle.',
-        'Temples require shoulders and knees covered plus removing shoes & hats (pack light socks for hot stone courtyards).'
+        'Mains power is 230 V / 50 Hz. Sockets are Type G (UK square 3-pin) and Type D/M (round 3-pin), so pack a universal adapter.',
+        'Drink sealed bottled or hotel-filtered water, not tap water.',
+        'At temples, cover shoulders and knees and remove shoes and hats. Light socks help on hot stone floors.'
+      ],
+      links: [
+        { label: 'Plug & voltage guide', url: 'https://www.worldstandards.eu/electricity/plug-voltage-by-country/sri-lanka/' },
+        { label: 'Temple of the Tooth visitor FAQ', url: 'https://sridaladamaligawa.lk/faq/' }
       ]
     },
     {
       id: 'safety',
-      icon: '🛟',
       title: 'Safety & Emergency Numbers',
-      badge: '24/7 Tourist Helplines',
+      badge: 'Emergency & helplines',
       points: [
-        'Tourist Police (24/7 English): 1912  |  Police Emergency: 119.',
-        'Free Island-wide Ambulance (Suwa Seriya): 1990.',
-        'Sri Lanka is warm and welcoming; keep valuables in hotel safes, heed red beach flags during monsoon swells, and use mosquito repellent at dusk.'
+        'Police emergency: 119. Ambulance (1990 Suwa Seriya, free and 24/7): 1990.',
+        'Tourism hotline 1912 (Sri Lanka Tourism) gives travel information and can connect you to the Tourist Police, who are also on 011 242 1451.',
+        'Keep valuables in the hotel safe, respect red flags on beaches during monsoon swells, and use mosquito repellent at dusk.'
+      ],
+      links: [
+        { label: 'Tourism hotline 1912', url: 'https://sltda.gov.lk/en/dial-1912' },
+        { label: 'Tourist Police', url: 'https://www.sltda.gov.lk/tourist-police' },
+        { label: '1990 Suwa Seriya ambulance', url: 'https://www.1990.lk/' }
       ]
     }
   ];
@@ -678,6 +701,7 @@
     REVIEWS: REVIEWS,
     GALLERY_ITEMS: GALLERY_ITEMS,
     PRACTICAL_INFO: PRACTICAL_INFO,
+    PRACTICAL_INFO_CHECKED_ON: PRACTICAL_INFO_CHECKED_ON,
     HOTEL_PRICES_USD: HOTEL_PRICES_USD,
     VILLA_PRICES_USD: VILLA_PRICES_USD,
     FOOD_PRICES_LKR: FOOD_PRICES_LKR,

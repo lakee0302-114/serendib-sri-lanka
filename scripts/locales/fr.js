@@ -693,7 +693,7 @@
           "badge": "Assistance 24/7",
           "title": "Sécurité & Numéros d’urgence",
           "points": [
-            "Police touristique : 1912  |  Police : 119.",
+            "Police : 119  |  Ligne d’information touristique 1912, qui peut aussi vous mettre en relation avec la police touristique (011 242 1451).",
             "Ambulance gratuite (Suwa Seriya) : 1990.",
             "Respectez les drapeaux rouges sur les plages pendant la mousson."
           ]

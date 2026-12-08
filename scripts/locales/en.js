@@ -656,28 +656,28 @@
       "ctaSub": "Combine monsoon-matched beaches, scenic hill trains, private villas, and a real-time trip budget estimate.",
       "ctaPlanBtn": "Open Trip Planner →",
       "ctaHomeBtn": "Back to Home",
-      "emergencyHeading": "24/7 Emergency & Official Contacts",
+      "emergencyHeading": "Emergency & Official Contacts",
       "items": [
         {
           "id": "visa",
           "icon": "🛂",
-          "badge": "Required Before Flight",
+          "badge": "Required before you fly",
           "title": "Visa & ETA Entry",
           "points": [
-            "Apply online at the official portal eta.gov.lk before departure (30-day tourist ETA).",
-            "Passport must have at least 6 months validity from arrival with a confirmed return ticket.",
-            "Citizens of 40 eligible countries receive a fee-free 30-day tourist ETA (online approval still required)."
+            "Every visitor needs an Electronic Travel Authorization (ETA). Apply only on the government portal, eta.gov.lk.",
+            "Since 25 May 2026, nationals of 40 listed countries (including the UK, USA, Australia, India and Japan) get a free 30-day, double-entry tourist ETA. You still have to apply.",
+            "Your passport must be valid for at least 6 months from arrival, and you need an onward or return ticket."
           ]
         },
         {
           "id": "sim",
           "icon": "📶",
-          "badge": "Airport Arrival Hall",
-          "title": "SIM Cards & 4G/5G eSIM",
+          "badge": "Airport arrival lobby",
+          "title": "SIM Cards & eSIM",
           "points": [
-            "Dialog and Mobitel counters inside Bandaranaike Airport (CMB) arrivals lobby are open 24/7.",
-            "Tourist SIM / eSIM packs (~$6–$12 USD) include 30–50 GB high-speed data valid for 30 days.",
-            "Dialog offers the strongest coverage across Yala, Ella, Sigiriya, and hill-country rail routes."
+            "Dialog and SLT-Mobitel sell tourist SIMs and eSIMs in the Bandaranaike Airport (CMB) arrival lobby, just past customs. Bring your passport.",
+            "Tourist data plans cost about LKR 1,400–2,500 (roughly US$5–8) for 20–50 GB, valid for 30 days.",
+            "Both networks cover the main touring routes. Dialog is generally stronger in rural areas such as Yala and the hill country."
           ]
         },
         {
@@ -699,7 +699,7 @@
           "points": [
             "Use PickMe or Uber in Colombo, Kandy, and Galle for metered tuk-tuk and car fares.",
             "Hill roads average 35–40 km/h: a private A/C car with chauffeur-guide is the fastest way between towns.",
-            "Reserve Kandy–Ella train seats 30 days ahead via Sri Lanka Railways or our Colombo desk."
+            "Reserved train seats (including Kandy–Ella) open 30 days ahead on the Sri Lanka Railways booking site: up to 5 seats per booking, paid by card."
           ]
         },
         {
@@ -716,11 +716,11 @@
         {
           "id": "safety",
           "icon": "🛟",
-          "badge": "24/7 Tourist Helplines",
+          "badge": "Emergency & helplines",
           "title": "Safety & Emergency Numbers",
           "points": [
-            "Tourist Police (24/7 English): 1912  |  Police Emergency: 119.",
-            "Free Island-wide Ambulance (Suwa Seriya): 1990.",
+            "Police emergency: 119  |  Tourism hotline 1912 (Sri Lanka Tourism), which can also connect you to the Tourist Police on 011 242 1451.",
+            "Free island-wide ambulance, 24/7 (1990 Suwa Seriya): 1990.",
             "Heed red flags on beaches during monsoon swells, keep valuables in hotel safes, and use mosquito repellent at dusk."
           ]
         }

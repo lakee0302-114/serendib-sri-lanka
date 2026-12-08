@@ -654,9 +654,12 @@
       }
       var marker = window.scrollY + 140;
       var activeId = '';
+      // Only highlight a link while the marker is inside its section, so
+      // sections without a nav link (Guides, Gallery, Reviews…) clear it.
       for (var i = 0; i < navSections.length; i++) {
-        if (navSections[i].section.offsetTop <= marker) {
-          activeId = navSections[i].section.id;
+        var sec = navSections[i].section;
+        if (sec.offsetTop <= marker && marker < sec.offsetTop + sec.offsetHeight) {
+          activeId = sec.id;
         }
       }
       navSections.forEach(function (item) {
@@ -1594,6 +1597,7 @@
   function syncRouteUI() {
     if (dom.routeCount) {
       dom.routeCount.textContent = String(state.savedStopIds.length);
+      dom.routeCount.hidden = state.savedStopIds.length === 0;
     }
     renderDestinations();
 

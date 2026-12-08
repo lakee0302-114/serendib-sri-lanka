@@ -6065,3 +6065,172 @@
 .culture-group__count {
   color: var(--ink-muted);
 }
+/* ==========================================================================
+   Header refinement
+   Quiet, borderless utility controls; a single primary action set apart by
+   a hairline rule; hidden zero-count badges. Unlayered on purpose so it sits
+   above the component-layer header rules for every page that shares them.
+   ========================================================================== */
+.site-header {
+  --hdr-rule: rgba(255, 255, 255, 0.28);
+  --hdr-hover: rgba(255, 255, 255, 0.12);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.site-header.is-scrolled {
+  --hdr-rule: var(--hairline-strong);
+  --hdr-hover: color-mix(in oklab, var(--ink-primary) 7%, transparent);
+}
+
+/* Brand: lighter wordmark, script set apart by a hairline */
+.site-header .brand-wordmark {
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+}
+
+.site-header .brand-sinhala {
+  padding-inline-start: 0.65rem;
+  border-inline-start: 1px solid var(--hdr-rule);
+  line-height: 1.1;
+  opacity: 0.7;
+}
+
+/* Primary navigation */
+.site-header .header-nav {
+  gap: clamp(1.1rem, 1.7vw, 2rem);
+}
+
+.site-header .header-nav a {
+  font-size: 0.8rem;
+  letter-spacing: 0.015em;
+  opacity: 0.78;
+}
+
+.site-header .header-nav a:hover,
+.site-header .header-nav a.is-nav-active,
+.site-header .header-nav a[aria-current="page"] {
+  opacity: 1;
+}
+
+.site-header .header-nav a::after {
+  bottom: -1px;
+  height: 1.5px;
+}
+
+.site-header .header-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Utility controls: text + icon, no outlines */
+.site-header .header-actions {
+  gap: 0.1rem;
+}
+
+.site-header .icon-pill-btn,
+.site-header .route-trigger,
+.site-header .menu-toggle {
+  height: 36px;
+  min-width: 36px;
+  padding-inline: 0.6rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.86;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.site-header .icon-pill-btn:hover,
+.site-header .route-trigger:hover,
+.site-header .menu-toggle:hover,
+.site-header .icon-pill-btn[aria-expanded="true"] {
+  background-color: var(--hdr-hover);
+  opacity: 1;
+}
+
+.site-header .theme-label {
+  display: none;
+}
+
+.site-header .route-count {
+  min-width: 17px;
+  height: 17px;
+  padding-inline: 4px;
+  font-size: 0.64rem;
+  font-weight: 600;
+}
+
+.site-header .route-count[hidden] {
+  display: none;
+}
+
+/* Primary action, separated from the utilities by a hairline rule */
+.site-header .header-cta {
+  position: relative;
+  margin-inline-start: 1.15rem;
+  min-height: 38px;
+  padding-block: 0.4rem;
+  padding-inline: 1.2rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.site-header .header-cta::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -0.7rem;
+  top: 9px;
+  bottom: 9px;
+  width: 1px;
+  background-color: var(--hdr-rule);
+  pointer-events: none;
+}
+
+.site-header .menu-toggle {
+  margin-inline-start: 0.2rem;
+}
+
+/* Seven nav links need room: use the menu until 1280px, and keep the
+   Saved / Sign-in controls icon-only until there is space for labels. */
+@media (min-width: 1080px) and (max-width: 1279px) {
+  .site-header .header-nav {
+    display: none;
+  }
+
+  .site-header .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 1439px) {
+  .site-header .route-trigger__label,
+  .site-header .account-trigger__label {
+    display: none;
+  }
+}
+
+/* Reading-progress hairline only once the header is solid */
+.site-header:not(.is-scrolled) .scroll-progress {
+  opacity: 0;
+}
+
+@media (max-width: 639px) {
+  .site-header .header-actions {
+    gap: 0;
+  }
+
+  .site-header .brand-wordmark {
+    letter-spacing: 0.22em;
+  }
+
+  .site-header .icon-pill-btn,
+  .site-header .route-trigger,
+  .site-header .menu-toggle {
+    min-width: 34px;
+    padding-inline: 0.32rem;
+  }
+}

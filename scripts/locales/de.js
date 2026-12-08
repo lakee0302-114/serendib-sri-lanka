@@ -693,7 +693,7 @@
           "badge": "24/7 Notfallhilfe",
           "title": "Sicherheit & Notrufnummern",
           "points": [
-            "Touristenpolizei: 1912  |  Polizei-Notruf: 119.",
+            "Polizei-Notruf: 119  |  Tourismus-Hotline 1912, die Sie auch mit der Touristenpolizei (011 242 1451) verbindet.",
             "Kostenloser Krankenwagen (Suwa Seriya): 1990.",
             "Rote Badeflaggen während des Monsuns stets beachten."
           ]

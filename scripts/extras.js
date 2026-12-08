@@ -987,6 +987,18 @@
     return 'en';
   }
 
+  // Line icons (24px grid, 1.6 stroke) matching the header's icon set.
+  var INFO_ICONS = {
+    visa: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 17h7"/>',
+    sim: '<path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="8.5" y="11" width="7" height="6" rx="1"/>',
+    money: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',
+    transport: '<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 13.5v.01M15 13.5v.01M8 16l-2 5M16 16l2 5"/>',
+    plugs: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v4"/>',
+    safety: '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M12 9v5M9.5 11.5h5"/>'
+  };
+
+  var EXTERNAL_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+
   function renderPracticalInfo() {
     var grid = document.getElementById('practical-info-grid');
     if (!grid) return;
@@ -995,19 +1007,39 @@
     var pUi = (loc && loc.ui && loc.ui.practicalInfo) || null;
     var listItems = (pUi && Array.isArray(pUi.items) && pUi.items.length) ? pUi.items : EXTRAS.PRACTICAL_INFO;
 
+    // Official links are language-neutral: take them from the shared data by id.
+    var linksById = {};
+    EXTRAS.PRACTICAL_INFO.forEach(function (base) { linksById[base.id] = base.links || []; });
+
     grid.innerHTML = listItems.map(function (sec) {
+      sec = Object.assign({}, sec, { links: sec.links || linksById[sec.id] || [] });
       var list = sec.points.map(function (pt) { return '<li>' + esc(pt) + '</li>'; }).join('');
+      var icon = INFO_ICONS[sec.id]
+        ? '<span class="info-handbook-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + INFO_ICONS[sec.id] + '</svg></span>'
+        : '<span></span>';
+      var links = (sec.links || []).map(function (l) {
+        return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' +
+          esc(l.label) + EXTERNAL_ICON + '<span class="sr-only"> (opens in a new tab)</span></a></li>';
+      }).join('');
       return (
         '<article class="info-handbook-card">' +
-        '<div class="extra-card__meta">' +
-        '<span style="font-size:1.5rem;" aria-hidden="true">' + sec.icon + '</span>' +
+        '<div class="extra-card__meta">' + icon +
         '<span class="extra-tag">' + esc(sec.badge) + '</span>' +
         '</div>' +
         '<h3 class="extra-card__title">' + esc(sec.title) + '</h3>' +
         '<ul>' + list + '</ul>' +
+        (links
+          ? '<div class="info-handbook-card__sources"><p class="info-handbook-card__sources-title">Official sources</p><ul>' + links + '</ul></div>'
+          : '') +
         '</article>'
       );
     }).join('');
+
+    var note = document.getElementById('practical-info-checked');
+    if (note && EXTRAS.PRACTICAL_INFO_CHECKED_ON) {
+      note.textContent = 'Details checked against official sources in ' + EXTRAS.PRACTICAL_INFO_CHECKED_ON +
+        '. Rules and prices change, so confirm on the linked sites before you travel.';
+    }
   }
 
   function initStandaloneHeaderControls() {

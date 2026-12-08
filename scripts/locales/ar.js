@@ -693,7 +693,7 @@
           "badge": "24/7 Tourist Helplines",
           "title": "Safety & Emergency Numbers",
           "points": [
-            "Tourist Police (24/7 English): 1912  |  Police Emergency: 119.",
+            "Police emergency: 119  |  Tourism hotline 1912 (Sri Lanka Tourism), which can also connect you to the Tourist Police on 011 242 1451.",
             "Free Island-wide Ambulance (Suwa Seriya): 1990.",
             "Heed red flags on beaches during monsoon swells, keep valuables in hotel safes, and use mosquito repellent at dusk."
           ]
