@@ -91,11 +91,11 @@
 
       <nav class="header-nav" aria-label="Primary Navigation">
         <a href="#atlas" data-i18n="nav.atlas">Places</a>
-        <a href="#hotels" data-i18n="nav.hotels">Hotels</a>
-        <a href="#villas" data-i18n="nav.villas">Villas</a>
         <a href="#culture" data-i18n="nav.culture">Food &amp; Traditions</a>
         <a href="#compass" data-i18n="nav.compass">When to Go</a>
         <a href="#itineraries" data-i18n="nav.itineraries">Sample Trips</a>
+        <a href="#hotels" data-i18n="nav.hotels">Hotels</a>
+        <a href="#villas" data-i18n="nav.villas">Villas</a>
         <a href="./info" data-i18n="nav.travelInfo">Travel Info</a>
       </nav>
 
@@ -202,10 +202,10 @@
 
     <nav class="mobile-nav__links" aria-label="Mobile sections">
       <a href="#atlas"><em style="font-style:normal;" data-i18n="nav.atlas">Places</em> <span>01</span></a>
-      <a href="#hotels"><em style="font-style:normal;" data-i18n="nav.hotels">Hotels</em> <span>02</span></a>
-      <a href="#villas"><em style="font-style:normal;" data-i18n="nav.villas">Villas</em> <span>03</span></a>
-      <a href="#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>04</span></a>
-      <a href="#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>05</span></a>
+      <a href="#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>02</span></a>
+      <a href="#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>03</span></a>
+      <a href="#hotels"><em style="font-style:normal;" data-i18n="nav.hotels">Hotels</em> <span>04</span></a>
+      <a href="#villas"><em style="font-style:normal;" data-i18n="nav.villas">Villas</em> <span>05</span></a>
       <a href="./info"><em style="font-style:normal;" data-i18n="nav.travelInfo">Travel Info</em> <span>06</span></a>
       <a href="#contact" data-open-planner><em style="font-style:normal;" data-i18n="nav.planJourney">Plan Trip</em> <span>07</span></a>
       <a href="./profile" id="mobile-account-trigger"><em style="font-style:normal;" data-i18n="account.navAccountMobile">My Profile &amp; Sign In</em> <span>08</span></a>
@@ -361,92 +361,75 @@
       </div>
     </section>
 
-    <!-- 3-Star & 5-Star Hotels Directory -->
-    <section class="section" id="hotels" aria-labelledby="hotels-heading">
+    <!-- Interactive Island Map (Leaflet + OpenStreetMap) -->
+    <section class="section" id="island-map" aria-labelledby="island-map-heading">
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
-            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;" data-i18n="hotels.eyebrow">STAYS BY CATEGORY</span>
-            <h2 class="display-serif section-heading" id="hotels-heading">
-              <span data-i18n="hotels.titleStart">3-Star, 4-Star &amp; 5-Star Hotels</span>
-              <em data-i18n="hotels.titleEm">near each place</em>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">INTERACTIVE ISLAND MAP</span>
+            <h2 class="display-serif section-heading" id="island-map-heading">
+              Explore Sri Lanka <em>on the map</em>
             </h2>
-            <p class="section-sub-hint" data-i18n="hotels.subHint">Search by hotel or destination, filter by stars, or check live dates directly on Booking.com &amp; maps.</p>
+            <p class="section-sub-hint">Switch between places, hotels and villas, or see your saved route on the map.</p>
           </div>
-
-          <div class="hotels-controls">
-            <div class="ux-search-wrap ux-search-wrap--compact" role="search">
-              <svg class="ux-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7.5"></circle>
-                <path d="M20 20l-4.2-4.2"></path>
-              </svg>
-              <input type="search" id="hotels-search" class="ux-search-input" data-i18n-placeholder="hotels.searchPlaceholder" placeholder="Search hotel or place..." aria-label="Search hotels" autocomplete="off" />
-              <button type="button" id="hotels-search-clear" class="ux-search-clear" aria-label="Clear hotel search" hidden>&times;</button>
-            </div>
-            <div class="filter-rail" id="hotels-filters" role="group" aria-label="Filter hotels by star rating">
-              <button type="button" class="filter-chip is-active" data-hotel-star="all" data-i18n="hotels.filterAll">All Stays</button>
-              <button type="button" class="filter-chip" data-hotel-star="5" data-i18n="hotels.filter5">5-Star Luxury</button>
-              <button type="button" class="filter-chip" data-hotel-star="4" data-i18n="hotels.filter4">4-Star Boutique</button>
-              <button type="button" class="filter-chip" data-hotel-star="3" data-i18n="hotels.filter3">3-Star Comfort</button>
-            </div>
-            <select id="hotels-dest-select" class="hotels-select" aria-label="Filter hotels by destination">
-              <option value="all">All Destinations</option>
-            </select>
+          <div class="filter-rail" id="island-map-filters" role="group" aria-label="Map layers">
+            <button type="button" class="filter-chip is-active" data-map-layer="places">Places (20)</button>
+            <button type="button" class="filter-chip" data-map-layer="hotels">Hotels</button>
+            <button type="button" class="filter-chip" data-map-layer="villas">Villas</button>
+            <button type="button" class="filter-chip" data-map-layer="route">My Route</button>
           </div>
         </div>
-
-        <div class="hotels-grid" id="hotels-grid" aria-live="polite"></div>
-
-        <div class="atlas-expand-wrap" id="hotels-expand-wrap" hidden>
-          <button type="button" class="btn btn--outline atlas-expand-btn" id="hotels-expand-btn"></button>
+        <div class="island-leaflet-shell" data-reveal>
+          <div id="island-map-canvas" class="island-map-canvas" aria-label="Interactive map of Sri Lanka destinations"></div>
         </div>
       </div>
     </section>
 
-    <!-- Luxury, Semi-Luxury & Budget Villas Directory -->
-    <section class="section section--sand" id="villas" aria-labelledby="villas-heading">
+    <!-- Activities & Experiences -->
+    <section class="section section--sand" id="activities" aria-labelledby="activities-heading">
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
-            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;" data-i18n="villas.eyebrow">PRIVATE VILLAS BY TIER</span>
-            <h2 class="display-serif section-heading" id="villas-heading">
-              <span data-i18n="villas.titleStart">Luxury, Semi-Luxury &amp; Budget Villas</span>
-              <em data-i18n="villas.titleEm">near each place</em>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">THINGS TO DO</span>
+            <h2 class="display-serif section-heading" id="activities-heading">
+              Things to Do <em>Around the Island</em>
             </h2>
-            <p class="section-sub-hint" data-i18n="villas.subHint">Sri Lankan villas listed on Booking.com. Filter by tier or area, or check live dates.</p>
+            <p class="section-sub-hint">Whale watching, 4x4 leopard safaris, scenic blue trains, rainforest rafting, surf coaching, and tea estate tastings.</p>
           </div>
-
-          <div class="hotels-controls">
-            <div class="ux-search-wrap ux-search-wrap--compact" role="search">
-              <svg class="ux-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7.5"></circle>
-                <path d="M20 20l-4.2-4.2"></path>
-              </svg>
-              <input type="search" id="villas-search" class="ux-search-input" data-i18n-placeholder="villas.searchPlaceholder" placeholder="Search villa or place..." aria-label="Search villas" autocomplete="off" />
-              <button type="button" id="villas-search-clear" class="ux-search-clear" aria-label="Clear villa search" hidden>&times;</button>
-            </div>
-            <div class="filter-rail" id="villas-filters" role="group" aria-label="Filter villas by tier">
-              <button type="button" class="filter-chip is-active" data-villa-tier="all" data-i18n="villas.filterAll">All Villas</button>
-              <button type="button" class="filter-chip" data-villa-tier="luxury" data-i18n="villas.filterLuxury">Luxury</button>
-              <button type="button" class="filter-chip" data-villa-tier="semiLuxury" data-i18n="villas.filterSemi">Semi-Luxury</button>
-              <button type="button" class="filter-chip" data-villa-tier="budget" data-i18n="villas.filterBudget">Budget</button>
-            </div>
-            <select id="villas-dest-select" class="hotels-select" aria-label="Filter villas by destination">
-              <option value="all">All Destinations</option>
-            </select>
+          <div class="filter-rail" id="activities-filters" role="group" aria-label="Filter activities">
+            <button type="button" class="filter-chip is-active" data-act-cat="all">All (8)</button>
+            <button type="button" class="filter-chip" data-act-cat="ocean">Ocean</button>
+            <button type="button" class="filter-chip" data-act-cat="wildlife">Wildlife</button>
+            <button type="button" class="filter-chip" data-act-cat="highlands">Highlands</button>
+            <button type="button" class="filter-chip" data-act-cat="adventure">Adventure</button>
+            <button type="button" class="filter-chip" data-act-cat="culture">Culture</button>
           </div>
         </div>
-
-        <div class="hotels-grid" id="villas-grid" aria-live="polite"></div>
-
-        <div class="atlas-expand-wrap" id="villas-expand-wrap" hidden>
-          <button type="button" class="btn btn--outline atlas-expand-btn" id="villas-expand-btn"></button>
+        <div class="extras-grid extras-grid--4" id="activities-grid" aria-live="polite"></div>
+        <div class="atlas-expand-wrap" id="activities-expand-wrap" hidden>
+          <button type="button" class="btn btn--outline atlas-expand-btn" id="activities-expand-btn"></button>
         </div>
+      </div>
+    </section>
+
+    <!-- Wildlife & Safari Guide -->
+    <section class="section" id="wildlife" aria-labelledby="wildlife-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">WILDLIFE &amp; SAFARI GUIDE</span>
+            <h2 class="display-serif section-heading" id="wildlife-heading">
+              National Parks &amp; <em>Peak Sightings</em>
+            </h2>
+            <p class="section-sub-hint">Compare the best parks for leopards, wild elephants and blue whales, by season, with tips from local rangers.</p>
+          </div>
+        </div>
+        <div class="extras-grid extras-grid--4" id="wildlife-grid"></div>
       </div>
     </section>
 
     <!-- Authentic Sri Lankan Cuisine & Living Traditions -->
-    <section class="section" id="culture" aria-labelledby="culture-heading">
+    <section class="section section--sand" id="culture" aria-labelledby="culture-heading">
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
@@ -499,70 +482,25 @@
       </div>
     </section>
 
-    <!-- Interactive Island Map (Leaflet + OpenStreetMap) -->
-    <section class="section section--sand" id="island-map" aria-labelledby="island-map-heading">
+    <!-- Sri Lanka Festival Calendar -->
+    <section class="section" id="festivals" aria-labelledby="festivals-heading">
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
-            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">INTERACTIVE ISLAND MAP</span>
-            <h2 class="display-serif section-heading" id="island-map-heading">
-              Explore Sri Lanka <em>on the map</em>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">CULTURAL CALENDAR</span>
+            <h2 class="display-serif section-heading" id="festivals-heading">
+              Sri Lanka <em>Festival Calendar</em>
             </h2>
-            <p class="section-sub-hint">Switch between places, hotels and villas, or see your saved route on the map.</p>
+            <p class="section-sub-hint">Time your journey around Esala Perahera, Vesak lanterns, Avurudu New Year, Poson, or Nallur chariot processions.</p>
           </div>
-          <div class="filter-rail" id="island-map-filters" role="group" aria-label="Map layers">
-            <button type="button" class="filter-chip is-active" data-map-layer="places">Places (20)</button>
-            <button type="button" class="filter-chip" data-map-layer="hotels">Hotels</button>
-            <button type="button" class="filter-chip" data-map-layer="villas">Villas</button>
-            <button type="button" class="filter-chip" data-map-layer="route">My Route</button>
-          </div>
-        </div>
-        <div class="island-leaflet-shell" data-reveal>
-          <div id="island-map-canvas" class="island-map-canvas" aria-label="Interactive map of Sri Lanka destinations"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Activities & Experiences -->
-    <section class="section" id="activities" aria-labelledby="activities-heading">
-      <div class="container">
-        <div class="section-header-split" data-reveal>
-          <div>
-            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">THINGS TO DO</span>
-            <h2 class="display-serif section-heading" id="activities-heading">
-              Things to Do <em>Around the Island</em>
-            </h2>
-            <p class="section-sub-hint">Whale watching, 4x4 leopard safaris, scenic blue trains, rainforest rafting, surf coaching, and tea estate tastings.</p>
-          </div>
-          <div class="filter-rail" id="activities-filters" role="group" aria-label="Filter activities">
-            <button type="button" class="filter-chip is-active" data-act-cat="all">All (8)</button>
-            <button type="button" class="filter-chip" data-act-cat="ocean">Ocean</button>
-            <button type="button" class="filter-chip" data-act-cat="wildlife">Wildlife</button>
-            <button type="button" class="filter-chip" data-act-cat="highlands">Highlands</button>
-            <button type="button" class="filter-chip" data-act-cat="adventure">Adventure</button>
-            <button type="button" class="filter-chip" data-act-cat="culture">Culture</button>
+          <div class="filter-rail" id="festival-filters" role="group" aria-label="Filter festivals by season">
+            <button type="button" class="filter-chip is-active" data-fest-q="all">All Year (8)</button>
+            <button type="button" class="filter-chip" data-fest-q="q1">Jan – Apr</button>
+            <button type="button" class="filter-chip" data-fest-q="q2">May – Jul</button>
+            <button type="button" class="filter-chip" data-fest-q="q3">Aug – Dec</button>
           </div>
         </div>
-        <div class="extras-grid extras-grid--4" id="activities-grid" aria-live="polite"></div>
-        <div class="atlas-expand-wrap" id="activities-expand-wrap" hidden>
-          <button type="button" class="btn btn--outline atlas-expand-btn" id="activities-expand-btn"></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Wildlife & Safari Guide -->
-    <section class="section section--sand" id="wildlife" aria-labelledby="wildlife-heading">
-      <div class="container">
-        <div class="section-header-split" data-reveal>
-          <div>
-            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">WILDLIFE &amp; SAFARI GUIDE</span>
-            <h2 class="display-serif section-heading" id="wildlife-heading">
-              National Parks &amp; <em>Peak Sightings</em>
-            </h2>
-            <p class="section-sub-hint">Compare the best parks for leopards, wild elephants and blue whales, by season, with tips from local rangers.</p>
-          </div>
-        </div>
-        <div class="extras-grid extras-grid--4" id="wildlife-grid"></div>
+        <div class="extras-grid extras-grid--4" id="festivals-grid"></div>
       </div>
     </section>
 
@@ -669,30 +607,8 @@
       </div>
     </section>
 
-    <!-- Sri Lanka Festival Calendar -->
-    <section class="section section--sand" id="festivals" aria-labelledby="festivals-heading">
-      <div class="container">
-        <div class="section-header-split" data-reveal>
-          <div>
-            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">CULTURAL CALENDAR</span>
-            <h2 class="display-serif section-heading" id="festivals-heading">
-              Sri Lanka <em>Festival Calendar</em>
-            </h2>
-            <p class="section-sub-hint">Time your journey around Esala Perahera, Vesak lanterns, Avurudu New Year, Poson, or Nallur chariot processions.</p>
-          </div>
-          <div class="filter-rail" id="festival-filters" role="group" aria-label="Filter festivals by season">
-            <button type="button" class="filter-chip is-active" data-fest-q="all">All Year (8)</button>
-            <button type="button" class="filter-chip" data-fest-q="q1">Jan – Apr</button>
-            <button type="button" class="filter-chip" data-fest-q="q2">May – Jul</button>
-            <button type="button" class="filter-chip" data-fest-q="q3">Aug – Dec</button>
-          </div>
-        </div>
-        <div class="extras-grid extras-grid--4" id="festivals-grid"></div>
-      </div>
-    </section>
-
     <!-- Sample Itineraries -->
-    <section class="section" id="itineraries" aria-labelledby="itineraries-heading">
+    <section class="section section--sand" id="itineraries" aria-labelledby="itineraries-heading">
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
@@ -708,8 +624,92 @@
       </div>
     </section>
 
+    <!-- 3-Star & 5-Star Hotels Directory -->
+    <section class="section" id="hotels" aria-labelledby="hotels-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;" data-i18n="hotels.eyebrow">STAYS BY CATEGORY</span>
+            <h2 class="display-serif section-heading" id="hotels-heading">
+              <span data-i18n="hotels.titleStart">3-Star, 4-Star &amp; 5-Star Hotels</span>
+              <em data-i18n="hotels.titleEm">near each place</em>
+            </h2>
+            <p class="section-sub-hint" data-i18n="hotels.subHint">Search by hotel or destination, filter by stars, or check live dates directly on Booking.com &amp; maps.</p>
+          </div>
+
+          <div class="hotels-controls">
+            <div class="ux-search-wrap ux-search-wrap--compact" role="search">
+              <svg class="ux-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <path d="M20 20l-4.2-4.2"></path>
+              </svg>
+              <input type="search" id="hotels-search" class="ux-search-input" data-i18n-placeholder="hotels.searchPlaceholder" placeholder="Search hotel or place..." aria-label="Search hotels" autocomplete="off" />
+              <button type="button" id="hotels-search-clear" class="ux-search-clear" aria-label="Clear hotel search" hidden>&times;</button>
+            </div>
+            <div class="filter-rail" id="hotels-filters" role="group" aria-label="Filter hotels by star rating">
+              <button type="button" class="filter-chip is-active" data-hotel-star="all" data-i18n="hotels.filterAll">All Stays</button>
+              <button type="button" class="filter-chip" data-hotel-star="5" data-i18n="hotels.filter5">5-Star Luxury</button>
+              <button type="button" class="filter-chip" data-hotel-star="4" data-i18n="hotels.filter4">4-Star Boutique</button>
+              <button type="button" class="filter-chip" data-hotel-star="3" data-i18n="hotels.filter3">3-Star Comfort</button>
+            </div>
+            <select id="hotels-dest-select" class="hotels-select" aria-label="Filter hotels by destination">
+              <option value="all">All Destinations</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hotels-grid" id="hotels-grid" aria-live="polite"></div>
+
+        <div class="atlas-expand-wrap" id="hotels-expand-wrap" hidden>
+          <button type="button" class="btn btn--outline atlas-expand-btn" id="hotels-expand-btn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luxury, Semi-Luxury & Budget Villas Directory -->
+    <section class="section section--sand" id="villas" aria-labelledby="villas-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;" data-i18n="villas.eyebrow">PRIVATE VILLAS BY TIER</span>
+            <h2 class="display-serif section-heading" id="villas-heading">
+              <span data-i18n="villas.titleStart">Luxury, Semi-Luxury &amp; Budget Villas</span>
+              <em data-i18n="villas.titleEm">near each place</em>
+            </h2>
+            <p class="section-sub-hint" data-i18n="villas.subHint">Sri Lankan villas listed on Booking.com. Filter by tier or area, or check live dates.</p>
+          </div>
+
+          <div class="hotels-controls">
+            <div class="ux-search-wrap ux-search-wrap--compact" role="search">
+              <svg class="ux-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <path d="M20 20l-4.2-4.2"></path>
+              </svg>
+              <input type="search" id="villas-search" class="ux-search-input" data-i18n-placeholder="villas.searchPlaceholder" placeholder="Search villa or place..." aria-label="Search villas" autocomplete="off" />
+              <button type="button" id="villas-search-clear" class="ux-search-clear" aria-label="Clear villa search" hidden>&times;</button>
+            </div>
+            <div class="filter-rail" id="villas-filters" role="group" aria-label="Filter villas by tier">
+              <button type="button" class="filter-chip is-active" data-villa-tier="all" data-i18n="villas.filterAll">All Villas</button>
+              <button type="button" class="filter-chip" data-villa-tier="luxury" data-i18n="villas.filterLuxury">Luxury</button>
+              <button type="button" class="filter-chip" data-villa-tier="semiLuxury" data-i18n="villas.filterSemi">Semi-Luxury</button>
+              <button type="button" class="filter-chip" data-villa-tier="budget" data-i18n="villas.filterBudget">Budget</button>
+            </div>
+            <select id="villas-dest-select" class="hotels-select" aria-label="Filter villas by destination">
+              <option value="all">All Destinations</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hotels-grid" id="villas-grid" aria-live="polite"></div>
+
+        <div class="atlas-expand-wrap" id="villas-expand-wrap" hidden>
+          <button type="button" class="btn btn--outline atlas-expand-btn" id="villas-expand-btn"></button>
+        </div>
+      </div>
+    </section>
+
     <!-- Travel Guides / Blog -->
-    <section class="section section--sand" id="guides" aria-labelledby="guides-heading">
+    <section class="section" id="guides" aria-labelledby="guides-heading">
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
@@ -721,6 +721,39 @@
           </div>
         </div>
         <div class="extras-grid extras-grid--4" id="guides-grid"></div>
+      </div>
+    </section>
+
+    <!-- Practical Tips -->
+    <section class="section section--sand" id="field-notes" aria-labelledby="notes-heading">
+      <div class="container notes-layout" data-reveal>
+        <div>
+          <h2 class="display-serif section-heading" id="notes-heading">
+            <span data-i18n="fieldNotes.titleStart">Travel answers</span>
+            <em data-i18n="fieldNotes.titleEm">from Colombo</em>
+          </h2>
+          <div class="entry-info">
+            <h3 class="entry-info__title" data-i18n="entry.heading">Before you fly: visa and entry</h3>
+            <div data-entry-info></div>
+          </div>
+          <p style="margin-top:1.1rem;">
+            <a href="./info" class="btn btn--outline">Open Practical Info Handbook (SIM, Plugs, Safety &amp; Trains) &rarr;</a>
+          </p>
+        </div>
+
+        <div class="accordion-list" id="accordion-list"></div>
+      </div>
+      <div class="container" style="margin-top:2.5rem;" data-reveal>
+        <div class="section-header-split" style="margin-bottom:1.25rem;">
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.35rem;" data-i18n="practicalInfo.eyebrow">PRACTICAL TRAVEL HANDBOOK</span>
+            <h3 class="display-serif section-heading" style="font-size:clamp(1.45rem, 2.4vw, 2rem);">
+              <span data-i18n="practicalInfo.titleStart">Sri Lanka Essentials</span> 
+              <em data-i18n="practicalInfo.titleEm">Before You Fly</em>
+            </h3>
+          </div>
+        </div>
+        <div class="extras-grid extras-grid--3" id="practical-info-grid"></div>
       </div>
     </section>
 
@@ -763,39 +796,6 @@
           </div>
         </div>
         <div class="extras-grid extras-grid--4" id="reviews-grid"></div>
-      </div>
-    </section>
-
-    <!-- Practical Tips -->
-    <section class="section" id="field-notes" aria-labelledby="notes-heading">
-      <div class="container notes-layout" data-reveal>
-        <div>
-          <h2 class="display-serif section-heading" id="notes-heading">
-            <span data-i18n="fieldNotes.titleStart">Travel answers</span>
-            <em data-i18n="fieldNotes.titleEm">from Colombo</em>
-          </h2>
-          <div class="entry-info">
-            <h3 class="entry-info__title" data-i18n="entry.heading">Before you fly: visa and entry</h3>
-            <div data-entry-info></div>
-          </div>
-          <p style="margin-top:1.1rem;">
-            <a href="./info" class="btn btn--outline">Open Practical Info Handbook (SIM, Plugs, Safety &amp; Trains) &rarr;</a>
-          </p>
-        </div>
-
-        <div class="accordion-list" id="accordion-list"></div>
-      </div>
-      <div class="container" style="margin-top:2.5rem;" data-reveal>
-        <div class="section-header-split" style="margin-bottom:1.25rem;">
-          <div>
-            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.35rem;" data-i18n="practicalInfo.eyebrow">PRACTICAL TRAVEL HANDBOOK</span>
-            <h3 class="display-serif section-heading" style="font-size:clamp(1.45rem, 2.4vw, 2rem);">
-              <span data-i18n="practicalInfo.titleStart">Sri Lanka Essentials</span> 
-              <em data-i18n="practicalInfo.titleEm">Before You Fly</em>
-            </h3>
-          </div>
-        </div>
-        <div class="extras-grid extras-grid--3" id="practical-info-grid"></div>
       </div>
     </section>
 
@@ -851,10 +851,10 @@
           <h3 class="mono-label footer-heading" data-i18n="footer.colExplore">Explore</h3>
           <ul class="footer-links">
             <li><a href="#atlas" data-i18n="nav.atlas">Places</a></li>
-            <li><a href="#hotels" data-i18n="nav.hotels">Hotels</a></li>
-            <li><a href="#villas" data-i18n="nav.villas">Villas</a></li>
             <li><a href="#compass" data-i18n="nav.compass">Seasons</a></li>
             <li><a href="#itineraries" data-i18n="nav.itineraries">Routes</a></li>
+            <li><a href="#hotels" data-i18n="nav.hotels">Hotels</a></li>
+            <li><a href="#villas" data-i18n="nav.villas">Villas</a></li>
             <li><a href="#field-notes" data-i18n="nav.fieldNotes">Tips</a></li>
           </ul>
         </div>
