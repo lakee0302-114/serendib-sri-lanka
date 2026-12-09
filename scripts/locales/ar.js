@@ -6,7 +6,7 @@
     "label": "Arabic",
     "native": "العربية",
     "dir": "rtl",
-    "pageTitle": "Serendib Travels | جولات ومخطط رحلات سريلانكا"
+    "pageTitle": "Ceylora Travels | جولات ومخطط رحلات سريلانكا"
   },
   "ui": {
     "brandSub": "سريلانكا",
@@ -34,7 +34,7 @@
       "lightLabel": "نهاري"
     },
     "hero": {
-      "coord": "07°57'25\"N · 80°45'35\"E — SERENDIB",
+      "coord": "07°57'25\"N · 80°45'35\"E — CEYLORA",
       "titleStart": "رحلتك في",
       "titleEm": "سريلانكا",
       "subtitle": "أطلس موسمي يأخذك من القلاع الصخرية القديمة إلى شعاب الجنوب المرجانية.",
@@ -209,7 +209,7 @@
       "emailUsBtn": "راسلنا بالبريد",
       "whatsappBtn": "راسلنا على واتساب",
       "nightsMismatch": "تواريخك تشمل {dates} ليالٍ، لكن مجموع ليالي الأماكن هو {places}. عدّل الليالي في الخطوة 2 أو أرسل الخطة كما هي.",
-      "eyebrow": "SERENDIB TRAVELS",
+      "eyebrow": "CEYLORA TRAVELS",
       "title": "صمّم رحلتك الخاصة في سريلانكا",
       "closeLabel": "إغلاق المخطط",
       "step1Tab": "1. التواريخ والنمط",
@@ -409,7 +409,7 @@
       "colRegions": "المناطق",
       "colDesk": "المكتب",
       "deskNote": "كولومبو · غالي · كاندي",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
       "privacy": "سياسة الخصوصية",
       "terms": "شروط الخدمة",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

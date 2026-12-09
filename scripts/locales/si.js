@@ -9,7 +9,7 @@
     "label": "Sinhala",
     "native": "සිංහල",
     "dir": "ltr",
-    "pageTitle": "Serendib Travels | ශ්‍රී ලංකා සංචාර සහ ගමන් සැලසුම්"
+    "pageTitle": "Ceylora Travels | ශ්‍රී ලංකා සංචාර සහ ගමන් සැලසුම්"
   },
   "ui": {
     "brandSub": "ශ්‍රී ලංකා",
@@ -37,7 +37,7 @@
       "lightLabel": "දිවා"
     },
     "hero": {
-      "coord": "SERENDIB TRAVELS · කොළඹ",
+      "coord": "CEYLORA TRAVELS · කොළඹ",
       "titleStart": "ශ්‍රී ලංකාව පුරා ඔබේ",
       "titleEm": "සුන්දර සංචාරය.",
       "subtitle": "පෞද්ගලික රියදුරු-මාර්ගෝපදේශකයන්, කඳුරට දුම්රිය ගමන්, වනජීවී සෆාරි සහ වෙරළබඩ නවාතැන්.",
@@ -212,7 +212,7 @@
       "emailUsBtn": "Email us",
       "whatsappBtn": "WhatsApp us",
       "nightsMismatch": "Your dates cover {dates} nights, but your places add up to {places} nights. Adjust the nights in step 2, or send the plan as it is.",
-      "eyebrow": "SERENDIB TRAVELS",
+      "eyebrow": "CEYLORA TRAVELS",
       "title": "ඔබේ ශ්‍රී ලංකා සංචාරය සැලසුම් කරන්න",
       "closeLabel": "Close trip builder",
       "step1Tab": "1. දින සහ විලාසය",
@@ -412,7 +412,7 @@
       "colRegions": "ප්‍රධාන කලාප",
       "colDesk": "සම්බන්ධ වන්න",
       "deskNote": "Colombo 03 · Kandy · Galle",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
       "privacy": "පෞද්ගලිකත්ව ප්‍රතිපත්තිය",
       "terms": "සේවා කොන්දේසි",
       "cookieText": "මෙම වෙබ් අඩවිය Firebase පිවිසුම සඳහා පමණක් කුකියක් භාවිතා කරයි. වෙළඳ දැන්වීම් කුකීස් භාවිතා නොකෙරේ.",

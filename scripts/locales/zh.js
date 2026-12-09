@@ -6,7 +6,7 @@
     "label": "Chinese",
     "native": "中文",
     "dir": "ltr",
-    "pageTitle": "Serendib Travels | 斯里兰卡自由行与包车路线规划"
+    "pageTitle": "Ceylora Travels | 斯里兰卡自由行与包车路线规划"
   },
   "ui": {
     "brandSub": "斯里兰卡",
@@ -34,7 +34,7 @@
       "lightLabel": "日间"
     },
     "hero": {
-      "coord": "07°57'25\"N · 80°45'35\"E — SERENDIB",
+      "coord": "07°57'25\"N · 80°45'35\"E — CEYLORA",
       "titleStart": "斯里兰卡",
       "titleEm": "环岛行程",
       "subtitle": "随季风而行的斯里兰卡图册：从空中王城到南部珊瑚海岸。",
@@ -209,7 +209,7 @@
       "emailUsBtn": "发送邮件",
       "whatsappBtn": "WhatsApp 联系",
       "nightsMismatch": "您的日期为 {dates} 晚，但所选目的地合计 {places} 晚。请在第 2 步调整晚数，或直接发送当前行程。",
-      "eyebrow": "SERENDIB TRAVELS",
+      "eyebrow": "CEYLORA TRAVELS",
       "title": "定制您的斯里兰卡专属路线",
       "closeLabel": "关闭规划室",
       "step1Tab": "1. 日期与风格",
@@ -409,7 +409,7 @@
       "colRegions": "地区",
       "colDesk": "顾问台",
       "deskNote": "科伦坡 · 加勒 · 康提",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
       "privacy": "隐私政策",
       "terms": "服务条款",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

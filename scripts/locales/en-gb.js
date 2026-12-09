@@ -8,7 +8,7 @@
     label: 'English (UK)',
     native: 'English (UK)',
     dir: 'ltr',
-    pageTitle: 'Serendib Travels | Private Sri Lanka Tours & Route Planner'
+    pageTitle: 'Ceylora Travels | Private Sri Lanka Tours & Route Planner'
   });
   if (clone.ui && clone.ui.itineraries) {
     clone.ui.itineraries.titleEm = 'built to customise';

@@ -1,4 +1,4 @@
-/* Serendib Travels - Firebase Realtime Database & Auth */
+/* Ceylora Travels - Firebase Realtime Database & Auth */
 
 (function () {
   'use strict';

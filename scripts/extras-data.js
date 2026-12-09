@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SERENDIB TRAVELS — Extended Travel Suite Data
+   CEYLORA TRAVELS — Extended Travel Suite Data
    Covers: Currency Converter, Live Weather Hubs, Practical Info, Reviews,
    Travel Guides, Festival Calendar, Activities, Wildlife Safari & Gallery
    ========================================================================== */

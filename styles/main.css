@@ -1,4 +1,4 @@
-/* Serendib Travels - Main Stylesheet */
+/* Ceylora Travels - Main Stylesheet */
 
 @layer reset, base, components, utilities;
 
@@ -4438,7 +4438,7 @@
     margin-top: 0.1rem;
   }
 
-  /* Custom Serendib Calendar Popover */
+  /* Custom Ceylora Calendar Popover */
   .cal-field-wrap {
     position: relative;
     width: 100%;

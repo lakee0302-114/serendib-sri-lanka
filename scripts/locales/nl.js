@@ -6,7 +6,7 @@
     "label": "Dutch",
     "native": "Nederlands",
     "dir": "ltr",
-    "pageTitle": "Serendib Travels | Sri Lanka Rondreizen & Routeplanner"
+    "pageTitle": "Ceylora Travels | Sri Lanka Rondreizen & Routeplanner"
   },
   "ui": {
     "brandSub": "Sri Lanka",
@@ -34,7 +34,7 @@
       "lightLabel": "Dag"
     },
     "hero": {
-      "coord": "07°57'25\"N · 80°45'35\"E — SERENDIB",
+      "coord": "07°57'25\"N · 80°45'35\"E — CEYLORA",
       "titleStart": "Ontdek",
       "titleEm": "Sri Lanka",
       "subtitle": "Seizoensatlas van vijfde-eeuwse rotspaleizen tot zuidelijke koraalriffen.",
@@ -209,7 +209,7 @@
       "emailUsBtn": "Stuur een e-mail",
       "whatsappBtn": "Stuur een WhatsApp",
       "nightsMismatch": "Uw data omvatten {dates} nachten, maar uw plaatsen tellen op tot {places}. Pas de nachten aan in stap 2 of verstuur het plan zoals het is.",
-      "eyebrow": "SERENDIB TRAVELS",
+      "eyebrow": "CEYLORA TRAVELS",
       "title": "Stel uw Sri Lanka-reis samen",
       "closeLabel": "Sluit reisplanner",
       "step1Tab": "1. Data & Stijl",
@@ -409,7 +409,7 @@
       "colRegions": "Regio’s",
       "colDesk": "Desk",
       "deskNote": "Colombo · Galle · Kandy",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
       "privacy": "Privacybeleid",
       "terms": "Voorwaarden",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
@@ -1603,7 +1603,7 @@
   "itineraries": {
     "classic-arc": {
       "number": "ROUTE 01",
-      "title": "Klassieke Serendib-Ronde",
+      "title": "Klassieke Ceylora-Ronde",
       "duration": "09D / 08N",
       "season": "Dec–Apr · Eerste Keer",
       "pace": "Trein + Chauffeur",

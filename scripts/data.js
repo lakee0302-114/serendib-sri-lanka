@@ -1,4 +1,4 @@
-/* Serendib Travels - Sri Lanka Destinations & Seasonal Weather Data */
+/* Ceylora Travels - Sri Lanka Destinations & Seasonal Weather Data */
 
 (function () {
   var DESTINATIONS_META = [

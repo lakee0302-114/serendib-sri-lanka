@@ -1,4 +1,4 @@
-/* Serendib Travels - Staff Admin Portal */
+/* Ceylora Travels - Staff Admin Portal */
 
 (function () {
   'use strict';
@@ -446,13 +446,13 @@
     var text = [
       'Ayubowan ' + item.name + ',',
       '',
-      'Thank you for your Serendib Sri Lanka inquiry (' + item.refCode + ') for ' + item.month + '.',
+      'Thank you for your Ceylora Sri Lanka inquiry (' + item.refCode + ') for ' + item.month + '.',
       'Proposed route: ' + stopsLine,
       item.nights > 0 ? 'Duration: ' + item.nights + ' nights / ' + (item.travelers || 2) + ' guests' : '',
       quoteVal ? 'Estimated package guide: USD ' + Number(quoteVal).toLocaleString('en-US') : '',
       '',
       'Warm regards,',
-      'Serendib Travel Desk'
+      'Ceylora Travel Desk'
     ].filter(Boolean).join('\n');
 
     if (navigator.clipboard && navigator.clipboard.writeText) {

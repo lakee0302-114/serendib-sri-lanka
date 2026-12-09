@@ -1,4 +1,4 @@
-/* Serendib Travels — Offline-First PWA Service Worker */
+/* Ceylora Travels — Offline-First PWA Service Worker */
 const CACHE_NAME = 'serendib-pwa-v1';
 const CORE_ASSETS = [
   './',

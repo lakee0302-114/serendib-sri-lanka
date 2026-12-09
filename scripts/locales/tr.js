@@ -9,7 +9,7 @@
     "label": "Turkish",
     "native": "Türkçe",
     "dir": "ltr",
-    "pageTitle": "Serendib Travels | Sri Lanka Turları ve Rota Planlayıcı"
+    "pageTitle": "Ceylora Travels | Sri Lanka Turları ve Rota Planlayıcı"
   },
   "ui": {
     "brandSub": "Sri Lanka",
@@ -37,7 +37,7 @@
       "lightLabel": "Gündüz"
     },
     "hero": {
-      "coord": "SERENDIB TRAVELS · COLOMBO",
+      "coord": "CEYLORA TRAVELS · COLOMBO",
       "titleStart": "Sri Lanka",
       "titleEm": "Yolculuğunuz.",
       "subtitle": "Özel şoför-rehberler, manzaralı dağ trenleri, vahşi yaşam safarileri ve sahil konaklamaları.",
@@ -212,7 +212,7 @@
       "emailUsBtn": "Email us",
       "whatsappBtn": "WhatsApp us",
       "nightsMismatch": "Your dates cover {dates} nights, but your places add up to {places} nights. Adjust the nights in step 2, or send the plan as it is.",
-      "eyebrow": "SERENDIB TRAVELS",
+      "eyebrow": "CEYLORA TRAVELS",
       "title": "Sri Lanka Rotanızı Planlayın",
       "closeLabel": "Close trip builder",
       "step1Tab": "1. Tarih ve Stil",
@@ -412,7 +412,7 @@
       "colRegions": "Regions",
       "colDesk": "Contact",
       "deskNote": "Colombo 03 · Kandy · Galle",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
       "privacy": "Gizlilik Politikası",
       "terms": "Kullanım Koşulları",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

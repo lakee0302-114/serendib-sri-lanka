@@ -6,7 +6,7 @@
     "label": "Tamil",
     "native": "தமிழ்",
     "dir": "ltr",
-    "pageTitle": "Serendib Travels | இலங்கை சுற்றுலா & பயணத் திட்டம்"
+    "pageTitle": "Ceylora Travels | இலங்கை சுற்றுலா & பயணத் திட்டம்"
   },
   "ui": {
     "brandSub": "இலங்கை",
@@ -34,7 +34,7 @@
       "lightLabel": "பகல்"
     },
     "hero": {
-      "coord": "07°57'25\"N · 80°45'35\"E — SERENDIB",
+      "coord": "07°57'25\"N · 80°45'35\"E — CEYLORA",
       "titleStart": "இலங்கை",
       "titleEm": "சுற்றுலா",
       "subtitle": "பழமையான மலைக் கோட்டைகளிலிருந்து தென் கடற்கரை வரையான பருவ பயண வழிகாட்டி.",
@@ -209,7 +209,7 @@
       "emailUsBtn": "மின்னஞ்சல் அனுப்பு",
       "whatsappBtn": "WhatsApp இல் தொடர்புகொள்",
       "nightsMismatch": "உங்கள் திகதிகள் {dates} இரவுகள்; ஆனால் தெரிவுசெய்த இடங்களின் கூட்டுத்தொகை {places} இரவுகள். படி 2 இல் இரவுகளை மாற்றுங்கள் அல்லது அப்படியே அனுப்புங்கள்.",
-      "eyebrow": "SERENDIB TRAVELS",
+      "eyebrow": "CEYLORA TRAVELS",
       "title": "உங்கள் இலங்கைப் பயணத்தை வடிவமைக்கவும்",
       "closeLabel": "திட்டமிடலை மூடு",
       "step1Tab": "1. தேதி & பாணி",
@@ -409,7 +409,7 @@
       "colRegions": "பகுதிகள்",
       "colDesk": "தொடர்பு",
       "deskNote": "கொழும்பு · காலி · கண்டி",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
       "privacy": "தனியுரிமைக் கொள்கை",
       "terms": "சேவை விதிமுறைகள்",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

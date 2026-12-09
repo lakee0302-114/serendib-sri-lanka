@@ -1,4 +1,4 @@
-/* Serendib Travels - Main Client Script */
+/* Ceylora Travels - Main Client Script */
 
 (function () {
   'use strict';
@@ -554,7 +554,7 @@
       document.documentElement.setAttribute('lang', locale.meta.code);
       document.documentElement.setAttribute('dir', locale.meta.dir);
       document.title = isPlanPage() && locale.ui && locale.ui.planner && locale.ui.planner.title
-        ? (locale.ui.planner.title + ' | Serendib Travels')
+        ? (locale.ui.planner.title + ' | Ceylora Travels')
         : locale.meta.pageTitle;
       dom.brandSub.textContent = locale.ui.brandSub;
 
@@ -2608,7 +2608,7 @@
       '<div class="pd-page">' +
       '<header class="pd-header">' +
       '<div>' +
-      '<div class="pd-kicker">SERENDIB TRAVELS \u00B7 \u0DC1\u0DCA\u200D\u0DBB\u0DD3 \u0DBD\u0D82\u0D9A\u0DCF</div>' +
+      '<div class="pd-kicker">CEYLORA TRAVELS \u00B7 \u0DC1\u0DCA\u200D\u0DBB\u0DD3 \u0DBD\u0D82\u0D9A\u0DCF</div>' +
       '<h1 class="pd-title">' + escapeHtml(opts.title || 'Sri Lanka Private Journey') + '</h1>' +
       '<p class="pd-subtitle">' + escapeHtml(opts.subtitle || 'Day-by-Day Travel Plan') + '</p>' +
       '</div>' +
@@ -2634,7 +2634,7 @@
         : '') +
       '<section class="pd-days">' + daysHtml + '</section>' +
       '<footer class="pd-footer">' +
-      '<span>Serendib Travels (Pvt) Ltd \u00B7 Private Sri Lanka Journeys</span>' +
+      '<span>Ceylora Travels (Pvt) Ltd \u00B7 Private Sri Lanka Journeys</span>' +
       '<span>serendib-sri-lanka-three.vercel.app</span>' +
       '</footer>' +
       '</div>';
@@ -2736,7 +2736,7 @@
     if (state.planner.departureDate) dateParts.push(p.departureDateLabel + ': ' + state.planner.departureDate);
 
     var lines = [
-      'SERENDIB SRI LANKA — DAY-BY-DAY TRIP PLAN' + (refCode ? ' (' + refCode + ')' : ''),
+      'CEYLORA SRI LANKA — DAY-BY-DAY TRIP PLAN' + (refCode ? ' (' + refCode + ')' : ''),
       statusLabel + ' · ' + p.startHubLabel + ': ' + hubLabel,
       'Month: ' + m.fullName + ' (' + m.headline + ')' + (dateParts.length ? ' · ' + dateParts.join(' · ') : ''),
       'Guests & Stay: ' + state.planner.travelers + ' ' + p.summaryMetaTravelers + ' · ' + p.summaryMetaNights + ': ' + formatNights(nights) + ' · ' + stayTitle,
@@ -4089,11 +4089,11 @@
       var routeSummary = stops.length ? stops.join(' -> ') : 'Custom Sri Lanka Route';
       var thankYouText =
         'Dear ' + name + ',\n\n' +
-        'Thank you for planning your Sri Lanka journey with Serendib Travels!\n\n' +
+        'Thank you for planning your Sri Lanka journey with Ceylora Travels!\n\n' +
         'We have received your trip plan (' + refCode + ') for ' + routeSummary +
         (activeNights ? ' (' + activeNights + ' nights)' : '') + '.\n' +
         'Our travel specialists will review your itinerary and get back to you within 24 hours.\n\n' +
-        'Warm regards,\nSerendib Travels Team';
+        'Warm regards,\nCeylora Travels Team';
       return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(ownerEmail), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -4101,7 +4101,7 @@
           name: name,
           email: email,
           _replyto: email,
-          _subject: 'New Serendib Trip Inquiry — ' + refCode,
+          _subject: 'New Ceylora Trip Inquiry — ' + refCode,
           _autoresponse: thankYouText,
           message: buildBlueprintText(refCode)
         })
@@ -4713,7 +4713,7 @@
 
   function formatSavedTripPlainText(trip) {
     var lines = [
-      'SERENDIB SRI LANKA — SAVED TRIP (' + trip.refCode + ')',
+      'CEYLORA SRI LANKA — SAVED TRIP (' + trip.refCode + ')',
       'Month: ' + trip.month + (trip.arrivalDate ? ' (' + trip.arrivalDate + (trip.departureDate ? ' to ' + trip.departureDate : '') + ')' : ''),
       'Guests & Duration: ' + (trip.travelers || 2) + ' travelers · ' + (trip.nights || 0) + ' nights',
       'Stay: ' + (trip.stayDisplay || trip.stayTier || '—'),

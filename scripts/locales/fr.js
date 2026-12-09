@@ -6,7 +6,7 @@
     "label": "French",
     "native": "Français",
     "dir": "ltr",
-    "pageTitle": "Serendib Travels | Circuits & Itinéraires au Sri Lanka"
+    "pageTitle": "Ceylora Travels | Circuits & Itinéraires au Sri Lanka"
   },
   "ui": {
     "brandSub": "Sri Lanka",
@@ -34,7 +34,7 @@
       "lightLabel": "Jour"
     },
     "hero": {
-      "coord": "07°57'25\"N · 80°45'35\"E — SERENDIB",
+      "coord": "07°57'25\"N · 80°45'35\"E — CEYLORA",
       "titleStart": "Voyagez au",
       "titleEm": "Sri Lanka",
       "subtitle": "Un atlas saisonnier des citadelles antiques aux récifs du sud.",
@@ -209,7 +209,7 @@
       "emailUsBtn": "Nous écrire par e-mail",
       "whatsappBtn": "Nous écrire sur WhatsApp",
       "nightsMismatch": "Vos dates couvrent {dates} nuits, mais vos étapes en totalisent {places}. Ajustez les nuits à l’étape 2 ou envoyez le plan tel quel.",
-      "eyebrow": "SERENDIB TRAVELS",
+      "eyebrow": "CEYLORA TRAVELS",
       "title": "Composez votre itinéraire au Sri Lanka",
       "closeLabel": "Fermer le planificateur",
       "step1Tab": "1. Dates & Style",
@@ -409,7 +409,7 @@
       "colRegions": "Régions",
       "colDesk": "Bureau",
       "deskNote": "Colombo · Galle · Kandy",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
       "privacy": "Politique de confidentialité",
       "terms": "Conditions d’utilisation",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
@@ -1603,7 +1603,7 @@
   "itineraries": {
     "classic-arc": {
       "number": "CIRCUIT 01",
-      "title": "Boucle Classique Serendib",
+      "title": "Boucle Classique Ceylora",
       "duration": "09J / 08N",
       "season": "Déc–Avr · Premier Voyage",
       "pace": "Train + Chauffeur Privé",

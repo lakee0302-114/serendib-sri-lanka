@@ -6,7 +6,7 @@
     "label": "Italian",
     "native": "Italiano",
     "dir": "ltr",
-    "pageTitle": "Serendib Travels | Itinerari e Viaggi in Sri Lanka"
+    "pageTitle": "Ceylora Travels | Itinerari e Viaggi in Sri Lanka"
   },
   "ui": {
     "brandSub": "Sri Lanka",
@@ -34,7 +34,7 @@
       "lightLabel": "Giorno"
     },
     "hero": {
-      "coord": "07°57'25\"N · 80°45'35\"E — SERENDIB",
+      "coord": "07°57'25\"N · 80°45'35\"E — CEYLORA",
       "titleStart": "Viaggia in",
       "titleEm": "Sri Lanka",
       "subtitle": "Atlante stagionale dalle cittadelle antiche alle barriere coralline del sud.",
@@ -209,7 +209,7 @@
       "emailUsBtn": "Scrivici un’e-mail",
       "whatsappBtn": "Scrivici su WhatsApp",
       "nightsMismatch": "Le tue date coprono {dates} notti, ma i luoghi ne sommano {places}. Modifica le notti al passo 2 oppure invia il piano così com’è.",
-      "eyebrow": "SERENDIB TRAVELS",
+      "eyebrow": "CEYLORA TRAVELS",
       "title": "Progetta il tuo viaggio in Sri Lanka",
       "closeLabel": "Chiudi pianificatore",
       "step1Tab": "1. Date e Stile",
@@ -409,7 +409,7 @@
       "colRegions": "Regioni",
       "colDesk": "Ufficio",
       "deskNote": "Colombo · Galle · Kandy",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
       "privacy": "Privacy",
       "terms": "Termini di servizio",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
@@ -1603,7 +1603,7 @@
   "itineraries": {
     "classic-arc": {
       "number": "ROTTA 01",
-      "title": "Arco Classico Serendib",
+      "title": "Arco Classico Ceylora",
       "duration": "09G / 08N",
       "season": "Dic–Apr · Primo Viaggio",
       "pace": "Treno + Autista",

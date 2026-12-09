@@ -6,7 +6,7 @@
     "label": "Korean",
     "native": "한국어",
     "dir": "ltr",
-    "pageTitle": "Serendib Travels | 스리랑카 맞춤 여행 & 일정 플래너"
+    "pageTitle": "Ceylora Travels | 스리랑카 맞춤 여행 & 일정 플래너"
   },
   "ui": {
     "brandSub": "스리랑카",
@@ -34,7 +34,7 @@
       "lightLabel": "주간"
     },
     "hero": {
-      "coord": "07°57'25\"N · 80°45'35\"E — SERENDIB",
+      "coord": "07°57'25\"N · 80°45'35\"E — CEYLORA",
       "titleStart": "스리랑카",
       "titleEm": "맞춤 여행",
       "subtitle": "고대 하늘 요새부터 남부 산호 해변까지, 계절풍에 맞춘 아틀라스.",
@@ -209,7 +209,7 @@
       "emailUsBtn": "이메일 보내기",
       "whatsappBtn": "WhatsApp으로 문의",
       "nightsMismatch": "선택한 날짜는 {dates}박이지만 방문지의 합계는 {places}박입니다. 2단계에서 숙박 수를 조정하거나 그대로 보내세요.",
-      "eyebrow": "SERENDIB TRAVELS",
+      "eyebrow": "CEYLORA TRAVELS",
       "title": "나만의 스리랑카 일정을 설계하세요",
       "closeLabel": "플래너 닫기",
       "step1Tab": "1. 일정·스타일",
@@ -409,7 +409,7 @@
       "colRegions": "지역",
       "colDesk": "안내",
       "deskNote": "콜롬보 · 갈레 · 캔디",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
       "privacy": "개인정보처리방침",
       "terms": "이용약관",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

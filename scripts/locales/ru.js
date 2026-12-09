@@ -6,7 +6,7 @@
     "label": "Russian",
     "native": "Русский",
     "dir": "ltr",
-    "pageTitle": "Serendib Travels | Туры и маршруты по Шри-Ланке"
+    "pageTitle": "Ceylora Travels | Туры и маршруты по Шри-Ланке"
   },
   "ui": {
     "brandSub": "Шри-Ланка",
@@ -34,7 +34,7 @@
       "lightLabel": "День"
     },
     "hero": {
-      "coord": "07°57'25\"N · 80°45'35\"E — SERENDIB",
+      "coord": "07°57'25\"N · 80°45'35\"E — CEYLORA",
       "titleStart": "Путешествие по",
       "titleEm": "Шри-Ланке",
       "subtitle": "Сезонный путеводитель от древних скальных крепостей до коралловых бухт юга.",
@@ -209,7 +209,7 @@
       "emailUsBtn": "Написать на почту",
       "whatsappBtn": "Написать в WhatsApp",
       "nightsMismatch": "Ночей по вашим датам: {dates}, а по выбранным местам: {places}. Измените число ночей на шаге 2 или отправьте план как есть.",
-      "eyebrow": "SERENDIB TRAVELS",
+      "eyebrow": "CEYLORA TRAVELS",
       "title": "Спланируйте маршрут по Шри-Ланке",
       "closeLabel": "Закрыть конструктор",
       "step1Tab": "1. Даты и стиль",
@@ -409,7 +409,7 @@
       "colRegions": "Регионы",
       "colDesk": "Связь",
       "deskNote": "Коломбо · Галле · Канди",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
       "privacy": "Конфиденциальность",
       "terms": "Условия",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

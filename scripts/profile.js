@@ -1,4 +1,4 @@
-/* Serendib Travels - Dedicated My Profile Page */
+/* Ceylora Travels - Dedicated My Profile Page */
 
 (function () {
   'use strict';
@@ -321,7 +321,7 @@
 
   function buildTripSummaryText(trip) {
     var lines = [
-      'Serendib Travels — Trip Reference: ' + (trip.refCode || ''),
+      'Ceylora Travels — Trip Reference: ' + (trip.refCode || ''),
       'Route: ' + ((trip.stops || []).join(' -> ') || 'Custom Sri Lanka Route'),
       'Month / Dates: ' + (trip.arrivalDate ? (trip.arrivalDate + (trip.departureDate ? ' to ' + trip.departureDate : '')) : (trip.month || '')),
       'Duration: ' + (trip.nights || 0) + ' nights · Travelers: ' + (trip.travelers || 2),
@@ -383,7 +383,7 @@
       '<div class="pd-page">' +
       '<header class="pd-header">' +
       '<div>' +
-      '<div class="pd-kicker">SERENDIB TRAVELS \u00B7 \u0DC1\u0DCA\u200D\u0DBB\u0DD3 \u0DBD\u0D82\u0D9A\u0DCF</div>' +
+      '<div class="pd-kicker">CEYLORA TRAVELS \u00B7 \u0DC1\u0DCA\u200D\u0DBB\u0DD3 \u0DBD\u0D82\u0D9A\u0DCF</div>' +
       '<h1 class="pd-title">' + escapeHtml(routeNames || 'Sri Lanka Private Journey') + '</h1>' +
       '<p class="pd-subtitle">' + escapeHtml(monthObj.headline || 'Bespoke Day-by-Day Travel Blueprint') + '</p>' +
       '</div>' +
@@ -407,7 +407,7 @@
         : '') +
       '<section class="pd-days">' + daysHtml + '</section>' +
       '<footer class="pd-footer">' +
-      '<span>Serendib Travels (Pvt) Ltd \u00B7 Private Sri Lanka Journeys</span>' +
+      '<span>Ceylora Travels (Pvt) Ltd \u00B7 Private Sri Lanka Journeys</span>' +
       '<span>serendib-sri-lanka-three.vercel.app</span>' +
       '</footer>' +
       '</div>';

@@ -6,7 +6,7 @@
     "label": "Hindi",
     "native": "हिन्दी",
     "dir": "ltr",
-    "pageTitle": "Serendib Travels | श्रीलंका टूर और रूट प्लानर"
+    "pageTitle": "Ceylora Travels | श्रीलंका टूर और रूट प्लानर"
   },
   "ui": {
     "brandSub": "श्रीलंका",
@@ -34,7 +34,7 @@
       "lightLabel": "दिन"
     },
     "hero": {
-      "coord": "07°57'25\"N · 80°45'35\"E — SERENDIB",
+      "coord": "07°57'25\"N · 80°45'35\"E — CEYLORA",
       "titleStart": "श्रीलंका",
       "titleEm": "यात्रा योजना",
       "subtitle": "प्राचीन पाषाण दुर्गों से दक्षिणी प्रवाल तटों तक मानसून-स्मार्ट एटलस।",
@@ -209,7 +209,7 @@
       "emailUsBtn": "ईमेल करें",
       "whatsappBtn": "WhatsApp करें",
       "nightsMismatch": "आपकी तारीखों में {dates} रातें हैं, पर चुने स्थानों का योग {places} रातें है। चरण 2 में रातें बदलें या योजना ऐसे ही भेजें।",
-      "eyebrow": "SERENDIB TRAVELS",
+      "eyebrow": "CEYLORA TRAVELS",
       "title": "अपनी श्रीलंका यात्रा तैयार करें",
       "closeLabel": "प्लानर बंद करें",
       "step1Tab": "1. तिथि व शैली",
@@ -409,7 +409,7 @@
       "colRegions": "क्षेत्र",
       "colDesk": "डेस्क",
       "deskNote": "कोलंबो · गॉल · कैंडी",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
       "privacy": "गोपनीयता नीति",
       "terms": "सेवा की शर्तें",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

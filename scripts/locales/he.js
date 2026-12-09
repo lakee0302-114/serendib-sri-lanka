@@ -9,7 +9,7 @@
     "label": "Hebrew",
     "native": "עברית",
     "dir": "rtl",
-    "pageTitle": "Serendib Travels | טיולים פרטיים בסרי לנקה"
+    "pageTitle": "Ceylora Travels | טיולים פרטיים בסרי לנקה"
   },
   "ui": {
     "brandSub": "סרי לנקה",
@@ -37,7 +37,7 @@
       "lightLabel": "יום"
     },
     "hero": {
-      "coord": "SERENDIB TRAVELS · COLOMBO",
+      "coord": "CEYLORA TRAVELS · COLOMBO",
       "titleStart": "המסע שלכם ברחבי",
       "titleEm": "סרי לנקה.",
       "subtitle": "נהגים-מדריכים פרטיים, רכבות הרים ציוריות, ספארי חיות בר וריזורטים על החוף.",
@@ -212,7 +212,7 @@
       "emailUsBtn": "Email us",
       "whatsappBtn": "WhatsApp us",
       "nightsMismatch": "Your dates cover {dates} nights, but your places add up to {places} nights. Adjust the nights in step 2, or send the plan as it is.",
-      "eyebrow": "SERENDIB TRAVELS",
+      "eyebrow": "CEYLORA TRAVELS",
       "title": "תכננו את המסע שלכם בסרי לנקה",
       "closeLabel": "Close trip builder",
       "step1Tab": "1. תאריכים וסגנון",
@@ -412,7 +412,7 @@
       "colRegions": "Regions",
       "colDesk": "Contact",
       "deskNote": "Colombo 03 · Kandy · Galle",
-      "copyright": "© 2026 Serendib Travels (Pvt) Ltd",
+      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
       "privacy": "מדיניות פרטיות",
       "terms": "תנאי שימוש",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

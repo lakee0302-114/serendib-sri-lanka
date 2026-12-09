@@ -1,5 +1,5 @@
 ﻿/* TEAM */
-Developer: Serendib Travels Team
+Developer: Ceylora Travels Team
 Location: Colombo, Sri Lanka
 
 /* SITE */
