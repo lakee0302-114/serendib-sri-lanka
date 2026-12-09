@@ -84,12 +84,18 @@
   overflow-y: visible;
 }
 
+/* Desktop: the trip summary follows you down the page instead of scrolling
+   away and leaving an empty column. Top clears the fixed site header,
+   bottom clears the sticky planner footer. */
 @media (min-width: 920px) {
   .plan-page-shell .planner-aside {
-    position: static;
-    align-self: stretch;
-    max-height: none;
-    overflow-y: visible;
+    position: sticky;
+    top: 84px;
+    align-self: start;
+    max-height: calc(100dvh - 84px - 88px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
   }
 }
 

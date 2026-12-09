@@ -72,6 +72,9 @@
       foodPrefs: [],
       interests: [],
       modalRegion: 'all',
+      destQuery: '',
+      destExpanded: false,
+      openStops: {},
       nightsByStop: loadSavedNights(),
       sending: false,
       customStay: '',
@@ -3346,6 +3349,86 @@
     }
   }
 
+  /* Planner step 2: "add places" grid with search and a short first view. */
+  var PLANNER_DEST_PREVIEW = 12;
+
+  function plannerDestMatches(dest, query) {
+    if (!query) return true;
+    var hay = [dest.name, dest.region, dest.regionKey, dest.tagline, dest.imageAlt]
+      .filter(Boolean).join(' ').toLowerCase();
+    return query.split(/\s+/).every(function (word) { return hay.indexOf(word) !== -1; });
+  }
+
+  // After the route above the grid grows or shrinks, put the tapped card back
+  // where the finger was so the list does not jump.
+  function keepPlannerCardInView(stopId, beforeTop) {
+    if (!dom.plannerDestGrid || typeof beforeTop !== 'number') return;
+    var el = dom.plannerDestGrid.querySelector('[data-pln-stop="' + stopId + '"]');
+    if (!el) return;
+    var delta = el.getBoundingClientRect().top - beforeTop;
+    if (Math.abs(delta) < 2) return;
+    var stage = document.getElementById('planner-stage');
+    if (stage && stage.scrollHeight > stage.clientHeight + 1 && window.getComputedStyle(stage).overflowY !== 'visible') {
+      stage.scrollBy({ top: delta, behavior: 'instant' });
+    } else {
+      window.scrollBy({ top: delta, behavior: 'instant' });
+    }
+  }
+
+  function renderPlannerDestGrid(p) {
+    if (!dom.plannerDestGrid) return;
+    var nightsUnit = state.locale.ui.atlas.nightsUnit;
+    var query = String(state.planner.destQuery || '').trim().toLowerCase();
+    var filteredDest = getMergedDestinations().filter(function (d) {
+      return (state.planner.modalRegion === 'all' || d.regionKey === state.planner.modalRegion) &&
+        plannerDestMatches(d, query);
+    });
+    var limited = !query && !state.planner.destExpanded && filteredDest.length > PLANNER_DEST_PREVIEW;
+    var shown = limited ? filteredDest.slice(0, PLANNER_DEST_PREVIEW) : filteredDest;
+
+    var html = shown.map(function (dest) {
+      var selected = state.savedStopIds.indexOf(dest.id) !== -1;
+      return (
+        '<button type="button" class="planner-dest-card ' + (selected ? 'is-selected' : '') + '" data-pln-stop="' + dest.id + '" aria-pressed="' + selected + '">' +
+        '<div class="planner-dest-card__thumb">' +
+        '<img src="' + dest.image + '" alt="' + dest.imageAlt + '" loading="lazy" decoding="async" />' +
+        '<span class="planner-dest-card__check" aria-hidden="true">' + (selected ? '&#10003;' : '+') + '</span>' +
+        '</div>' +
+        '<div class="planner-dest-card__info">' +
+        '<div class="planner-dest-card__meta"><span>' + dest.number + ' · ' + dest.region + '</span><span>' + getStopNights(dest) + nightsUnit + (dest.pricePerNightUsd ? ' · $' + escapeHtml(dest.pricePerNightUsd) + '/nt' : '') + '</span></div>' +
+        '<span class="planner-dest-card__name">' + dest.name + '</span>' +
+        '</div></button>'
+      );
+    }).join('');
+
+    if (!filteredDest.length) {
+      html = '<p class="planner-dest-empty">' + escapeHtml(p.searchNoResults || 'No places match your search. Try another name or clear the filter.') + '</p>';
+    }
+    if (limited) {
+      html += '<button type="button" class="planner-dest-more" data-pln-dest-more="1">' +
+        escapeHtml((p.showAllPlaces || 'Show all {count} places').replace('{count}', String(filteredDest.length))) +
+        ' &darr;</button>';
+    }
+    dom.plannerDestGrid.innerHTML = html;
+
+    dom.plannerDestGrid.querySelectorAll('[data-pln-stop]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var stopId = btn.dataset.plnStop;
+        var beforeTop = btn.getBoundingClientRect().top;
+        toggleSavedStop(stopId);
+        renderPlannerModal();
+        keepPlannerCardInView(stopId, beforeTop);
+      });
+    });
+    var moreBtn = dom.plannerDestGrid.querySelector('[data-pln-dest-more]');
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        state.planner.destExpanded = true;
+        renderPlannerDestGrid(state.locale.ui.planner);
+      });
+    }
+  }
+
   function renderPlannerStep2(p, stops, schedule) {
     var nightsUnit = state.locale.ui.atlas.nightsUnit;
     if (dom.plannerSuggestionBanner) {
@@ -3379,7 +3462,12 @@
       var jumpAddBtn = document.getElementById('pln-jump-add-stops');
       if (jumpAddBtn && dom.plannerDestGrid) {
         jumpAddBtn.addEventListener('click', function () {
-          dom.plannerDestGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          var addBlock = document.getElementById('planner-add-places') || dom.plannerDestGrid;
+          addBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          var search = document.getElementById('planner-dest-search');
+          if (search && window.matchMedia('(hover: hover)').matches) {
+            setTimeout(function () { search.focus({ preventScroll: true }); }, 400);
+          }
         });
       }
     }
@@ -3423,87 +3511,28 @@
       });
     }
 
+    // The per-stop hotel picker lives inside each route card below, so the old
+    // duplicate "Recommended hotels for your stops" panel is gone.
     if (dom.plannerStopHotels) {
-      if (!schedule.items.length) {
-        dom.plannerStopHotels.hidden = true;
-        dom.plannerStopHotels.innerHTML = '';
-      } else {
-        var firstStayMeta = getStayChoicesForStop(schedule.items[0].stop.id);
-        dom.plannerStopHotels.hidden = false;
-        dom.plannerStopHotels.innerHTML =
-          '<div class="stop-hotels-panel__head">' +
-          '<span class="mono-label" style="color:var(--accent-terracotta);">' + escapeHtml(firstStayMeta.panelHead) + '</span>' +
-          '</div>' +
-          schedule.items.map(function (entry) {
-            var stayInfo = getStayChoicesForStop(entry.stop.id);
-            var choices = stayInfo.choices;
-            var picked = state.planner.hotelByStop[entry.stop.id] || '';
-            var pUrls = picked ? getHotelMapUrls(picked, entry.stop) : null;
-            return (
-              '<div class="stop-hotels-row">' +
-              '<div class="stop-hotels-row__title">' +
-              '<strong>' + escapeHtml(entry.stop.name) + '</strong>' +
-              (picked ? '<span class="stop-hotel-picker__picked">\u2713 ' + escapeHtml(picked) + '</span>' : '<span style="font-size:0.74rem; color:var(--ink-muted);">' + escapeHtml(stayInfo.tapHint) + '</span>') +
-              '</div>' +
-              '<div class="stop-hotel-chips">' +
-              choices.map(function (hc) {
-                var isSel = picked === hc.name;
-                return '<button type="button" class="stop-hotel-chip ' + (isSel ? 'is-picked' : '') + '" data-top-hotel-id="' + escapeHtml(entry.stop.id) + '" data-top-hotel-name="' + escapeHtml(hc.name) + '" title="' + escapeHtml(hc.note) + '">' +
-                  '<span class="stop-hotel-chip__star">' + escapeHtml(hc.badge) + '</span> ' + escapeHtml(hc.name) +
-                  '</button>';
-              }).join('') +
-              '</div>' +
-              (pUrls
-                ? '<div class="stop-hotel-book-bar">' +
-                  '<span>' + escapeHtml(p.bookLabel || 'Book') + ' <strong>' + escapeHtml(picked) + '</strong>:</span>' +
-                  '<a href="' + pUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml((state.locale.ui.hotels && state.locale.ui.hotels.checkBooking) || 'Check on Booking.com') + ' &rarr;</a>' +
-                  '<a href="' + pUrls.bookingAreaUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(p.otherNearby || 'Other available nearby') + ' &rarr;</a>' +
-                  '</div>'
-                : '') +
-              '</div>'
-            );
-          }).join('');
+      dom.plannerStopHotels.hidden = true;
+      dom.plannerStopHotels.innerHTML = '';
+    }
 
-        dom.plannerStopHotels.querySelectorAll('[data-top-hotel-id]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var sid = btn.dataset.topHotelId;
-            var hName = btn.dataset.topHotelName;
-            if (state.planner.hotelByStop[sid] === hName) {
-              delete state.planner.hotelByStop[sid];
-            } else {
-              state.planner.hotelByStop[sid] = hName;
-            }
-            renderPlannerModal();
-          });
+    var destSearch = document.getElementById('planner-dest-search');
+    if (destSearch) {
+      if (destSearch.value !== (state.planner.destQuery || '')) {
+        destSearch.value = state.planner.destQuery || '';
+      }
+      if (!destSearch.dataset.bound) {
+        destSearch.dataset.bound = '1';
+        destSearch.addEventListener('input', function () {
+          state.planner.destQuery = destSearch.value;
+          renderPlannerDestGrid(state.locale.ui.planner);
         });
       }
     }
 
-    var allDest = getMergedDestinations();
-    var filteredDest = state.planner.modalRegion === 'all'
-      ? allDest
-      : allDest.filter(function (d) { return d.regionKey === state.planner.modalRegion; });
-
-    dom.plannerDestGrid.innerHTML = filteredDest.map(function (dest) {
-      var selected = state.savedStopIds.indexOf(dest.id) !== -1;
-      return (
-        '<button type="button" class="planner-dest-card ' + (selected ? 'is-selected' : '') + '" data-pln-stop="' + dest.id + '" aria-pressed="' + selected + '">' +
-        '<div class="planner-dest-card__thumb">' +
-        '<img src="' + dest.image + '" alt="' + dest.imageAlt + '" loading="lazy" />' +
-        '<span class="planner-dest-card__check" aria-hidden="true">' + (selected ? '&#10003;' : '+') + '</span>' +
-        '</div>' +
-        '<div class="planner-dest-card__info">' +
-        '<div class="planner-dest-card__meta"><span>' + dest.number + ' · ' + dest.region + '</span><span>' + getStopNights(dest) + nightsUnit + (dest.pricePerNightUsd ? ' · $' + escapeHtml(dest.pricePerNightUsd) + '/nt' : '') + '</span></div>' +
-        '<span class="planner-dest-card__name">' + dest.name + '</span>' +
-        '</div></button>'
-      );
-    }).join('');
-    dom.plannerDestGrid.querySelectorAll('[data-pln-stop]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        toggleSavedStop(btn.dataset.plnStop);
-        renderPlannerModal();
-      });
-    });
+    renderPlannerDestGrid(p);
 
     if (dom.plannerRouteBuilder && dom.plannerRouteCards) {
       dom.plannerRouteBuilder.hidden = !schedule.items.length;
@@ -3545,6 +3574,7 @@
           '<div style="min-width:0;">' +
           '<span class="mono-label" style="color:var(--accent-terracotta); font-size:0.65rem;">' + entry.dayRange + ' · ' + entry.nights + nightsUnit + '</span>' +
           '<h4 class="itinerary-stop-card__title">' + entry.stop.name + '</h4>' +
+          (pickedHotel ? '<span class="itinerary-stop-card__stay">✓ ' + escapeHtml(pickedHotel) + '</span>' : '') +
           '</div></div>' +
           '<div class="itinerary-stop-card__ctrl">' +
           '<button type="button" class="mini-ctrl-btn" data-pln-nights="-1" data-stop-id="' + entry.stop.id + '" aria-label="Fewer nights">&minus;</button>' +
@@ -3554,6 +3584,11 @@
           '<button type="button" class="mini-ctrl-btn" data-pln-move="1" data-stop-idx="' + idx + '"' + (idx === totalStops - 1 ? ' disabled' : '') + ' aria-label="Move later">&darr;</button>' +
           '<button type="button" class="mini-ctrl-btn mini-ctrl-btn--rm" data-pln-remove="' + entry.stop.id + '" aria-label="Remove stop" title="Remove stop">&times;</button>' +
           '</div></div>' +
+          '<details class="itinerary-stop-card__more" data-stop-more="' + escapeHtml(entry.stop.id) + '"' + (state.planner.openStops[entry.stop.id] ? ' open' : '') + '>' +
+          '<summary>' + escapeHtml(pickedHotel
+            ? (p.stopDetailsPicked || 'Things to see, food & change hotel')
+            : (p.stopDetailsToggle || 'Things to see, food & choose a hotel')) + '</summary>' +
+          '<div class="itinerary-stop-card__more-body">' +
           '<div class="itinerary-stop-card__pillars">' +
           '<div class="pillar-box">' +
           '<span class="pillar-box__kicker">' + p.seeLabel + ' · ' + entry.stop.daylightWindow + '</span>' +
@@ -3577,9 +3612,20 @@
               }).join('') +
               '</div>';
           })() +
+          '</div></details>' +
           '</article>'
         );
       }).join('');
+
+      dom.plannerRouteCards.querySelectorAll('[data-stop-more]').forEach(function (det) {
+        det.addEventListener('toggle', function () {
+          if (det.open) {
+            state.planner.openStops[det.dataset.stopMore] = true;
+          } else {
+            delete state.planner.openStops[det.dataset.stopMore];
+          }
+        });
+      });
 
       dom.plannerRouteCards.querySelectorAll('[data-stop-hotel-id]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -3829,6 +3875,55 @@
     });
   }
 
+  /* Phone: the trip summary (route, dates, live price) opens as a bottom sheet
+     from the planner footer, since the desktop side column is hidden there. */
+  function setPlannerSummaryOpen(open) {
+    var dialog = dom.plannerModal && dom.plannerModal.querySelector('.planner-dialog');
+    if (!dialog) return;
+    dialog.classList.toggle('is-summary-open', open);
+    if (dom.plannerMobileSummary) dom.plannerMobileSummary.setAttribute('aria-expanded', String(open));
+    if (open) {
+      var closeBtn = document.getElementById('planner-aside-close');
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+  }
+
+  function bindPlannerSummarySheet() {
+    if (!dom.plannerMobileSummary || dom.plannerMobileSummary.dataset.bound) return;
+    dom.plannerMobileSummary.dataset.bound = '1';
+    dom.plannerMobileSummary.addEventListener('click', function () {
+      var dialog = dom.plannerModal.querySelector('.planner-dialog');
+      setPlannerSummaryOpen(!(dialog && dialog.classList.contains('is-summary-open')));
+    });
+    var closeBtn = document.getElementById('planner-aside-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        setPlannerSummaryOpen(false);
+        dom.plannerMobileSummary.focus({ preventScroll: true });
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var dialog = dom.plannerModal && dom.plannerModal.querySelector('.planner-dialog.is-summary-open');
+      if (dialog) {
+        e.stopPropagation();
+        setPlannerSummaryOpen(false);
+      }
+    }, true);
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 920) setPlannerSummaryOpen(false);
+    });
+    // Tapping the dimmed page around the sheet closes it.
+    document.addEventListener('click', function (e) {
+      var dialog = dom.plannerModal && dom.plannerModal.querySelector('.planner-dialog.is-summary-open');
+      if (!dialog) return;
+      // A control inside the sheet may have re-rendered and detached itself.
+      if (!document.contains(e.target)) return;
+      if (e.target.closest('#planner-aside') || e.target.closest('#planner-mobile-summary')) return;
+      setPlannerSummaryOpen(false);
+    });
+  }
+
   function renderPlannerModal() {
     if (!dom.plannerModal) return;
     var p = state.locale.ui.planner;
@@ -3866,7 +3961,12 @@
     renderPlannerAside(p, r, stops, monthObj, arrivalDisplay, departureDisplay, activeNights, schedule);
 
     dom.plannerStepMeta.textContent = p.stepCounter.replace('{step}', String(state.planner.step));
-    dom.plannerMobileSummary.textContent = stops.length + ' ' + r.stopsLabel + ' · ' + formatNights(activeNights) + ' · ' + monthObj.short;
+    dom.plannerMobileSummary.innerHTML =
+      '<span class="planner-footer__mobile-summary-text">' +
+      escapeHtml(stops.length + ' ' + r.stopsLabel + ' · ' + formatNights(activeNights) + ' · ' + monthObj.short) +
+      '</span>' +
+      '<span class="planner-footer__mobile-summary-cta">' + escapeHtml(p.viewSummaryBtn || 'Trip summary & price') + ' <span aria-hidden="true">&#9650;</span></span>';
+    bindPlannerSummarySheet();
     dom.plannerBackBtn.hidden = state.planner.step === 1;
     var busy = state.planner.sending && state.planner.step === 3;
     dom.plannerNextBtn.disabled = busy;

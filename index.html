@@ -1071,21 +1071,23 @@
 
           <!-- Step 2: Visual Route, Sights, Dining & Transfers Builder -->
           <div class="planner-step-pane" id="planner-pane-2" hidden>
-            <div class="planner-block">
-              <div class="planner-block__head">
-                <h3 class="planner-label" id="planner-dest-heading">Select Destinations</h3>
-                <div class="planner-presets" id="planner-presets"></div>
-              </div>
-              <div class="planner-dest-filters" id="planner-dest-filters"></div>
-              <div class="planner-stop-hotels" id="planner-stop-hotels" hidden></div>
-              <div class="planner-dest-grid" id="planner-dest-grid"></div>
-            </div>
-
             <div class="planner-route-builder" id="planner-route-builder">
               <div class="planner-block__head">
                 <h3 class="planner-label" data-i18n="planner.routeOrderHeading">Locations, Stays &amp; Transfers</h3>
               </div>
               <div class="planner-route-cards" id="planner-route-cards"></div>
+            </div>
+
+            <div class="planner-block planner-add-places" id="planner-add-places">
+              <div class="planner-block__head">
+                <h3 class="planner-label" id="planner-dest-heading">Select Destinations</h3>
+                <div class="planner-presets" id="planner-presets"></div>
+              </div>
+              <div class="planner-dest-search">
+                <input type="search" id="planner-dest-search" class="planner-dest-search__input" placeholder="Search places (e.g. Ella, Yala, beach)..." data-i18n-placeholder="planner.searchPlacesPlaceholder" aria-label="Search places to add" autocomplete="off" />
+              </div>
+              <div class="planner-dest-filters" id="planner-dest-filters"></div>
+              <div class="planner-dest-grid" id="planner-dest-grid"></div>
             </div>
           </div>
 
@@ -1130,6 +1132,7 @@
           <div class="planner-aside__head">
             <h3 class="display-serif" style="margin:0; font-size:1.3rem;" data-i18n="planner.summaryTitle">Your Route</h3>
             <span class="mono-label planner-aside__count" id="planner-aside-count"></span>
+            <button type="button" class="planner-aside__close" id="planner-aside-close" aria-label="Close trip summary">&times;</button>
           </div>
           <div class="planner-aside__transit-bar" id="planner-aside-transit"></div>
 
@@ -1144,7 +1147,7 @@
       <footer class="planner-footer" id="planner-footer">
         <div class="planner-footer__meta">
           <span class="mono-label" id="planner-step-meta">Step 1 of 3</span>
-          <span class="planner-footer__mobile-summary" id="planner-mobile-summary"></span>
+          <button type="button" class="planner-footer__mobile-summary" id="planner-mobile-summary" aria-controls="planner-aside" aria-expanded="false"></button>
         </div>
         <div class="planner-footer__actions">
           <button type="button" class="btn btn--outline" id="planner-back-btn" hidden data-i18n="planner.backBtn">Back</button>

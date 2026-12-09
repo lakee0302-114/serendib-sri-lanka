@@ -839,6 +839,218 @@
 }
 
 /* ==========================================================================
+   Trip planner
+   ========================================================================== */
+
+/* Step 1: two side-by-side groups (arrival/start, pace/who) share the row
+   evenly instead of squeezing the second one into a thin column. */
+.planner-context-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+
+/* Step 2: your route comes first, then the places you can add. */
+.planner-step-pane > .planner-route-builder {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.planner-add-places {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.planner-dest-search {
+  margin: 0.15rem 0 0.75rem;
+}
+
+.planner-dest-search__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem 0.55rem 2.45rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: var(--bg-cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23879088' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 0.9rem center / 17px;
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 16px;
+}
+
+.planner-dest-search__input:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 1px;
+}
+
+.planner-dest-more {
+  grid-column: 1 / -1;
+  min-height: 46px;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.planner-dest-more:hover {
+  border-color: var(--accent-terracotta);
+  color: var(--accent-terracotta);
+}
+
+.planner-dest-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1rem 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+/* Compact route cards: name, day range and controls up front; sights, food,
+   hotel choice and swaps fold away until you open them. */
+.itinerary-stop-card__stay {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.76rem;
+  color: var(--accent-tea);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itinerary-stop-card__more > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+  cursor: pointer;
+  user-select: none;
+}
+
+.itinerary-stop-card__more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.itinerary-stop-card__more > summary::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+.itinerary-stop-card__more[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.itinerary-stop-card__more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding-top: 0.45rem;
+}
+
+/* Phone: footer summary opens the trip summary as a bottom sheet. */
+.planner-aside__close {
+  display: none;
+}
+
+@media (max-width: 919px) {
+  .planner-footer__mobile-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    min-width: 0;
+    padding: 0.15rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-secondary);
+    font: inherit;
+    font-size: 0.76rem;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .planner-footer__mobile-summary-text {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .planner-footer__mobile-summary-cta {
+    font-weight: 600;
+    color: var(--accent-terracotta);
+  }
+
+  .planner-footer__mobile-summary-cta span {
+    font-size: 0.6rem;
+  }
+
+  /* Lift the planner above the fixed site header while the sheet is open
+     so the dimmed backdrop covers the whole screen. */
+  .planner-dialog.is-summary-open {
+    z-index: 1200;
+  }
+
+  .planner-dialog.is-summary-open .planner-aside {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 1200;
+    max-height: 82dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 1.1rem calc(1.25rem + env(safe-area-inset-bottom));
+    background-color: var(--bg-limestone);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.22), 0 0 0 100vmax rgba(10, 18, 14, 0.45);
+    animation: planner-sheet-in 0.22s var(--ease-smooth);
+  }
+
+  .planner-dialog.is-summary-open .planner-aside__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-inline-start: auto;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 999px;
+    background: var(--bg-cream);
+    color: var(--ink-primary);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .planner-dialog.is-summary-open .planner-aside__head {
+    align-items: center;
+  }
+}
+
+@keyframes planner-sheet-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planner-dialog.is-summary-open .planner-aside {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
    Phone layout
    Long card grids become sideways swipe rows (next card peeks in) so the
    home page is a fraction of the scroll length on a phone.
