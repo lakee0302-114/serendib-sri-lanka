@@ -837,3 +837,159 @@
     margin-top: 1rem !important;
   }
 }
+
+/* ==========================================================================
+   Phone layout
+   Long card grids become sideways swipe rows (next card peeks in) so the
+   home page is a fraction of the scroll length on a phone.
+   ========================================================================== */
+@media (max-width: 767px) {
+  #activities-grid,
+  #wildlife-grid,
+  #culture-food-grid,
+  #culture-heritage-grid,
+  #festivals-grid,
+  #hotels-grid,
+  #villas-grid,
+  #guides-grid,
+  #field-notes #practical-info-grid,
+  #reviews-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(84%, 340px);
+    align-items: stretch;
+    gap: 0.85rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.25rem var(--gutter) 0.75rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #activities-grid::-webkit-scrollbar,
+  #wildlife-grid::-webkit-scrollbar,
+  #culture-food-grid::-webkit-scrollbar,
+  #culture-heritage-grid::-webkit-scrollbar,
+  #festivals-grid::-webkit-scrollbar,
+  #hotels-grid::-webkit-scrollbar,
+  #villas-grid::-webkit-scrollbar,
+  #guides-grid::-webkit-scrollbar,
+  #field-notes #practical-info-grid::-webkit-scrollbar,
+  #reviews-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  #activities-grid > *,
+  #wildlife-grid > *,
+  #culture-food-grid > *,
+  #culture-heritage-grid > *,
+  #festivals-grid > *,
+  #hotels-grid > *,
+  #villas-grid > *,
+  #guides-grid > *,
+  #field-notes #practical-info-grid > *,
+  #reviews-grid > * {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  /* Live weather: city chips and the 7-day forecast each fit on one swipe row. */
+  .live-weather-tabs,
+  .live-weather-days,
+  .verdict-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * clamp(1rem, 2.5vw, 1.45rem));
+    padding-inline: clamp(1rem, 2.5vw, 1.45rem);
+    scroll-padding-inline: clamp(1rem, 2.5vw, 1.45rem);
+  }
+  .live-weather-tabs::-webkit-scrollbar,
+  .live-weather-days::-webkit-scrollbar,
+  .verdict-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .live-weather-tabs > *,
+  .live-weather-days > * {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+  .live-weather-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .weather-city-btn {
+    min-height: 36px;
+  }
+  .weather-day-card {
+    width: 76px;
+  }
+  .verdict-grid {
+    gap: 0.75rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.25rem var(--gutter) 0.75rem;
+    scroll-padding-inline: var(--gutter);
+  }
+  .verdict-grid > * {
+    flex: 0 0 min(78%, 300px);
+    scroll-snap-align: start;
+  }
+  .compass-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compass-layout > *,
+  .live-weather-grid > * {
+    min-width: 0;
+  }
+
+  /* A lone message (no results, loading) should still fill the row. */
+  #hotels-grid > :only-child,
+  #villas-grid > :only-child {
+    grid-column: 1 / -1;
+    width: calc(100vw - var(--gutter) * 2);
+  }
+
+  /* "Travel answers" column was sized by its longest word and ran off-screen. */
+  .notes-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .notes-layout > * {
+    min-width: 0;
+  }
+  .notes-layout .btn {
+    white-space: normal;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  /* Bigger touch targets: hero dots keep their look but get a 44px hit area. */
+  .hero__dot {
+    position: relative;
+  }
+  .hero__dot::after {
+    content: '';
+    position: absolute;
+    inset: -18px -6px;
+  }
+
+  .hotel-place-link {
+    padding-block: 0.4rem;
+  }
+
+  .info-handbook-card__sources a {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Smallest labels were ~10px on a phone. */
+  .dest-card__meta .mono-label {
+    font-size: 0.7rem;
+  }
+}
