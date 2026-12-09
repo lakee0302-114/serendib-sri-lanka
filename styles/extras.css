@@ -139,11 +139,11 @@
 /* Live Weather Widget inside #compass */
 .live-weather-box {
   margin-bottom: 2rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: color-mix(in srgb, var(--bg-compass-card) 55%, transparent);
+  border: 1px solid var(--hairline-compass);
   border-radius: 18px;
   padding: clamp(1rem, 2.5vw, 1.45rem);
-  color: var(--ink-on-dark);
+  color: var(--ink-compass);
 }
 
 .live-weather-head {
@@ -162,9 +162,9 @@
 }
 
 .weather-city-btn {
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-compass-card);
+  color: var(--ink-compass);
   border-radius: 999px;
   padding: 0.34rem 0.78rem;
   font-size: 0.78rem;
@@ -195,9 +195,10 @@
 }
 
 .live-weather-now {
-  background: rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-compass-card);
+  border: 1px solid var(--hairline-compass);
   border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   padding: 1rem 1.15rem;
 }
 
@@ -217,7 +218,7 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   font-size: 0.78rem;
-  color: var(--ink-on-dark-muted);
+  color: var(--ink-compass-muted);
   margin-top: 0.55rem;
 }
 
@@ -228,8 +229,8 @@
 }
 
 .weather-day-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-compass-card);
+  border: 1px solid var(--hairline-compass);
   border-radius: 12px;
   padding: 0.65rem 0.5rem;
   text-align: center;
@@ -241,7 +242,7 @@
 .weather-day-card__dow {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--ink-on-dark-muted);
+  color: var(--ink-compass-muted);
   text-transform: uppercase;
 }
 
@@ -257,7 +258,7 @@
 
 .weather-day-card__lo {
   font-size: 0.72rem;
-  color: var(--ink-on-dark-muted);
+  color: var(--ink-compass-muted);
 }
 
 /* Interactive Leaflet Island Map */
