@@ -1706,3 +1706,17 @@
     margin-left: 0.25rem;
   }
 }
+/* Mobile menu: 9 links must fit short phones (e.g. 375x667) too. */
+.mobile-nav {
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.mobile-nav__links {
+  margin-block: clamp(0.6rem, 2dvh, 1.25rem);
+}
+
+.mobile-nav__links a {
+  font-size: clamp(1.3rem, 3.6dvh, 1.85rem);
+  padding-block: clamp(0.3rem, 1dvh, 0.5rem);
+}
