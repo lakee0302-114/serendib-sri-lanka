@@ -1,5 +1,5 @@
 /* Ceylora Travels — Offline-First PWA Service Worker */
-const CACHE_NAME = 'serendib-pwa-v1';
+const CACHE_NAME = 'serendib-pwa-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   './scripts/data.js',
   './scripts/extras-data.js',
   './scripts/extras.js',
+  './scripts/toolkit.js',
   './scripts/app.js',
   './scripts/locales/index.js',
   './scripts/locales/en.js',

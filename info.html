@@ -7,7 +7,7 @@
   <title>Sri Lanka Practical Travel Info: Visa, SIM, Safety &amp; Transport | Ceylora Travels</title>
   <meta
     name="description"
-    content="Essential Sri Lanka traveler handbook: ETA visa rules, airport SIM & eSIM cards, LKR currency & tipping, power plugs, emergency numbers (1912 / 1990), and scenic trains."
+    content="Essential Sri Lanka traveler handbook: ETA visa rules, airport SIM & eSIM cards, LKR currency & tipping, power plugs, emergency numbers (1912 / 1990), scenic trains, plus a Sinhala &amp; Tamil phrasebook, typical prices, etiquette tips and a packing checklist."
   />
   <link rel="canonical" href="https://serendib-sri-lanka-three.vercel.app/info" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+Sinhala:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+Sinhala:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles/tokens.css" />
@@ -99,6 +99,44 @@
         <div class="extras-grid extras-grid--3" id="practical-info-grid"></div>
         <p class="info-checked-note" id="practical-info-checked"></p>
 
+        <section class="toolkit" id="toolkit" aria-labelledby="toolkit-heading">
+          <span class="mono-label toolkit__eyebrow">TRAVELER TOOLKIT</span>
+          <h2 class="display-serif toolkit__title" id="toolkit-heading">Handy tools for your trip</h2>
+          <p class="toolkit__sub">Learn a few local words, check what things cost, avoid cultural mistakes and tick off your packing list.</p>
+
+          <div class="toolkit-tabs" role="tablist" aria-label="Traveler toolkit">
+            <button type="button" role="tab" class="toolkit-tab" id="toolkit-tab-phrases" aria-controls="toolkit-panel-phrases" data-toolkit-tab="phrases"><span aria-hidden="true">💬</span> Phrases</button>
+            <button type="button" role="tab" class="toolkit-tab" id="toolkit-tab-costs" aria-controls="toolkit-panel-costs" data-toolkit-tab="costs"><span aria-hidden="true">🏷️</span> Costs</button>
+            <button type="button" role="tab" class="toolkit-tab" id="toolkit-tab-etiquette" aria-controls="toolkit-panel-etiquette" data-toolkit-tab="etiquette"><span aria-hidden="true">🙏</span> Etiquette</button>
+            <button type="button" role="tab" class="toolkit-tab" id="toolkit-tab-packing" aria-controls="toolkit-panel-packing" data-toolkit-tab="packing"><span aria-hidden="true">🎒</span> Packing</button>
+            <button type="button" role="tab" class="toolkit-tab" id="toolkit-tab-time" aria-controls="toolkit-panel-time" data-toolkit-tab="time"><span aria-hidden="true">🕐</span> Local time</button>
+          </div>
+
+          <div class="toolkit-panel" role="tabpanel" id="toolkit-panel-phrases" aria-labelledby="toolkit-tab-phrases" data-toolkit-panel="phrases" tabindex="0">
+            <p class="toolkit-panel__lead">Most people in tourist areas speak some English, but a few words in Sinhala or Tamil earn big smiles. Tap <strong>Copy</strong> to paste a phrase into a chat or show it on your phone.</p>
+            <div class="toolkit-phrase-tools">
+              <input type="search" class="toolkit-search" data-toolkit-phrase-search placeholder="Search phrases, e.g. water" aria-label="Search phrases" autocomplete="off" />
+              <div class="toolkit-chips" data-toolkit-phrase-chips></div>
+            </div>
+            <div class="phrase-grid" data-toolkit-body="phrases" aria-live="polite"></div>
+          </div>
+          <div class="toolkit-panel" role="tabpanel" id="toolkit-panel-costs" aria-labelledby="toolkit-tab-costs" data-toolkit-panel="costs" tabindex="0" hidden>
+            <p class="toolkit-panel__lead">Everyday prices so you know a fair deal when you see one.</p>
+            <div data-toolkit-body="costs"></div>
+          </div>
+          <div class="toolkit-panel" role="tabpanel" id="toolkit-panel-etiquette" aria-labelledby="toolkit-tab-etiquette" data-toolkit-panel="etiquette" tabindex="0" hidden>
+            <p class="toolkit-panel__lead">Sri Lankans are famously welcoming. These simple habits show respect, especially at religious sites.</p>
+            <div data-toolkit-body="etiquette"></div>
+          </div>
+          <div class="toolkit-panel" role="tabpanel" id="toolkit-panel-packing" aria-labelledby="toolkit-tab-packing" data-toolkit-panel="packing" tabindex="0" hidden>
+            <p class="toolkit-panel__lead">A checklist made for Sri Lanka: beaches, hill country, temples and safaris.</p>
+            <div data-toolkit-body="packing"></div>
+          </div>
+          <div class="toolkit-panel" role="tabpanel" id="toolkit-panel-time" aria-labelledby="toolkit-tab-time" data-toolkit-panel="time" tabindex="0" hidden>
+            <div data-toolkit-body="time"></div>
+          </div>
+        </section>
+
         <div class="info-cta-banner">
           <div>
             <span class="mono-label" style="color:var(--accent-brass); display:block; margin-bottom:0.4rem;">CEYLORA ROUTE STUDIO</span>
@@ -138,5 +176,6 @@
   <script defer src="./scripts/locales/en-gb.js"></script>
   <script defer src="./scripts/extras-data.js"></script>
   <script defer src="./scripts/extras.js"></script>
+  <script defer src="./scripts/toolkit.js"></script>
 </body>
 </html>
