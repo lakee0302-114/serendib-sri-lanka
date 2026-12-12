@@ -6206,7 +6206,18 @@
   }
 }
 
-@media (max-width: 1439px) {
+/* Wide screens: a little air between the utility icons so they read as
+   separate controls rather than one run-on strip. */
+@media (min-width: 1280px) {
+  .site-header .header-actions {
+    gap: 0.25rem;
+  }
+}
+
+/* Saved / Sign-in stay icon-only (they keep their accessible names and the
+   saved-count badge) until there is room for the words, so the links keep
+   equal space on both sides instead of crowding the controls. */
+@media (max-width: 1599px) {
   .site-header .route-trigger__label,
   .site-header .account-trigger__label {
     display: none;
