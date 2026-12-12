@@ -812,9 +812,28 @@
       : t.showAllBtn.replace('{count}', String(totalCount));
   }
 
+  // The first six are the headline picks; the rest are grouped by region.
+  function getOrderedDestinations() {
+    var list = getMergedDestinations();
+    var order = ['cultural', 'highlands', 'south', 'wildlife', 'northeast'];
+    var rank = function (d) {
+      var i = order.indexOf(d.regionKey);
+      return i === -1 ? order.length : i;
+    };
+    return list.slice(0, 6).concat(list.slice(6).sort(function (a, b) { return rank(a) - rank(b); }));
+  }
+
+  function destinationOptions(list) {
+    return list.slice().sort(function (a, b) {
+      return String(a.name).localeCompare(String(b.name), state.lang || 'en');
+    }).map(function (d) {
+      return '<option value="' + escapeHtml(d.id) + '">' + escapeHtml(d.name) + '</option>';
+    }).join('');
+  }
+
   function renderDestinations() {
     if (!dom.atlasGrid) return;
-    var all = getMergedDestinations();
+    var all = getOrderedDestinations();
     var q = String(state.atlasQuery || '').trim().toLowerCase();
     var filtered = state.activeRegion === 'all'
       ? all
@@ -1081,7 +1100,7 @@
     if (!dom.hotelsGrid) return;
     var hUi = (state.locale && state.locale.ui && state.locale.ui.hotels) || {};
     var dUi = (state.locale && state.locale.ui && state.locale.ui.dossier) || {};
-    var allDest = getMergedDestinations();
+    var allDest = getOrderedDestinations();
     var destMap = {};
     allDest.forEach(function (d) { destMap[d.id] = d; });
 
@@ -1089,9 +1108,7 @@
       var prevVal = state.hotelDest || 'all';
       var allLbl = (hUi.allDestinations || 'All Destinations ({count})').replace('{count}', String(allDest.length));
       var optsHtml = '<option value="all">' + escapeHtml(allLbl) + '</option>' +
-        allDest.map(function (d) {
-          return '<option value="' + escapeHtml(d.id) + '">' + escapeHtml(d.name) + '</option>';
-        }).join('');
+        destinationOptions(allDest);
       dom.hotelsDestSelect.innerHTML = optsHtml;
       dom.hotelsDestSelect.value = destMap[prevVal] ? prevVal : 'all';
       state.hotelDest = dom.hotelsDestSelect.value;
@@ -1245,7 +1262,7 @@
     var vUi = (state.locale && state.locale.ui && state.locale.ui.villas) || {};
     var hUi = (state.locale && state.locale.ui && state.locale.ui.hotels) || {};
     var dUi = (state.locale && state.locale.ui && state.locale.ui.dossier) || {};
-    var allDest = getMergedDestinations();
+    var allDest = getOrderedDestinations();
     var destMap = {};
     allDest.forEach(function (d) { destMap[d.id] = d; });
 
@@ -1253,9 +1270,7 @@
       var prevVal = state.villaDest || 'all';
       var allLbl = (hUi.allDestinations || 'All Destinations ({count})').replace('{count}', String(allDest.length));
       var optsHtml = '<option value="all">' + escapeHtml(allLbl) + '</option>' +
-        allDest.map(function (d) {
-          return '<option value="' + escapeHtml(d.id) + '">' + escapeHtml(d.name) + '</option>';
-        }).join('');
+        destinationOptions(allDest);
       dom.villasDestSelect.innerHTML = optsHtml;
       dom.villasDestSelect.value = destMap[prevVal] ? prevVal : 'all';
       state.villaDest = dom.villasDestSelect.value;

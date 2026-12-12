@@ -11,7 +11,7 @@
     pageTitle: 'Ceylora Travels | Private Sri Lanka Tours & Route Planner'
   });
   if (clone.ui && clone.ui.itineraries) {
-    clone.ui.itineraries.titleEm = 'built to customise';
+    clone.ui.itineraries.titleEm = 'you can customise';
   }
   if (clone.destinations && clone.destinations['trinco-jaffna']) {
     clone.destinations['trinco-jaffna'].tagline = 'Deep natural harbour, cliff temple & Dutch bay';

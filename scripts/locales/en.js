@@ -12,8 +12,8 @@
     "brandSub": "ශ්‍රී ලංකා",
     "nav": {
       "atlas": "Places",
-      "compass": "Weather",
-      "itineraries": "Sample Routes",
+      "compass": "When to Go",
+      "itineraries": "Sample Trips",
       "journal": "Stories",
       "fieldNotes": "FAQ",
       "myRoute": "Saved",
@@ -110,7 +110,7 @@
     },
     "compass": {
       "eyebrow": "SEASONS",
-      "titleStart": "Best seasons",
+      "titleStart": "When to go,",
       "titleEm": "month by month",
       "subcopy": "Two monsoons hit opposite sides of the island. Pick your month below to see where it's actually sunny.",
       "seasonKey": "WEATHER GUIDE",
@@ -130,8 +130,8 @@
     },
     "itineraries": {
       "eyebrow": "TRIPS",
-      "titleStart": "Sample journeys",
-      "titleEm": "built to customize",
+      "titleStart": "Sample trips",
+      "titleEm": "you can customize",
       "subcopy": "Load any route into the planner and swap stops as you go.",
       "adoptBtn": "Use This Route"
     },

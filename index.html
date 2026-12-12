@@ -387,8 +387,31 @@
       </div>
     </section>
 
+    <!-- Photo Gallery -->
+    <section class="section section--sand" id="gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div>
+            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">ISLAND GALLERY</span>
+            <h2 class="display-serif section-heading" id="gallery-heading">
+              Sri Lanka <em>in Photographs</em>
+            </h2>
+          </div>
+          <div class="filter-rail" id="gallery-filters" role="group" aria-label="Filter gallery photos">
+            <button type="button" class="filter-chip is-active" data-gal-cat="all">All</button>
+            <button type="button" class="filter-chip" data-gal-cat="heritage">Heritage</button>
+            <button type="button" class="filter-chip" data-gal-cat="highlands">Highlands</button>
+            <button type="button" class="filter-chip" data-gal-cat="coast">Coast</button>
+            <button type="button" class="filter-chip" data-gal-cat="wildlife">Wildlife</button>
+            <button type="button" class="filter-chip" data-gal-cat="culture">Culture</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
     <!-- Activities & Experiences -->
-    <section class="section section--sand" id="activities" aria-labelledby="activities-heading">
+    <section class="section" id="activities" aria-labelledby="activities-heading">
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
@@ -415,7 +438,7 @@
     </section>
 
     <!-- Wildlife & Safari Guide -->
-    <section class="section" id="wildlife" aria-labelledby="wildlife-heading">
+    <section class="section section--sand" id="wildlife" aria-labelledby="wildlife-heading">
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
@@ -431,7 +454,7 @@
     </section>
 
     <!-- Authentic Sri Lankan Cuisine & Living Traditions -->
-    <section class="section section--sand" id="culture" aria-labelledby="culture-heading">
+    <section class="section" id="culture" aria-labelledby="culture-heading">
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
@@ -485,7 +508,7 @@
     </section>
 
     <!-- Sri Lanka Festival Calendar -->
-    <section class="section" id="festivals" aria-labelledby="festivals-heading">
+    <section class="section section--sand" id="festivals" aria-labelledby="festivals-heading">
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
@@ -512,7 +535,7 @@
         <div class="section-header-split" data-reveal>
           <div>
             <h2 class="display-serif section-heading" id="compass-heading">
-              <span data-i18n="compass.titleStart">Best seasons</span>
+              <span data-i18n="compass.titleStart">When to go,</span>
               <em data-i18n="compass.titleEm">month by month</em>
             </h2>
           </div>
@@ -615,8 +638,8 @@
         <div class="section-header-split" data-reveal>
           <div>
             <h2 class="display-serif section-heading" id="itineraries-heading">
-              <span data-i18n="itineraries.titleStart">Sample journeys</span>
-              <em data-i18n="itineraries.titleEm">built to customize</em>
+              <span data-i18n="itineraries.titleStart">Sample trips</span>
+              <em data-i18n="itineraries.titleEm">you can customize</em>
             </h2>
           </div>
         </div>
@@ -766,31 +789,8 @@
       </div>
     </section>
 
-    <!-- Photo Gallery -->
-    <section class="section" id="gallery" aria-labelledby="gallery-heading">
-      <div class="container">
-        <div class="section-header-split" data-reveal>
-          <div>
-            <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.4rem;">ISLAND GALLERY</span>
-            <h2 class="display-serif section-heading" id="gallery-heading">
-              Sri Lanka <em>in Photographs</em>
-            </h2>
-          </div>
-          <div class="filter-rail" id="gallery-filters" role="group" aria-label="Filter gallery photos">
-            <button type="button" class="filter-chip is-active" data-gal-cat="all">All</button>
-            <button type="button" class="filter-chip" data-gal-cat="heritage">Heritage</button>
-            <button type="button" class="filter-chip" data-gal-cat="highlands">Highlands</button>
-            <button type="button" class="filter-chip" data-gal-cat="coast">Coast</button>
-            <button type="button" class="filter-chip" data-gal-cat="wildlife">Wildlife</button>
-            <button type="button" class="filter-chip" data-gal-cat="culture">Culture</button>
-          </div>
-        </div>
-        <div class="gallery-grid" id="gallery-grid"></div>
-      </div>
-    </section>
-
     <!-- Verified Traveler Reviews -->
-    <section class="section section--sand" id="reviews" aria-labelledby="reviews-heading">
+    <section class="section" id="reviews" aria-labelledby="reviews-heading">
       <div class="container">
         <div class="section-header-split" data-reveal>
           <div>
@@ -809,7 +809,7 @@
     </section>
 
     <!-- Trip Builder Launch -->
-    <section class="section" id="contact" aria-labelledby="contact-heading">
+    <section class="section section--sand" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="concierge-card" data-reveal>
           <div class="concierge-card__copy">
@@ -860,11 +860,11 @@
           <h3 class="mono-label footer-heading" data-i18n="footer.colExplore">Explore</h3>
           <ul class="footer-links">
             <li><a href="#atlas" data-i18n="nav.atlas">Places</a></li>
-            <li><a href="#compass" data-i18n="nav.compass">Seasons</a></li>
-            <li><a href="#itineraries" data-i18n="nav.itineraries">Routes</a></li>
+            <li><a href="#culture" data-i18n="nav.culture">Food &amp; Traditions</a></li>
+            <li><a href="#compass" data-i18n="nav.compass">When to Go</a></li>
+            <li><a href="#itineraries" data-i18n="nav.itineraries">Sample Trips</a></li>
             <li><a href="#hotels" data-i18n="nav.hotels">Hotels</a></li>
             <li><a href="#villas" data-i18n="nav.villas">Villas</a></li>
-            <li><a href="#field-notes" data-i18n="nav.fieldNotes">Tips</a></li>
           </ul>
         </div>
 
@@ -881,11 +881,11 @@
         <div>
           <h3 class="mono-label footer-heading" data-i18n="footer.colDesk">Travel Desk</h3>
           <ul class="footer-links">
-            <li><a href="./info">Practical Travel Info</a></li>
             <li><a href="#festivals">Festival Calendar</a></li>
             <li><a href="#guides">Travel Guides</a></li>
-            <li><a href="#field-notes" data-i18n="nav.fieldNotes">Field Notes</a></li>
-            <li><a href="#contact" data-open-planner data-i18n="nav.planJourney">Plan Trip</a></li>
+            <li><a href="#field-notes" data-i18n="nav.fieldNotes">FAQ</a></li>
+            <li><a href="./info" data-i18n="nav.travelInfo">Travel Info</a></li>
+            <li><a href="#contact" data-open-planner data-i18n="nav.planJourney">Plan a Trip</a></li>
           </ul>
           <div class="footer-contact" id="footer-contact" hidden></div>
         </div>
