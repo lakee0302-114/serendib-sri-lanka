@@ -9,7 +9,7 @@
     "label": "Thai",
     "native": "ภาษาไทย",
     "dir": "ltr",
-    "pageTitle": "Ceylora Travels | ทัวร์ศรีลังกาและวางแผนเส้นทาง"
+    "pageTitle": "Seylom Travels | ทัวร์ศรีลังกาและวางแผนเส้นทาง"
   },
   "ui": {
     "brandSub": "ศรีลังกา",
@@ -37,7 +37,7 @@
       "lightLabel": "กลางวัน"
     },
     "hero": {
-      "coord": "CEYLORA TRAVELS · COLOMBO",
+      "coord": "SEYLOM TRAVELS · COLOMBO",
       "titleStart": "การเดินทางของคุณใน",
       "titleEm": "ศรีลังกา.",
       "subtitle": "คนขับรถและไกด์ส่วนตัว รถไฟสายภูเขา ซาฟารีสัตว์ป่า และที่พักริมทะเลทั่วเกาะ.",
@@ -212,7 +212,7 @@
       "emailUsBtn": "Email us",
       "whatsappBtn": "WhatsApp us",
       "nightsMismatch": "Your dates cover {dates} nights, but your places add up to {places} nights. Adjust the nights in step 2, or send the plan as it is.",
-      "eyebrow": "CEYLORA TRAVELS",
+      "eyebrow": "SEYLOM TRAVELS",
       "title": "วางแผนทริปศรีลังกาของคุณ",
       "closeLabel": "Close trip builder",
       "step1Tab": "1. วันเดินทางและสไตล์",
@@ -412,7 +412,7 @@
       "colRegions": "Regions",
       "colDesk": "Contact",
       "deskNote": "Colombo 03 · Kandy · Galle",
-      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
       "privacy": "นโยบายความเป็นส่วนตัว",
       "terms": "ข้อกำหนดการใช้งาน",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

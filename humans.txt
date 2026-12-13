@@ -1,5 +1,5 @@
 ﻿/* TEAM */
-Developer: Ceylora Travels Team
+Developer: Seylom Travels Team
 Location: Colombo, Sri Lanka
 
 /* SITE */

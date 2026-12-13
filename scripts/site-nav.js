@@ -1,4 +1,4 @@
-/* Ceylora Travels - mobile menu for simple pages that don't load app.js (e.g. info) */
+/* Seylom Travels - mobile menu for simple pages that don't load app.js (e.g. info) */
 
 (function () {
   'use strict';

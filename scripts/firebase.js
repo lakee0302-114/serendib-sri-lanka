@@ -1,4 +1,4 @@
-/* Ceylora Travels - Firebase Realtime Database & Auth */
+/* Seylom Travels - Firebase Realtime Database & Auth */
 
 (function () {
   'use strict';

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CEYLORA TRAVELS — Extended Travel Suite Controller
+   SEYLOM TRAVELS — Extended Travel Suite Controller
    Real-Time Live FX Pricing (Hotels, Villas, Traditional Foods, Activities &
    Planner), Live Weather, Leaflet Map, Festivals, Guides, Gallery, Reviews,
    Share Link, PDF Export & PWA

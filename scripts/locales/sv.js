@@ -9,7 +9,7 @@
     "label": "Swedish",
     "native": "Svenska",
     "dir": "ltr",
-    "pageTitle": "Ceylora Travels | Privata Resor på Sri Lanka"
+    "pageTitle": "Seylom Travels | Privata Resor på Sri Lanka"
   },
   "ui": {
     "brandSub": "Sri Lanka",
@@ -37,7 +37,7 @@
       "lightLabel": "Dag"
     },
     "hero": {
-      "coord": "CEYLORA TRAVELS · COLOMBO",
+      "coord": "SEYLOM TRAVELS · COLOMBO",
       "titleStart": "Din Resa Genom",
       "titleEm": "Sri Lanka.",
       "subtitle": "Privata chaufför-guider, natursköna bergståg, safari och strandboenden över hela ön.",
@@ -212,7 +212,7 @@
       "emailUsBtn": "Email us",
       "whatsappBtn": "WhatsApp us",
       "nightsMismatch": "Your dates cover {dates} nights, but your places add up to {places} nights. Adjust the nights in step 2, or send the plan as it is.",
-      "eyebrow": "CEYLORA TRAVELS",
+      "eyebrow": "SEYLOM TRAVELS",
       "title": "Planera din resa till Sri Lanka",
       "closeLabel": "Close trip builder",
       "step1Tab": "1. Datum & Stil",
@@ -412,7 +412,7 @@
       "colRegions": "Regions",
       "colDesk": "Contact",
       "deskNote": "Colombo 03 · Kandy · Galle",
-      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
       "privacy": "Integritetspolicy",
       "terms": "Villkor",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

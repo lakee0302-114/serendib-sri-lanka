@@ -6,7 +6,7 @@
     "label": "Japanese",
     "native": "日本語",
     "dir": "ltr",
-    "pageTitle": "Ceylora Travels | スリランカ周遊・旅行プランナー"
+    "pageTitle": "Seylom Travels | スリランカ周遊・旅行プランナー"
   },
   "ui": {
     "brandSub": "スリランカ",
@@ -34,7 +34,7 @@
       "lightLabel": "昼"
     },
     "hero": {
-      "coord": "07°57'25\"N · 80°45'35\"E — CEYLORA",
+      "coord": "07°57'25\"N · 80°45'35\"E — SEYLOM",
       "titleStart": "スリランカ",
       "titleEm": "周遊の旅",
       "subtitle": "古代天空宮殿から南海岸の珊瑚礁まで、季節風を読むスリランカ旅案内。",
@@ -209,7 +209,7 @@
       "emailUsBtn": "メールで問い合わせる",
       "whatsappBtn": "WhatsAppで問い合わせる",
       "nightsMismatch": "日程は{dates}泊ですが、行き先の合計は{places}泊です。ステップ2で泊数を調整するか、このまま送信してください。",
-      "eyebrow": "CEYLORA TRAVELS",
+      "eyebrow": "SEYLOM TRAVELS",
       "title": "あなただけのスリランカ旅を設計",
       "closeLabel": "プランナーを閉じる",
       "step1Tab": "1. 日程・スタイル",
@@ -409,7 +409,7 @@
       "colRegions": "地域",
       "colDesk": "案内",
       "deskNote": "コロンボ · ゴール · キャンディ",
-      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
       "privacy": "プライバシーポリシー",
       "terms": "利用規約",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
@@ -1603,7 +1603,7 @@
   "itineraries": {
     "classic-arc": {
       "number": "ルート 01",
-      "title": "王道セレンディブ周遊",
+      "title": "王道セイロム周遊",
       "duration": "9日間 / 8泊",
       "season": "12–4月・初めてに最適",
       "pace": "鉄道＋専用車",

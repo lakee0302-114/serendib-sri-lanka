@@ -8,7 +8,7 @@
     label: 'English (UK)',
     native: 'English (UK)',
     dir: 'ltr',
-    pageTitle: 'Ceylora Travels | Private Sri Lanka Tours & Route Planner'
+    pageTitle: 'Seylom Travels | Private Sri Lanka Tours & Route Planner'
   });
   if (clone.ui && clone.ui.itineraries) {
     clone.ui.itineraries.titleEm = 'you can customise';

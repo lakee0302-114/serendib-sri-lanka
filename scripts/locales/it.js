@@ -6,7 +6,7 @@
     "label": "Italian",
     "native": "Italiano",
     "dir": "ltr",
-    "pageTitle": "Ceylora Travels | Itinerari e Viaggi in Sri Lanka"
+    "pageTitle": "Seylom Travels | Itinerari e Viaggi in Sri Lanka"
   },
   "ui": {
     "brandSub": "Sri Lanka",
@@ -34,7 +34,7 @@
       "lightLabel": "Giorno"
     },
     "hero": {
-      "coord": "07°57'25\"N · 80°45'35\"E — CEYLORA",
+      "coord": "07°57'25\"N · 80°45'35\"E — SEYLOM",
       "titleStart": "Viaggia in",
       "titleEm": "Sri Lanka",
       "subtitle": "Atlante stagionale dalle cittadelle antiche alle barriere coralline del sud.",
@@ -209,7 +209,7 @@
       "emailUsBtn": "Scrivici un’e-mail",
       "whatsappBtn": "Scrivici su WhatsApp",
       "nightsMismatch": "Le tue date coprono {dates} notti, ma i luoghi ne sommano {places}. Modifica le notti al passo 2 oppure invia il piano così com’è.",
-      "eyebrow": "CEYLORA TRAVELS",
+      "eyebrow": "SEYLOM TRAVELS",
       "title": "Progetta il tuo viaggio in Sri Lanka",
       "closeLabel": "Chiudi pianificatore",
       "step1Tab": "1. Date e Stile",
@@ -409,7 +409,7 @@
       "colRegions": "Regioni",
       "colDesk": "Ufficio",
       "deskNote": "Colombo · Galle · Kandy",
-      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
       "privacy": "Privacy",
       "terms": "Termini di servizio",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
@@ -1603,7 +1603,7 @@
   "itineraries": {
     "classic-arc": {
       "number": "ROTTA 01",
-      "title": "Arco Classico Ceylora",
+      "title": "Arco Classico Seylom",
       "duration": "09G / 08N",
       "season": "Dic–Apr · Primo Viaggio",
       "pace": "Treno + Autista",

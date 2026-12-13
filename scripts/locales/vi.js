@@ -9,7 +9,7 @@
     "label": "Vietnamese",
     "native": "Tiếng Việt",
     "dir": "ltr",
-    "pageTitle": "Ceylora Travels | Tour & Lập Lịch Trình Sri Lanka"
+    "pageTitle": "Seylom Travels | Tour & Lập Lịch Trình Sri Lanka"
   },
   "ui": {
     "brandSub": "Sri Lanka",
@@ -37,7 +37,7 @@
       "lightLabel": "Sáng"
     },
     "hero": {
-      "coord": "CEYLORA TRAVELS · COLOMBO",
+      "coord": "SEYLOM TRAVELS · COLOMBO",
       "titleStart": "Hành Trình Khám Phá",
       "titleEm": "Sri Lanka.",
       "subtitle": "Tài xế kiêm hướng dẫn viên riêng, tàu hỏa qua đồi chè, safari động vật hoang dã và khu nghỉ dưỡng biển.",
@@ -212,7 +212,7 @@
       "emailUsBtn": "Email us",
       "whatsappBtn": "WhatsApp us",
       "nightsMismatch": "Your dates cover {dates} nights, but your places add up to {places} nights. Adjust the nights in step 2, or send the plan as it is.",
-      "eyebrow": "CEYLORA TRAVELS",
+      "eyebrow": "SEYLOM TRAVELS",
       "title": "Lên kế hoạch hành trình Sri Lanka",
       "closeLabel": "Close trip builder",
       "step1Tab": "1. Ngày & Phong cách",
@@ -412,7 +412,7 @@
       "colRegions": "Regions",
       "colDesk": "Contact",
       "deskNote": "Colombo 03 · Kandy · Galle",
-      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
       "privacy": "Chính sách bảo mật",
       "terms": "Điều khoản dịch vụ",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

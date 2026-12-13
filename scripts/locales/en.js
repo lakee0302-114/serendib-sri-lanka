@@ -6,7 +6,7 @@
     "label": "English",
     "native": "English",
     "dir": "ltr",
-    "pageTitle": "Ceylora Travels | Private Sri Lanka Tours & Route Planner"
+    "pageTitle": "Seylom Travels | Private Sri Lanka Tours & Route Planner"
   },
   "ui": {
     "brandSub": "ශ්‍රී ලංකා",
@@ -34,7 +34,7 @@
       "lightLabel": "Day"
     },
     "hero": {
-      "coord": "CEYLORA TRAVELS · COLOMBO",
+      "coord": "SEYLOM TRAVELS · COLOMBO",
       "titleStart": "Your Journey Through",
       "titleEm": "Sri Lanka.",
       "subtitle": "Private chauffeur-guides, scenic hill country trains, wildlife safaris, and coastal stays across the island.",
@@ -209,7 +209,7 @@
       "emailUsBtn": "Email us",
       "whatsappBtn": "WhatsApp us",
       "nightsMismatch": "Your dates cover {dates} nights, but your places add up to {places} nights. Adjust the nights in step 2, or send the plan as it is.",
-      "eyebrow": "CEYLORA TRAVELS",
+      "eyebrow": "SEYLOM TRAVELS",
       "title": "Plan Your Sri Lanka Journey",
       "closeLabel": "Close trip builder",
       "step1Tab": "1. Dates & Style",
@@ -409,7 +409,7 @@
       "colRegions": "Regions",
       "colDesk": "Contact",
       "deskNote": "Colombo 03 · Kandy · Galle",
-      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
       "privacy": "Privacy Policy",
       "terms": "Terms of Service",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

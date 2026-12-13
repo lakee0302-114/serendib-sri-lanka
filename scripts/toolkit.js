@@ -1,4 +1,4 @@
-/* Ceylora Travels - Traveler Toolkit (phrasebook, costs, etiquette, packing, time) */
+/* Seylom Travels - Traveler Toolkit (phrasebook, costs, etiquette, packing, time) */
 
 (function () {
   'use strict';

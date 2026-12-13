@@ -1,4 +1,4 @@
-# CEYLORA — Sri Lanka Travel Atlas & Bespoke Journeys
+# SEYLOM — Sri Lanka Travel Atlas & Bespoke Journeys
 
 An editorial Sri Lanka tourism website designed for both mobile phones and laptops, featuring dual Light/Dark themes, 9 world languages (including RTL Arabic), and modern CSS engineering.
 

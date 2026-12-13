@@ -9,7 +9,7 @@
     "label": "Polish",
     "native": "Polski",
     "dir": "ltr",
-    "pageTitle": "Ceylora Travels | Wycieczki po Sri Lance"
+    "pageTitle": "Seylom Travels | Wycieczki po Sri Lance"
   },
   "ui": {
     "brandSub": "Sri Lanka",
@@ -37,7 +37,7 @@
       "lightLabel": "Dzień"
     },
     "hero": {
-      "coord": "CEYLORA TRAVELS · COLOMBO",
+      "coord": "SEYLOM TRAVELS · COLOMBO",
       "titleStart": "Twoja Podróż przez",
       "titleEm": "Sri Lankę.",
       "subtitle": "Prywatni kierowcy-przewodnicy, malownicze pociągi w górach, safari i nadmorskie wille.",
@@ -212,7 +212,7 @@
       "emailUsBtn": "Email us",
       "whatsappBtn": "WhatsApp us",
       "nightsMismatch": "Your dates cover {dates} nights, but your places add up to {places} nights. Adjust the nights in step 2, or send the plan as it is.",
-      "eyebrow": "CEYLORA TRAVELS",
+      "eyebrow": "SEYLOM TRAVELS",
       "title": "Zaplanuj podróż po Sri Lance",
       "closeLabel": "Close trip builder",
       "step1Tab": "1. Daty i styl",
@@ -412,7 +412,7 @@
       "colRegions": "Regions",
       "colDesk": "Contact",
       "deskNote": "Colombo 03 · Kandy · Galle",
-      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
       "privacy": "Polityka prywatności",
       "terms": "Regulamin",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",

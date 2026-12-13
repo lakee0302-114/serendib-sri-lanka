@@ -6,7 +6,7 @@
     "label": "Arabic",
     "native": "العربية",
     "dir": "rtl",
-    "pageTitle": "Ceylora Travels | جولات ومخطط رحلات سريلانكا"
+    "pageTitle": "Seylom Travels | جولات ومخطط رحلات سريلانكا"
   },
   "ui": {
     "brandSub": "سريلانكا",
@@ -34,7 +34,7 @@
       "lightLabel": "نهاري"
     },
     "hero": {
-      "coord": "07°57'25\"N · 80°45'35\"E — CEYLORA",
+      "coord": "07°57'25\"N · 80°45'35\"E — SEYLOM",
       "titleStart": "رحلتك في",
       "titleEm": "سريلانكا",
       "subtitle": "أطلس موسمي يأخذك من القلاع الصخرية القديمة إلى شعاب الجنوب المرجانية.",
@@ -209,7 +209,7 @@
       "emailUsBtn": "راسلنا بالبريد",
       "whatsappBtn": "راسلنا على واتساب",
       "nightsMismatch": "تواريخك تشمل {dates} ليالٍ، لكن مجموع ليالي الأماكن هو {places}. عدّل الليالي في الخطوة 2 أو أرسل الخطة كما هي.",
-      "eyebrow": "CEYLORA TRAVELS",
+      "eyebrow": "SEYLOM TRAVELS",
       "title": "صمّم رحلتك الخاصة في سريلانكا",
       "closeLabel": "إغلاق المخطط",
       "step1Tab": "1. التواريخ والنمط",
@@ -409,7 +409,7 @@
       "colRegions": "المناطق",
       "colDesk": "المكتب",
       "deskNote": "كولومبو · غالي · كاندي",
-      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
       "privacy": "سياسة الخصوصية",
       "terms": "شروط الخدمة",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
@@ -1603,7 +1603,7 @@
   "itineraries": {
     "classic-arc": {
       "number": "مسار 01",
-      "title": "قوس سرنديب الكلاسيكي",
+      "title": "قوس سيلوم الكلاسيكي",
       "duration": "9 أيام / 8 ليالٍ",
       "season": "ديسمبر–أبريل · للزيارة الأولى",
       "pace": "قطار + سائق خاص",

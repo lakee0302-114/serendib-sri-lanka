@@ -9,7 +9,7 @@
     "label": "Indonesian",
     "native": "Bahasa Indonesia",
     "dir": "ltr",
-    "pageTitle": "Ceylora Travels | Tur & Perencana Rute Sri Lanka"
+    "pageTitle": "Seylom Travels | Tur & Perencana Rute Sri Lanka"
   },
   "ui": {
     "brandSub": "Sri Lanka",
@@ -37,7 +37,7 @@
       "lightLabel": "Siang"
     },
     "hero": {
-      "coord": "CEYLORA TRAVELS · COLOMBO",
+      "coord": "SEYLOM TRAVELS · COLOMBO",
       "titleStart": "Perjalanan Anda di",
       "titleEm": "Sri Lanka.",
       "subtitle": "Sopir-pemandu pribadi, kereta pegunungan yang indah, safari satwa liar, dan penginapan pantai.",
@@ -212,7 +212,7 @@
       "emailUsBtn": "Email us",
       "whatsappBtn": "WhatsApp us",
       "nightsMismatch": "Your dates cover {dates} nights, but your places add up to {places} nights. Adjust the nights in step 2, or send the plan as it is.",
-      "eyebrow": "CEYLORA TRAVELS",
+      "eyebrow": "SEYLOM TRAVELS",
       "title": "Rencanakan Perjalanan Sri Lanka Anda",
       "closeLabel": "Close trip builder",
       "step1Tab": "1. Tanggal & Gaya",
@@ -412,7 +412,7 @@
       "colRegions": "Regions",
       "colDesk": "Contact",
       "deskNote": "Colombo 03 · Kandy · Galle",
-      "copyright": "© 2026 Ceylora Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
       "privacy": "Kebijakan Privasi",
       "terms": "Ketentuan Layanan",
       "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
