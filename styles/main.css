@@ -6570,11 +6570,104 @@
     justify-content: center;
     gap: 0.65rem;
     text-align: center;
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   .lightbox-controls #lb-cap {
     order: -1;
     width: 100%;
     text-align: center;
+  }
+
+  /* ========================================================================
+     Extra Phone Ergonomics (No content changes — pure touch & layout comfort)
+     ======================================================================== */
+  :root {
+    --section-py: clamp(1.85rem, 6vw, 2.6rem);
+  }
+
+  /* Prevent accidental 300ms double-tap delay & harsh tap highlight flash */
+  a,
+  button,
+  input,
+  select,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Subtle tactile press feedback on pills & buttons */
+  .btn:active,
+  .explore-cat-pill:active,
+  .filter-chip:active,
+  .stays-tab:active,
+  .month-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Anchor links land cleanly below the sticky top header */
+  section[id],
+  .explore-panel[id] {
+    scroll-margin-top: 4.85rem;
+  }
+
+  /* Lift cookie notice & toast notifications above the fixed bottom tab bar */
+  #cookie-banner,
+  .toast {
+    bottom: calc(4.85rem + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Edge-to-edge smooth horizontal swipe rails without abrupt container clipping */
+  .stays-controls-bar .filter-rail,
+  .atlas-controls .filter-rail,
+  .explore-panel__head .filter-rail,
+  .itinerary-tabs {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  /* Weather month grid: clean 4x3 layout with 44px thumb-friendly buttons */
+  .month-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .month-btn {
+    min-height: 44px;
+    font-size: 0.82rem;
+  }
+
+  /* Map height tuned for phone so users can scroll past without getting stuck */
+  .island-map-canvas {
+    height: 360px !important;
+  }
+
+  /* Comfortable tap targets on FAQ, sheets, and rail arrows */
+  .accordion-trigger {
+    min-height: 52px;
+    padding-block: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .sheet-close,
+  .mobile-nav__close,
+  .rail-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .sheet-header {
+    padding: 0.95rem 1.1rem;
+  }
+
+  .sheet-body {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sheet-footer,
+  .mobile-nav__footer {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
   }
 }
