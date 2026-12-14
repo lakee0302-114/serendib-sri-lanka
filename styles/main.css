@@ -4278,6 +4278,7 @@
   }
 
   .hotel-card__media {
+    position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     background-color: var(--bg-sandstone);
@@ -6194,54 +6195,270 @@
   margin-inline-start: 0.2rem;
 }
 
-/* Seven nav links need room: use the menu until 1280px, and keep the
-   Saved / Sign-in controls icon-only until there is space for labels. */
-@media (min-width: 1080px) and (max-width: 1279px) {
+/* Five nav links fit comfortably from 1080px up; keep utility buttons compact
+   and icon-only so the header stays calm and uncluttered. */
+.site-header .theme-label,
+.site-header .route-trigger__label,
+.site-header .account-trigger__label {
+  display: none;
+}
+
+.site-header .scroll-progress {
+  display: none;
+}
+
+@media (min-width: 1080px) {
   .site-header .header-nav {
-    display: none;
+    gap: 1.65rem;
   }
 
-  .site-header .menu-toggle {
-    display: inline-flex;
-  }
-}
-
-/* Wide screens: a little air between the utility icons so they read as
-   separate controls rather than one run-on strip. */
-@media (min-width: 1280px) {
   .site-header .header-actions {
-    gap: 0.25rem;
+    gap: 0.3rem;
   }
 }
 
-/* Saved / Sign-in stay icon-only (they keep their accessible names and the
-   saved-count badge) until there is room for the words, so the links keep
-   equal space on both sides instead of crowding the controls. */
-@media (max-width: 1599px) {
-  .site-header .route-trigger__label,
-  .site-header .account-trigger__label {
-    display: none;
-  }
+/* Unified Stays (Hotels / Villas) tab switcher */
+.stays-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sandstone);
+  border: 1px solid var(--hairline);
 }
 
-/* Reading-progress hairline only once the header is solid */
-.site-header:not(.is-scrolled) .scroll-progress {
-  opacity: 0;
+.stays-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.stays-tab:hover {
+  color: var(--ink-primary);
+}
+
+.stays-tab.is-active {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: 0 2px 8px rgba(14, 22, 18, 0.08);
+}
+
+.stays-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.stays-controls-bar .filter-rail {
+  margin-bottom: 0;
 }
 
 @media (max-width: 639px) {
   .site-header .header-actions {
-    gap: 0;
+    gap: 0.15rem;
   }
 
   .site-header .brand-wordmark {
-    letter-spacing: 0.22em;
+    letter-spacing: 0.2em;
+  }
+
+  .site-header .account-trigger {
+    display: none;
   }
 
   .site-header .icon-pill-btn,
   .site-header .route-trigger,
   .site-header .menu-toggle {
-    min-width: 34px;
-    padding-inline: 0.32rem;
+    min-width: 40px;
+    min-height: 40px;
+    padding-inline: 0.42rem;
+  }
+
+  .stays-switcher {
+    width: 100%;
+  }
+
+  .stays-tab {
+    flex: 1;
+    min-height: 44px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 430px) {
+  .site-header .brand-sinhala {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Phone-First Bottom Tab Bar & Touch Ergonomics (< 768px)
+   ========================================================================== */
+.mobile-bottom-bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body:has(.mobile-bottom-bar) {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  .mobile-bottom-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 65;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    padding: 0.35rem 0.35rem calc(0.45rem + env(safe-area-inset-bottom));
+    background-color: color-mix(in oklab, var(--bg-limestone) 94%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--hairline-strong);
+    box-shadow: 0 -6px 24px rgba(14, 22, 18, 0.08);
+    transition: transform 240ms var(--ease-smooth), opacity 220ms var(--ease-smooth);
+  }
+
+  body.drawer-open .mobile-bottom-bar {
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mobile-bottom-bar__item {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.18rem;
+    min-height: 48px;
+    padding: 0.25rem 0.15rem;
+    border-radius: 12px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .mobile-bottom-bar__item:active {
+    background-color: var(--accent-soft-amber);
+  }
+
+  .mobile-bottom-bar__item.is-active {
+    color: var(--accent-terracotta);
+  }
+
+  .mobile-bottom-bar__item--cta {
+    background-color: var(--accent-terracotta);
+    color: #FFFFFF;
+    margin-inline: 0.15rem;
+    box-shadow: 0 4px 12px rgba(47, 110, 98, 0.28);
+  }
+
+  .mobile-bottom-bar__item--cta:active {
+    background-color: var(--accent-terracotta-hover);
+    color: #FFFFFF;
+  }
+
+  /* Lift floating saved-route bar cleanly above bottom nav, hide back-to-top */
+  .floating-trip-bar {
+    bottom: calc(4.85rem + env(safe-area-inset-bottom));
+  }
+
+  .back-to-top {
+    display: none !important;
+  }
+
+  /* Prevent iOS Safari zoom on form focus & give comfortable 44px+ tap targets */
+  .ux-search-input,
+  .hotels-select,
+  .toolkit-search {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .filter-chip {
+    min-height: 40px;
+    padding-inline: 0.95rem;
+  }
+
+  .btn {
+    min-height: 46px;
+  }
+
+  /* Hero: compact & thumb-friendly stacked actions */
+  .hero {
+    min-height: 78svh;
+  }
+
+  .hero__actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Stays controls: full-width search & select, single-row swipeable chips */
+  .stays-controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .stays-controls-bar .ux-search-wrap,
+  .stays-controls-bar .hotels-select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .stays-controls-bar .filter-rail,
+  .atlas-controls .filter-rail {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.15rem;
+  }
+
+  .stays-controls-bar .filter-rail::-webkit-scrollbar,
+  .atlas-controls .filter-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stays-controls-bar .filter-chip,
+  .atlas-controls .filter-chip {
+    flex: 0 0 auto;
+  }
+
+  /* Full-width CTA buttons inside bottom Trip Builder card */
+  .concierge-card__actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .concierge-card__actions .btn {
+    width: 100%;
+    justify-content: center;
   }
 }

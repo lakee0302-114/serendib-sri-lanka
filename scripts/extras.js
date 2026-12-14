@@ -1318,10 +1318,69 @@
     }
   }
 
+  function setStaysTab(tab) {
+    var which = tab === 'villas' ? 'villas' : 'hotels';
+    var hotelsPanel = document.getElementById('hotels');
+    var villasPanel = document.getElementById('villas');
+    var tabs = document.querySelectorAll('[data-stays-tab]');
+    if (!hotelsPanel || !villasPanel || !tabs.length) return;
+    hotelsPanel.hidden = which !== 'hotels';
+    villasPanel.hidden = which !== 'villas';
+    tabs.forEach(function (btn) {
+      var active = btn.dataset.staysTab === which;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function initStaysTabs() {
+    var tabs = document.querySelectorAll('[data-stays-tab]');
+    if (!tabs.length) return;
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setStaysTab(btn.dataset.staysTab);
+      });
+    });
+    function syncFromHash() {
+      var h = (window.location.hash || '').toLowerCase();
+      if (h === '#villas') setStaysTab('villas');
+      else if (h === '#hotels') setStaysTab('hotels');
+    }
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+  }
+
+  function initMobileBottomBarSpy() {
+    var bar = document.querySelector('.mobile-bottom-bar');
+    if (!bar || !('IntersectionObserver' in window)) return;
+    var links = Array.prototype.slice.call(bar.querySelectorAll('a[href^="#"]'));
+    if (!links.length) return;
+    var map = {};
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var sec = document.getElementById(id);
+      if (sec) map[id] = { sec: sec, link: a };
+    });
+    var ids = Object.keys(map);
+    if (!ids.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var activeId = entry.target.id;
+        links.forEach(function (l) {
+          l.classList.toggle('is-active', l.getAttribute('href') === '#' + activeId);
+        });
+      });
+    }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 });
+    ids.forEach(function (id) { io.observe(map[id].sec); });
+  }
+
   /* ------------------------------------------------------------------------
      Boot All Active Features
      ------------------------------------------------------------------------ */
   function boot() {
+    initStaysTabs();
+    initMobileBottomBarSpy();
     initCurrencySwitcher();
     refreshLiveRates(false);
     // Keep FX rates fresh in real time while browsing
@@ -1380,7 +1439,8 @@
     getCurrency: function () { return state.currency; },
     refreshLiveRates: refreshLiveRates,
     refreshPrices: updateRealTimeCatalogPrices,
-    refreshEstimator: renderPlanPriceEstimator
+    refreshEstimator: renderPlanPriceEstimator,
+    setStaysTab: setStaysTab
   };
 
   if (document.readyState === 'loading') {

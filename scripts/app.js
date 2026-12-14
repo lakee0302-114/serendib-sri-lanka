@@ -2011,7 +2011,10 @@
         }
         renderHotelsSection();
         closeAllSheets();
-        var hotelsSection = document.getElementById('hotels');
+        if (window.SerendibExtras && typeof window.SerendibExtras.setStaysTab === 'function') {
+          window.SerendibExtras.setStaysTab('hotels');
+        }
+        var hotelsSection = document.getElementById('stays') || document.getElementById('hotels');
         if (hotelsSection) {
           setTimeout(function () {
             hotelsSection.scrollIntoView({ behavior: 'smooth' });
