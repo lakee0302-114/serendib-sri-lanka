@@ -534,8 +534,12 @@
         }).addTo(state.leafletMap);
         state.leafletLayerGroup = window.L.layerGroup().addTo(state.leafletMap);
         renderMapMarkers();
+        setTimeout(function () {
+          if (state.leafletMap) state.leafletMap.invalidateSize();
+        }, 120);
       });
     };
+    state.bootMap = bootMap;
 
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
@@ -1375,11 +1379,61 @@
     ids.forEach(function (id) { io.observe(map[id].sec); });
   }
 
+  function setExploreTab(tabId) {
+    var panels = document.querySelectorAll('[data-explore-panel]');
+    var tabs = document.querySelectorAll('[data-explore-tab]');
+    if (!panels.length || !tabs.length) return;
+    var found = false;
+    panels.forEach(function (p) {
+      var match = p.dataset.explorePanel === tabId;
+      if (match) found = true;
+      p.hidden = !match;
+    });
+    if (!found) return;
+    tabs.forEach(function (btn) {
+      var active = btn.dataset.exploreTab === tabId;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      if (active && typeof btn.scrollIntoView === 'function') {
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      }
+    });
+    if (tabId === 'island-map') {
+      if (typeof state.bootMap === 'function') state.bootMap();
+      setTimeout(function () {
+        if (state.leafletMap) state.leafletMap.invalidateSize();
+      }, 140);
+    }
+  }
+
+  function initExploreTabs() {
+    var tabs = document.querySelectorAll('[data-explore-tab]');
+    if (!tabs.length) return;
+    var valid = {};
+    tabs.forEach(function (btn) {
+      valid[btn.dataset.exploreTab] = true;
+      btn.addEventListener('click', function () {
+        setExploreTab(btn.dataset.exploreTab);
+      });
+    });
+    function syncExploreHash() {
+      var h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+      if (valid[h]) {
+        setExploreTab(h);
+        var sec = document.getElementById('explore');
+        if (sec) setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth' }); }, 60);
+      }
+    }
+    syncExploreHash();
+    window.addEventListener('hashchange', syncExploreHash);
+  }
+
   /* ------------------------------------------------------------------------
      Boot All Active Features
      ------------------------------------------------------------------------ */
   function boot() {
     initStaysTabs();
+    initExploreTabs();
     initMobileBottomBarSpy();
     initCurrencySwitcher();
     refreshLiveRates(false);

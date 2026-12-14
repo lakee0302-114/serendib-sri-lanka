@@ -6228,6 +6228,108 @@
   border: 1px solid var(--hairline);
 }
 
+/* Categorized Explore Sri Lanka Hub */
+.explore-cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.25rem;
+}
+
+.explore-cat-pill {
+  appearance: none;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.explore-cat-pill:hover {
+  border-color: var(--accent-terracotta);
+  color: var(--ink-primary);
+}
+
+.explore-cat-pill.is-active {
+  background: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(47, 110, 98, 0.24);
+}
+
+.explore-panel[hidden] {
+  display: none;
+}
+
+.explore-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.explore-panel__desc {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+  max-width: 60ch;
+}
+
+.explore-panel__head .filter-rail {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .explore-cat-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.15rem var(--gutter) 0.45rem;
+    scroll-padding-inline: var(--gutter);
+    gap: 0.45rem;
+  }
+
+  .explore-cat-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .explore-cat-pill {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding-inline: 1rem;
+  }
+
+  .explore-panel__head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .explore-panel__head .filter-rail {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .explore-panel__head .filter-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .explore-panel__head .filter-chip {
+    flex: 0 0 auto;
+  }
+}
+
 .stays-tab {
   appearance: none;
   border: 0;
@@ -6460,5 +6562,19 @@
   .concierge-card__actions .btn {
     width: 100%;
     justify-content: center;
+  }
+
+  /* Gallery lightbox controls: wrap caption cleanly on phone */
+  .lightbox-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    text-align: center;
+  }
+
+  .lightbox-controls #lb-cap {
+    order: -1;
+    width: 100%;
+    text-align: center;
   }
 }
