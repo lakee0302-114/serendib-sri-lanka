@@ -14,8 +14,8 @@
   var ITINERARY_PRESETS = data.ITINERARY_PRESETS;
 
   var STORAGE_KEYS = {
-    route: 'serendib_saved_route_v1',
-    nights: 'serendib_route_nights_v1',
+    route: 'serendib_saved_route_v2',
+    nights: 'serendib_route_nights_v2',
     theme: 'serendib_theme_v1',
     lang: 'serendib_lang_v1'
   };
@@ -54,20 +54,20 @@
     planner: {
       open: false,
       step: 1,
-      status: 'before',
-      startHub: 'cmbAirport',
+      status: '',
+      startHub: '',
       customStartHub: '',
-      month: CURRENT_MONTH,
+      month: '',
       arrivalDate: '',
       departureDate: '',
       travelers: 2,
-      stayTier: 'hotels',
+      stayTier: '',
       hotelStar: 'all',
       villaTier: 'all',
       hotelByStop: {},
-      transport: 'chauffeur',
-      pace: 'balanced',
-      groupType: 'couple',
+      transport: '',
+      pace: '',
+      groupType: '',
       suggestedByAnswers: false,
       foodPrefs: [],
       interests: [],
@@ -2438,6 +2438,9 @@
   }
 
   function getStartHubDisplayLabel(p) {
+    if (!state.planner.startHub) {
+      return p.notSelected || '—';
+    }
     if (state.planner.startHub === 'other') {
       return state.planner.customStartHub.trim() || (p.otherOption || 'Other');
     }
@@ -2549,6 +2552,9 @@
   }
 
   function getStayDisplayTitle(p) {
+    if (!state.planner.stayTier) {
+      return p.notSelected || '—';
+    }
     if (state.planner.stayTier === 'other') {
       return state.planner.customStay.trim() || (p.otherOption || 'Other');
     }
@@ -2565,6 +2571,9 @@
   }
 
   function getTransportDisplayLabel(p) {
+    if (!state.planner.transport) {
+      return p.notSelected || '—';
+    }
     if (state.planner.transport === 'other') {
       return state.planner.customTransport.trim() || (p.otherOption || 'Other');
     }
@@ -2798,7 +2807,9 @@
     state.planner.confirmed = null;
     state.planner.step = startStep || 1;
     var arrivalMs = parseIsoDateUtc(state.planner.arrivalDate);
-    state.planner.month = arrivalMs === null ? state.activeMonth : MONTH_CODES[new Date(arrivalMs).getUTCMonth()];
+    if (arrivalMs !== null) {
+      state.planner.month = MONTH_CODES[new Date(arrivalMs).getUTCMonth()];
+    }
 
     if (dom.toast) {
       dom.toast.classList.remove('is-shown');
@@ -2845,9 +2856,6 @@
   function setPlannerStep(step) {
     state.planner.confirmed = null;
     var nextStep = Math.min(3, Math.max(1, step));
-    if (nextStep === 2 && state.savedStopIds.length === 0) {
-      applyTailoredSuggestion(true);
-    }
     state.planner.step = nextStep;
     renderPlannerModal();
     var stage = document.getElementById('planner-stage');
@@ -3336,7 +3344,7 @@
         { id: 'explorer', label: p.paceExplorer || 'Explorer (See more places)' }
       ];
       dom.plannerPacePills.innerHTML = paceOpts.map(function (opt) {
-        var active = (state.planner.pace || 'balanced') === opt.id;
+        var active = state.planner.pace === opt.id;
         return '<button type="button" class="status-pill ' + (active ? 'is-active' : '') + '" data-pln-pace="' + opt.id + '" aria-pressed="' + active + '">' + escapeHtml(opt.label) + '</button>';
       }).join('');
       dom.plannerPacePills.querySelectorAll('[data-pln-pace]').forEach(function (btn) {
@@ -3355,7 +3363,7 @@
         { id: 'solo', label: p.groupSolo || 'Solo' }
       ];
       dom.plannerGroupPills.innerHTML = groupOpts.map(function (opt) {
-        var active = (state.planner.groupType || 'couple') === opt.id;
+        var active = state.planner.groupType === opt.id;
         return '<button type="button" class="hub-pill ' + (active ? 'is-active' : '') + '" data-pln-group="' + opt.id + '" aria-pressed="' + active + '">' + escapeHtml(opt.label) + '</button>';
       }).join('');
       dom.plannerGroupPills.querySelectorAll('[data-pln-group]').forEach(function (btn) {
