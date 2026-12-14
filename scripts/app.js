@@ -3788,25 +3788,41 @@
     var nightsUnit = state.locale.ui.atlas.nightsUnit;
     var stayTitle = getStayDisplayTitle(p);
     var transLabel = getTransportDisplayLabel(p);
-    var statusLabel = state.planner.status === 'in_island' ? p.statusInIsland : p.statusBefore;
+    var statusLabel = state.planner.status === 'in_island'
+      ? p.statusInIsland
+      : (state.planner.status === 'before' ? p.statusBefore : '');
     var hubLabel = getStartHubDisplayLabel(p);
 
     dom.plannerAsideCount.textContent = stops.length + ' ' + r.stopsLabel + ' · ' + formatNights(activeNights);
     if (dom.plannerAsideTransit) {
-      dom.plannerAsideTransit.textContent = schedule.totalTransitMins
-        ? (p.transferLabel + ': ~' + formatDurationMins(schedule.totalTransitMins) + ' · ' + transLabel)
-        : (p.startHubLabel + ': ' + hubLabel + ' · ' + transLabel);
+      if (schedule.totalTransitMins) {
+        dom.plannerAsideTransit.hidden = false;
+        dom.plannerAsideTransit.textContent = p.transferLabel + ': ~' + formatDurationMins(schedule.totalTransitMins) + (state.planner.transport ? (' · ' + transLabel) : '');
+      } else if (state.planner.startHub || state.planner.transport) {
+        dom.plannerAsideTransit.hidden = false;
+        dom.plannerAsideTransit.textContent = [state.planner.startHub ? (p.startHubLabel + ': ' + hubLabel) : '', state.planner.transport ? transLabel : ''].filter(Boolean).join(' · ');
+      } else {
+        dom.plannerAsideTransit.hidden = true;
+      }
     }
 
-    dom.plannerAsideMonsoon.innerHTML =
-      '<span class="mono-label" style="display:block; color:var(--ink-muted); margin-bottom:0.2rem;">' + p.summaryMonsoon + ' · ' + monthObj.fullName + '</span>' +
-      '<strong>' + monthObj.headline + '</strong>';
+    if (state.planner.month) {
+      dom.plannerAsideMonsoon.hidden = false;
+      dom.plannerAsideMonsoon.innerHTML =
+        '<span class="mono-label" style="display:block; color:var(--ink-muted); margin-bottom:0.2rem;">' + p.summaryMonsoon + ' · ' + monthObj.fullName + '</span>' +
+        '<strong>' + monthObj.headline + '</strong>';
+    } else {
+      dom.plannerAsideMonsoon.hidden = true;
+      dom.plannerAsideMonsoon.innerHTML = '';
+    }
+    var originLabel = statusLabel ? (statusLabel + ' · ' + p.startHubLabel) : p.startHubLabel;
+    var originValue = [state.planner.startHub ? hubLabel : '', state.planner.stayTier ? stayTitle : ''].filter(Boolean).join(' · ') || '—';
     dom.plannerAsideSpecs.innerHTML =
       '<div><span>' + p.dateLabel + '</span><strong>' + arrivalDisplay + '</strong></div>' +
       '<div><span>' + p.departureDateLabel + '</span><strong>' + departureDisplay + '</strong></div>' +
       '<div><span>' + p.summaryMetaTravelers + '</span><strong>' + state.planner.travelers + '</strong></div>' +
       '<div><span>' + p.summaryMetaNights + '</span><strong>' + formatNights(activeNights) + '</strong></div>' +
-      '<div style="grid-column:1 / -1;"><span>' + statusLabel + ' · ' + p.startHubLabel + '</span><strong>' + escapeHtml(hubLabel + ' · ' + stayTitle) + '</strong></div>';
+      '<div style="grid-column:1 / -1;"><span>' + originLabel + '</span><strong>' + escapeHtml(originValue) + '</strong></div>';
 
     dom.plannerAsideSpecs.insertAdjacentHTML('beforeend', buildNightsNoticeHtml());
 
@@ -3989,7 +4005,7 @@
     dom.plannerStepMeta.textContent = p.stepCounter.replace('{step}', String(state.planner.step));
     dom.plannerMobileSummary.innerHTML =
       '<span class="planner-footer__mobile-summary-text">' +
-      escapeHtml(stops.length + ' ' + r.stopsLabel + ' · ' + formatNights(activeNights) + ' · ' + monthObj.short) +
+      escapeHtml(stops.length + ' ' + r.stopsLabel + ' · ' + formatNights(activeNights) + (state.planner.month ? (' · ' + monthObj.short) : '')) +
       '</span>' +
       '<span class="planner-footer__mobile-summary-cta">' + escapeHtml(p.viewSummaryBtn || 'Trip summary & price') + ' <span aria-hidden="true">&#9650;</span></span>';
     bindPlannerSummarySheet();

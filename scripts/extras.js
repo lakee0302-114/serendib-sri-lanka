@@ -1247,9 +1247,20 @@
     var stops = [];
     var nightsMap = {};
     try {
-      stops = JSON.parse(localStorage.getItem('serendib_route_v2') || '[]');
-      nightsMap = JSON.parse(localStorage.getItem('serendib_nights_v1') || '{}');
+      stops = JSON.parse(localStorage.getItem('serendib_saved_route_v2') || '[]');
+      nightsMap = JSON.parse(localStorage.getItem('serendib_route_nights_v2') || '{}');
     } catch (e) {}
+
+    if (!Array.isArray(stops) || stops.length === 0) {
+      el.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">' +
+        '<span class="mono-label" style="color:var(--accent-terracotta);">LIVE TRIP ESTIMATE (' + esc(state.currency) + ')</span>' +
+        '<span class="live-fx-dot ' + (state.fxLive ? 'is-live' : '') + '" title="' + esc(getFxStatusLine()) + '"></span>' +
+        '</div>' +
+        '<div class="price-estimator-card__total">' + esc(formatPrice(0)) + '</div>' +
+        '<div style="font-size:0.8rem; color:var(--ink-muted);">Add places in Step 2 to calculate your live estimate.</div>';
+      return;
+    }
 
     var travEl = document.getElementById('planner-travelers-val');
     var guests = travEl ? Math.max(1, parseInt(travEl.textContent, 10) || 2) : 2;
@@ -1281,18 +1292,13 @@
 
     var totalNights = 0;
     var stayUsd = 0;
-    if (stops.length) {
-      stops.forEach(function (id) {
-        var n = Math.max(1, parseInt(nightsMap[id], 10) || 2);
-        totalNights += n;
-        var chosenName = pickedByStop[id];
-        var exactUsd = chosenName ? getStayUsdByName(chosenName) : 0;
-        stayUsd += (exactUsd || defaultNightlyUsd) * rooms * n;
-      });
-    } else {
-      totalNights = 7;
-      stayUsd = defaultNightlyUsd * rooms * totalNights;
-    }
+    stops.forEach(function (id) {
+      var n = Math.max(1, parseInt(nightsMap[id], 10) || 2);
+      totalNights += n;
+      var chosenName = pickedByStop[id];
+      var exactUsd = chosenName ? getStayUsdByName(chosenName) : 0;
+      stayUsd += (exactUsd || defaultNightlyUsd) * rooms * n;
+    });
 
     var transportUsd = (R.transportPerDay[trKey] || 68) * (totalNights + 1);
     var expUsd = R.experiencePerPersonPerDay * guests * totalNights;
