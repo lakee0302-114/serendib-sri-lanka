@@ -3,32 +3,32 @@
 :root {
   color-scheme: light;
 
-  /* Light Palette — Soft Ceylon Linen & Misty Tea Sage (Eye-Comfort) */
-  --bg-limestone: #F7F5F0;
-  --bg-sandstone: #EFECE4;
-  --bg-compass: #E6ECE8;
-  --bg-compass-card: #FAF8F4;
-  --bg-map-frame: #1E2E29;
-  --bg-cream: #FAF8F4;
-  --bg-surface: #FAF8F4;
-  --bg-input: #FCFBF8;
-  --bg-forest: #1E2E29;
-  --bg-forest-elevated: #2A3F38;
-  --bg-header-scrolled: color-mix(in oklab, #F7F5F0 94%, transparent);
+  /* Light Palette — Warm Ceylon Limestone, Deep Tea Forest & Brushed Brass */
+  --bg-limestone: #F8F6F1;
+  --bg-sandstone: #EFEBE2;
+  --bg-compass: #E7ECE8;
+  --bg-compass-card: #FCFAF6;
+  --bg-map-frame: #182722;
+  --bg-cream: #FCFBF8;
+  --bg-surface: #FFFFFF;
+  --bg-input: #FFFFFF;
+  --bg-forest: #172621;
+  --bg-forest-elevated: #22362F;
+  --bg-header-scrolled: color-mix(in oklab, #F8F6F1 88%, transparent);
 
-  --ink-primary: #222E29;
-  --ink-secondary: #51615B;
-  --ink-muted: #708079;
-  --ink-compass: #222E29;
-  --ink-compass-muted: #51615B;
-  --ink-on-dark: #F2EFE8;
-  --ink-on-dark-muted: rgba(242, 239, 232, 0.78);
+  --ink-primary: #1C2723;
+  --ink-secondary: #4D5D57;
+  --ink-muted: #6F7F78;
+  --ink-compass: #1C2723;
+  --ink-compass-muted: #4D5D57;
+  --ink-on-dark: #F4F1EA;
+  --ink-on-dark-muted: rgba(244, 241, 234, 0.78);
 
-  --accent-terracotta: #2F6E62;
-  --accent-terracotta-hover: #24574D;
-  --accent-tea: #4B7D72;
-  --accent-brass: #B98744;
-  --accent-soft-amber: rgba(47, 110, 98, 0.11);
+  --accent-terracotta: #245C51;
+  --accent-terracotta-hover: #1B4940;
+  --accent-tea: #3E7267;
+  --accent-brass: #B38340;
+  --accent-soft-amber: rgba(36, 92, 81, 0.09);
 
   --status-optimal: #2F6E62;
   --status-optimal-soft: rgba(47, 110, 98, 0.12);
@@ -78,11 +78,11 @@
   --radius-card: 18px;
   --radius-soft: 20px;
   --radius-pill: 999px;
-  --shadow-card: 0 4px 18px rgba(8, 34, 46, 0.055), 0 1px 3px rgba(8, 34, 46, 0.04);
-  --shadow-card-hover: 0 16px 36px rgba(8, 34, 46, 0.11);
-  --shadow-drawer: -12px 0 44px rgba(14, 22, 18, 0.16);
-  --shadow-sheet: 0 -10px 36px rgba(14, 22, 18, 0.18);
-  --shadow-popover: 0 16px 40px rgba(14, 22, 18, 0.14);
+  --shadow-card: 0 2px 10px rgba(18, 30, 26, 0.04), 0 8px 24px rgba(18, 30, 26, 0.045);
+  --shadow-card-hover: 0 12px 32px rgba(18, 30, 26, 0.09), 0 2px 6px rgba(18, 30, 26, 0.04);
+  --shadow-drawer: -16px 0 56px rgba(12, 20, 17, 0.18);
+  --shadow-sheet: 0 -14px 44px rgba(12, 20, 17, 0.2);
+  --shadow-popover: 0 18px 48px rgba(12, 20, 17, 0.15);
 }
 
 /* Dark Palette — Soft Evening Moss & Warm Cream Ink (Low Glare) */

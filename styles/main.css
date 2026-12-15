@@ -6348,9 +6348,9 @@
 }
 
 .stays-tab.is-active {
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  box-shadow: 0 2px 8px rgba(14, 22, 18, 0.08);
+  background: var(--accent-terracotta);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(36, 92, 81, 0.24);
 }
 
 .stays-controls-bar {
@@ -6669,5 +6669,204 @@
   .sheet-footer,
   .mobile-nav__footer {
     padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* ==========================================================================
+   Quiet-Luxury Boutique Editorial Polish (Light & Dark)
+   ========================================================================== */
+.display-serif {
+  text-wrap: balance;
+  letter-spacing: -0.014em;
+}
+
+.section-sub-hint,
+.explore-panel__desc,
+.hero__subtitle {
+  text-wrap: pretty;
+}
+
+.section-heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-terracotta);
+}
+
+[data-theme="dark"] .section-heading em {
+  color: var(--accent-brass);
+}
+
+.hero__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: #F4E2C1;
+}
+
+.hero__scrim {
+  background:
+    radial-gradient(ellipse at 25% 85%, rgba(12, 22, 18, 0.72) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(12, 20, 17, 0.42) 0%, rgba(12, 20, 17, 0.16) 44%, rgba(12, 20, 17, 0.78) 100%);
+}
+
+.hero__actions .btn--ghost-light {
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.hero__actions .btn--ghost-light:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* Frosted glass sticky header */
+.site-header.is-scrolled {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.brand-wordmark {
+  letter-spacing: 0.28em;
+  font-weight: 600;
+}
+
+/* Elevated primary button sheen & micro-lift */
+.btn--primary {
+  box-shadow: 0 4px 14px rgba(27, 73, 64, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 220ms var(--ease-smooth), background-color 220ms var(--ease-smooth), box-shadow 220ms var(--ease-smooth);
+}
+
+.btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(27, 73, 64, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Refined boutique cards */
+.dest-card,
+.hotel-card,
+.extra-card,
+.festival-card,
+.review-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card);
+  transition: transform 320ms var(--ease-smooth), box-shadow 320ms var(--ease-smooth), border-color 240ms var(--ease-smooth);
+}
+
+@media (hover: hover) {
+  .dest-card:hover,
+  .hotel-card:hover,
+  .extra-card:hover,
+  .festival-card:hover,
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: color-mix(in oklab, var(--accent-brass) 35%, var(--hairline-strong));
+  }
+
+  .dest-card:hover img,
+  .hotel-card:hover .hotel-card__media img,
+  .extra-card:hover .extra-card__media img {
+    transform: scale(1.045);
+  }
+}
+
+.dest-card img,
+.hotel-card__media img,
+.extra-card__media img {
+  transition: transform 650ms var(--ease-smooth);
+}
+
+/* Frosted dark-glass price pills with crisp tabular numbers */
+.extra-card__price-pill {
+  background: rgba(20, 32, 28, 0.8);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(244, 241, 234, 0.18);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* Luxury Concierge CTA Invitation Card */
+.concierge-card {
+  background: linear-gradient(135deg, #172621 0%, #213730 100%);
+  color: #F4F1EA;
+  border: 1px solid rgba(179, 131, 64, 0.3);
+  box-shadow: 0 20px 54px rgba(14, 24, 20, 0.18);
+}
+
+.concierge-card .section-heading,
+.concierge-card #inquiry-shortlist-preview {
+  color: #F4F1EA !important;
+}
+
+.concierge-card .section-heading em {
+  color: #E7C88B;
+}
+
+.concierge-card .mono-label {
+  color: rgba(244, 241, 234, 0.65) !important;
+}
+
+.concierge-card .concierge-card__panel {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(244, 241, 234, 0.14);
+}
+
+.concierge-card .concierge-pill {
+  background: rgba(244, 241, 234, 0.12);
+  color: #F4F1EA;
+  border: 1px solid rgba(244, 241, 234, 0.24);
+}
+
+.concierge-card .btn--outline {
+  color: #F4F1EA;
+  border-color: rgba(244, 241, 234, 0.32);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.concierge-card .btn--outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(244, 241, 234, 0.55);
+}
+
+/* Planner elevated cards & crisp selected ring */
+.stay-card,
+.stepper-card {
+  background-color: var(--bg-surface);
+  box-shadow: 0 2px 8px rgba(18, 30, 26, 0.035);
+}
+
+.stay-card.is-active,
+.status-pill.is-active,
+.hub-pill.is-active,
+.transport-pill.is-active,
+.planner-month-chip.is-active {
+  box-shadow: 0 0 0 1px var(--accent-terracotta), 0 6px 16px rgba(36, 92, 81, 0.16);
+}
+
+/* Mobile bottom bar: luxury frosted dock with subtle active dot */
+@media (max-width: 767px) {
+  .mobile-bottom-bar {
+    background-color: color-mix(in oklab, var(--bg-surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+    box-shadow: 0 -8px 28px rgba(14, 22, 18, 0.1);
+  }
+
+  .mobile-bottom-bar__item.is-active {
+    position: relative;
+  }
+
+  .mobile-bottom-bar__item.is-active::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--accent-brass);
   }
 }
