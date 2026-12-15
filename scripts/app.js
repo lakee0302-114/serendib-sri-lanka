@@ -4320,13 +4320,19 @@
     function positionSerendibCal(anchorEl) {
       if (!dom.serendibCal || !anchorEl) return;
       var rect = anchorEl.getBoundingClientRect();
-      var calW = 296;
-      var calH = 336;
-      var left = Math.min(Math.max(12, rect.left), window.innerWidth - calW - 12);
+      var calW = Math.min(296, window.innerWidth - 24);
+      var calH = 344;
+      var left = window.innerWidth <= 640
+        ? Math.round((window.innerWidth - calW) / 2)
+        : Math.min(Math.max(12, rect.left), window.innerWidth - calW - 12);
       var top = rect.bottom + 8;
       if (top + calH > window.innerHeight - 12) {
         top = Math.max(12, rect.top - calH - 8);
       }
+      if (top + calH > window.innerHeight - 12) {
+        top = Math.max(12, Math.round((window.innerHeight - calH) / 2));
+      }
+      dom.serendibCal.style.width = calW + 'px';
       dom.serendibCal.style.left = left + 'px';
       dom.serendibCal.style.top = top + 'px';
     }
@@ -4416,9 +4422,13 @@
         '<button type="button" class="cal-foot-btn cal-foot-btn--accent" data-cal-today>Today</button>' +
         '</div>';
 
-      dom.serendibCal.querySelector('[data-cal-close]').addEventListener('click', closeSerendibCal);
+      dom.serendibCal.querySelector('[data-cal-close]').addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeSerendibCal();
+      });
       dom.serendibCal.querySelectorAll('[data-cal-nav]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
           calState.viewMonth += Number(btn.dataset.calNav);
           if (calState.viewMonth < 0) { calState.viewMonth = 11; calState.viewYear -= 1; }
           if (calState.viewMonth > 11) { calState.viewMonth = 0; calState.viewYear += 1; }
@@ -4426,14 +4436,17 @@
         });
       });
       dom.serendibCal.querySelectorAll('[data-cal-iso]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
           selectCalDate(btn.dataset.calIso);
         });
       });
-      dom.serendibCal.querySelector('[data-cal-clear]').addEventListener('click', function () {
+      dom.serendibCal.querySelector('[data-cal-clear]').addEventListener('click', function (e) {
+        e.stopPropagation();
         selectCalDate('');
       });
-      dom.serendibCal.querySelector('[data-cal-today]').addEventListener('click', function () {
+      dom.serendibCal.querySelector('[data-cal-today]').addEventListener('click', function (e) {
+        e.stopPropagation();
         var tIso = getLocalIsoDate();
         if (tIso >= minIso) selectCalDate(tIso);
       });
@@ -4455,14 +4468,21 @@
       positionSerendibCal(anchor);
     }
 
+    if (dom.serendibCal) {
+      dom.serendibCal.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+    }
     if (dom.plannerDateInput) {
-      dom.plannerDateInput.addEventListener('click', function (e) {
+      var arrWrap = dom.plannerDateInput.closest('.cal-field-wrap') || dom.plannerDateInput;
+      arrWrap.addEventListener('click', function (e) {
         e.stopPropagation();
         openSerendibCal('arrival');
       });
     }
     if (dom.plannerDepartureInput) {
-      dom.plannerDepartureInput.addEventListener('click', function (e) {
+      var depWrap = dom.plannerDepartureInput.closest('.cal-field-wrap') || dom.plannerDepartureInput;
+      depWrap.addEventListener('click', function (e) {
         e.stopPropagation();
         openSerendibCal('departure');
       });

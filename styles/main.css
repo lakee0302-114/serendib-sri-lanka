@@ -4462,7 +4462,7 @@
 
   .serendib-cal {
     position: fixed;
-    z-index: 150;
+    z-index: 1500;
     width: 296px;
     padding: 0.85rem 0.9rem;
     border-radius: 16px;
