@@ -6195,12 +6195,28 @@
   margin-inline-start: 0.2rem;
 }
 
-/* Five nav links fit comfortably from 1080px up; keep utility buttons compact
-   and icon-only so the header stays calm and uncluttered. */
+/* Keep theme & route triggers icon-only, while always showing Sign In clearly
+   on both laptop and phone so users can easily sign in from the top bar. */
 .site-header .theme-label,
-.site-header .route-trigger__label,
-.site-header .account-trigger__label {
+.site-header .route-trigger__label {
   display: none;
+}
+
+.site-header .account-trigger {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  padding-inline: 0.65rem;
+}
+
+.site-header .account-trigger__label {
+  display: inline !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .site-header .scroll-progress {
@@ -6367,23 +6383,38 @@
 
 @media (max-width: 639px) {
   .site-header .header-actions {
-    gap: 0.15rem;
+    gap: 0.12rem;
   }
 
   .site-header .brand-wordmark {
-    letter-spacing: 0.2em;
-  }
-
-  .site-header .account-trigger {
-    display: none;
+    letter-spacing: 0.16em;
+    font-size: 0.92rem;
   }
 
   .site-header .icon-pill-btn,
   .site-header .route-trigger,
   .site-header .menu-toggle {
-    min-width: 40px;
-    min-height: 40px;
-    padding-inline: 0.42rem;
+    min-width: 34px;
+    min-height: 36px;
+    padding-inline: 0.32rem;
+  }
+
+  .site-header .account-trigger {
+    padding-inline: 0.55rem;
+    gap: 0.25rem;
+    border: 1px solid currentColor;
+    border-color: color-mix(in oklab, currentColor 26%, transparent);
+    border-radius: var(--radius-pill);
+  }
+
+  .site-header .account-trigger__label {
+    font-size: 0.76rem;
+    max-width: 68px;
+  }
+
+  /* Keep tiny phones uncluttered so SEYLOM + Sign In + Menu fit on one crisp row */
+  .site-header .currency-wrap {
+    display: none;
   }
 
   .stays-switcher {
