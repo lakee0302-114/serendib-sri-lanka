@@ -634,7 +634,7 @@
       "items": [
         {
           "id": "visa",
-          "icon": "🛂",
+          "icon": "",
           "badge": "Avant le départ",
           "title": "Visa & Autorisation ETA",
           "points": [
@@ -645,7 +645,7 @@
         },
         {
           "id": "sim",
-          "icon": "📶",
+          "icon": "",
           "badge": "Aéroport CMB 24/7",
           "title": "Cartes SIM & eSIM 4G/5G",
           "points": [
@@ -656,7 +656,7 @@
         },
         {
           "id": "money",
-          "icon": "💳",
+          "icon": "",
           "badge": "Roupie sri-lankaise (LKR)",
           "title": "Monnaie, DAB & Pourboires",
           "points": [
@@ -667,7 +667,7 @@
         },
         {
           "id": "transport",
-          "icon": "🚂",
+          "icon": "",
           "badge": "PickMe · Uber · Train",
           "title": "Transports : Train, Tuk-Tuk & Voiture",
           "points": [
@@ -678,7 +678,7 @@
         },
         {
           "id": "plugs",
-          "icon": "🔌",
+          "icon": "",
           "badge": "230V · Type D / M / G",
           "title": "Prises électriques, Eau & Tenue",
           "points": [
@@ -689,7 +689,7 @@
         },
         {
           "id": "safety",
-          "icon": "🛟",
+          "icon": "",
           "badge": "Assistance 24/7",
           "title": "Sécurité & Numéros d’urgence",
           "points": [

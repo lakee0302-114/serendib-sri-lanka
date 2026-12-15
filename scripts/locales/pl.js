@@ -637,7 +637,7 @@
       "items": [
         {
           "id": "visa",
-          "icon": "🛂",
+          "icon": "",
           "badge": "Required Before Flight",
           "title": "Visa & ETA Entry",
           "points": [
@@ -648,7 +648,7 @@
         },
         {
           "id": "sim",
-          "icon": "📶",
+          "icon": "",
           "badge": "Airport Arrival Hall",
           "title": "SIM Cards & 4G/5G eSIM",
           "points": [
@@ -659,7 +659,7 @@
         },
         {
           "id": "money",
-          "icon": "💳",
+          "icon": "",
           "badge": "Sri Lankan Rupee (LKR)",
           "title": "Currency, ATMs & Tipping",
           "points": [
@@ -670,7 +670,7 @@
         },
         {
           "id": "transport",
-          "icon": "🚂",
+          "icon": "",
           "badge": "PickMe · Uber · Rail",
           "title": "Getting Around: Trains, Tuk-Tuks & Cars",
           "points": [
@@ -681,7 +681,7 @@
         },
         {
           "id": "plugs",
-          "icon": "🔌",
+          "icon": "",
           "badge": "230V · Type D / M / G",
           "title": "Power Plugs, Water & Dress Code",
           "points": [
@@ -692,7 +692,7 @@
         },
         {
           "id": "safety",
-          "icon": "🛟",
+          "icon": "",
           "badge": "24/7 Tourist Helplines",
           "title": "Safety & Emergency Numbers",
           "points": [

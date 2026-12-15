@@ -678,7 +678,7 @@
       "items": [
         {
           "id": "visa",
-          "icon": "🛂",
+          "icon": "",
           "badge": "පැමිණීමට පෙර අවශ්‍යයි",
           "title": "වීසා සහ ETA අනුමැතිය",
           "points": [
@@ -689,7 +689,7 @@
         },
         {
           "id": "sim",
-          "icon": "📶",
+          "icon": "",
           "badge": "ගුවන්තොටුපළ පැමිණීමේ පර්යන්තය",
           "title": "SIM කාඩ්පත් සහ 4G/5G eSIM",
           "points": [
@@ -700,7 +700,7 @@
         },
         {
           "id": "money",
-          "icon": "💳",
+          "icon": "",
           "badge": "ශ්‍රී ලංකා රුපියල් (LKR)",
           "title": "මුදල්, ATM සහ Tipping",
           "points": [
@@ -711,7 +711,7 @@
         },
         {
           "id": "transport",
-          "icon": "🚂",
+          "icon": "",
           "badge": "PickMe · Uber · දුම්රිය",
           "title": "ගමන් බිමන්: දුම්රිය, ත්‍රිරෝද රථ සහ මෝටර් රථ",
           "points": [
@@ -722,7 +722,7 @@
         },
         {
           "id": "plugs",
-          "icon": "🔌",
+          "icon": "",
           "badge": "230V · Type D / M / G",
           "title": "විදුලි පේනු (Plug Type), ජලය සහ ඇඳුම් පැළඳුම්",
           "points": [
@@ -733,7 +733,7 @@
         },
         {
           "id": "safety",
-          "icon": "🛟",
+          "icon": "",
           "badge": "පැය 24 ආරක්ෂක සේවා",
           "title": "ආරක්ෂාව සහ හදිසි දුරකථන අංක",
           "points": [

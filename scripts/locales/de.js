@@ -634,7 +634,7 @@
       "items": [
         {
           "id": "visa",
-          "icon": "🛂",
+          "icon": "",
           "badge": "Vor Abflug nötig",
           "title": "Visum & ETA-Einreise",
           "points": [
@@ -645,7 +645,7 @@
         },
         {
           "id": "sim",
-          "icon": "📶",
+          "icon": "",
           "badge": "Flughafen CMB 24/7",
           "title": "SIM-Karten & 4G/5G eSIM",
           "points": [
@@ -656,7 +656,7 @@
         },
         {
           "id": "money",
-          "icon": "💳",
+          "icon": "",
           "badge": "Sri-Lanka-Rupie (LKR)",
           "title": "Währung, Geldautomaten & Trinkgeld",
           "points": [
@@ -667,7 +667,7 @@
         },
         {
           "id": "transport",
-          "icon": "🚂",
+          "icon": "",
           "badge": "PickMe · Uber · Zug",
           "title": "Unterwegs: Zug, Tuk-Tuk & Privatwagen",
           "points": [
@@ -678,7 +678,7 @@
         },
         {
           "id": "plugs",
-          "icon": "🔌",
+          "icon": "",
           "badge": "230V · Typ D / M / G",
           "title": "Steckdosen, Wasser & Kleiderordnung",
           "points": [
@@ -689,7 +689,7 @@
         },
         {
           "id": "safety",
-          "icon": "🛟",
+          "icon": "",
           "badge": "24/7 Notfallhilfe",
           "title": "Sicherheit & Notrufnummern",
           "points": [

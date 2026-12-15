@@ -634,7 +634,7 @@
       "items": [
         {
           "id": "visa",
-          "icon": "🛂",
+          "icon": "",
           "badge": "उड़ान से पहले अनिवार्य",
           "title": "वीज़ा और ETA प्रवेश",
           "points": [
@@ -645,7 +645,7 @@
         },
         {
           "id": "sim",
-          "icon": "📶",
+          "icon": "",
           "badge": "एयरपोर्ट आगमन हॉल",
           "title": "SIM कार्ड और 4G/5G eSIM",
           "points": [
@@ -656,7 +656,7 @@
         },
         {
           "id": "money",
-          "icon": "💳",
+          "icon": "",
           "badge": "श्रीलंकाई रुपया (LKR)",
           "title": "करेंसी, ATM और टिपिंग",
           "points": [
@@ -667,7 +667,7 @@
         },
         {
           "id": "transport",
-          "icon": "🚂",
+          "icon": "",
           "badge": "PickMe · Uber · ट्रेन",
           "title": "यात्रा के साधन: ट्रेन, टुक-टुक और कार",
           "points": [
@@ -678,7 +678,7 @@
         },
         {
           "id": "plugs",
-          "icon": "🔌",
+          "icon": "",
           "badge": "230V · Type D / M / G",
           "title": "पावर प्लग, पानी और ड्रेस कोड",
           "points": [
@@ -689,7 +689,7 @@
         },
         {
           "id": "safety",
-          "icon": "🛟",
+          "icon": "",
           "badge": "24/7 हेल्पलाइन",
           "title": "सुरक्षा और आपातकालीन नंबर",
           "points": [

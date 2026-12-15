@@ -381,13 +381,22 @@
   /* ------------------------------------------------------------------------
      #2 Live Weather & 7-Day Forecast Widget (Open-Meteo)
      ------------------------------------------------------------------------ */
+  var WX_SVG = {
+    clear: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    partly: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M17.66 6.34l1.41-1.41"/><path d="M16 13a4 4 0 0 0-7.46-2"/><path d="M7 19h10a4 4 0 0 0 .5-7.97A5 5 0 0 0 7.7 10 3.5 3.5 0 0 0 7 19z"/></svg>',
+    mist: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16M3 14h18M6 18h12"/></svg>',
+    showers: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15h10a4 4 0 0 0 .5-7.97A5 5 0 0 0 7.7 6 3.5 3.5 0 0 0 7 15z"/><path d="M9 19v2M13 18v2M17 19v2"/></svg>',
+    rain: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15h10a4 4 0 0 0 .5-7.97A5 5 0 0 0 7.7 6 3.5 3.5 0 0 0 7 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg>',
+    storm: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15h10a4 4 0 0 0 .5-7.97A5 5 0 0 0 7.7 6 3.5 3.5 0 0 0 7 15z"/><path d="M13 15l-2 4h3l-2 3"/></svg>'
+  };
+
   function wmoInfo(code) {
-    if (code === 0) return { icon: '☀️', label: 'Clear Sky' };
-    if (code <= 3) return { icon: '⛅', label: 'Partly Cloudy' };
-    if (code <= 48) return { icon: '🌫️', label: 'Misty' };
-    if (code <= 67) return { icon: '🌦️', label: 'Tropical Showers' };
-    if (code <= 82) return { icon: '🌧️', label: 'Rain Showers' };
-    return { icon: '⛈️', label: 'Thunderstorm' };
+    if (code === 0) return { icon: WX_SVG.clear, label: 'Clear Sky' };
+    if (code <= 3) return { icon: WX_SVG.partly, label: 'Partly Cloudy' };
+    if (code <= 48) return { icon: WX_SVG.mist, label: 'Misty' };
+    if (code <= 67) return { icon: WX_SVG.showers, label: 'Tropical Showers' };
+    if (code <= 82) return { icon: WX_SVG.rain, label: 'Rain Showers' };
+    return { icon: WX_SVG.storm, label: 'Thunderstorm' };
   }
 
   function initLiveWeather() {
@@ -497,7 +506,7 @@
     if (!nowEl || !daysEl) return;
     nowEl.innerHTML =
       '<span class="mono-label" style="color:var(--accent-brass);">' + esc(hub.name.toUpperCase()) + ' · ' + esc(hub.region) + '</span>' +
-      '<div class="live-weather-now__temp"><span>⛅</span><span>28°C</span></div>' +
+      '<div class="live-weather-now__temp"><span>' + WX_SVG.partly + '</span><span>28°C</span></div>' +
       '<div class="live-weather-now__meta"><span>Best Window: ' + esc(hub.best) + '</span><span>Offline seasonal estimate</span></div>';
     daysEl.innerHTML = '';
   }
@@ -801,7 +810,7 @@
       return (
         '<article class="festival-card">' +
         '<div class="extra-card__meta">' +
-        '<span class="festival-card__month">📅 ' + esc(f.monthLabel) + ' · ' + esc(f.dateHint) + '</span>' +
+        '<span class="festival-card__month">' + esc(f.monthLabel) + ' · ' + esc(f.dateHint) + '</span>' +
         '<span class="extra-tag">' + esc(f.tag) + '</span>' +
         '</div>' +
         '<h3 class="extra-card__title">' + esc(f.title) + '</h3>' +
@@ -896,7 +905,7 @@
         '</div>' +
         '<p class="review-card__quote">“' + esc(r.quote) + '”</p>' +
         '<div class="review-card__author">' +
-        '<div><strong>' + esc(r.flag + ' ' + r.name) + '</strong><div style="font-size:0.74rem;color:var(--ink-muted);">' + esc(r.origin) + '</div></div>' +
+        '<div><strong>' + esc(r.name) + '</strong><div style="font-size:0.74rem;color:var(--ink-muted);">' + esc(r.origin) + '</div></div>' +
         '<span class="extra-tag">' + esc(r.trip) + '</span>' +
         '</div>' +
         '</article>'
@@ -1164,8 +1173,8 @@
       var bar = document.createElement('div');
       bar.className = 'plan-share-bar';
       bar.innerHTML =
-        '<button type="button" class="btn btn--outline" id="plan-share-link-btn">🔗 Copy Share Link</button>' +
-        '<button type="button" class="btn btn--outline" id="plan-export-pdf-btn">📄 Export PDF</button>';
+        '<button type="button" class="btn btn--outline" id="plan-share-link-btn">Copy Share Link</button>' +
+        '<button type="button" class="btn btn--outline" id="plan-export-pdf-btn">Export PDF</button>';
       aside.appendChild(bar);
 
       var shareBtn = document.getElementById('plan-share-link-btn');
@@ -1232,7 +1241,7 @@
       navigator.clipboard.writeText(shareUrl).then(function () {
         if (btn) {
           btn.textContent = '✓ Share Link Copied!';
-          setTimeout(function () { btn.textContent = '🔗 Copy Share Link'; }, 2400);
+          setTimeout(function () { btn.textContent = 'Copy Share Link'; }, 2400);
         }
       }).catch(function () { window.prompt('Copy your shareable Sri Lanka trip link:', shareUrl); });
     } else {
