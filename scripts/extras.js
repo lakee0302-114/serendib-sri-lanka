@@ -1443,10 +1443,26 @@
     window.addEventListener('hashchange', syncExploreHash);
   }
 
+  function initIslandFilm() {
+    var stage = document.getElementById('island-film-stage');
+    var btn = document.getElementById('island-film-play');
+    if (!stage || !btn) return;
+    btn.addEventListener('click', function () {
+      var vid = stage.dataset.videoId || 'qUSk5ksO3tc';
+      stage.innerHTML =
+        '<iframe class="film-iframe" ' +
+        'src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" ' +
+        'title="Sri Lanka 4K Scenic Film" ' +
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+        'allowfullscreen></iframe>';
+    });
+  }
+
   /* ------------------------------------------------------------------------
      Boot All Active Features
      ------------------------------------------------------------------------ */
   function boot() {
+    initIslandFilm();
     initStaysTabs();
     initExploreTabs();
     initMobileBottomBarSpy();
