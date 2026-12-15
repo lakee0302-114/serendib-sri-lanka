@@ -4332,11 +4332,9 @@
         : Math.min(Math.max(12, rect.left), window.innerWidth - calW - 12);
       var top = rect.bottom + 8;
       if (top + calH > window.innerHeight - 12) {
-        top = Math.max(12, rect.top - calH - 8);
+        top = rect.top - calH - 8;
       }
-      if (top + calH > window.innerHeight - 12) {
-        top = Math.max(12, Math.round((window.innerHeight - calH) / 2));
-      }
+      top = Math.min(Math.max(12, top), Math.max(12, window.innerHeight - calH - 12));
       dom.serendibCal.style.width = calW + 'px';
       dom.serendibCal.style.left = left + 'px';
       dom.serendibCal.style.top = top + 'px';
