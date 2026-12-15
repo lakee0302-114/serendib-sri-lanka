@@ -27,6 +27,7 @@
 
   var SEND_TIMEOUT_MS = 15000;
   var CURRENT_MONTH = MONTH_CODES[new Date().getMonth()];
+  var openPlannerCalFn = null;
 
   var state = {
     lang: getInitialLang(),
@@ -3137,7 +3138,8 @@
         state.locale.months[code].short + '</button>';
     }).join('');
     dom.plannerMonthPills.querySelectorAll('[data-pln-month]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
         state.planner.month = btn.dataset.plnMonth;
         var pickedMs = parseIsoDateUtc(state.planner.arrivalDate);
         if (pickedMs !== null && MONTH_CODES[new Date(pickedMs).getUTCMonth()] !== state.planner.month) {
@@ -3146,6 +3148,9 @@
         }
         setActiveMonth(state.planner.month);
         renderPlannerModal();
+        if (typeof openPlannerCalFn === 'function') {
+          openPlannerCalFn('arrival');
+        }
       });
     });
 
@@ -4456,17 +4461,34 @@
       if (!dom.serendibCal) return;
       calState.field = field;
       calState.open = true;
-      var seedIso = (field === 'departure' ? (state.planner.departureDate || state.planner.arrivalDate) : state.planner.arrivalDate) || getLocalIsoDate();
-      var parts = seedIso.split('-');
-      if (parts.length === 3) {
-        calState.viewYear = Number(parts[0]);
-        calState.viewMonth = Number(parts[1]) - 1;
+      var pickedIso = field === 'departure'
+        ? (state.planner.departureDate || state.planner.arrivalDate)
+        : state.planner.arrivalDate;
+      if (pickedIso) {
+        var parts = pickedIso.split('-');
+        if (parts.length === 3) {
+          calState.viewYear = Number(parts[0]);
+          calState.viewMonth = Number(parts[1]) - 1;
+        }
+      } else if (state.planner.month && MONTH_CODES.indexOf(state.planner.month) !== -1) {
+        var now = new Date();
+        var targetM = MONTH_CODES.indexOf(state.planner.month);
+        var targetY = targetM < now.getMonth() ? now.getFullYear() + 1 : now.getFullYear();
+        calState.viewYear = targetY;
+        calState.viewMonth = targetM;
+      } else {
+        var todayParts = getLocalIsoDate().split('-');
+        if (todayParts.length === 3) {
+          calState.viewYear = Number(todayParts[0]);
+          calState.viewMonth = Number(todayParts[1]) - 1;
+        }
       }
       var anchor = field === 'departure' ? dom.plannerDepartureInput : dom.plannerDateInput;
       dom.serendibCal.hidden = false;
       renderSerendibCal();
       positionSerendibCal(anchor);
     }
+    openPlannerCalFn = openSerendibCal;
 
     if (dom.serendibCal) {
       dom.serendibCal.addEventListener('click', function (e) {
