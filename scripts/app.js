@@ -3148,9 +3148,6 @@
         }
         setActiveMonth(state.planner.month);
         renderPlannerModal();
-        if (typeof openPlannerCalFn === 'function') {
-          openPlannerCalFn('arrival');
-        }
       });
     });
 
