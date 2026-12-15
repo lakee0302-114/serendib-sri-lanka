@@ -3,18 +3,18 @@
 (function () {
   'use strict';
 
-  var RUNTIME_AUTH_DOMAIN = (typeof window !== 'undefined' && window.location && window.location.hostname === 'serendib-sri-lanka.web.app')
-    ? 'serendib-sri-lanka.web.app'
-    : 'serendib-sri-lanka.firebaseapp.com';
+  var RUNTIME_AUTH_DOMAIN = (typeof window !== 'undefined' && window.location && window.location.hostname === 'seylom-travels-tours.web.app')
+    ? 'seylom-travels-tours.web.app'
+    : 'seylom-travels-tours.firebaseapp.com';
 
   var FIREBASE_CONFIG = Object.freeze({
-    apiKey: 'AIzaSyDJlBSmevNyHz-ZZJkpEr8QvHmN1C_z02w',
+    apiKey: 'AIzaSyBjBOfzJgnbz7Is5Wwu3SXMQ64QCZtuXFI',
     authDomain: RUNTIME_AUTH_DOMAIN,
-    databaseURL: 'https://serendib-sri-lanka-default-rtdb.asia-southeast1.firebasedatabase.app',
-    projectId: 'serendib-sri-lanka',
-    storageBucket: 'serendib-sri-lanka.firebasestorage.app',
-    messagingSenderId: '501618747136',
-    appId: '1:501618747136:web:e5f86a02f076ac15dff5e5'
+    databaseURL: 'https://seylom-travels-tours-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId: 'seylom-travels-tours',
+    storageBucket: 'seylom-travels-tours.firebasestorage.app',
+    messagingSenderId: '1085211822507',
+    appId: '1:1085211822507:web:e1a4ecbca5d0499a9baaee'
   });
 
   var ALLOWED_MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
