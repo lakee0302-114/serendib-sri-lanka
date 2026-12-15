@@ -49,10 +49,10 @@
 
       <nav class="header-nav" aria-label="Primary Navigation">
         <a href="./#atlas" data-i18n="nav.atlas">Places</a>
-        <a href="./#explore">Explore</a>
         <a href="./#compass" data-i18n="nav.compass">When to Go</a>
         <a href="./#itineraries" data-i18n="nav.itineraries">Sample Trips</a>
         <a href="./#stays">Stays</a>
+        <a href="./#explore">Explore</a>
         <a href="./info" data-i18n="nav.travelInfo">Travel Info</a>
       </nav>
 
@@ -160,10 +160,10 @@
 
     <nav class="mobile-nav__links" aria-label="Mobile sections">
       <a href="./#atlas"><em style="font-style:normal;" data-i18n="nav.atlas">Places</em> <span>01</span></a>
-      <a href="./#explore"><em style="font-style:normal;">Explore Categories</em> <span>02</span></a>
-      <a href="./#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>03</span></a>
-      <a href="./#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>04</span></a>
-      <a href="./#stays"><em style="font-style:normal;">Stays</em> <span>05</span></a>
+      <a href="./#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>02</span></a>
+      <a href="./#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>03</span></a>
+      <a href="./#stays"><em style="font-style:normal;">Stays</em> <span>04</span></a>
+      <a href="./#explore"><em style="font-style:normal;">Explore Categories</em> <span>05</span></a>
       <a href="./info"><em style="font-style:normal;" data-i18n="nav.travelInfo">Travel Info</em> <span>06</span></a>
       <a href="./plan" aria-current="page"><em style="font-style:normal;" data-i18n="nav.planJourney">Plan Trip</em> <span>07</span></a>
       <a href="./profile" id="mobile-account-trigger"><em style="font-style:normal;" data-i18n="account.navAccountMobile">My Profile</em> <span>08</span></a>
@@ -203,31 +203,14 @@
         <div class="planner-stage" id="planner-stage">
           <!-- Step 1: Status, Start Hub, Dates, Travelers, Stay, Transport & Food Taste -->
           <div class="planner-step-pane" id="planner-pane-1">
+            <!-- 1. Optional Ready-Made Shortcut -->
             <div class="planner-block">
               <h3 class="planner-label" data-i18n="planner.presetHeading">Start with a ready-made trip</h3>
               <p class="planner-hint" data-i18n="planner.presetHint">Choose one and change it later, or pick your own places in step 2.</p>
               <div class="stay-grid" id="planner-ready-grid"></div>
             </div>
 
-            <details class="entry-info entry-info--planner">
-              <summary data-i18n="entry.heading">Before you fly: visa and entry</summary>
-              <div data-entry-info></div>
-            </details>
-
-            <div class="planner-context-grid">
-              <div class="planner-block" style="margin-bottom:0;">
-                <h3 class="planner-label" data-i18n="planner.statusHeading" style="margin-bottom:0.55rem;">Your Arrival Status</h3>
-                <div class="planner-status-pills" id="planner-status-pills"></div>
-              </div>
-              <div class="planner-block" style="margin-bottom:0;">
-                <h3 class="planner-label" data-i18n="planner.startHubLabel" style="margin-bottom:0.55rem;">Starting From</h3>
-                <div class="planner-hub-pills" id="planner-hub-pills"></div>
-                <div class="planner-other-wrap" id="planner-hub-other-wrap" hidden>
-                  <input type="text" id="pln-hub-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherHubPlaceholder" placeholder="e.g. Ella, Sigiriya, Trincomalee..." aria-label="Custom starting location" />
-                </div>
-              </div>
-            </div>
-
+            <!-- 2. When & Guests -->
             <div class="planner-block">
               <div class="planner-block__head">
                 <h3 class="planner-label" data-i18n="planner.monthHeading">Preferred Travel Month</h3>
@@ -266,6 +249,34 @@
 
             <div class="planner-date-suggestions" id="planner-date-suggestions" hidden></div>
 
+            <!-- 3. Who & Pace -->
+            <div class="planner-context-grid">
+              <div class="planner-block" style="margin-bottom:0;">
+                <h3 class="planner-label" style="margin-bottom:0.55rem;" data-i18n="planner.groupHeading">Who is traveling?</h3>
+                <div class="planner-hub-pills" id="planner-group-pills"></div>
+              </div>
+              <div class="planner-block" style="margin-bottom:0;">
+                <h3 class="planner-label" style="margin-bottom:0.55rem;" data-i18n="planner.paceHeading">How fast do you want to travel?</h3>
+                <div class="planner-status-pills" id="planner-pace-pills"></div>
+              </div>
+            </div>
+
+            <!-- 4. Arrival & Starting Point -->
+            <div class="planner-context-grid">
+              <div class="planner-block" style="margin-bottom:0;">
+                <h3 class="planner-label" data-i18n="planner.statusHeading" style="margin-bottom:0.55rem;">Your Arrival Status</h3>
+                <div class="planner-status-pills" id="planner-status-pills"></div>
+              </div>
+              <div class="planner-block" style="margin-bottom:0;">
+                <h3 class="planner-label" data-i18n="planner.startHubLabel" style="margin-bottom:0.55rem;">Starting From</h3>
+                <div class="planner-hub-pills" id="planner-hub-pills"></div>
+                <div class="planner-other-wrap" id="planner-hub-other-wrap" hidden>
+                  <input type="text" id="pln-hub-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherHubPlaceholder" placeholder="e.g. Ella, Sigiriya, Trincomalee..." aria-label="Custom starting location" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Stay & Transport -->
             <div class="planner-block">
               <h3 class="planner-label" data-i18n="planner.stayHeading">Stay Collection</h3>
               <div class="stay-grid" id="planner-stay-grid"></div>
@@ -290,14 +301,7 @@
               </div>
             </div>
 
-            <div class="planner-block">
-              <h3 class="planner-label" data-i18n="planner.foodHeading">Where &amp; What to Eat</h3>
-              <div class="quick-tags" id="planner-food-tags"></div>
-              <div class="planner-other-wrap" id="planner-food-other-wrap" hidden>
-                <input type="text" id="pln-food-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherFoodPlaceholder" placeholder="e.g. Halal, gluten-free, vegan, fine dining..." aria-label="Custom dining preference" />
-              </div>
-            </div>
-
+            <!-- 6. Interests & Food -->
             <div class="planner-block">
               <h3 class="planner-label" data-i18n="planner.interestsHeading">What do you love most?</h3>
               <div class="quick-tags" id="planner-interest-tags"></div>
@@ -306,16 +310,18 @@
               </div>
             </div>
 
-            <div class="planner-context-grid">
-              <div class="planner-block" style="margin-bottom:0;">
-                <h3 class="planner-label" style="margin-bottom:0.55rem;" data-i18n="planner.paceHeading">How fast do you want to travel?</h3>
-                <div class="planner-status-pills" id="planner-pace-pills"></div>
-              </div>
-              <div class="planner-block" style="margin-bottom:0;">
-                <h3 class="planner-label" style="margin-bottom:0.55rem;" data-i18n="planner.groupHeading">Who is traveling?</h3>
-                <div class="planner-hub-pills" id="planner-group-pills"></div>
+            <div class="planner-block">
+              <h3 class="planner-label" data-i18n="planner.foodHeading">Where &amp; What to Eat</h3>
+              <div class="quick-tags" id="planner-food-tags"></div>
+              <div class="planner-other-wrap" id="planner-food-other-wrap" hidden>
+                <input type="text" id="pln-food-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherFoodPlaceholder" placeholder="e.g. Halal, gluten-free, vegan, fine dining..." aria-label="Custom dining preference" />
               </div>
             </div>
+
+            <details class="entry-info entry-info--planner">
+              <summary data-i18n="entry.heading">Before you fly: visa and entry</summary>
+              <div data-entry-info></div>
+            </details>
           </div>
 
           <!-- Step 2: Visual Route, Sights, Dining & Transfers Builder -->
