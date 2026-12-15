@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin.html
 
-Sitemap: https://serendib-sri-lanka-three.vercel.app/sitemap.xml
+Sitemap: https://seylom.vercel.app/sitemap.xml

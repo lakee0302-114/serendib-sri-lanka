@@ -7,8 +7,8 @@
   var LOCALE_LIST = window.SERENDIB_LOCALE_LIST || [];
   var LOCALES = window.SERENDIB_LOCALES || {};
   var DESTINATIONS_META = data.DESTINATIONS_META || [];
-  var SAVED_STOPS_KEY = 'serendib_saved_route_v1';
-  var SAVED_NIGHTS_KEY = 'serendib_route_nights_v1';
+  var SAVED_STOPS_KEY = 'serendib_saved_route_v2';
+  var SAVED_NIGHTS_KEY = 'serendib_route_nights_v2';
   var THEME_KEY = 'serendib_theme_v1';
   var LANG_KEY = 'serendib_lang_v1';
   var PENDING_TRIP_KEY = 'serendib_pending_trip_v1';

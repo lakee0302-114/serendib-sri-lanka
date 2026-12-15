@@ -560,7 +560,7 @@
       document.title = isPlanPage() && locale.ui && locale.ui.planner && locale.ui.planner.title
         ? (locale.ui.planner.title + ' | Seylom Travels')
         : locale.meta.pageTitle;
-      dom.brandSub.textContent = locale.ui.brandSub;
+      if (dom.brandSub) dom.brandSub.textContent = locale.ui.brandSub;
 
       document.querySelectorAll('[data-i18n]').forEach(function (el) {
         var val = getNested(locale.ui, el.dataset.i18n);

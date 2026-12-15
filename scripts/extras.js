@@ -591,7 +591,7 @@
 
     var savedRoute = [];
     try {
-      savedRoute = JSON.parse(localStorage.getItem('serendib_route_v2') || '[]');
+      savedRoute = JSON.parse(localStorage.getItem('serendib_saved_route_v2') || '[]');
     } catch (e) {}
 
     // DEST_GEO stores positions as coords: [lat, lng].
@@ -1209,18 +1209,18 @@
       if (share) {
         var decoded = JSON.parse(decodeURIComponent(atob(share)));
         if (Array.isArray(decoded.stops) && decoded.stops.length) {
-          localStorage.setItem('serendib_route_v2', JSON.stringify(decoded.stops));
+          localStorage.setItem('serendib_saved_route_v2', JSON.stringify(decoded.stops));
         }
         if (decoded.nights && typeof decoded.nights === 'object') {
-          localStorage.setItem('serendib_nights_v1', JSON.stringify(decoded.nights));
+          localStorage.setItem('serendib_route_nights_v2', JSON.stringify(decoded.nights));
         }
       } else {
         var dest = params.get('dest');
         if (dest) {
-          var cur = JSON.parse(localStorage.getItem('serendib_route_v2') || '[]');
+          var cur = JSON.parse(localStorage.getItem('serendib_saved_route_v2') || '[]');
           if (cur.indexOf(dest) === -1) {
             cur.push(dest);
-            localStorage.setItem('serendib_route_v2', JSON.stringify(cur));
+            localStorage.setItem('serendib_saved_route_v2', JSON.stringify(cur));
           }
         }
       }
@@ -1231,8 +1231,8 @@
     var stops = [];
     var nights = {};
     try {
-      stops = JSON.parse(localStorage.getItem('serendib_route_v2') || '[]');
-      nights = JSON.parse(localStorage.getItem('serendib_nights_v1') || '{}');
+      stops = JSON.parse(localStorage.getItem('serendib_saved_route_v2') || '[]');
+      nights = JSON.parse(localStorage.getItem('serendib_route_nights_v2') || '{}');
     } catch (e) {}
     var payload = btoa(encodeURIComponent(JSON.stringify({ stops: stops, nights: nights })));
     var shareUrl = window.location.origin + window.location.pathname + '?share=' + encodeURIComponent(payload);
