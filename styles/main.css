@@ -6642,10 +6642,13 @@
     scroll-margin-top: 4.85rem;
   }
 
-  /* Lift cookie notice & toast notifications above the fixed bottom tab bar */
-  #cookie-banner,
-  .toast {
+  /* Lift cookie notice above the fixed bottom tab bar (keep .toast anchored at top) */
+  #cookie-banner {
     bottom: calc(4.85rem + env(safe-area-inset-bottom)) !important;
+  }
+
+  .toast {
+    bottom: auto;
   }
 
   /* Edge-to-edge smooth horizontal swipe rails without abrupt container clipping */
