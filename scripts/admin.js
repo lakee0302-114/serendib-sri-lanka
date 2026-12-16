@@ -676,11 +676,11 @@
     showAlert(dom.loginNotice, '');
 
     if (!username) {
-      showAlert(dom.loginError, 'Please enter your username.');
+      showAlert(dom.loginError, 'Please enter your admin email.');
       return;
     }
-    if (username !== ALLOWED_ADMIN_USERNAME) {
-      showAlert(dom.loginError, 'Invalid administrator username. Access denied.');
+    if (username !== ALLOWED_ADMIN_USERNAME && username !== ALLOWED_ADMIN_EMAIL) {
+      showAlert(dom.loginError, 'Invalid administrator email. Access denied.');
       return;
     }
     if (!password) {
