@@ -3,9 +3,8 @@
 (function () {
   'use strict';
 
-  var ALLOWED_ADMIN_USERNAME = 'lakee1121';
-  var ALLOWED_ADMIN_UID = 'serendibAdminLakee1121';
-  var ALLOWED_ADMIN_EMAIL = 'lakee1121@admin.serendib.lk';
+  var ALLOWED_ADMIN_UID = 'seylomAdminLakditha';
+  var ALLOWED_ADMIN_EMAIL = 'lakditha2008@gmail.com';
   var IDLE_TIMEOUT_MS = 30 * 60 * 1000;
   var MAX_FAILED_ATTEMPTS = 5;
   var LOCKOUT_MS = 60 * 1000;
@@ -712,7 +711,7 @@
       showAlert(dom.loginError, 'Please enter your admin email.');
       return;
     }
-    if (username !== ALLOWED_ADMIN_USERNAME && username !== ALLOWED_ADMIN_EMAIL) {
+    if (username !== ALLOWED_ADMIN_EMAIL) {
       failedAttempts += 1;
       if (failedAttempts >= MAX_FAILED_ATTEMPTS) {
         lockoutUntil = Date.now() + LOCKOUT_MS;
@@ -981,7 +980,7 @@
         return auth.currentUser.getIdToken(true);
       }).then(function () {
         if (auth.currentUser.emailVerified) {
-          dom.userEmail.textContent = ALLOWED_ADMIN_USERNAME;
+          dom.userEmail.textContent = ALLOWED_ADMIN_EMAIL;
           setViewGate('dashboard');
           loadStudioData();
         } else {
