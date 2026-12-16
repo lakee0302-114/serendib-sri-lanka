@@ -4,6 +4,6 @@
              (also enables automatic "Thank you" reply emails to visitors via FormSubmit)
    whatsapp: full international number, e.g. '94XXXXXXXXX' */
 window.SERENDIB_CONTACT = Object.freeze({
-  email: '',
+  email: 'travels@seylomlk.com',
   whatsapp: ''
 });
