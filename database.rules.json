@@ -7,8 +7,44 @@
       ".indexOn": ["createdAt", "month"],
       "$refId": {
         ".read": "auth != null && auth.uid == 'serendibAdminLakee1121' && auth.token.email == 'lakee1121@admin.serendib.lk' && auth.token.email_verified == true",
-        ".write": "(auth != null && auth.uid == 'serendibAdminLakee1121' && auth.token.email == 'lakee1121@admin.serendib.lk' && auth.token.email_verified == true) || (!data.exists() && $refId.matches(/^SRD-[A-Z0-9]{6,10}$/))",
-        ".validate": "newData.hasChildren(['refCode', 'name', 'email', 'month', 'createdAt']) && newData.child('refCode').isString() && newData.child('refCode').val() === $refId && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 120 && newData.child('email').isString() && newData.child('email').val().length >= 5 && newData.child('email').val().length <= 160 && newData.child('email').val().matches(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/) && newData.child('month').isString() && newData.child('month').val().matches(/^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$/) && newData.child('createdAt').isString() && newData.child('createdAt').val().length <= 40 && (!newData.child('userId').exists() || (newData.child('userId').isString() && newData.child('userId').val().length <= 128)) && (!newData.child('notes').exists() || (newData.child('notes').isString() && newData.child('notes').val().length <= 1000)) && (!newData.child('origin').exists() || (newData.child('origin').isString() && newData.child('origin').val().length <= 120)) && (!newData.child('travelers').exists() || (newData.child('travelers').isNumber() && newData.child('travelers').val() >= 1 && newData.child('travelers').val() <= 30)) && (!newData.child('nights').exists() || (newData.child('nights').isNumber() && newData.child('nights').val() >= 0 && newData.child('nights').val() <= 60)) && ((!newData.child('adminStatus').exists() && !newData.child('adminNote').exists() && !newData.child('quotedPriceUsd').exists()) || (auth != null && auth.uid == 'serendibAdminLakee1121' && auth.token.email == 'lakee1121@admin.serendib.lk' && auth.token.email_verified == true)) && (!newData.child('adminStatus').exists() || (newData.child('adminStatus').isString() && newData.child('adminStatus').val().matches(/^(new|contacted|confirmed|archived)$/))) && (!newData.child('adminNote').exists() || (newData.child('adminNote').isString() && newData.child('adminNote').val().length <= 1000)) && (!newData.child('quotedPriceUsd').exists() || (newData.child('quotedPriceUsd').isNumber() && newData.child('quotedPriceUsd').val() >= 0 && newData.child('quotedPriceUsd').val() <= 100000))"
+        ".write": "(auth != null && auth.uid == 'serendibAdminLakee1121' && auth.token.email == 'lakee1121@admin.serendib.lk' && auth.token.email_verified == true) || (!data.exists() && newData.exists() && $refId.matches(/^SRD-[A-Z0-9]{6,10}$/))",
+        ".validate": "newData.hasChildren(['refCode', 'name', 'email', 'month', 'createdAt']) && ((!newData.child('adminStatus').exists() && !newData.child('adminNote').exists() && !newData.child('quotedPriceUsd').exists()) || (auth != null && auth.uid == 'serendibAdminLakee1121' && auth.token.email == 'lakee1121@admin.serendib.lk' && auth.token.email_verified == true))",
+        "refCode": { ".validate": "newData.isString() && newData.val() === $refId" },
+        "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120" },
+        "email": { ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 160 && newData.val().matches(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/)" },
+        "month": { ".validate": "newData.isString() && newData.val().matches(/^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$/)" },
+        "tripStatus": { ".validate": "newData.isString() && newData.val().matches(/^(before|in_island)$/)" },
+        "startHub": { ".validate": "newData.isString() && newData.val().length <= 32" },
+        "arrivalDate": { ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/))" },
+        "departureDate": { ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/))" },
+        "guests": { ".validate": "newData.isString() && newData.val().length <= 64" },
+        "travelers": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 30" },
+        "nights": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 60" },
+        "stayTier": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "transport": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "foodPrefs": {
+          "$idx": { ".validate": "$idx.matches(/^([0-9]|1[0-4])$/) && newData.isString() && newData.val().length <= 80" }
+        },
+        "interests": {
+          "$idx": { ".validate": "$idx.matches(/^([0-9]|1[0-4])$/) && newData.isString() && newData.val().length <= 80" }
+        },
+        "perStopNights": {
+          "$stopId": { ".validate": "$stopId.matches(/^[a-z0-9-]{2,40}$/) && newData.isNumber() && newData.val() >= 1 && newData.val() <= 14" }
+        },
+        "totalTransitMins": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20000" },
+        "origin": { ".validate": "newData.isString() && newData.val().length <= 120" },
+        "notes": { ".validate": "newData.isString() && newData.val().length <= 1000" },
+        "stops": {
+          "$idx": { ".validate": "$idx.matches(/^([0-9]|1[0-9]|2[0-4])$/) && newData.isString() && newData.val().length <= 80" }
+        },
+        "lang": { ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2}$/)" },
+        "createdAt": { ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 40" },
+        "source": { ".validate": "newData.isString() && newData.val().length <= 80" },
+        "userId": { ".validate": "auth != null && newData.isString() && newData.val() === auth.uid" },
+        "adminStatus": { ".validate": "newData.isString() && newData.val().matches(/^(new|contacted|confirmed|archived)$/)" },
+        "adminNote": { ".validate": "newData.isString() && newData.val().length <= 1000" },
+        "quotedPriceUsd": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" },
+        "$other": { ".validate": false }
       }
     },
     "userTrips": {
@@ -19,7 +55,66 @@
         ".indexOn": ["createdAt"],
         "$refId": {
           ".write": "auth != null && auth.uid === $uid && (newData.val() === null || $refId.matches(/^SRD-[A-Z0-9]{6,10}$/))",
-          ".validate": "newData.hasChildren(['refCode', 'month', 'createdAt']) && newData.child('refCode').isString() && newData.child('refCode').val() === $refId && newData.child('month').isString() && newData.child('month').val().matches(/^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$/) && newData.child('createdAt').isString() && newData.child('createdAt').val().length <= 40 && (!newData.child('name').exists() || (newData.child('name').isString() && newData.child('name').val().length <= 120)) && (!newData.child('email').exists() || (newData.child('email').isString() && newData.child('email').val().length <= 160)) && (!newData.child('stayTier').exists() || (newData.child('stayTier').isString() && newData.child('stayTier').val().length <= 100)) && (!newData.child('transport').exists() || (newData.child('transport').isString() && newData.child('transport').val().length <= 100)) && (!newData.child('notes').exists() || (newData.child('notes').isString() && newData.child('notes').val().length <= 1000))"
+          ".validate": "newData.hasChildren(['refCode', 'month', 'createdAt'])",
+          "refCode": { ".validate": "newData.isString() && newData.val() === $refId" },
+          "name": { ".validate": "newData.isString() && newData.val().length <= 120" },
+          "email": { ".validate": "newData.isString() && newData.val().length <= 160" },
+          "month": { ".validate": "newData.isString() && newData.val().matches(/^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$/)" },
+          "tripStatus": { ".validate": "newData.isString() && newData.val().matches(/^(before|in_island)$/)" },
+          "startHub": { ".validate": "newData.isString() && newData.val().length <= 32" },
+          "customStartHub": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "arrivalDate": { ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/))" },
+          "departureDate": { ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/))" },
+          "travelers": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 30" },
+          "nights": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 60" },
+          "stayTier": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "stayDisplay": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "customStay": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "hotelStar": { ".validate": "newData.isString() && newData.val().length <= 12" },
+          "villaTier": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "hotelByStop": {
+            "$stopId": { ".validate": "$stopId.matches(/^[a-z0-9-]{1,40}$/) && newData.isString() && newData.val().length <= 120" }
+          },
+          "transport": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "transportDisplay": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "customTransport": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "foodPrefs": {
+            "$idx": { ".validate": "$idx.matches(/^([0-9]|1[0-4])$/) && newData.isString() && newData.val().length <= 80" }
+          },
+          "foodOther": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "interests": {
+            "$idx": { ".validate": "$idx.matches(/^([0-9]|1[0-4])$/) && newData.isString() && newData.val().length <= 80" }
+          },
+          "interestOther": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "perStopNights": {
+            "$stopId": { ".validate": "$stopId.matches(/^[a-z0-9-]{2,40}$/) && newData.isNumber() && newData.val() >= 1 && newData.val() <= 14" }
+          },
+          "stopIds": {
+            "$idx": { ".validate": "$idx.matches(/^([0-9]|1[0-9]|2[0-4])$/) && newData.isString() && newData.val().length <= 40" }
+          },
+          "stops": {
+            "$idx": { ".validate": "$idx.matches(/^([0-9]|1[0-9]|2[0-4])$/) && newData.isString() && newData.val().length <= 80" }
+          },
+          "totalTransitMins": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20000" },
+          "origin": { ".validate": "newData.isString() && newData.val().length <= 120" },
+          "notes": { ".validate": "newData.isString() && newData.val().length <= 1000" },
+          "schedule": {
+            "$idx": {
+              ".validate": "$idx.matches(/^([0-9]|1[0-9])$/) && newData.hasChildren(['stopId', 'stopName', 'nights'])",
+              "stopId": { ".validate": "newData.isString() && newData.val().length <= 40" },
+              "stopName": { ".validate": "newData.isString() && newData.val().length <= 80" },
+              "dayRange": { ".validate": "newData.isString() && newData.val().length <= 32" },
+              "nights": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 14" },
+              "legText": { ".validate": "newData.isString() && newData.val().length <= 140" },
+              "highlight": { ".validate": "newData.isString() && newData.val().length <= 160" },
+              "diningSpot": { ".validate": "newData.isString() && newData.val().length <= 80" },
+              "diningDetail": { ".validate": "newData.isString() && newData.val().length <= 160" },
+              "hotelName": { ".validate": "newData.isString() && newData.val().length <= 120" },
+              "$other": { ".validate": false }
+            }
+          },
+          "createdAt": { ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 40" },
+          "$other": { ".validate": false }
         }
       }
     },
@@ -29,17 +124,28 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid",
-        ".validate": "newData.hasChildren(['name', 'updatedAt']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 120 && newData.child('updatedAt').isString() && newData.child('updatedAt').val().length <= 40 && (!newData.child('phone').exists() || (newData.child('phone').isString() && newData.child('phone').val().length <= 40)) && (!newData.child('country').exists() || (newData.child('country').isString() && newData.child('country').val().length <= 80)) && (!newData.child('notes').exists() || (newData.child('notes').isString() && newData.child('notes').val().length <= 240))"
+        ".validate": "newData.hasChildren(['name', 'updatedAt'])",
+        "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120" },
+        "phone": { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "country": { ".validate": "newData.isString() && newData.val().length <= 80" },
+        "notes": { ".validate": "newData.isString() && newData.val().length <= 240" },
+        "updatedAt": { ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 40" },
+        "$other": { ".validate": false }
       }
     },
     "catalogOverrides": {
       ".read": true,
       ".write": "auth != null && auth.uid == 'serendibAdminLakee1121' && auth.token.email == 'lakee1121@admin.serendib.lk' && auth.token.email_verified == true",
       "$destId": {
-        ".validate": "$destId.matches(/^[a-z0-9-]{2,40}$/) && (!newData.child('hidden').exists() || newData.child('hidden').isBoolean()) && (!newData.child('idealNights').exists() || (newData.child('idealNights').isNumber() && newData.child('idealNights').val() >= 1 && newData.child('idealNights').val() <= 14)) && (!newData.child('pricePerNightUsd').exists() || (newData.child('pricePerNightUsd').isNumber() && newData.child('pricePerNightUsd').val() >= 0 && newData.child('pricePerNightUsd').val() <= 20000)) && (!newData.child('badge').exists() || (newData.child('badge').isString() && newData.child('badge').val().length <= 36))"
+        ".validate": "$destId.matches(/^[a-z0-9-]{2,40}$/)",
+        "hidden": { ".validate": "newData.isBoolean()" },
+        "idealNights": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 14" },
+        "pricePerNightUsd": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20000" },
+        "badge": { ".validate": "newData.isString() && newData.val().length <= 36" },
+        "$other": { ".validate": false }
       }
     },
-    "routes": {
+    "$other": {
       ".read": false,
       ".write": false
     }
