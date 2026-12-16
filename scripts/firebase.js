@@ -3,7 +3,10 @@
 (function () {
   'use strict';
 
-  var RUNTIME_AUTH_DOMAIN = 'seylom-travels-tours.firebaseapp.com';
+  var _host = (typeof window !== 'undefined' && window.location && window.location.hostname) || '';
+  var RUNTIME_AUTH_DOMAIN = (_host === 'seylomlk.com' || _host === 'www.seylomlk.com')
+    ? _host
+    : 'seylom-travels-tours.firebaseapp.com';
 
   var FIREBASE_CONFIG = Object.freeze({
     apiKey: 'AIzaSyBjBOfzJgnbz7Is5Wwu3SXMQ64QCZtuXFI',
