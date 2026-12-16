@@ -1109,8 +1109,12 @@
     min-width: 0;
   }
 
-  /* Live weather: city chips and the 7-day forecast each fit on one swipe row. */
-  .live-weather-tabs,
+  /* Live weather: city chips wrap cleanly without edge clipping; 7-day forecast fits on one swipe row. */
+  .live-weather-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
   .live-weather-days,
   .verdict-grid {
     display: flex;
@@ -1122,12 +1126,10 @@
     padding-inline: clamp(1rem, 2.5vw, 1.45rem);
     scroll-padding-inline: clamp(1rem, 2.5vw, 1.45rem);
   }
-  .live-weather-tabs::-webkit-scrollbar,
   .live-weather-days::-webkit-scrollbar,
   .verdict-grid::-webkit-scrollbar {
     display: none;
   }
-  .live-weather-tabs > *,
   .live-weather-days > * {
     flex: 0 0 auto;
     scroll-snap-align: start;
