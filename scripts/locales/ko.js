@@ -409,7 +409,7 @@
       "colRegions": "지역",
       "colDesk": "안내",
       "deskNote": "콜롬보 · 갈레 · 캔디",
-      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels & Tours. All Rights Reserved.",
       "privacy": "개인정보처리방침",
       "terms": "이용약관",
       "cookieText": "This site uses a session cookie for account sign-in only. No advertising or tracking cookies are used.",

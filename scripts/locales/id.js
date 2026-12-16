@@ -412,7 +412,7 @@
       "colRegions": "Regions",
       "colDesk": "Contact",
       "deskNote": "Colombo 03 · Kandy · Galle",
-      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels & Tours. All Rights Reserved.",
       "privacy": "Kebijakan Privasi",
       "terms": "Ketentuan Layanan",
       "cookieText": "This site uses a session cookie for account sign-in only. No advertising or tracking cookies are used.",

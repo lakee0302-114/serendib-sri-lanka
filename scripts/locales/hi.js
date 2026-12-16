@@ -409,7 +409,7 @@
       "colRegions": "क्षेत्र",
       "colDesk": "डेस्क",
       "deskNote": "कोलंबो · गॉल · कैंडी",
-      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels & Tours. All Rights Reserved.",
       "privacy": "गोपनीयता नीति",
       "terms": "सेवा की शर्तें",
       "cookieText": "This site uses a session cookie for account sign-in only. No advertising or tracking cookies are used.",

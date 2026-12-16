@@ -409,7 +409,7 @@
       "colRegions": "地区",
       "colDesk": "顾问台",
       "deskNote": "科伦坡 · 加勒 · 康提",
-      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels & Tours. All Rights Reserved.",
       "privacy": "隐私政策",
       "terms": "服务条款",
       "cookieText": "This site uses a session cookie for account sign-in only. No advertising or tracking cookies are used.",

@@ -409,7 +409,7 @@
       "colRegions": "地域",
       "colDesk": "案内",
       "deskNote": "コロンボ · ゴール · キャンディ",
-      "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
+      "copyright": "© 2026 Seylom Travels & Tours. All Rights Reserved.",
       "privacy": "プライバシーポリシー",
       "terms": "利用規約",
       "cookieText": "This site uses a session cookie for account sign-in only. No advertising or tracking cookies are used.",
