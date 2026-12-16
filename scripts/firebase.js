@@ -3,8 +3,9 @@
 (function () {
   'use strict';
 
-  var RUNTIME_AUTH_DOMAIN = (typeof window !== 'undefined' && window.location && window.location.hostname === 'seylom-travels-tours.web.app')
-    ? 'seylom-travels-tours.web.app'
+  var _host = (typeof window !== 'undefined' && window.location && window.location.hostname) || '';
+  var RUNTIME_AUTH_DOMAIN = (_host === 'seylomlk.com' || _host === 'www.seylomlk.com')
+    ? _host
     : 'seylom-travels-tours.firebaseapp.com';
 
   var FIREBASE_CONFIG = Object.freeze({
