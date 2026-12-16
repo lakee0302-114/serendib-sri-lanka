@@ -6,14 +6,6 @@
   var ALLOWED_ADMIN_USERNAME = 'lakee1121';
   var ALLOWED_ADMIN_UID = 'serendibAdminLakee1121';
   var ALLOWED_ADMIN_EMAIL = 'lakee1121@admin.serendib.lk';
-  var ALLOWED_GOOGLE_ADMIN_EMAIL = 'lakee0302@gmail.com';
-
-  function isAuthorizedAdmin(user) {
-    if (!user) return false;
-    var email = String(user.email || '').toLowerCase();
-    if (email === ALLOWED_GOOGLE_ADMIN_EMAIL) return true;
-    return email === ALLOWED_ADMIN_EMAIL && user.uid === ALLOWED_ADMIN_UID;
-  }
   var STATUS_LIST = ['new', 'contacted', 'confirmed', 'archived'];
   var META_LIST = (window.SERENDIB_DATA && window.SERENDIB_DATA.DESTINATIONS_META) || [];
 
@@ -948,30 +940,6 @@
       });
     });
 
-    var googleBtn = el('admin-google-btn');
-    if (googleBtn) {
-      googleBtn.addEventListener('click', function () {
-        var auth = getFirebaseAuth();
-        if (!auth || !window.firebase.auth || typeof window.firebase.auth.GoogleAuthProvider !== 'function') {
-          showAlert(dom.loginError, 'Google Sign-In is unavailable.');
-          return;
-        }
-        showAlert(dom.loginError, '');
-        showAlert(dom.loginNotice, '');
-        var provider = new window.firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-        googleBtn.disabled = true;
-        auth.signInWithPopup(provider).catch(function (err) {
-          if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
-            return auth.signInWithRedirect(provider);
-          }
-          showAlert(dom.loginError, friendlyAuthError(err));
-        }).finally(function () {
-          googleBtn.disabled = false;
-        });
-      });
-    }
-
     auth.onAuthStateChanged(function (user) {
       state.user = user;
       if (!user) {
@@ -981,7 +949,7 @@
         return;
       }
 
-      if (!isAuthorizedAdmin(user)) {
+      if (String(user.email || '').toLowerCase() !== ALLOWED_ADMIN_EMAIL || user.uid !== ALLOWED_ADMIN_UID) {
         auth.signOut();
         setViewGate('login');
         showAlert(dom.loginError, 'Access denied: this account is not an authorized administrator.');
@@ -994,9 +962,7 @@
         return;
       }
 
-      dom.userEmail.textContent = String(user.email || '').toLowerCase() === ALLOWED_GOOGLE_ADMIN_EMAIL
-        ? user.email
-        : ALLOWED_ADMIN_USERNAME;
+      dom.userEmail.textContent = ALLOWED_ADMIN_USERNAME;
       setViewGate('dashboard');
       loadStudioData();
     });
