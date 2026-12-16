@@ -415,7 +415,7 @@
       "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
       "privacy": "מדיניות פרטיות",
       "terms": "תנאי שימוש",
-      "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
+      "cookieText": "This site uses a session cookie for account sign-in only. No advertising or tracking cookies are used.",
       "cookieOk": "הבנתי"
     },
     "dossier": {

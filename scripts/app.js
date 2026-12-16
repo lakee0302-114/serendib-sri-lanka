@@ -2666,7 +2666,7 @@
       '<section class="pd-days">' + daysHtml + '</section>' +
       '<footer class="pd-footer">' +
       '<span>Seylom Travels (Pvt) Ltd \u00B7 Private Sri Lanka Journeys</span>' +
-      '<span>serendib-sri-lanka-three.vercel.app</span>' +
+      '<span>seylomlk.com</span>' +
       '</footer>' +
       '</div>';
   }
@@ -4756,11 +4756,10 @@
   function friendlyCustomerAuthError(err) {
     var code = (err && err.code) || '';
     if (code === 'auth/configuration-not-found' || code === 'auth/operation-not-allowed') {
-      return 'Google or Email sign-in is not enabled yet in Firebase Console (Authentication -> Sign-in method).';
+      return 'Google or Email sign-in is temporarily unavailable. Please try again shortly.';
     }
     if (code === 'auth/unauthorized-domain') {
-      var host = (window.location && window.location.hostname) || 'this domain';
-      return 'Add "' + host + '" under Firebase Console -> Authentication -> Settings -> Authorized domains (or sign in at serendib-sri-lanka.web.app).';
+      return 'Sign-in is not authorized on this domain right now. Please contact support.';
     }
     if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
       return 'Google sign-in popup was closed before completing.';

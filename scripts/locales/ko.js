@@ -412,7 +412,7 @@
       "copyright": "© 2026 Seylom Travels (Pvt) Ltd",
       "privacy": "개인정보처리방침",
       "terms": "이용약관",
-      "cookieText": "This site uses a session cookie for Firebase login only. No advertising or tracking cookies are used.",
+      "cookieText": "This site uses a session cookie for account sign-in only. No advertising or tracking cookies are used.",
       "cookieOk": "확인"
     },
     "dossier": {

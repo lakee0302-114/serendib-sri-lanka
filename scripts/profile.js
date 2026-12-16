@@ -408,7 +408,7 @@
       '<section class="pd-days">' + daysHtml + '</section>' +
       '<footer class="pd-footer">' +
       '<span>Seylom Travels (Pvt) Ltd \u00B7 Private Sri Lanka Journeys</span>' +
-      '<span>serendib-sri-lanka-three.vercel.app</span>' +
+      '<span>seylomlk.com</span>' +
       '</footer>' +
       '</div>';
 
@@ -417,7 +417,7 @@
 
   function friendlyCustomerAuthError(err) {
     var code = (err && err.code) || '';
-    if (code === 'auth/configuration-not-found' || code === 'auth/operation-not-allowed') return 'Google or Email sign-in is not enabled yet in Firebase Console.';
+    if (code === 'auth/configuration-not-found' || code === 'auth/operation-not-allowed') return 'Google or Email sign-in is temporarily unavailable.';
     if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return 'Google sign-in popup was closed before completing.';
     if (code === 'auth/email-already-in-use') return 'An account with this email already exists. Please sign in instead.';
     if (code === 'auth/weak-password') return 'Please choose a stronger password (at least 6 characters).';
