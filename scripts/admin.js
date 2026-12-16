@@ -6,8 +6,15 @@
   var ALLOWED_ADMIN_USERNAME = 'lakee1121';
   var ALLOWED_ADMIN_UID = 'serendibAdminLakee1121';
   var ALLOWED_ADMIN_EMAIL = 'lakee1121@admin.serendib.lk';
+  var IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+  var MAX_FAILED_ATTEMPTS = 5;
+  var LOCKOUT_MS = 60 * 1000;
   var STATUS_LIST = ['new', 'contacted', 'confirmed', 'archived'];
   var META_LIST = (window.SERENDIB_DATA && window.SERENDIB_DATA.DESTINATIONS_META) || [];
+
+  var failedAttempts = 0;
+  var lockoutUntil = 0;
+  var idleTimer = null;
 
   var SVG_ICONS = {
     moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
@@ -662,11 +669,37 @@
     dom.panelCat.hidden = isInq;
   }
 
+  function clearIdleTimer() {
+    if (idleTimer) {
+      clearTimeout(idleTimer);
+      idleTimer = null;
+    }
+  }
+
+  function resetIdleTimer() {
+    clearIdleTimer();
+    if (!state.user) return;
+    idleTimer = setTimeout(function () {
+      var auth = getFirebaseAuth();
+      if (auth && state.user) {
+        auth.signOut().catch(function () {});
+        showAlert(dom.loginNotice, 'Signed out automatically after 30 minutes of inactivity.');
+      }
+    }, IDLE_TIMEOUT_MS);
+  }
+
   function handleLoginSubmit(e) {
     e.preventDefault();
     var auth = getFirebaseAuth();
     if (!auth) {
       showAlert(dom.loginError, 'Firebase Authentication SDK failed to load.');
+      return;
+    }
+
+    var now = Date.now();
+    if (now < lockoutUntil) {
+      var secs = Math.ceil((lockoutUntil - now) / 1000);
+      showAlert(dom.loginError, 'Too many failed attempts. Please wait ' + secs + 's before trying again.');
       return;
     }
 
@@ -680,6 +713,11 @@
       return;
     }
     if (username !== ALLOWED_ADMIN_USERNAME && username !== ALLOWED_ADMIN_EMAIL) {
+      failedAttempts += 1;
+      if (failedAttempts >= MAX_FAILED_ATTEMPTS) {
+        lockoutUntil = Date.now() + LOCKOUT_MS;
+        failedAttempts = 0;
+      }
       showAlert(dom.loginError, 'Invalid administrator email. Access denied.');
       return;
     }
@@ -689,7 +727,21 @@
     }
 
     dom.loginSubmit.disabled = true;
-    auth.signInWithEmailAndPassword(ALLOWED_ADMIN_EMAIL, password).catch(function (err) {
+    var persistPromise = (window.firebase && window.firebase.auth && window.firebase.auth.Auth && window.firebase.auth.Auth.Persistence)
+      ? auth.setPersistence(window.firebase.auth.Auth.Persistence.SESSION).catch(function () {})
+      : Promise.resolve();
+
+    persistPromise.then(function () {
+      return auth.signInWithEmailAndPassword(ALLOWED_ADMIN_EMAIL, password);
+    }).then(function () {
+      failedAttempts = 0;
+      lockoutUntil = 0;
+    }).catch(function (err) {
+      failedAttempts += 1;
+      if (failedAttempts >= MAX_FAILED_ATTEMPTS) {
+        lockoutUntil = Date.now() + LOCKOUT_MS;
+        failedAttempts = 0;
+      }
       showAlert(dom.loginError, friendlyAuthError(err));
     }).finally(function () {
       dom.loginSubmit.disabled = false;
@@ -940,9 +992,14 @@
       });
     });
 
+    ['mousemove', 'keydown', 'click', 'touchstart'].forEach(function (evt) {
+      document.addEventListener(evt, resetIdleTimer, { passive: true });
+    });
+
     auth.onAuthStateChanged(function (user) {
       state.user = user;
       if (!user) {
+        clearIdleTimer();
         detachRealtimeListeners();
         state.inquiries = [];
         setViewGate('login');
@@ -950,6 +1007,7 @@
       }
 
       if (String(user.email || '').toLowerCase() !== ALLOWED_ADMIN_EMAIL || user.uid !== ALLOWED_ADMIN_UID) {
+        clearIdleTimer();
         auth.signOut();
         setViewGate('login');
         showAlert(dom.loginError, 'Access denied: this account is not an authorized administrator.');
@@ -957,6 +1015,7 @@
       }
 
       if (!user.emailVerified) {
+        clearIdleTimer();
         dom.verifyEmailLabel.textContent = 'the administrator account';
         setViewGate('verify');
         return;
@@ -964,6 +1023,7 @@
 
       dom.userEmail.textContent = ALLOWED_ADMIN_USERNAME;
       setViewGate('dashboard');
+      resetIdleTimer();
       loadStudioData();
     });
   }
