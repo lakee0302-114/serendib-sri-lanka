@@ -1739,3 +1739,61 @@
   font-size: clamp(1.3rem, 3.6dvh, 1.85rem);
   padding-block: clamp(0.3rem, 1dvh, 0.5rem);
 }
+
+/* ==========================================================================
+   Phone polish: planner steps that fit, comfortable tap targets, readable
+   bottom-bar labels. Loaded last so it wins over the earlier phone rules.
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* All three planner steps stay visible instead of the last one being cut off */
+  .planner-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .planner-step-btn {
+    flex: none;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.5rem 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.2;
+    font-size: 0.8rem;
+  }
+
+  /* Pills and chips that were 28-36px tall */
+  .planner-preset-btn {
+    min-height: 44px;
+  }
+
+  .planner-filter-chip,
+  .weather-city-btn,
+  .phrase-card__copy,
+  .hotel-place-link {
+    min-height: 40px;
+  }
+
+    /* Footer and inline text links: easy to hit without crowding the list */
+  .footer-links {
+    gap: 0.1rem;
+  }
+
+  .footer-links a,
+  .footer-bottom a,
+  .entry-info__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .mobile-bottom-bar__item {
+    font-size: 0.72rem;
+  }
+}
