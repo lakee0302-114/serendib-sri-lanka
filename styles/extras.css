@@ -1195,9 +1195,19 @@
   }
 
   .info-handbook-card__sources a {
-    min-height: 36px;
+    min-height: 42px;
     display: inline-flex;
     align-items: center;
+  }
+
+  .info-emergency-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .info-emergency-pill {
+    min-height: 58px;
   }
 
   /* Smallest labels were ~10px on a phone. */

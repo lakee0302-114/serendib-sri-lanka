@@ -259,14 +259,35 @@
 @media (max-width: 640px) {
   .profile-main {
     padding-top: calc(var(--header-h, 64px) + 1rem);
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
   .profile-hero-card {
     padding: 1rem;
   }
+  .profile-subnav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    padding-bottom: 0.75rem;
+  }
+  .profile-subnav::-webkit-scrollbar {
+    display: none;
+  }
   .profile-subnav__btn {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap;
     justify-content: center;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.82rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.84rem;
+  }
+  .profile-auth-card .btn,
+  .profile-auth-card .account-google-btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
   }
 }

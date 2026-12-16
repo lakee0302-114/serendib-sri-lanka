@@ -6907,3 +6907,77 @@
     background-color: var(--accent-brass);
   }
 }
+
+/* ==========================================================================
+   Phone-First Performance, Touch Comfort & App-Like Ergonomics
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* Faster mobile rendering for below-the-fold sections */
+  #compass,
+  #itineraries,
+  #stays,
+  #explore,
+  #field-notes,
+  #contact {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 520px;
+  }
+
+  /* 44px+ comfortable thumb targets across cards, planner pills & steppers */
+  .add-stop-btn,
+  .dossier-btn,
+  .status-pill,
+  .hub-pill,
+  .transport-pill,
+  .quick-tag,
+  .stepper-btn {
+    min-height: 44px;
+  }
+
+  .stepper-btn {
+    min-width: 44px;
+  }
+
+  .stay-card {
+    min-height: 56px;
+    padding: 0.85rem 1rem;
+  }
+
+  /* Planner steps bar: single swipeable row on phone */
+  .planner-steps {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+  }
+
+  .planner-steps::-webkit-scrollbar {
+    display: none;
+  }
+
+  .planner-step-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+
+  /* Sticky frosted planner footer with safe-area bottom clearance */
+  .plan-page-shell .planner-footer {
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    background-color: color-mix(in oklab, var(--bg-cream) 90%, transparent);
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  /* Smooth native-feeling horizontal swipe for destination & sample trip cards */
+  .atlas-grid,
+  .itinerary-days-grid {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .atlas-grid > *,
+  .itinerary-days-grid > * {
+    scroll-snap-align: start;
+  }
+}
