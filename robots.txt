@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin.html
 
-Sitemap: https://seylom.vercel.app/sitemap.xml
+Sitemap: https://seylomlk.com/sitemap.xml
