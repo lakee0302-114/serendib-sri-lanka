@@ -1020,7 +1020,7 @@
         return;
       }
 
-      dom.userEmail.textContent = ALLOWED_ADMIN_USERNAME;
+      dom.userEmail.textContent = ALLOWED_ADMIN_EMAIL;
       setViewGate('dashboard');
       resetIdleTimer();
       loadStudioData();
