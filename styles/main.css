@@ -6926,12 +6926,25 @@
   /* 44px+ comfortable thumb targets across cards, planner pills & steppers */
   .add-stop-btn,
   .dossier-btn,
+  .text-link-btn,
   .status-pill,
   .hub-pill,
   .transport-pill,
   .quick-tag,
+  .quick-tag-chip,
+  .planner-month-chip,
   .stepper-btn {
     min-height: 44px;
+  }
+
+  .text-link-btn {
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .sheet-panel[hidden] {
+    display: none !important;
   }
 
   .stepper-btn {
@@ -6943,8 +6956,9 @@
     padding: 0.85rem 1rem;
   }
 
-  /* Planner steps bar: single swipeable row on phone */
+  /* Planner steps bar: single swipeable row on phone without text truncation */
   .planner-steps {
+    display: flex;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -6957,7 +6971,9 @@
 
   .planner-step-btn {
     flex: 0 0 auto;
+    width: auto;
     min-height: 44px;
+    padding-inline: 0.95rem;
     white-space: nowrap;
   }
 
