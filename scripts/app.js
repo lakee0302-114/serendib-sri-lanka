@@ -4230,14 +4230,17 @@
       var contact = window.SERENDIB_CONTACT || {};
       var ownerEmail = String(contact.email || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ownerEmail)) return Promise.resolve(false);
-      var routeSummary = stops.length ? stops.join(' -> ') : 'Custom Sri Lanka Route';
+      var blueprint = buildBlueprintText(refCode);
       var thankYouText =
-        'Dear ' + name + ',\n\n' +
-        'Thank you for planning your Sri Lanka journey with Seylom Travels!\n\n' +
-        'We have received your trip plan (' + refCode + ') for ' + routeSummary +
-        (activeNights ? ' (' + activeNights + ' nights)' : '') + '.\n' +
-        'Our travel specialists will review your itinerary and get back to you within 24 hours.\n\n' +
-        'Warm regards,\nSeylom Travels Team';
+        'Ayubowan ' + name + ',\n\n' +
+        'Thank you for planning your Sri Lanka journey with Seylom Travels & Tours!\n' +
+        'We have received your trip request (Reference: ' + refCode + '). Here is a copy of your trip summary:\n\n' +
+        blueprint + '\n\n' +
+        (origin ? 'Travelling from: ' + origin + '\n' : '') +
+        (notes ? 'Your notes: ' + notes + '\n' : '') +
+        '\nOur travel specialists will review your itinerary and reply within 24 hours.\n' +
+        'If you need to update anything, simply reply to this email or contact us at ' + ownerEmail + '.\n\n' +
+        'Warm regards,\nSeylom Travels & Tours\nhttps://seylomlk.com';
       var controller = typeof AbortController === 'function' ? new AbortController() : null;
       var timer = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
       return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(ownerEmail), {
@@ -4251,7 +4254,7 @@
           _replyto: email,
           _subject: 'New Seylom Trip Inquiry — ' + refCode,
           _autoresponse: thankYouText,
-          message: buildBlueprintText(refCode)
+          message: blueprint + (origin ? '\n\nOrigin: ' + origin : '') + (notes ? '\nNotes: ' + notes : '')
         })
       }).then(function (res) {
         if (timer) clearTimeout(timer);
