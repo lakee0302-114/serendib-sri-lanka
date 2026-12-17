@@ -1617,6 +1617,15 @@
       state.savedStopIds = state.savedStopIds.filter(function (id) { return id !== destId; });
       showToast(toasts.removed.replace('{name}', dest.name));
     } else {
+      var budget = getNightsBudget();
+      if (budget.isFull) {
+        showToast('All ' + budget.total + ' nights are planned. Remove a stop or reduce nights to add another.');
+        return;
+      }
+      if (budget.remaining !== null && budget.remaining > 0 && getStopNights(dest) > budget.remaining) {
+        state.planner.nightsByStop[destId] = budget.remaining;
+        persistNights();
+      }
       state.savedStopIds = state.savedStopIds.concat([destId]);
       showToast(toasts.added.replace('{name}', dest.name));
     }
@@ -2217,6 +2226,44 @@
       .replace('{places}', String(placeNights));
   }
 
+  function getNightsBudget() {
+    var total = getCalculatedDateNights();
+    var planned = getRecommendedNights();
+    if (total === null || total <= 0) {
+      return { total: null, planned: planned, remaining: null, isFull: false };
+    }
+    var remaining = total - planned;
+    return { total: total, planned: planned, remaining: remaining, isFull: remaining <= 0 };
+  }
+
+  function buildNightsBudgetHtml(budget) {
+    if (!budget) budget = getNightsBudget();
+    if (budget.total === null) {
+      if (!budget.planned) return '';
+      return '<div class="planner-nights-budget is-flexible" role="status">' +
+        '<strong>' + escapeHtml(String(budget.planned)) + ' ' + (budget.planned === 1 ? 'night' : 'nights') + ' planned</strong>' +
+        '<span>Set arrival &amp; departure dates in Step 1 to lock your night limit.</span>' +
+        '</div>';
+    }
+    if (budget.remaining > 0) {
+      return '<div class="planner-nights-budget" role="status">' +
+        '<strong>' + escapeHtml(String(budget.remaining)) + ' ' + (budget.remaining === 1 ? 'night' : 'nights') + ' remaining</strong>' +
+        '<span>' + escapeHtml(String(budget.planned)) + ' of ' + escapeHtml(String(budget.total)) + ' nights planned</span>' +
+        '</div>';
+    }
+    if (budget.remaining === 0) {
+      return '<div class="planner-nights-budget is-complete" role="status">' +
+        '<strong>All ' + escapeHtml(String(budget.total)) + ' nights planned</strong>' +
+        '<span>Remove a place or reduce nights to add another stop.</span>' +
+        '</div>';
+    }
+    var over = Math.abs(budget.remaining);
+    return '<div class="planner-nights-budget is-over" role="status">' +
+      '<strong>' + escapeHtml(String(over)) + ' ' + (over === 1 ? 'night' : 'nights') + ' over your ' + escapeHtml(String(budget.total)) + '-night trip</strong>' +
+      '<span>Remove a place or reduce nights below.</span>' +
+      '</div>';
+  }
+
   function buildNightsNoticeHtml() {
     var text = getNightsMismatchText();
     return text ? '<p class="planner-notice" role="status">' + escapeHtml(text) + '</p>' : '';
@@ -2396,6 +2443,13 @@
     var all = getMergedDestinations();
     var found = all.filter(function (d) { return d.id === stopId; })[0];
     if (!found) return;
+    if (delta > 0) {
+      var budget = getNightsBudget();
+      if (budget.isFull) {
+        showToast('All ' + budget.total + ' nights are already planned.');
+        return;
+      }
+    }
     var current = getStopNights(found);
     var nextVal = Math.min(7, Math.max(1, current + delta));
     state.planner.nightsByStop[stopId] = nextVal;
@@ -3405,6 +3459,19 @@
 
   function renderPlannerDestGrid(p) {
     if (!dom.plannerDestGrid) return;
+    var budget = getNightsBudget();
+    var budgetEl = document.getElementById('planner-nights-budget');
+    if (!budgetEl && dom.plannerDestGrid.parentNode) {
+      budgetEl = document.createElement('div');
+      budgetEl.id = 'planner-nights-budget';
+      dom.plannerDestGrid.parentNode.insertBefore(budgetEl, dom.plannerDestGrid);
+    }
+    if (budgetEl) {
+      var budgetHtml = buildNightsBudgetHtml(budget);
+      budgetEl.innerHTML = budgetHtml;
+      budgetEl.hidden = !budgetHtml;
+    }
+
     var nightsUnit = state.locale.ui.atlas.nightsUnit;
     var query = String(state.planner.destQuery || '').trim().toLowerCase();
     var filteredDest = getMergedDestinations().filter(function (d) {
@@ -3416,11 +3483,12 @@
 
     var html = shown.map(function (dest) {
       var selected = state.savedStopIds.indexOf(dest.id) !== -1;
+      var locked = !selected && budget.isFull;
       return (
-        '<button type="button" class="planner-dest-card ' + (selected ? 'is-selected' : '') + '" data-pln-stop="' + dest.id + '" aria-pressed="' + selected + '">' +
+        '<button type="button" class="planner-dest-card ' + (selected ? 'is-selected' : '') + (locked ? ' is-locked' : '') + '" data-pln-stop="' + dest.id + '" aria-pressed="' + selected + '"' + (locked ? ' disabled aria-disabled="true"' : '') + '>' +
         '<div class="planner-dest-card__thumb">' +
         '<img src="' + dest.image + '" alt="' + dest.imageAlt + '" loading="lazy" decoding="async" />' +
-        '<span class="planner-dest-card__check" aria-hidden="true">' + (selected ? '&#10003;' : '+') + '</span>' +
+        '<span class="planner-dest-card__check" aria-hidden="true">' + (selected ? '&#10003;' : (locked ? '&ndash;' : '+')) + '</span>' +
         '</div>' +
         '<div class="planner-dest-card__info">' +
         '<div class="planner-dest-card__meta"><span>' + dest.number + ' · ' + dest.region + '</span><span>' + getStopNights(dest) + nightsUnit + (dest.pricePerNightUsd ? ' · $' + escapeHtml(dest.pricePerNightUsd) + '/nt' : '') + '</span></div>' +
@@ -3607,7 +3675,7 @@
           '<div class="itinerary-stop-card__ctrl">' +
           '<button type="button" class="mini-ctrl-btn" data-pln-nights="-1" data-stop-id="' + entry.stop.id + '" aria-label="Fewer nights">&minus;</button>' +
           '<span class="mono-label" style="min-width:24px; text-align:center;">' + entry.nights + nightsUnit + '</span>' +
-          '<button type="button" class="mini-ctrl-btn" data-pln-nights="1" data-stop-id="' + entry.stop.id + '" aria-label="More nights">+</button>' +
+          '<button type="button" class="mini-ctrl-btn" data-pln-nights="1" data-stop-id="' + entry.stop.id + '"' + ((getNightsBudget().isFull || entry.nights >= 7) ? ' disabled' : '') + ' aria-label="More nights">+</button>' +
           '<button type="button" class="mini-ctrl-btn" data-pln-move="-1" data-stop-idx="' + idx + '"' + (idx === 0 ? ' disabled' : '') + ' aria-label="Move earlier">&uarr;</button>' +
           '<button type="button" class="mini-ctrl-btn" data-pln-move="1" data-stop-idx="' + idx + '"' + (idx === totalStops - 1 ? ' disabled' : '') + ' aria-label="Move later">&darr;</button>' +
           '<button type="button" class="mini-ctrl-btn mini-ctrl-btn--rm" data-pln-remove="' + entry.stop.id + '" aria-label="Remove stop" title="Remove stop">&times;</button>' +

@@ -2413,6 +2413,60 @@
     box-shadow: 0 6px 18px rgba(15, 157, 138, 0.14);
   }
 
+  .planner-dest-card.is-locked {
+    opacity: 0.46;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .planner-dest-card.is-locked:hover {
+    border-color: var(--hairline);
+    transform: none;
+  }
+
+  .planner-nights-budget {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+    padding: 0.65rem 0.9rem;
+    margin: 0 0 0.85rem;
+    border-radius: 10px;
+    border: 1px solid color-mix(in oklab, var(--accent-tea) 32%, transparent);
+    background-color: color-mix(in oklab, var(--accent-tea) 8%, var(--bg-cream));
+    font-size: 0.84rem;
+    color: var(--ink-primary);
+  }
+
+  .planner-nights-budget strong {
+    color: var(--accent-tea);
+    font-weight: 700;
+  }
+
+  .planner-nights-budget span {
+    color: var(--ink-secondary);
+    font-size: 0.8rem;
+  }
+
+  .planner-nights-budget.is-complete {
+    border-color: color-mix(in oklab, var(--accent-brass) 45%, transparent);
+    background-color: color-mix(in oklab, var(--accent-brass) 10%, var(--bg-cream));
+  }
+
+  .planner-nights-budget.is-complete strong {
+    color: var(--accent-terracotta);
+  }
+
+  .planner-nights-budget.is-over {
+    border-color: color-mix(in oklab, var(--accent-terracotta) 45%, transparent);
+    background-color: color-mix(in oklab, var(--accent-terracotta) 8%, var(--bg-cream));
+  }
+
+  .planner-nights-budget.is-over strong {
+    color: var(--accent-terracotta);
+  }
+
   .planner-dest-card__thumb {
     position: relative;
     aspect-ratio: 16 / 10;
