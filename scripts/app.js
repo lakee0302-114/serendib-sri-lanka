@@ -2239,10 +2239,9 @@
   function buildNightsBudgetHtml(budget) {
     if (!budget) budget = getNightsBudget();
     if (budget.total === null) {
-      if (!budget.planned) return '';
       return '<div class="planner-nights-budget is-flexible" role="status">' +
-        '<strong>' + escapeHtml(String(budget.planned)) + ' ' + (budget.planned === 1 ? 'night' : 'nights') + ' planned</strong>' +
-        '<span>Set arrival &amp; departure dates in Step 1 to lock your night limit.</span>' +
+        '<strong>' + (budget.planned ? (escapeHtml(String(budget.planned)) + ' ' + (budget.planned === 1 ? 'night' : 'nights') + ' planned') : 'Flexible nights') + '</strong>' +
+        '<span>Set arrival &amp; departure dates in Step 1 to cap nights.</span>' +
         '</div>';
     }
     if (budget.remaining > 0) {
@@ -4072,10 +4071,25 @@
     renderPlannerStep3(p, monthObj, arrivalDisplay, departureDisplay, activeNights, schedule);
     renderPlannerAside(p, r, stops, monthObj, arrivalDisplay, departureDisplay, activeNights, schedule);
 
-    dom.plannerStepMeta.textContent = p.stepCounter.replace('{step}', String(state.planner.step));
+    var budget = getNightsBudget();
+    var nightsStatusText = '';
+    if (budget.total !== null) {
+      if (budget.remaining > 0) {
+        nightsStatusText = budget.planned + '/' + budget.total + ' nights (' + budget.remaining + ' left)';
+      } else if (budget.remaining === 0) {
+        nightsStatusText = budget.total + '/' + budget.total + ' nights (Full)';
+      } else {
+        nightsStatusText = budget.planned + '/' + budget.total + ' nights (' + Math.abs(budget.remaining) + ' over)';
+      }
+    } else {
+      nightsStatusText = formatNights(activeNights);
+    }
+
+    dom.plannerStepMeta.textContent = p.stepCounter.replace('{step}', String(state.planner.step)) +
+      (state.planner.step === 2 && budget.total !== null ? (' · ' + nightsStatusText) : '');
     dom.plannerMobileSummary.innerHTML =
       '<span class="planner-footer__mobile-summary-text">' +
-      escapeHtml(stops.length + ' ' + r.stopsLabel + ' · ' + formatNights(activeNights) + (state.planner.month ? (' · ' + monthObj.short) : '')) +
+      escapeHtml(stops.length + ' ' + r.stopsLabel + ' · ' + nightsStatusText + (state.planner.month ? (' · ' + monthObj.short) : '')) +
       '</span>' +
       '<span class="planner-footer__mobile-summary-cta">' + escapeHtml(p.viewSummaryBtn || 'Trip summary & price') + ' <span aria-hidden="true">&#9650;</span></span>';
     bindPlannerSummarySheet();
