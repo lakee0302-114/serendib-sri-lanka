@@ -4313,6 +4313,23 @@
       var ownerEmail = String(contact.email || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ownerEmail)) return Promise.resolve(false);
       var blueprint = buildBlueprintText(refCode);
+      var agreementCopy =
+        '------------------------------------------------------------\n' +
+        'SEYLOM TRAVELS & TOURS — BOOKING AGREEMENT & TERMS COPY\n' +
+        'Reference: ' + refCode + ' | Date: ' + createdAt.slice(0, 10) + '\n' +
+        '------------------------------------------------------------\n' +
+        '1. Enquiries & Bookings: Submitting a trip request is a non-binding enquiry. ' +
+        'No payment is taken on our website. A confirmed booking exists only after you ' +
+        'receive a written confirmation email from Seylom Travels & Tours.\n' +
+        '2. Accuracy of Information: Routes, drive times, hotel suggestions, and weather ' +
+        'guides are for planning purposes and subject to local availability and conditions.\n' +
+        '3. Limitation of Liability: Seylom Travels & Tours is not liable for loss or ' +
+        'damage arising from website use or unconfirmed travel arrangements.\n' +
+        '4. Privacy & Data: Your enquiry details are used solely to prepare your itinerary. ' +
+        'You may request deletion anytime by emailing ' + ownerEmail + '.\n\n' +
+        'Full Terms of Service: https://seylomlk.com/terms\n' +
+        'Privacy Policy: https://seylomlk.com/privacy\n' +
+        'Seylom Travels & Tours · Colombo, Sri Lanka · ' + ownerEmail;
       var thankYouText =
         'Ayubowan ' + name + ',\n\n' +
         'Thank you for planning your Sri Lanka journey with Seylom Travels & Tours!\n' +
@@ -4322,7 +4339,8 @@
         (notes ? 'Your notes: ' + notes + '\n' : '') +
         '\nOur travel specialists will review your itinerary and reply within 24 hours.\n' +
         'If you need to update anything, simply reply to this email or contact us at ' + ownerEmail + '.\n\n' +
-        'Warm regards,\nSeylom Travels & Tours\nhttps://seylomlk.com';
+        'Warm regards,\nSeylom Travels & Tours\nhttps://seylomlk.com\n\n' +
+        agreementCopy;
       var controller = typeof AbortController === 'function' ? new AbortController() : null;
       var timer = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
       return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(ownerEmail), {
