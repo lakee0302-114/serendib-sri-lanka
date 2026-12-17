@@ -4309,52 +4309,25 @@
     };
 
     var sendAutoReplyEmail = function () {
-      var contact = window.SERENDIB_CONTACT || {};
-      var ownerEmail = String(contact.email || '').trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ownerEmail)) return Promise.resolve(false);
       var blueprint = buildBlueprintText(refCode);
-      var agreementCopy =
-        '------------------------------------------------------------\n' +
-        'SEYLOM TRAVELS & TOURS — BOOKING AGREEMENT & TERMS COPY\n' +
-        'Reference: ' + refCode + ' | Date: ' + createdAt.slice(0, 10) + '\n' +
-        '------------------------------------------------------------\n' +
-        '1. Enquiries & Bookings: Submitting a trip request is a non-binding enquiry. ' +
-        'No payment is taken on our website. A confirmed booking exists only after you ' +
-        'receive a written confirmation email from Seylom Travels & Tours.\n' +
-        '2. Accuracy of Information: Routes, drive times, hotel suggestions, and weather ' +
-        'guides are for planning purposes and subject to local availability and conditions.\n' +
-        '3. Limitation of Liability: Seylom Travels & Tours is not liable for loss or ' +
-        'damage arising from website use or unconfirmed travel arrangements.\n' +
-        '4. Privacy & Data: Your enquiry details are used solely to prepare your itinerary. ' +
-        'You may request deletion anytime by emailing ' + ownerEmail + '.\n\n' +
-        'Full Terms of Service: https://seylomlk.com/terms\n' +
-        'Privacy Policy: https://seylomlk.com/privacy\n' +
-        'Seylom Travels & Tours · Colombo, Sri Lanka · ' + ownerEmail;
-      var thankYouText =
-        'Ayubowan ' + name + ',\n\n' +
-        'Thank you for planning your Sri Lanka journey with Seylom Travels & Tours!\n' +
-        'We have received your trip request (Reference: ' + refCode + '). Here is a copy of your trip summary:\n\n' +
-        blueprint + '\n\n' +
-        (origin ? 'Travelling from: ' + origin + '\n' : '') +
-        (notes ? 'Your notes: ' + notes + '\n' : '') +
-        '\nOur travel specialists will review your itinerary and reply within 24 hours.\n' +
-        'If you need to update anything, simply reply to this email or contact us at ' + ownerEmail + '.\n\n' +
-        'Warm regards,\nSeylom Travels & Tours\nhttps://seylomlk.com\n\n' +
-        agreementCopy;
+      var host = (window.location && window.location.hostname) || '';
+      var endpoint = (host === 'seylomlk.com' || host === 'www.seylomlk.com')
+        ? '/api/send-inquiry-email'
+        : 'https://seylomlk.com/api/send-inquiry-email';
       var controller = typeof AbortController === 'function' ? new AbortController() : null;
-      var timer = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
-      return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(ownerEmail), {
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
+      return fetch(endpoint, {
         method: 'POST',
         keepalive: true,
         signal: controller ? controller.signal : undefined,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          refCode: refCode,
           name: name,
           email: email,
-          _replyto: email,
-          _subject: 'New Seylom Trip Inquiry — ' + refCode,
-          _autoresponse: thankYouText,
-          message: blueprint + (origin ? '\n\nOrigin: ' + origin : '') + (notes ? '\nNotes: ' + notes : '')
+          origin: origin,
+          notes: notes,
+          summary: blueprint
         })
       }).then(function (res) {
         if (timer) clearTimeout(timer);
