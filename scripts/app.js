@@ -4239,7 +4239,7 @@
         'Our travel specialists will review your itinerary and get back to you within 24 hours.\n\n' +
         'Warm regards,\nSeylom Travels Team';
       var controller = typeof AbortController === 'function' ? new AbortController() : null;
-      var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
       return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(ownerEmail), {
         method: 'POST',
         keepalive: true,
