@@ -4238,8 +4238,12 @@
         (activeNights ? ' (' + activeNights + ' nights)' : '') + '.\n' +
         'Our travel specialists will review your itinerary and get back to you within 24 hours.\n\n' +
         'Warm regards,\nSeylom Travels Team';
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
       return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(ownerEmail), {
         method: 'POST',
+        keepalive: true,
+        signal: controller ? controller.signal : undefined,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           name: name,
@@ -4249,12 +4253,19 @@
           _autoresponse: thankYouText,
           message: buildBlueprintText(refCode)
         })
-      }).then(function (res) { return res.ok; }).catch(function () { return false; });
+      }).then(function (res) {
+        if (timer) clearTimeout(timer);
+        return res.ok;
+      }).catch(function () {
+        if (timer) clearTimeout(timer);
+        return false;
+      });
     };
 
     send.then(function () { return true; }, function () { return false; }).then(function (sent) {
-      return Promise.all([saveCopy(), sendAutoReplyEmail()]).then(function (results) {
-        finish(sent, results[0]);
+      if (sent) sendAutoReplyEmail();
+      return saveCopy().then(function (userTripSaved) {
+        finish(sent, userTripSaved);
       });
     });
   }
