@@ -291,3 +291,88 @@
     justify-content: center;
   }
 }
+
+.track-inquiry-card {
+  margin-top: 1.75rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-cream);
+}
+
+.track-inquiry-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.track-inquiry-input {
+  flex: 1 1 210px;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--hairline-strong);
+  background: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.track-inquiry-result {
+  margin-top: 1rem;
+}
+
+.track-res-box {
+  padding: 0.95rem 1.05rem;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-limestone);
+}
+
+.track-res-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.track-status-pill {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: color-mix(in oklab, var(--accent-tea) 14%, transparent);
+  color: var(--accent-tea);
+}
+
+.track-status-pill.is-confirmed {
+  background: color-mix(in oklab, #16a34a 15%, transparent);
+  color: #15803d;
+}
+
+.track-status-pill.is-contacted {
+  background: color-mix(in oklab, var(--accent-brass) 18%, transparent);
+  color: #8a5a10;
+}
+
+.track-res-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.5rem 0.9rem;
+}
+
+.track-res-row {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+}
+
+.track-res-row span {
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+}

@@ -145,6 +145,23 @@
         "$other": { ".validate": false }
       }
     },
+    "inquiryStatus": {
+      ".read": false,
+      ".write": false,
+      "$refId": {
+        ".read": true,
+        ".write": "(auth != null && auth.uid == 'seylomAdminLakditha' && auth.token.email == 'lakditha2008@gmail.com' && auth.token.email_verified == true) || (!data.exists() && newData.exists() && $refId.matches(/^SRD-[A-Z0-9]{6,10}$/))",
+        ".validate": "newData.hasChildren(['refCode', 'status', 'updatedAt'])",
+        "refCode": { ".validate": "newData.isString() && newData.val() === $refId" },
+        "status": { ".validate": "newData.isString() && newData.val().matches(/^(new|contacted|confirmed|archived)$/)" },
+        "month": { ".validate": "newData.isString() && newData.val().matches(/^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$/)" },
+        "nights": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 60" },
+        "stopsCount": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 25" },
+        "quotedPriceUsd": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" },
+        "updatedAt": { ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 40" },
+        "$other": { ".validate": false }
+      }
+    },
     "$other": {
       ".read": false,
       ".write": false

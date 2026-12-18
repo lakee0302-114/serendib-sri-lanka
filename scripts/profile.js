@@ -959,6 +959,58 @@
       });
     }
 
+    var trackForm = document.getElementById('track-inquiry-form');
+    var trackInput = document.getElementById('track-ref-input');
+    var trackBtn = document.getElementById('track-ref-btn');
+    var trackResult = document.getElementById('track-inquiry-result');
+    if (trackForm && trackInput && trackResult && fb && typeof fb.lookupInquiryStatus === 'function') {
+      var statusLabels = {
+        new: 'Received — Waiting for Specialist Review',
+        contacted: 'In Review — Specialist Contacted / Preparing Quote',
+        confirmed: 'Confirmed — Journey Locked In',
+        archived: 'Archived'
+      };
+      var runTrack = function (rawCode) {
+        var code = String(rawCode || '').trim().toUpperCase();
+        if (!code) return;
+        trackInput.value = code;
+        if (trackBtn) trackBtn.disabled = true;
+        trackResult.hidden = false;
+        trackResult.innerHTML = '<p style="margin:0; font-size:0.86rem; color:var(--ink-muted);">Checking status...</p>';
+        fb.lookupInquiryStatus(code).then(function (data) {
+          if (!data) {
+            trackResult.innerHTML = '<p style="margin:0; font-size:0.86rem; color:#9b2c2c;">No inquiry found for <strong>' + escapeHtml(code) + '</strong>. Please double-check your reference code.</p>';
+            return;
+          }
+          var st = statusLabels[data.status] || data.status || 'Received';
+          var quoteStr = (Number(data.quotedPriceUsd) > 0)
+            ? '<div class="track-res-row"><span>Quoted Price</span><strong>$' + Number(data.quotedPriceUsd).toLocaleString('en-US') + ' USD</strong></div>'
+            : '';
+          trackResult.innerHTML =
+            '<div class="track-res-box">' +
+            '<div class="track-res-top"><strong>' + escapeHtml(data.refCode || code) + '</strong><span class="track-status-pill is-' + escapeHtml(data.status || 'new') + '">' + escapeHtml(st) + '</span></div>' +
+            '<div class="track-res-meta">' +
+            (data.month ? '<div class="track-res-row"><span>Month</span><strong>' + escapeHtml(data.month) + '</strong></div>' : '') +
+            (data.nights ? '<div class="track-res-row"><span>Duration</span><strong>' + escapeHtml(String(data.nights)) + ' nights</strong></div>' : '') +
+            (data.stopsCount ? '<div class="track-res-row"><span>Stops</span><strong>' + escapeHtml(String(data.stopsCount)) + ' places</strong></div>' : '') +
+            quoteStr +
+            '</div></div>';
+        }).catch(function (err) {
+          trackResult.innerHTML = '<p style="margin:0; font-size:0.86rem; color:#9b2c2c;">' + escapeHtml((err && err.message) || 'Could not check status right now.') + '</p>';
+        }).finally(function () {
+          if (trackBtn) trackBtn.disabled = false;
+        });
+      };
+      trackForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        runTrack(trackInput.value);
+      });
+      try {
+        var qsRef = new URLSearchParams(window.location.search).get('ref');
+        if (qsRef) runTrack(qsRef);
+      } catch (e) {}
+    }
+
     if (fb && typeof fb.onAuthChange === 'function') {
       fb.onAuthChange(function (user) {
         state.user = user || null;

@@ -2467,6 +2467,71 @@
     color: var(--accent-terracotta);
   }
 
+  .planner-packing-card {
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 12px;
+    border: 1px solid var(--hairline);
+    background-color: var(--bg-cream);
+  }
+
+  .planner-packing-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .planner-packing-list {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .planner-packing-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--hairline);
+    background-color: var(--bg-limestone);
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .planner-packing-item.is-checked span {
+    text-decoration: line-through;
+    color: var(--ink-muted);
+  }
+
+  .planner-packing-tag {
+    margin-inline-start: auto;
+    font-style: normal;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--accent-tea);
+    background: color-mix(in oklab, var(--accent-tea) 10%, transparent);
+    padding: 0.14rem 0.45rem;
+    border-radius: 999px;
+  }
+
+  .pd-packing {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #d9d2c5;
+  }
+
+  .pd-packing-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 16px;
+    font-size: 11px;
+  }
+
   .planner-dest-card__thumb {
     position: relative;
     aspect-ratio: 16 / 10;

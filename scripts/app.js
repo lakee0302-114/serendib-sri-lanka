@@ -2652,6 +2652,68 @@
     return list;
   }
 
+  function buildSmartPackingList() {
+    var stopIds = state.savedStopIds || [];
+    var hasAny = function (list) {
+      return stopIds.some(function (id) { return list.indexOf(id) !== -1; });
+    };
+    var items = [
+      { id: 'passport-eta', label: 'Passport & Sri Lanka ETA / Visa confirmation', tag: 'Essential' },
+      { id: 'adapter', label: 'Universal travel adapter (Type D / G / M)', tag: 'Essential' },
+      { id: 'breathable', label: 'Lightweight breathable cotton or linen outfits', tag: 'Essential' },
+      { id: 'walking-shoes', label: 'Comfortable walking shoes + insect repellent', tag: 'Essential' }
+    ];
+    if (hasAny(['ella', 'nuwara-eliya', 'horton-plains', 'sri-pada', 'riverston', 'ambewela', 'hakgala', 'ravana-ella', 'devon-ella', 'nonpareil'])) {
+      items.push({ id: 'warm-layer', label: 'Warm fleece or light jacket for cool hill-country evenings', tag: 'Highlands' });
+    }
+    if (hasAny(['galle', 'unawatuna', 'mirissa', 'weligama', 'trinco-jaffna', 'nilaveli', 'arugam-bay', 'rekawa-turtle', 'panadura', 'thalpe', 'hiriketiya'])) {
+      items.push({ id: 'beach-gear', label: 'Swimwear, reef-safe sunscreen, sunglasses & sun hat', tag: 'Coast' });
+    }
+    if (hasAny(['yala', 'udawalawe', 'kumana', 'sinharaja', 'kanneliya'])) {
+      items.push({ id: 'safari-kit', label: 'Neutral-toned clothing (khaki/olive) & camera/binoculars', tag: 'Safari' });
+    }
+    if (hasAny(['kandy', 'sigiriya', 'anuradhapura', 'dambulla', 'matale', 'peradeniya'])) {
+      items.push({ id: 'temple-attire', label: 'Modest temple attire (shoulders & knees covered) + socks', tag: 'Temples' });
+    }
+    if (['MAY', 'JUN', 'OCT', 'NOV'].indexOf(state.planner.month) !== -1) {
+      items.push({ id: 'rain-shell', label: 'Compact rain jacket or poncho + waterproof phone pouch', tag: 'Weather' });
+    }
+    return items;
+  }
+
+  function loadPackingChecked() {
+    try {
+      var raw = JSON.parse(localStorage.getItem('serendib_packing_checked_v1') || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch (e) { return {}; }
+  }
+
+  function savePackingChecked(map) {
+    try { localStorage.setItem('serendib_packing_checked_v1', JSON.stringify(map || {})); } catch (e) {}
+  }
+
+  function buildPackingChecklistHtml() {
+    var items = buildSmartPackingList();
+    var checked = loadPackingChecked();
+    var doneCount = items.filter(function (it) { return Boolean(checked[it.id]); }).length;
+    return '<div class="planner-packing-card" id="planner-packing-card">' +
+      '<div class="planner-packing-card__head">' +
+      '<div><span class="mono-label" style="color:var(--accent-tea); display:block;">SMART PACKING CHECKLIST</span>' +
+      '<strong>Tailored to your route &amp; season</strong></div>' +
+      '<span class="mono-label" style="color:var(--ink-muted);">' + doneCount + ' / ' + items.length + ' packed</span>' +
+      '</div>' +
+      '<div class="planner-packing-list">' +
+      items.map(function (it) {
+        var isChk = Boolean(checked[it.id]);
+        return '<label class="planner-packing-item' + (isChk ? ' is-checked' : '') + '">' +
+          '<input type="checkbox" data-pack-id="' + escapeHtml(it.id) + '"' + (isChk ? ' checked' : '') + ' />' +
+          '<span>' + escapeHtml(it.label) + '</span>' +
+          '<em class="planner-packing-tag">' + escapeHtml(it.tag) + '</em>' +
+          '</label>';
+      }).join('') +
+      '</div></div>';
+  }
+
   function renderPrintDossierHtml(opts) {
     if (!dom.printDossier) return;
     var p = state.locale.ui.planner;
@@ -2688,11 +2750,18 @@
         }).join('')
       : '<p class="pd-empty">' + escapeHtml(p.summaryNoStops || 'No destinations selected yet.') + '</p>';
 
+    var packingList = buildSmartPackingList();
+    var packingPrintHtml = packingList.length
+      ? '<section class="pd-packing"><div class="pd-route-bar__label" style="margin-bottom:6px;">SMART PACKING CHECKLIST</div><ul class="pd-packing-list">' +
+        packingList.map(function (it) { return '<li>&#9744; ' + escapeHtml(it.label) + '</li>'; }).join('') +
+        '</ul></section>'
+      : '';
+
     dom.printDossier.innerHTML =
       '<div class="pd-page">' +
       '<header class="pd-header">' +
       '<div>' +
-      '<div class="pd-kicker">SEYLOM TRAVELS \u00B7 \u0DC1\u0DCA\u200D\u0DBB\u0DD3 \u0DBD\u0D82\u0D9A\u0DCF</div>' +
+      '<div class="pd-kicker">SEYLOM TRAVELS &amp; TOURS \u00B7 \u0DC1\u0DCA\u200D\u0DBB\u0DD3 \u0DBD\u0D82\u0D9A\u0DCF</div>' +
       '<h1 class="pd-title">' + escapeHtml(opts.title || 'Sri Lanka Private Journey') + '</h1>' +
       '<p class="pd-subtitle">' + escapeHtml(opts.subtitle || 'Day-by-Day Travel Plan') + '</p>' +
       '</div>' +
@@ -2717,8 +2786,9 @@
           '</div>'
         : '') +
       '<section class="pd-days">' + daysHtml + '</section>' +
+      packingPrintHtml +
       '<footer class="pd-footer">' +
-      '<span>Seylom Travels (Pvt) Ltd \u00B7 Private Sri Lanka Journeys</span>' +
+      '<span>Seylom Travels &amp; Tours \u00B7 travels@seylomlk.com</span>' +
       '<span>seylomlk.com</span>' +
       '</footer>' +
       '</div>';
@@ -3795,10 +3865,27 @@
       '</div>' +
       '<div class="day-review-actions">' +
       '<button type="button" class="btn btn--outline" id="pln-review-copy">' + p.copySummaryBtn + '</button>' +
-      '<button type="button" class="btn btn--outline" id="pln-review-print">' + p.printBtn + '</button>' +
+      '<button type="button" class="btn btn--outline" id="pln-review-print">Save PDF / ' + escapeHtml(p.printBtn || 'Print') + '</button>' +
       '</div></div>' +
       buildNightsNoticeHtml() +
-      '<div class="day-review-list">' + daysHtml + '</div>';
+      '<div class="day-review-list">' + daysHtml + '</div>' +
+      buildPackingChecklistHtml();
+
+    dom.plannerMobileReview.querySelectorAll('[data-pack-id]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var map = loadPackingChecked();
+        map[cb.dataset.packId] = cb.checked;
+        savePackingChecked(map);
+        var row = cb.closest('.planner-packing-item');
+        if (row) row.classList.toggle('is-checked', cb.checked);
+        var headCount = dom.plannerMobileReview.querySelector('#planner-packing-card .planner-packing-card__head > span');
+        if (headCount) {
+          var total = dom.plannerMobileReview.querySelectorAll('[data-pack-id]').length;
+          var done = dom.plannerMobileReview.querySelectorAll('[data-pack-id]:checked').length;
+          headCount.textContent = done + ' / ' + total + ' packed';
+        }
+      });
+    });
 
     var nextStepsBox = document.getElementById('planner-next-steps');
     if (nextStepsBox) nextStepsBox.innerHTML = buildNextStepsHtml() + buildContactHtml();
@@ -5595,6 +5682,7 @@
       window.SERENDIB_FIREBASE.loadCatalogOverrides().then(function (overrides) {
         if (overrides && Object.keys(overrides).length > 0) {
           state.catalogOverrides = overrides;
+          window.SERENDIB_CATALOG_OVERRIDES = overrides;
           renderAtlasFilterRail();
           renderDestinations();
           if (state.planner.open) renderPlannerModal();

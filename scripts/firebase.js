@@ -141,7 +141,34 @@
       return res.json();
     });
 
+    var statusRecord = {
+      refCode: cleanRef,
+      status: 'new',
+      month: cleanMonth,
+      nights: Number.isFinite(nightsNum) ? Math.min(60, Math.max(0, Math.round(nightsNum))) : 0,
+      stopsCount: record.stops.length,
+      updatedAt: record.createdAt
+    };
+
+    var writeStatus = function () {
+      if (typeof window.firebase !== 'undefined' && typeof window.firebase.database === 'function') {
+        try {
+          initFirebase();
+          return window.firebase.database().ref('inquiryStatus/' + cleanRef).set(statusRecord).catch(function () {});
+        } catch (err) {}
+      }
+      return fetch(
+        FIREBASE_CONFIG.databaseURL + '/inquiryStatus/' + encodeURIComponent(cleanRef) + '.json',
+        {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(statusRecord)
+        }
+      ).catch(function () {});
+    };
+
     return persistPromise.then(function () {
+      writeStatus();
       return { synced: true, refCode: cleanRef };
     });
   }
@@ -419,12 +446,27 @@
     });
   }
 
+  function lookupInquiryStatus(refCode) {
+    var cleanRef = String(refCode || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    if (!/^SRD-[A-Z0-9]{6,10}$/.test(cleanRef)) {
+      return Promise.reject(new Error('Enter a valid reference code (e.g. SRD-XXXXXX).'));
+    }
+    return fetch(
+      FIREBASE_CONFIG.databaseURL + '/inquiryStatus/' + encodeURIComponent(cleanRef) + '.json',
+      { cache: 'no-store' }
+    ).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+  }
+
   initFirebase();
 
   window.SERENDIB_FIREBASE = Object.freeze({
     ensureInitialized: initFirebase,
     getConfig: function () { return FIREBASE_CONFIG; },
     saveInquiry: saveInquiry,
+    lookupInquiryStatus: lookupInquiryStatus,
     loadCatalogOverrides: loadCatalogOverrides,
     getCurrentUser: getCurrentUser,
     onAuthChange: onAuthChange,

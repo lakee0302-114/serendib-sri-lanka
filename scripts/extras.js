@@ -1301,12 +1301,16 @@
 
     var totalNights = 0;
     var stayUsd = 0;
+    var overrides = window.SERENDIB_CATALOG_OVERRIDES || {};
     stops.forEach(function (id) {
       var n = Math.max(1, parseInt(nightsMap[id], 10) || 2);
       totalNights += n;
       var chosenName = pickedByStop[id];
       var exactUsd = chosenName ? getStayUsdByName(chosenName) : 0;
-      stayUsd += (exactUsd || defaultNightlyUsd) * rooms * n;
+      var overrideUsd = (overrides[id] && Number(overrides[id].pricePerNightUsd) > 0)
+        ? Number(overrides[id].pricePerNightUsd)
+        : 0;
+      stayUsd += (exactUsd || overrideUsd || defaultNightlyUsd) * rooms * n;
     });
 
     var transportUsd = (R.transportPerDay[trKey] || 68) * (totalNights + 1);
@@ -1314,18 +1318,37 @@
     var totalUsd = stayUsd + transportUsd + expUsd;
     var perPersonUsd = Math.round(totalUsd / guests);
 
+    var quickCurrencies = ['USD', 'EUR', 'GBP', 'AUD', 'LKR'];
+    var curChipsHtml = quickCurrencies.map(function (code) {
+      var active = state.currency === code ? ' is-active' : '';
+      return '<button type="button" class="estimator-cur-btn' + active + '" data-est-cur="' + code + '">' + code + '</button>';
+    }).join('');
+
     el.innerHTML =
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">' +
       '<span class="mono-label" style="color:var(--accent-terracotta);">LIVE TRIP ESTIMATE (' + esc(state.currency) + ')</span>' +
       '<span class="live-fx-dot ' + (state.fxLive ? 'is-live' : '') + '" title="' + esc(getFxStatusLine()) + '"></span>' +
       '</div>' +
       '<div class="price-estimator-card__total">' + esc(formatPrice(totalUsd)) + '</div>' +
-      '<div style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.55rem;">~' + esc(formatPrice(perPersonUsd)) + ' per guest · ' + totalNights + ' nights · ' + guests + ' guests (' + rooms + ' room' + (rooms > 1 ? 's' : '') + ')</div>' +
+      '<div style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.45rem;">~' + esc(formatPrice(perPersonUsd)) + ' per guest · ' + totalNights + ' nights · ' + guests + ' guests (' + rooms + ' room' + (rooms > 1 ? 's' : '') + ')</div>' +
+      '<div class="estimator-cur-bar" role="group" aria-label="Estimate currency">' + curChipsHtml + '</div>' +
       '<div class="price-estimator-rows">' +
       '<div class="price-estimator-row"><span>Stays (' + rooms + '× ' + totalNights + 'N)</span><strong>' + esc(formatPrice(stayUsd)) + '</strong></div>' +
       '<div class="price-estimator-row"><span>Private Transport</span><strong>' + esc(formatPrice(transportUsd)) + '</strong></div>' +
       '<div class="price-estimator-row"><span>Safaris, Rail &amp; Sights</span><strong>' + esc(formatPrice(expUsd)) + '</strong></div>' +
       '</div>';
+
+    el.querySelectorAll('[data-est-cur]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextCode = btn.getAttribute('data-est-cur');
+        if (!nextCode || !state.rates[nextCode]) return;
+        state.currency = nextCode;
+        try { localStorage.setItem(CURRENCY_STORAGE_KEY, state.currency); } catch (e) {}
+        updateCurrencyHeaderBadge();
+        renderCurrencyOptions(document.getElementById('currency-popover'));
+        onCurrencyUpdated();
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------

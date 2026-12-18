@@ -290,6 +290,21 @@
           </form>
         </div>
       </section>
+
+      <section class="track-inquiry-card" id="track-inquiry-section" aria-labelledby="track-inquiry-heading">
+        <div class="track-inquiry-card__head">
+          <div>
+            <span class="mono-label profile-kicker">INQUIRY TRACKER</span>
+            <h2 class="display-serif profile-sub-title" id="track-inquiry-heading">Track Your Trip Request</h2>
+            <p class="profile-sub-desc">Enter your reference code (for example, SRD-XXXXXX) to check live status and quoted package price.</p>
+          </div>
+        </div>
+        <form id="track-inquiry-form" class="track-inquiry-form" novalidate>
+          <input type="text" id="track-ref-input" class="track-inquiry-input" maxlength="16" placeholder="SRD-XXXXXX" aria-label="Trip reference code" autocapitalize="characters" spellcheck="false" required />
+          <button type="submit" class="btn btn--primary" id="track-ref-btn">Check Status</button>
+        </form>
+        <div id="track-inquiry-result" class="track-inquiry-result" hidden></div>
+      </section>
     </div>
   </main>
 

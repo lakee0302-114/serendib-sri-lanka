@@ -651,6 +651,30 @@
   gap: 0.5rem;
 }
 
+.estimator-cur-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.55rem;
+}
+
+.estimator-cur-btn {
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-cream);
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.estimator-cur-btn.is-active {
+  background: var(--accent-tea);
+  border-color: var(--accent-tea);
+  color: #ffffff;
+}
+
 .plan-share-bar {
   display: flex;
   flex-wrap: wrap;

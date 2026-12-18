@@ -432,13 +432,76 @@
     }
 
     dom.modalSaveBtn.disabled = true;
-    db.ref('inquiries/' + dbKey).update(patch).then(function () {
+    var statusPayload = {
+      refCode: item && item.refCode ? item.refCode : ref,
+      status: status,
+      updatedAt: new Date().toISOString()
+    };
+    if (item && item.month) statusPayload.month = item.month;
+    if (item && Number.isFinite(Number(item.nights))) statusPayload.nights = Number(item.nights);
+    if (item && Array.isArray(item.stops)) statusPayload.stopsCount = item.stops.length;
+    if (patch.quotedPriceUsd != null) statusPayload.quotedPriceUsd = patch.quotedPriceUsd;
+
+    Promise.all([
+      db.ref('inquiries/' + dbKey).update(patch),
+      db.ref('inquiryStatus/' + statusPayload.refCode).set(statusPayload)
+    ]).then(function () {
       showToast('Updated ' + ref);
       closeInquiryModal();
     }).catch(function (err) {
       showToast(err && err.message ? err.message : 'Save failed.');
     }).finally(function () {
       dom.modalSaveBtn.disabled = false;
+    });
+  }
+
+  function sendQuoteEmailToCustomer() {
+    var item = findInquiry(state.activeInquiryRef);
+    var auth = getFirebaseAuth();
+    var user = auth && auth.currentUser;
+    if (!item || !user || typeof user.getIdToken !== 'function') {
+      showToast('Sign in as admin first.');
+      return;
+    }
+    var btn = document.getElementById('modal-send-quote-btn');
+    var stopsLine = Array.isArray(item.stops) && item.stops.length
+      ? item.stops.map(formatDestName).join(' -> ')
+      : 'Custom Sri Lanka Route';
+    var quoteRaw = dom.editQuote.value.trim();
+    var quotedPriceUsd = quoteRaw !== '' ? Number(quoteRaw) : (item.quotedPriceUsd || 0);
+    var customNote = dom.editAdminNote.value.trim();
+    var endpoint = (window.location.hostname === 'seylomlk.com' || window.location.hostname === 'www.seylomlk.com')
+      ? '/api/send-quote-email'
+      : 'https://seylomlk.com/api/send-quote-email';
+
+    if (btn) btn.disabled = true;
+    user.getIdToken(true).then(function (idToken) {
+      return fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ' + idToken
+        },
+        body: JSON.stringify({
+          refCode: item.refCode,
+          name: item.name,
+          email: item.email,
+          month: item.month || '',
+          stopsLine: stopsLine,
+          quotedPriceUsd: quotedPriceUsd,
+          message: customNote
+        })
+      });
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function () {
+      showToast('Quote email sent to ' + item.email);
+    }).catch(function (err) {
+      showToast('Could not send quote: ' + ((err && err.message) || 'error'));
+    }).finally(function () {
+      if (btn) btn.disabled = false;
     });
   }
 
@@ -915,6 +978,8 @@
 
     dom.closeModalBtn.addEventListener('click', closeInquiryModal);
     dom.modalEditForm.addEventListener('submit', saveInquiryChanges);
+    var sendQuoteBtn = document.getElementById('modal-send-quote-btn');
+    if (sendQuoteBtn) sendQuoteBtn.addEventListener('click', sendQuoteEmailToCustomer);
     dom.modalCopyReplyBtn.addEventListener('click', copyReplyDraft);
     dom.modalDeleteBtn.addEventListener('click', function () {
       if (state.activeInquiryRef) requestDeleteInquiry(state.activeInquiryRef);
