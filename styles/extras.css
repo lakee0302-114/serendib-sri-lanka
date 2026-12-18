@@ -28,6 +28,16 @@
   display: none !important;
 }
 
+@media (max-width: 639px) {
+  .currency-popover {
+    right: -2.25rem;
+    max-width: calc(100vw - 1.5rem);
+  }
+  .currency-option {
+    min-height: 44px;
+  }
+}
+
 .currency-option {
   display: flex;
   align-items: center;
