@@ -352,7 +352,7 @@
     var daysHtml = Array.isArray(trip.schedule) && trip.schedule.length
       ? trip.schedule.map(function (entry, idx) {
           var meta = findDestMeta(entry.stopId);
-          var imgUrl = (meta && meta.image) || './assets/images/sigiriya.jpg';
+          var imgUrl = (meta && meta.image) || './assets/images/sigiriya-pidurangala.jpg';
           var coords = (meta && meta.coords) || '';
           return (
             '<article class="pd-day-card">' +
@@ -383,7 +383,7 @@
       '<div class="pd-page">' +
       '<header class="pd-header">' +
       '<div>' +
-      '<div class="pd-kicker">SEYLOM TRAVELS \u00B7 \u0DC1\u0DCA\u200D\u0DBB\u0DD3 \u0DBD\u0D82\u0D9A\u0DCF</div>' +
+      '<div class="pd-kicker">SEYLOM TRAVELS &amp; TOURS \u00B7 \u0DC1\u0DCA\u200D\u0DBB\u0DD3 \u0DBD\u0D82\u0D9A\u0DCF</div>' +
       '<h1 class="pd-title">' + escapeHtml(routeNames || 'Sri Lanka Private Journey') + '</h1>' +
       '<p class="pd-subtitle">' + escapeHtml(monthObj.headline || 'Bespoke Day-by-Day Travel Blueprint') + '</p>' +
       '</div>' +
@@ -407,7 +407,7 @@
         : '') +
       '<section class="pd-days">' + daysHtml + '</section>' +
       '<footer class="pd-footer">' +
-      '<span>Seylom Travels (Pvt) Ltd \u00B7 Private Sri Lanka Journeys</span>' +
+      '<span>Seylom Travels &amp; Tours \u00B7 travels@seylomlk.com</span>' +
       '<span>seylomlk.com</span>' +
       '</footer>' +
       '</div>';

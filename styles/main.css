@@ -6510,33 +6510,37 @@
 
 @media (max-width: 639px) {
   .site-header .header-actions {
-    gap: 0.12rem;
+    gap: 0.1rem;
   }
 
   .site-header .brand-wordmark {
-    letter-spacing: 0.16em;
-    font-size: 0.92rem;
+    letter-spacing: 0.12em;
+    font-size: 0.86rem;
+  }
+
+  /* Saved route is already accessible via bottom bar, floating route bar & menu drawer */
+  .site-header .route-trigger {
+    display: none;
   }
 
   .site-header .icon-pill-btn,
-  .site-header .route-trigger,
   .site-header .menu-toggle {
-    min-width: 34px;
+    min-width: 32px;
     min-height: 36px;
-    padding-inline: 0.32rem;
+    padding-inline: 0.28rem;
   }
 
   .site-header .account-trigger {
-    padding-inline: 0.55rem;
-    gap: 0.25rem;
+    padding-inline: 0.46rem;
+    gap: 0.22rem;
     border: 1px solid currentColor;
     border-color: color-mix(in oklab, currentColor 26%, transparent);
     border-radius: var(--radius-pill);
   }
 
   .site-header .account-trigger__label {
-    font-size: 0.76rem;
-    max-width: 68px;
+    font-size: 0.74rem;
+    max-width: 62px;
   }
 
   .site-header .currency-wrap {
@@ -6545,9 +6549,9 @@
 
   .site-header #currency-trigger {
     min-height: 36px;
-    padding-inline: 0.45rem;
-    font-size: 0.72rem;
-    gap: 0.28rem;
+    padding-inline: 0.38rem;
+    font-size: 0.71rem;
+    gap: 0.24rem;
   }
 
   .stays-switcher {
@@ -6558,6 +6562,12 @@
     flex: 1;
     min-height: 44px;
     text-align: center;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header #theme-toggle {
+    display: none;
   }
 }
 
@@ -7048,12 +7058,58 @@
 }
 
 /* Mobile bottom bar: luxury frosted dock with subtle active dot */
+section[id],
+.explore-panel[id] {
+  scroll-margin-top: calc(var(--header-h, 72px) + 1rem);
+}
+
+.mobile-nav {
+  z-index: 960;
+  background-color: var(--bg-forest);
+}
+
+.hotels-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.section--forest .map-tap-hint,
+#compass .map-tap-hint {
+  color: rgba(242, 239, 232, 0.84);
+}
+
+.day-review-row__head {
+  gap: 0.5rem;
+}
+
+.day-review-row__head .mono-label {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#planner-next-btn {
+  white-space: nowrap;
+}
+
 @media (max-width: 767px) {
+  .site-footer {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important;
+  }
+
+  .footer-grid > :nth-child(4):last-child {
+    grid-column: 1 / -1;
+  }
+
   .mobile-bottom-bar {
-    background-color: color-mix(in oklab, var(--bg-surface) 88%, transparent);
+    background-color: color-mix(in oklab, var(--bg-surface) 92%, transparent);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
     backdrop-filter: blur(20px) saturate(150%);
     box-shadow: 0 -8px 28px rgba(14, 22, 18, 0.1);
+  }
+
+  .mobile-bottom-bar__item {
+    padding-bottom: 0.48rem;
   }
 
   .mobile-bottom-bar__item.is-active {

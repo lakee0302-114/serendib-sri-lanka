@@ -12,7 +12,7 @@
   position: absolute;
   top: calc(100% + 0.55rem);
   right: 0;
-  min-width: 196px;
+  min-width: 236px;
   background-color: var(--bg-cream);
   border: 1px solid var(--hairline-strong);
   border-radius: 14px;
@@ -30,7 +30,7 @@
 
 @media (max-width: 639px) {
   .currency-popover {
-    right: -2.25rem;
+    right: -1.75rem;
     max-width: calc(100vw - 1.5rem);
   }
   .currency-option {
@@ -52,6 +52,7 @@
   border-radius: 9px;
   cursor: pointer;
   text-align: left;
+  white-space: nowrap;
   transition: background-color var(--transition-fast);
 }
 
@@ -93,6 +94,10 @@
   font-family: var(--font-mono);
   font-size: 0.69rem;
   color: var(--ink-muted);
+}
+
+.currency-fx-bar .live-fx-dot {
+  margin-right: 0.35rem;
 }
 
 .currency-fx-refresh {
@@ -1648,14 +1653,17 @@
 
 @media (min-width: 960px) {
   .packing-groups {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .packing-group {
-    grid-column: span 2;
+  .packing-group:nth-child(2) {
+    grid-row: span 2;
   }
-  .packing-group:nth-child(4),
-  .packing-group:nth-child(5) {
-    grid-column: span 3;
+}
+
+@media (max-width: 639px) {
+  .toolkit-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
   }
 }
 

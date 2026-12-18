@@ -1,7 +1,8 @@
 ﻿/* TEAM */
-Developer: Seylom Travels Team
+Developer: Seylom Travels & Tours
+Contact: travels@seylomlk.com
 Location: Colombo, Sri Lanka
 
 /* SITE */
-Language: English, Sinhala, Tamil and 11 more
-Technology: Vanilla JS, Firebase, Vercel
+Language: English, Sinhala, Tamil and 19 more
+Technology: HTML5, CSS3, Vanilla JS, Offline PWA
