@@ -12,7 +12,7 @@
   position: absolute;
   top: calc(100% + 0.55rem);
   right: 0;
-  min-width: 236px;
+  min-width: 258px;
   background-color: var(--bg-cream);
   border: 1px solid var(--hairline-strong);
   border-radius: 14px;

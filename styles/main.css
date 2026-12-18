@@ -7065,7 +7065,13 @@ section[id],
 
 .mobile-nav {
   z-index: 960;
-  background-color: var(--bg-forest);
+  background-color: #172621;
+  transition: opacity 140ms ease, transform 180ms var(--ease-smooth);
+}
+
+.mobile-nav.is-open {
+  opacity: 1;
+  background-color: #172621;
 }
 
 .hotels-select {
