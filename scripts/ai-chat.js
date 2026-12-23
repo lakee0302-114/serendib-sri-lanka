@@ -54,6 +54,7 @@
   var state = {
     open: false,
     sending: false,
+    uid: '',
     interactionId: '',
     messages: []
   };
@@ -67,28 +68,36 @@
       .replace(/'/g, '&#39;');
   }
 
+  function getLocalKey() {
+    return state.uid ? (CHAT_STORAGE_KEY + '_' + state.uid) : CHAT_STORAGE_KEY;
+  }
+
   function loadSession() {
     try {
-      var raw = JSON.parse(sessionStorage.getItem(CHAT_STORAGE_KEY) || 'null');
+      var raw = JSON.parse(localStorage.getItem(getLocalKey()) || sessionStorage.getItem(CHAT_STORAGE_KEY) || 'null');
       if (raw && Array.isArray(raw.messages) && raw.messages.length) {
-        state.messages = raw.messages.slice(-16);
+        state.messages = raw.messages.slice(-20);
         state.interactionId = String(raw.interactionId || '');
         return;
       }
     } catch (e) {}
-    resetWelcome();
+    resetWelcome(false);
   }
 
-  function saveSession() {
+  function saveSession(syncCloud) {
+    var snapshot = {
+      interactionId: state.interactionId,
+      messages: state.messages.slice(-20)
+    };
     try {
-      sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify({
-        interactionId: state.interactionId,
-        messages: state.messages.slice(-16)
-      }));
+      localStorage.setItem(getLocalKey(), JSON.stringify(snapshot));
     } catch (e) {}
+    if (syncCloud !== false && state.uid && window.SERENDIB_FIREBASE && typeof window.SERENDIB_FIREBASE.saveUserAiChat === 'function') {
+      window.SERENDIB_FIREBASE.saveUserAiChat(snapshot);
+    }
   }
 
-  function resetWelcome() {
+  function resetWelcome(syncCloud) {
     state.interactionId = '';
     state.messages = [
       {
@@ -99,7 +108,18 @@
         month: ''
       }
     ];
-    saveSession();
+    try { localStorage.removeItem(getLocalKey()); } catch (e) {}
+    if (syncCloud !== false && state.uid && window.SERENDIB_FIREBASE && typeof window.SERENDIB_FIREBASE.clearUserAiChat === 'function') {
+      window.SERENDIB_FIREBASE.clearUserAiChat();
+    } else {
+      saveSession(false);
+    }
+  }
+
+  function updateSyncBadge() {
+    var kicker = document.getElementById('seylom-ai-kicker');
+    if (!kicker) return;
+    kicker.textContent = state.uid ? 'SEYLOM AI · SAVED TO ACCOUNT' : 'SEYLOM AI ASSISTANT';
   }
 
   function resolveStopLabel(id) {
@@ -346,7 +366,7 @@
     sheet.innerHTML =
       '<header class="seylom-ai-head">' +
       '<div class="seylom-ai-head__title">' +
-      '<span class="seylom-ai-head__kicker">SEYLOM AI ASSISTANT</span>' +
+      '<span class="seylom-ai-head__kicker" id="seylom-ai-kicker">SEYLOM AI ASSISTANT</span>' +
       '<span class="seylom-ai-head__name">Sri Lanka Route Planner</span>' +
       '</div>' +
       '<div class="seylom-ai-head__actions">' +
@@ -374,9 +394,46 @@
     backdrop.addEventListener('click', closeSheet);
     document.getElementById('seylom-ai-close').addEventListener('click', closeSheet);
     document.getElementById('seylom-ai-reset').addEventListener('click', function () {
-      resetWelcome();
+      resetWelcome(true);
       renderMessages();
     });
+
+    if (window.SERENDIB_FIREBASE && typeof window.SERENDIB_FIREBASE.onAuthChange === 'function') {
+      window.SERENDIB_FIREBASE.onAuthChange(function (user) {
+        var nextUid = (user && user.uid) ? String(user.uid) : '';
+        if (nextUid === state.uid) {
+          updateSyncBadge();
+          return;
+        }
+        var guestMessages = (!state.uid && state.messages.length > 1) ? state.messages.slice() : null;
+        var guestInteractionId = (!state.uid && state.interactionId) ? state.interactionId : '';
+        state.uid = nextUid;
+        updateSyncBadge();
+
+        if (!nextUid) {
+          loadSession();
+          renderMessages();
+          return;
+        }
+
+        if (typeof window.SERENDIB_FIREBASE.loadUserAiChat === 'function') {
+          window.SERENDIB_FIREBASE.loadUserAiChat().then(function (cloud) {
+            if (cloud && Array.isArray(cloud.messages) && cloud.messages.length > 1) {
+              state.messages = cloud.messages;
+              state.interactionId = cloud.interactionId || '';
+              saveSession(false);
+            } else if (guestMessages && guestMessages.length > 1) {
+              state.messages = guestMessages;
+              state.interactionId = guestInteractionId;
+              saveSession(true);
+            } else {
+              loadSession();
+            }
+            renderMessages();
+          });
+        }
+      });
+    }
 
     sheet.querySelectorAll('[data-ai-starter]').forEach(function (chip) {
       chip.addEventListener('click', function () {

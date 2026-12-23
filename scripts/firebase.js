@@ -460,6 +460,90 @@
     });
   }
 
+  function loadUserAiChat() {
+    var user = getCurrentUser();
+    if (!user || !user.uid) return Promise.resolve(null);
+    if (typeof window.firebase === 'undefined' || typeof window.firebase.database !== 'function') {
+      return Promise.resolve(null);
+    }
+    initFirebase();
+    return window.firebase.database().ref('userAiChats/' + user.uid).once('value').then(function (snap) {
+      var val = snap.val();
+      if (!val || typeof val !== 'object') return null;
+      var msgs = Array.isArray(val.messages) ? val.messages : [];
+      return {
+        interactionId: cleanText(val.interactionId || '', 160, false),
+        messages: msgs
+      };
+    }).catch(function () {
+      return null;
+    });
+  }
+
+  function saveUserAiChat(payload) {
+    var user = getCurrentUser();
+    if (!user || !user.uid || !payload || typeof payload !== 'object') return Promise.resolve(false);
+    if (typeof window.firebase === 'undefined' || typeof window.firebase.database !== 'function') {
+      return Promise.resolve(false);
+    }
+    var rawMsgs = Array.isArray(payload.messages) ? payload.messages.slice(-20) : [];
+    var cleanMsgs = [];
+    for (var i = 0; i < rawMsgs.length && cleanMsgs.length < 25; i++) {
+      var m = rawMsgs[i];
+      if (!m || typeof m !== 'object') continue;
+      var role = m.role === 'user' ? 'user' : 'bot';
+      var text = cleanText(m.text || '', 2000, true);
+      if (!text) continue;
+      var entry = { role: role, text: text };
+      if (role === 'bot') {
+        if (m.routeTitle) entry.routeTitle = cleanText(m.routeTitle, 160, false);
+        if (m.month) entry.month = cleanText(String(m.month).toUpperCase(), 6, false);
+        if (Array.isArray(m.stops) && m.stops.length) {
+          var cleanStops = [];
+          for (var j = 0; j < m.stops.length && cleanStops.length < 10; j++) {
+            var st = m.stops[j];
+            if (!st || typeof st !== 'object') continue;
+            var sid = String(st.id || '').trim().toLowerCase();
+            if (!/^[a-z0-9-]{2,40}$/.test(sid)) continue;
+            var n = Number(st.nights);
+            cleanStops.push({
+              id: sid,
+              nights: Number.isFinite(n) ? Math.min(14, Math.max(1, Math.round(n))) : 2,
+              reason: cleanText(st.reason || '', 160, false)
+            });
+          }
+          if (cleanStops.length) entry.stops = cleanStops;
+        }
+      }
+      cleanMsgs.push(entry);
+    }
+    var record = {
+      interactionId: cleanText(payload.interactionId || '', 160, false),
+      updatedAt: new Date().toISOString(),
+      messages: cleanMsgs
+    };
+    initFirebase();
+    return window.firebase.database().ref('userAiChats/' + user.uid).set(record).then(function () {
+      return true;
+    }).catch(function () {
+      return false;
+    });
+  }
+
+  function clearUserAiChat() {
+    var user = getCurrentUser();
+    if (!user || !user.uid) return Promise.resolve(false);
+    if (typeof window.firebase === 'undefined' || typeof window.firebase.database !== 'function') {
+      return Promise.resolve(false);
+    }
+    initFirebase();
+    return window.firebase.database().ref('userAiChats/' + user.uid).remove().then(function () {
+      return true;
+    }).catch(function () {
+      return false;
+    });
+  }
+
   initFirebase();
 
   window.SERENDIB_FIREBASE = Object.freeze({
@@ -480,6 +564,9 @@
     loadUserTrips: loadUserTrips,
     deleteUserTrip: deleteUserTrip,
     loadUserProfile: loadUserProfile,
-    updateCustomerProfile: updateCustomerProfile
+    updateCustomerProfile: updateCustomerProfile,
+    loadUserAiChat: loadUserAiChat,
+    saveUserAiChat: saveUserAiChat,
+    clearUserAiChat: clearUserAiChat
   });
 })();
