@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Seylom Travels & Tours — Phone-First AI Route Planner Chat
+   ========================================================================== */
+
+.seylom-ai-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 78;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(199, 162, 96, 0.45);
+  background: linear-gradient(135deg, #163029 0%, #20463b 100%);
+  color: #f6f2e9;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 26px rgba(14, 24, 20, 0.26);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.seylom-ai-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(14, 24, 20, 0.32);
+}
+
+.seylom-ai-fab svg {
+  flex-shrink: 0;
+  color: #d8b36a;
+}
+
+.seylom-ai-fab[hidden] {
+  display: none !important;
+}
+
+body.drawer-open .seylom-ai-fab,
+body.ai-chat-open .seylom-ai-fab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.seylom-ai-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 970;
+  background: rgba(10, 18, 15, 0.48);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.seylom-ai-backdrop[hidden] {
+  display: none !important;
+}
+
+.seylom-ai-sheet {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 975;
+  width: min(420px, calc(100vw - 1.5rem));
+  height: min(640px, calc(100dvh - 2.5rem));
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  border: 1px solid var(--hairline-strong, rgba(20, 40, 34, 0.16));
+  background: var(--bg-cream, #f9f7f2);
+  color: var(--ink-primary, #18231f);
+  box-shadow: 0 24px 60px rgba(10, 20, 16, 0.28);
+  overflow: hidden;
+}
+
+.seylom-ai-sheet[hidden] {
+  display: none !important;
+}
+
+.seylom-ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.05rem;
+  background: #163029;
+  color: #f6f2e9;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.seylom-ai-head__title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.seylom-ai-head__kicker {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d8b36a;
+}
+
+.seylom-ai-head__name {
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.seylom-ai-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.seylom-ai-icon-btn {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 0.6rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f6f2e9;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seylom-ai-icon-btn--close {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.seylom-ai-starters {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--hairline, rgba(20, 40, 34, 0.1));
+  background: var(--bg-limestone, #f2efe8);
+  flex-shrink: 0;
+}
+
+.seylom-ai-starters::-webkit-scrollbar {
+  display: none;
+}
+
+.seylom-ai-chip {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong, rgba(20, 40, 34, 0.18));
+  background: var(--bg-cream, #ffffff);
+  color: var(--ink-primary, #18231f);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.seylom-ai-chip:hover {
+  border-color: var(--accent-tea, #2f6e62);
+}
+
+.seylom-ai-messages {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.seylom-ai-msg {
+  max-width: 90%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 14px;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.seylom-ai-msg--bot {
+  align-self: flex-start;
+  background: var(--bg-limestone, #f1ede4);
+  color: var(--ink-primary, #18231f);
+  border: 1px solid var(--hairline, rgba(20, 40, 34, 0.1));
+  border-bottom-left-radius: 4px;
+}
+
+.seylom-ai-msg--user {
+  align-self: flex-end;
+  background: #163029;
+  color: #f6f2e9;
+  border-bottom-right-radius: 4px;
+}
+
+.seylom-ai-typing {
+  font-size: 0.8rem;
+  color: var(--ink-muted, #626d68);
+  font-style: italic;
+}
+
+.seylom-ai-route-card {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.8rem;
+  border-radius: 12px;
+  background: var(--bg-cream, #ffffff);
+  border: 1px solid rgba(47, 110, 98, 0.28);
+}
+
+.seylom-ai-route-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.seylom-ai-route-card__title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-primary, #18231f);
+}
+
+.seylom-ai-route-card__meta {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  color: var(--accent-tea, #2f6e62);
+  white-space: nowrap;
+}
+
+.seylom-ai-route-stops {
+  list-style: none;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  display: grid;
+  gap: 0.38rem;
+}
+
+.seylom-ai-route-stops li {
+  font-size: 0.79rem;
+  line-height: 1.35;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px dashed var(--hairline, rgba(20, 40, 34, 0.1));
+}
+
+.seylom-ai-route-stops li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.seylom-ai-route-stops strong {
+  color: var(--ink-primary, #18231f);
+}
+
+.seylom-ai-route-stops span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-secondary, #4e5954);
+}
+
+.seylom-ai-apply-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  border: 0;
+  background: #245c51;
+  color: #ffffff;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seylom-ai-apply-btn:hover {
+  background: #1b473e;
+}
+
+.seylom-ai-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hairline, rgba(20, 40, 34, 0.12));
+  background: var(--bg-cream, #f9f7f2);
+  flex-shrink: 0;
+}
+
+.seylom-ai-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--hairline-strong, rgba(20, 40, 34, 0.2));
+  background: #ffffff;
+  color: #18231f;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+[data-theme="dark"] .seylom-ai-input {
+  background: var(--bg-limestone, #1b2622);
+  color: var(--ink-primary, #f2efe8);
+}
+
+.seylom-ai-send {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  border: 0;
+  background: #163029;
+  color: #f6f2e9;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seylom-ai-send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.seylom-ai-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(47, 110, 98, 0.35);
+  background: rgba(47, 110, 98, 0.09);
+  color: var(--accent-tea, #245c51);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .seylom-ai-fab {
+    right: 0.85rem;
+    bottom: calc(5.2rem + env(safe-area-inset-bottom));
+    padding: 0.55rem 0.92rem;
+    font-size: 0.8rem;
+  }
+
+  body.plan-page .seylom-ai-fab {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  body:has(.floating-trip-bar.is-visible) .seylom-ai-fab {
+    bottom: calc(9.2rem + env(safe-area-inset-bottom));
+  }
+
+  .seylom-ai-sheet {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: min(86dvh, 680px);
+    border-radius: 20px 20px 0 0;
+    border-inline: 0;
+    border-bottom: 0;
+  }
+}

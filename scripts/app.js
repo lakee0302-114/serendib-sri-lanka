@@ -5678,6 +5678,32 @@
       }
     }
 
+    window.addEventListener('serendib:ai-apply-route', function (ev) {
+      var d = (ev && ev.detail) || {};
+      if (!Array.isArray(d.stopIds) || !d.stopIds.length) return;
+      state.savedStopIds = d.stopIds.slice();
+      if (d.nightsMap && typeof d.nightsMap === 'object') {
+        state.planner.nightsByStop = Object.assign({}, state.planner.nightsByStop, d.nightsMap);
+      }
+      if (d.month && state.locale && state.locale.months && state.locale.months[d.month]) {
+        state.planner.month = d.month;
+      }
+      persistSavedStops();
+      persistNights();
+      syncRouteUI();
+      if (isPlanPage()) {
+        window.__SEYLOM_PLANNER_HANDLED_AI = true;
+        setPlannerStep(2);
+        renderPlannerModal();
+        showToast('AI route loaded into your trip plan');
+      }
+    });
+
+    if (isPlanPage() && window.location.search && window.location.search.indexOf('ai=1') !== -1 && state.savedStopIds.length) {
+      setPlannerStep(2);
+      renderPlannerModal();
+    }
+
     if (window.SERENDIB_FIREBASE && typeof window.SERENDIB_FIREBASE.loadCatalogOverrides === 'function') {
       window.SERENDIB_FIREBASE.loadCatalogOverrides().then(function (overrides) {
         if (overrides && Object.keys(overrides).length > 0) {
