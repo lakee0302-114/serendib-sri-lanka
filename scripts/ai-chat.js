@@ -1,4 +1,4 @@
-/* Seylom Travels & Tours — Gemini AI Route Planner Assistant */
+/* Seylom Travels & Tours — Dedicated /ai Route Planner Page & Site Launcher */
 (function () {
   'use strict';
 
@@ -45,14 +45,13 @@
   };
 
   var STARTER_PROMPTS = [
-    '7 nights in February for a couple: scenic train, safari & beaches',
-    '10 nights grand Sri Lanka highlights with culture, hills & coast',
-    '6 nights in July: Cultural Triangle & sunny East Coast beaches',
-    '8 nights relaxed family trip with elephants, tea country & beach'
+    { label: '7N Couple: Train & Beach', prompt: '7 nights in February for a couple: scenic train, safari & beaches' },
+    { label: '10N Grand Island', prompt: '10 nights grand Sri Lanka highlights with culture, hills & coast' },
+    { label: '6N July East Coast', prompt: '6 nights in July: Cultural Triangle & sunny East Coast beaches' },
+    { label: '8N Family Safari & Beach', prompt: '8 nights relaxed family trip with elephants, tea country & beach' }
   ];
 
   var state = {
-    open: false,
     sending: false,
     uid: '',
     interactionId: '',
@@ -66,6 +65,10 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function isAiPage() {
+    return Boolean(document.body && document.body.classList.contains('ai-page'));
   }
 
   function getLocalKey() {
@@ -116,10 +119,15 @@
     }
   }
 
-  function updateSyncBadge() {
+  function updateSyncBadge(user) {
     var kicker = document.getElementById('seylom-ai-kicker');
-    if (!kicker) return;
-    kicker.textContent = state.uid ? 'SEYLOM AI · SAVED TO ACCOUNT' : 'SEYLOM AI ASSISTANT';
+    if (kicker) {
+      kicker.textContent = state.uid ? 'SEYLOM AI · SAVED TO ACCOUNT' : 'SEYLOM AI ASSISTANT';
+    }
+    var accLbl = document.getElementById('ai-account-label');
+    if (accLbl) {
+      accLbl.textContent = user ? (user.displayName || (user.email ? user.email.split('@')[0] : 'Profile')) : 'Sign In';
+    }
   }
 
   function resolveStopLabel(id) {
@@ -169,7 +177,7 @@
     };
   }
 
-  function applyRouteToPlanner(stops, month, btnEl) {
+  function applyRouteToPlanner(stops, month) {
     if (!Array.isArray(stops) || !stops.length) return;
     var ids = [];
     var nightsMap = {};
@@ -188,62 +196,72 @@
       localStorage.setItem(NIGHTS_STORAGE_KEY, JSON.stringify(nightsMap));
     } catch (e) {}
 
-    var handled = false;
-    try {
-      var ev = new CustomEvent('serendib:ai-apply-route', {
-        detail: { stops: stops, stopIds: ids, nightsMap: nightsMap, month: month || '' }
-      });
-      window.dispatchEvent(ev);
-      if (window.__SEYLOM_PLANNER_HANDLED_AI) handled = true;
-    } catch (e) {}
+    window.location.href = './plan?ai=1';
+  }
 
-    if (btnEl) {
-      btnEl.textContent = 'Loaded into Trip Planner';
+  function buildRouteCardHtml(m, idxAttr) {
+    var totalN = m.stops.reduce(function (acc, s) { return acc + (Number(s.nights) || 1); }, 0);
+    return (
+      '<div class="seylom-ai-route-card">' +
+      '<div class="seylom-ai-route-card__head">' +
+      '<span class="seylom-ai-route-card__title">' + esc(m.routeTitle || 'Suggested Sri Lanka Route') + '</span>' +
+      '<span class="seylom-ai-route-card__meta">' + totalN + 'N' + (m.month ? ' · ' + esc(m.month) : '') + '</span>' +
+      '</div>' +
+      '<ul class="seylom-ai-route-stops">' +
+      m.stops.map(function (s, sIdx) {
+        return '<li><strong>' + (sIdx + 1) + '. ' + esc(resolveStopLabel(s.id)) + ' · ' + esc(s.nights) + (Number(s.nights) === 1 ? ' night' : ' nights') + '</strong>' +
+          (s.reason ? '<span>' + esc(s.reason) + '</span>' : '') + '</li>';
+      }).join('') +
+      '</ul>' +
+      '<button type="button" class="seylom-ai-apply-btn" data-ai-apply="' + idxAttr + '">Load Route into Trip Planner &rarr;</button>' +
+      '</div>'
+    );
+  }
+
+  function renderAsidePreview() {
+    var aside = document.getElementById('seylom-ai-live-route');
+    if (!aside) return;
+    var latestIdx = -1;
+    for (var i = state.messages.length - 1; i >= 0; i--) {
+      if (state.messages[i] && state.messages[i].role === 'bot' && Array.isArray(state.messages[i].stops) && state.messages[i].stops.length) {
+        latestIdx = i;
+        break;
+      }
     }
-    closeSheet();
-
-    var isPlanPage = document.body && document.body.classList.contains('plan-page');
-    if (!isPlanPage && !handled) {
-      window.location.href = './plan?ai=1';
+    if (latestIdx === -1) {
+      aside.innerHTML =
+        '<span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.35rem;">LIVE ROUTE DRAFT</span>' +
+        '<h2 class="display-serif" style="font-size:1.3rem; margin:0 0 0.5rem;">Your AI Route Blueprint</h2>' +
+        '<p style="margin:0; font-size:0.86rem; color:var(--ink-secondary); line-height:1.55;">Ask for an itinerary on the left (in English, Sinhala, or any language) — your suggested Sri Lanka stops and nights will appear here, ready to load straight into the Trip Planner.</p>';
+      return;
+    }
+    var msg = state.messages[latestIdx];
+    aside.innerHTML =
+      '<span class="mono-label" style="color:var(--accent-tea); display:block; margin-bottom:0.35rem;">LATEST AI ROUTE</span>' +
+      buildRouteCardHtml(msg, latestIdx);
+    var btn = aside.querySelector('[data-ai-apply]');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        applyRouteToPlanner(msg.stops, msg.month);
+      });
     }
   }
 
-  function buildMessagesHtml() {
+  function renderMessages() {
+    var box = document.getElementById('seylom-ai-messages');
+    if (!box) return;
     var html = state.messages.map(function (m, idx) {
       if (m.role === 'user') {
         return '<div class="seylom-ai-msg seylom-ai-msg--user">' + esc(m.text) + '</div>';
       }
-      var routeHtml = '';
-      if (Array.isArray(m.stops) && m.stops.length) {
-        var totalN = m.stops.reduce(function (acc, s) { return acc + (Number(s.nights) || 1); }, 0);
-        routeHtml =
-          '<div class="seylom-ai-route-card">' +
-          '<div class="seylom-ai-route-card__head">' +
-          '<span class="seylom-ai-route-card__title">' + esc(m.routeTitle || 'Suggested Sri Lanka Route') + '</span>' +
-          '<span class="seylom-ai-route-card__meta">' + totalN + 'N' + (m.month ? ' · ' + esc(m.month) : '') + '</span>' +
-          '</div>' +
-          '<ul class="seylom-ai-route-stops">' +
-          m.stops.map(function (s, sIdx) {
-            return '<li><strong>' + (sIdx + 1) + '. ' + esc(resolveStopLabel(s.id)) + ' · ' + esc(s.nights) + (Number(s.nights) === 1 ? ' night' : ' nights') + '</strong>' +
-              (s.reason ? '<span>' + esc(s.reason) + '</span>' : '') + '</li>';
-          }).join('') +
-          '</ul>' +
-          '<button type="button" class="seylom-ai-apply-btn" data-ai-apply="' + idx + '">Load Route into Trip Planner &rarr;</button>' +
-          '</div>';
-      }
+      var routeHtml = (Array.isArray(m.stops) && m.stops.length) ? buildRouteCardHtml(m, idx) : '';
       return '<div class="seylom-ai-msg seylom-ai-msg--bot">' + esc(m.text) + routeHtml + '</div>';
     }).join('');
 
     if (state.sending) {
       html += '<div class="seylom-ai-msg seylom-ai-msg--bot seylom-ai-typing">Designing your Sri Lanka route...</div>';
     }
-    return html;
-  }
-
-  function renderMessages() {
-    var box = document.getElementById('seylom-ai-messages');
-    if (!box) return;
-    box.innerHTML = buildMessagesHtml();
+    box.innerHTML = html;
     box.scrollTop = box.scrollHeight;
 
     box.querySelectorAll('[data-ai-apply]').forEach(function (btn) {
@@ -251,37 +269,14 @@
         var idx = Number(btn.getAttribute('data-ai-apply'));
         var msg = state.messages[idx];
         if (msg && Array.isArray(msg.stops)) {
-          applyRouteToPlanner(msg.stops, msg.month, btn);
+          applyRouteToPlanner(msg.stops, msg.month);
         }
       });
     });
 
     var sendBtn = document.getElementById('seylom-ai-send');
     if (sendBtn) sendBtn.disabled = state.sending;
-  }
-
-  function openSheet() {
-    var sheet = document.getElementById('seylom-ai-sheet');
-    var backdrop = document.getElementById('seylom-ai-backdrop');
-    if (!sheet || !backdrop) return;
-    state.open = true;
-    sheet.hidden = false;
-    backdrop.hidden = false;
-    document.body.classList.add('ai-chat-open');
-    renderMessages();
-    var input = document.getElementById('seylom-ai-input');
-    if (input && window.matchMedia('(hover: hover)').matches) {
-      setTimeout(function () { input.focus(); }, 80);
-    }
-  }
-
-  function closeSheet() {
-    var sheet = document.getElementById('seylom-ai-sheet');
-    var backdrop = document.getElementById('seylom-ai-backdrop');
-    state.open = false;
-    if (sheet) sheet.hidden = true;
-    if (backdrop) backdrop.hidden = true;
-    document.body.classList.remove('ai-chat-open');
+    renderAsidePreview();
   }
 
   function sendMessage(rawText) {
@@ -336,79 +331,51 @@
       });
   }
 
-  function mountWidget() {
-    if (document.getElementById('seylom-ai-fab')) return;
+  function mountDedicatedAiPage() {
     loadSession();
 
-    var fab = document.createElement('button');
-    fab.type = 'button';
-    fab.id = 'seylom-ai-fab';
-    fab.className = 'seylom-ai-fab';
-    fab.setAttribute('aria-label', 'Open AI Sri Lanka Route Planner');
-    fab.innerHTML =
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>' +
-      '</svg>' +
-      '<span>AI Route Chat</span>';
+    var startersBox = document.getElementById('seylom-ai-starters');
+    if (startersBox) {
+      startersBox.innerHTML = STARTER_PROMPTS.map(function (sp) {
+        return '<button type="button" class="seylom-ai-chip" data-ai-starter="' + esc(sp.prompt) + '">' + esc(sp.label) + '</button>';
+      }).join('');
+      startersBox.querySelectorAll('[data-ai-starter]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          sendMessage(chip.getAttribute('data-ai-starter'));
+        });
+      });
+    }
 
-    var backdrop = document.createElement('div');
-    backdrop.id = 'seylom-ai-backdrop';
-    backdrop.className = 'seylom-ai-backdrop';
-    backdrop.hidden = true;
+    var resetBtn = document.getElementById('seylom-ai-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        resetWelcome(true);
+        renderMessages();
+      });
+    }
 
-    var sheet = document.createElement('section');
-    sheet.id = 'seylom-ai-sheet';
-    sheet.className = 'seylom-ai-sheet';
-    sheet.setAttribute('role', 'dialog');
-    sheet.setAttribute('aria-label', 'Seylom AI Route Planner');
-    sheet.hidden = true;
+    var form = document.getElementById('seylom-ai-form');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = document.getElementById('seylom-ai-input');
+        if (input) sendMessage(input.value);
+      });
+    }
 
-    sheet.innerHTML =
-      '<header class="seylom-ai-head">' +
-      '<div class="seylom-ai-head__title">' +
-      '<span class="seylom-ai-head__kicker" id="seylom-ai-kicker">SEYLOM AI ASSISTANT</span>' +
-      '<span class="seylom-ai-head__name">Sri Lanka Route Planner</span>' +
-      '</div>' +
-      '<div class="seylom-ai-head__actions">' +
-      '<button type="button" class="seylom-ai-icon-btn" id="seylom-ai-reset" title="Start new chat">Reset</button>' +
-      '<button type="button" class="seylom-ai-icon-btn seylom-ai-icon-btn--close" id="seylom-ai-close" aria-label="Close AI chat">&times;</button>' +
-      '</div>' +
-      '</header>' +
-      '<div class="seylom-ai-starters" id="seylom-ai-starters">' +
-      STARTER_PROMPTS.map(function (sp, idx) {
-        var shortLabels = ['7N Couple: Train & Beach', '10N Grand Island', '6N July East Coast', '8N Family Safari & Beach'];
-        return '<button type="button" class="seylom-ai-chip" data-ai-starter="' + esc(sp) + '">' + esc(shortLabels[idx] || sp) + '</button>';
-      }).join('') +
-      '</div>' +
-      '<div class="seylom-ai-messages" id="seylom-ai-messages" aria-live="polite"></div>' +
-      '<form class="seylom-ai-form" id="seylom-ai-form" novalidate>' +
-      '<input type="text" id="seylom-ai-input" class="seylom-ai-input" maxlength="600" placeholder="Ask about routes, days, weather..." autocomplete="off" />' +
-      '<button type="submit" class="seylom-ai-send" id="seylom-ai-send">Send</button>' +
-      '</form>';
-
-    document.body.appendChild(fab);
-    document.body.appendChild(backdrop);
-    document.body.appendChild(sheet);
-
-    fab.addEventListener('click', openSheet);
-    backdrop.addEventListener('click', closeSheet);
-    document.getElementById('seylom-ai-close').addEventListener('click', closeSheet);
-    document.getElementById('seylom-ai-reset').addEventListener('click', function () {
-      resetWelcome(true);
-      renderMessages();
-    });
+    renderMessages();
 
     if (window.SERENDIB_FIREBASE && typeof window.SERENDIB_FIREBASE.onAuthChange === 'function') {
       window.SERENDIB_FIREBASE.onAuthChange(function (user) {
         var nextUid = (user && user.uid) ? String(user.uid) : '';
         if (nextUid === state.uid) {
-          updateSyncBadge();
+          updateSyncBadge(user);
           return;
         }
         var guestMessages = (!state.uid && state.messages.length > 1) ? state.messages.slice() : null;
         var guestInteractionId = (!state.uid && state.interactionId) ? state.interactionId : '';
         state.uid = nextUid;
-        updateSyncBadge();
+        updateSyncBadge(user);
 
         if (!nextUid) {
           loadSession();
@@ -434,42 +401,43 @@
         }
       });
     }
+  }
 
-    sheet.querySelectorAll('[data-ai-starter]').forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        sendMessage(chip.getAttribute('data-ai-starter'));
-      });
-    });
+  function mountPageLauncher() {
+    if (!document.getElementById('seylom-ai-fab')) {
+      var fab = document.createElement('a');
+      fab.href = './ai';
+      fab.id = 'seylom-ai-fab';
+      fab.className = 'seylom-ai-fab';
+      fab.setAttribute('aria-label', 'Open AI Sri Lanka Route Planner Page');
+      fab.innerHTML =
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>' +
+        '</svg>' +
+        '<span>AI Route Chat</span>';
+      document.body.appendChild(fab);
+    }
 
-    document.getElementById('seylom-ai-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var input = document.getElementById('seylom-ai-input');
-      if (input) sendMessage(input.value);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && state.open) closeSheet();
-    });
-
-    // Inject inline "Chat with AI to Build Route" button on /plan page header if present
     var planIntro = document.querySelector('.plan-page .planner-block');
     if (planIntro && !document.getElementById('seylom-ai-inline-open')) {
       var bar = document.createElement('div');
       bar.style.marginBottom = '1rem';
-      bar.innerHTML = '<button type="button" class="seylom-ai-inline-btn" id="seylom-ai-inline-open">Chat with AI Route Assistant &rarr;</button>';
+      bar.innerHTML = '<a href="./ai" class="seylom-ai-inline-btn" id="seylom-ai-inline-open">Chat with AI Route Assistant &rarr;</a>';
       planIntro.parentNode.insertBefore(bar, planIntro);
-      document.getElementById('seylom-ai-inline-open').addEventListener('click', openSheet);
     }
   }
 
-  window.SEYLOM_AI_CHAT = {
-    open: openSheet,
-    close: closeSheet
-  };
+  function init() {
+    if (isAiPage()) {
+      mountDedicatedAiPage();
+    } else {
+      mountPageLauncher();
+    }
+  }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountWidget);
+    document.addEventListener('DOMContentLoaded', init);
   } else {
-    mountWidget();
+    init();
   }
 })();

@@ -19,6 +19,10 @@
       "destination": "/plan.html"
     },
     {
+      "source": "/ai",
+      "destination": "/ai.html"
+    },
+    {
       "source": "/info",
       "destination": "/info.html"
     },
