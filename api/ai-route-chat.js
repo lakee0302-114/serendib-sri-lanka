@@ -19,51 +19,65 @@ const VALID_MONTHS = new Set([
   'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'
 ]);
 
+const VALID_PACE = new Set(['relaxed', 'balanced', 'explorer']);
+const VALID_STAY = new Set(['hotels', 'boutique', 'teaSanctuary']);
+const VALID_TRANSPORT = new Set(['chauffeur', 'railChauffeur', 'luxurySuv']);
+
 const SYSTEM_INSTRUCTION = [
-  'You are the Seylom Travels & Tours Sri Lanka Route Specialist on seylomlk.com.',
+  'You are the Senior Sri Lanka Travel Architect for Seylom Travels & Tours (seylomlk.com).',
   'STRICT RULES:',
-  '1. NEVER use emojis anywhere in reply or routeTitle.',
-  '2. Reply in the SAME language the traveler uses (English, Sinhala, German, French, etc.). Keep replies warm, concise (2-5 short sentences), and practical.',
-  '3. Only recommend stops using these exact destination IDs:',
+  '1. NEVER use emojis anywhere in any field.',
+  '2. Reply in the EXACT language the traveler writes in (English, Sinhala, German, French, Tamil, etc.). Keep "reply" warm, expert, and concise (2-5 sentences).',
+  '3. Only recommend stops from these exact 35 Sri Lanka destination IDs:',
   '   Cultural Triangle: sigiriya, dambulla, anuradhapura, matale',
   '   Central Highlands & Tea/Train: kandy, peradeniya, pinnawala, nuwara-eliya, ella, horton-plains, sri-pada, riverston, ambewela, hakgala, kitulgala, ravana-ella, devon-ella, nonpareil',
-  '   South & West Coast (best Dec-Apr): galle, unawatuna, thalpe, mirissa, weligama, hiriketiya, rekawa-turtle, colombo, panadura',
-  '   East & North Coast (best May-Sep): trinco-jaffna, nilaveli, arugam-bay',
+  '   South & West Coast (sunniest Dec-Apr): galle, unawatuna, thalpe, mirissa, weligama, hiriketiya, rekawa-turtle, colombo, panadura',
+  '   East & North Coast (sunniest May-Sep): trinco-jaffna, nilaveli, arugam-bay',
   '   Wildlife & Rainforests: yala, udawalawe, kumana, sinharaja, kanneliya',
-  '4. Order stops geographically so driving times stay smooth (for example: sigiriya -> kandy -> nuwara-eliya/ella -> yala/udawalawe -> mirissa/galle).',
-  '5. Whenever the user asks for a trip plan, route, itinerary, or gives duration/interests, populate "stops" (2 to 7 stops, nights 1-4 each matching their requested total nights if given), "routeTitle", and "month" (JAN..DEC if mentioned, else ""). If they only ask a general travel question without wanting a route yet, return "stops": [].'
+  '4. Order stops geographically to minimize backtracking (e.g., sigiriya -> kandy -> nuwara-eliya/ella -> yala/udawalawe -> mirissa/hiriketiya -> galle -> colombo). Note when the Kandy-to-Ella scenic hill train fits naturally (set transport="railChauffeur").',
+  '5. For every stop in "stops", include:',
+  '   - "nights" (1-5, summing to the traveler requested total nights if specified)',
+  '   - "reason" (concise highlight & best time of day)',
+  '   - "hotelTip" (a real, well-known hotel/villa style or property in that area matching their budget/tier)',
+  '   - "diningTip" (a signature dish or notable dining spot there)',
+  '6. Estimate "estimatedUsdPerPerson" realistically for private transport + stays + sights in Sri Lanka (roughly $130-$180/night per person for classic hotels, $220-$340/night for boutique/luxury). Set 0 if stops is empty.',
+  '7. Always populate "followUpSuggestions" with 3 short, natural next questions or refinements in the traveler language (e.g. "Add a wildlife safari in Udawalawe", "Upgrade to boutique villas", "Adjust to 9 nights").'
 ].join('\n');
 
 const RESPONSE_SCHEMA = {
   type: 'object',
   properties: {
-    reply: {
-      type: 'string',
-      description: 'Helpful conversational response in the user language without any emojis.'
-    },
-    routeTitle: {
-      type: 'string',
-      description: 'Short route title without emojis if proposing a route, else empty string.'
-    },
-    month: {
-      type: 'string',
-      description: '3-letter uppercase month code JAN..DEC if applicable, else empty string.'
-    },
+    reply: { type: 'string' },
+    routeTitle: { type: 'string' },
+    month: { type: 'string' },
+    travelers: { type: 'integer' },
+    pace: { type: 'string' },
+    stayTier: { type: 'string' },
+    transport: { type: 'string' },
+    estimatedUsdPerPerson: { type: 'integer' },
     stops: {
       type: 'array',
-      description: 'Ordered Sri Lanka stops using only allowed IDs when proposing a route, else empty array.',
       items: {
         type: 'object',
         properties: {
           id: { type: 'string' },
           nights: { type: 'integer' },
-          reason: { type: 'string' }
+          reason: { type: 'string' },
+          hotelTip: { type: 'string' },
+          diningTip: { type: 'string' }
         },
-        required: ['id', 'nights', 'reason']
+        required: ['id', 'nights', 'reason', 'hotelTip', 'diningTip']
       }
+    },
+    followUpSuggestions: {
+      type: 'array',
+      items: { type: 'string' }
     }
   },
-  required: ['reply', 'routeTitle', 'month', 'stops']
+  required: [
+    'reply', 'routeTitle', 'month', 'travelers', 'pace',
+    'stayTier', 'transport', 'estimatedUsdPerPerson', 'stops', 'followUpSuggestions'
+  ]
 };
 
 function stripEmojis(str) {
@@ -74,23 +88,24 @@ function stripEmojis(str) {
 
 function buildFallbackResponse(message) {
   const q = String(message || '').toLowerCase();
-  const nightsMatch = q.match(/(\d{1,2})\s*(?:night|nights|day|days|දවස්|රාත්‍රී)/i);
+  const nightsMatch = q.match(/(\d{1,2})\s*(?:night|nights|day|days|n\b|දවස්|රාත්‍රී)/i);
   const targetNights = nightsMatch ? Math.min(21, Math.max(3, parseInt(nightsMatch[1], 10))) : 7;
   const isSummerEast = /\b(may|jun|june|jul|july|aug|august|sep|september|east|trinco|nilaveli|arugam)\b/i.test(q);
+  const isLuxury = /\b(luxury|boutique|honeymoon|villa|5-star)\b/i.test(q);
 
   const baseStops = isSummerEast
     ? [
-        { id: 'sigiriya', nights: 2, reason: 'Ancient rock fortress and cultural triangle heritage' },
-        { id: 'kandy', nights: 1, reason: 'Sacred Temple of the Tooth and hill capital' },
-        { id: 'nilaveli', nights: 2, reason: 'Calm east-coast beaches and Pigeon Island reef' },
-        { id: 'ella', nights: 2, reason: 'Misty tea highlands and Nine Arch Bridge' }
+        { id: 'sigiriya', nights: 2, reason: 'Sunrise climb at Sigiriya Rock Fortress & Dambulla caves', hotelTip: 'Water Garden Sigiriya or Aliya Resort', diningTip: 'Traditional clay-pot village rice & curry' },
+        { id: 'kandy', nights: 1, reason: 'Evening ceremony at Temple of the Tooth & lake walk', hotelTip: 'The Kandy House or Cinnamon Citadel', diningTip: 'Royal Bar & Hotel historic courtyard dining' },
+        { id: 'nilaveli', nights: 2, reason: 'Calm turquoise east-coast waters & Pigeon Island snorkeling', hotelTip: 'Jungle Beach by Uga or Trinco Blu', diningTip: 'Fresh Jaffna-style crab curry by the beach' },
+        { id: 'ella', nights: 2, reason: 'Scenic hill-country train, Nine Arch Bridge & Little Adams Peak', hotelTip: '98 Acres Resort or EKHO Ella', diningTip: 'Cafe Chill kottu & Ceylon highland tea' }
       ]
     : [
-        { id: 'sigiriya', nights: 2, reason: 'Iconic rock fortress and Dambulla cave temples' },
-        { id: 'kandy', nights: 1, reason: 'Hill capital and start of the scenic highland railway' },
-        { id: 'ella', nights: 2, reason: 'Scenic tea country, waterfalls, and mountain views' },
-        { id: 'yala', nights: 1, reason: 'Private jeep safari for leopards and elephants' },
-        { id: 'galle', nights: 1, reason: 'Historic Dutch Fort and southern coastline' }
+        { id: 'sigiriya', nights: 2, reason: 'Ancient Lion Rock Fortress & Pidurangala sunset', hotelTip: 'Jetwing Vil Uyana or Cinnamon Lodge', diningTip: 'Authentic rural kamatha Sri Lankan feast' },
+        { id: 'kandy', nights: 1, reason: 'Sacred Temple of the Tooth & morning highland train departure', hotelTip: 'Kings Pavilion or Earls Regency', diningTip: 'Empire Cafe beside the temple square' },
+        { id: 'ella', nights: 2, reason: 'Iconic tea-country rail arrival, Ravana Falls & mountain ridges', hotelTip: '98 Acres Resort or Mountain Heavens', diningTip: 'Cafe Chill Ella wood-fired specialties' },
+        { id: 'yala', nights: 1, reason: 'Dawn private jeep safari for leopards, elephants & sloth bears', hotelTip: 'Cinnamon Wild Yala or Chena Huts', diningTip: 'Outdoor bush-style grilled seafood dinner' },
+        { id: 'galle', nights: 1, reason: 'UNESCO Dutch Fort ramparts, boutiques & southern beaches', hotelTip: 'Galle Fort Hotel or Jetwing Lighthouse', diningTip: 'The Tuna & The Crab inside Dutch Hospital' }
       ];
 
   let sum = 0;
@@ -98,18 +113,29 @@ function buildFallbackResponse(message) {
   for (const s of baseStops) {
     if (sum >= targetNights) break;
     const n = Math.max(1, Math.min(s.nights, targetNights - sum));
-    stops.push({ id: s.id, nights: n, reason: s.reason });
+    stops.push({ ...s, nights: n });
     sum += n;
   }
   if (sum < targetNights && stops.length) {
     stops[stops.length - 1].nights += (targetNights - sum);
   }
 
+  const perNightRate = isLuxury ? 245 : 155;
   return {
-    reply: `Here is a balanced ${targetNights}-night Sri Lanka route tailored for smooth travel times and seasonal weather. Tap "Load into Trip Planner" below to customize nights, stays, and dates.`,
-    routeTitle: isSummerEast ? `${targetNights}-Night Cultural & East Coast Journey` : `${targetNights}-Night Classic Sri Lanka Route`,
+    reply: `Here is a curated ${targetNights}-night Sri Lanka itinerary paced for smooth overland transfers and prime regional weather. You can adjust nights on any stop below or load the full plan directly into the Trip Planner.`,
+    routeTitle: isSummerEast ? `${targetNights}-Night Cultural & East Coast Journey` : `${targetNights}-Night Classic Sri Lanka Signature`,
     month: isSummerEast ? 'JUL' : 'FEB',
-    stops
+    travelers: /\bfamily\b/i.test(q) ? 4 : 2,
+    pace: targetNights >= 9 ? 'relaxed' : 'balanced',
+    stayTier: isLuxury ? 'boutique' : 'hotels',
+    transport: 'railChauffeur',
+    estimatedUsdPerPerson: targetNights * perNightRate,
+    stops,
+    followUpSuggestions: [
+      'Upgrade stays to luxury boutique villas',
+      'Swap beach stop to Mirissa or Hiriketiya',
+      'Extend this trip by 2 more nights'
+    ]
   };
 }
 
@@ -119,9 +145,16 @@ function sanitizeOutput(parsed, userMessage) {
   const routeTitle = stripEmojis(parsed.routeTitle);
   const monthRaw = String(parsed.month || '').trim().toUpperCase();
   const month = VALID_MONTHS.has(monthRaw) ? monthRaw : '';
+  const travelersNum = Number(parsed.travelers);
+  const travelers = Number.isFinite(travelersNum) && travelersNum >= 1 && travelersNum <= 30 ? Math.round(travelersNum) : 0;
+  const pace = VALID_PACE.has(parsed.pace) ? parsed.pace : '';
+  const stayTier = VALID_STAY.has(parsed.stayTier) ? parsed.stayTier : '';
+  const transport = VALID_TRANSPORT.has(parsed.transport) ? parsed.transport : '';
+  const estNum = Number(parsed.estimatedUsdPerPerson);
+  const estimatedUsdPerPerson = Number.isFinite(estNum) && estNum >= 0 && estNum <= 50000 ? Math.round(estNum) : 0;
+
   const seen = new Set();
   const stops = [];
-
   if (Array.isArray(parsed.stops)) {
     for (const item of parsed.stops) {
       if (!item || typeof item !== 'object') continue;
@@ -129,9 +162,19 @@ function sanitizeOutput(parsed, userMessage) {
       if (!VALID_STOPS.has(id) || seen.has(id)) continue;
       seen.add(id);
       const nights = Math.min(7, Math.max(1, Math.round(Number(item.nights) || 2)));
-      const reason = stripEmojis(String(item.reason || '').slice(0, 140));
-      stops.push({ id, nights, reason });
-      if (stops.length >= 8) break;
+      const reason = stripEmojis(String(item.reason || '').slice(0, 150));
+      const hotelTip = stripEmojis(String(item.hotelTip || '').slice(0, 110));
+      const diningTip = stripEmojis(String(item.diningTip || '').slice(0, 110));
+      stops.push({ id, nights, reason, hotelTip, diningTip });
+      if (stops.length >= 9) break;
+    }
+  }
+
+  const followUpSuggestions = [];
+  if (Array.isArray(parsed.followUpSuggestions)) {
+    for (const s of parsed.followUpSuggestions) {
+      const clean = stripEmojis(String(s || '').slice(0, 90));
+      if (clean && followUpSuggestions.length < 3) followUpSuggestions.push(clean);
     }
   }
 
@@ -139,7 +182,13 @@ function sanitizeOutput(parsed, userMessage) {
     reply: reply || 'Tell me your travel month, how many nights you have, and what you enjoy most, and I will design your Sri Lanka route.',
     routeTitle,
     month,
-    stops
+    travelers,
+    pace,
+    stayTier,
+    transport,
+    estimatedUsdPerPerson,
+    stops,
+    followUpSuggestions
   };
 }
 
@@ -160,8 +209,15 @@ module.exports = async function handler(req, res) {
   }
 
   const body = req.body && typeof req.body === 'object' ? req.body : {};
-  const message = String(body.message || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 800);
+  const message = String(body.message || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 900);
   const previousId = String(body.previousInteractionId || '').trim().slice(0, 160);
+  const currentStops = Array.isArray(body.currentStops)
+    ? body.currentStops
+        .filter((s) => s && VALID_STOPS.has(String(s.id || '').toLowerCase()))
+        .slice(0, 10)
+        .map((s) => `${String(s.id).toLowerCase()}(${Math.min(7, Math.max(1, Number(s.nights) || 2))}N)`)
+        .join(' -> ')
+    : '';
 
   if (!message) {
     return res.status(400).json({ ok: false, error: 'Message is required' });
@@ -172,13 +228,17 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true, fallback: true, ...buildFallbackResponse(message) });
   }
 
+  const contextualInput = currentStops
+    ? `[Current draft route in planner: ${currentStops}]\nTraveler message: ${message}`
+    : message;
+
   try {
     const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI({ apiKey });
 
     const params = {
       model: 'gemini-helium',
-      input: message,
+      input: contextualInput,
       system_instruction: SYSTEM_INSTRUCTION,
       generation_config: {
         thinking_level: 'low'

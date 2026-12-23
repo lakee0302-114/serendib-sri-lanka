@@ -498,6 +498,18 @@
       if (role === 'bot') {
         if (m.routeTitle) entry.routeTitle = cleanText(m.routeTitle, 160, false);
         if (m.month) entry.month = cleanText(String(m.month).toUpperCase(), 6, false);
+        if (Number.isFinite(Number(m.travelers)) && Number(m.travelers) > 0) {
+          entry.travelers = Math.min(30, Math.max(1, Math.round(Number(m.travelers))));
+        }
+        if (m.pace) entry.pace = cleanText(m.pace, 20, false);
+        if (m.stayTier) entry.stayTier = cleanText(m.stayTier, 24, false);
+        if (m.transport) entry.transport = cleanText(m.transport, 24, false);
+        if (Number.isFinite(Number(m.estimatedUsdPerPerson)) && Number(m.estimatedUsdPerPerson) > 0) {
+          entry.estimatedUsdPerPerson = Math.min(50000, Math.round(Number(m.estimatedUsdPerPerson)));
+        }
+        if (Array.isArray(m.followUpSuggestions) && m.followUpSuggestions.length) {
+          entry.followUpSuggestions = cleanStringArray(m.followUpSuggestions, 3, 100);
+        }
         if (Array.isArray(m.stops) && m.stops.length) {
           var cleanStops = [];
           for (var j = 0; j < m.stops.length && cleanStops.length < 10; j++) {
@@ -506,11 +518,14 @@
             var sid = String(st.id || '').trim().toLowerCase();
             if (!/^[a-z0-9-]{2,40}$/.test(sid)) continue;
             var n = Number(st.nights);
-            cleanStops.push({
+            var stopObj = {
               id: sid,
               nights: Number.isFinite(n) ? Math.min(14, Math.max(1, Math.round(n))) : 2,
               reason: cleanText(st.reason || '', 160, false)
-            });
+            };
+            if (st.hotelTip) stopObj.hotelTip = cleanText(st.hotelTip, 120, false);
+            if (st.diningTip) stopObj.diningTip = cleanText(st.diningTip, 120, false);
+            cleanStops.push(stopObj);
           }
           if (cleanStops.length) entry.stops = cleanStops;
         }

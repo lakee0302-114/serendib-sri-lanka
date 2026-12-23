@@ -112,18 +112,59 @@
   </div>
 
   <main id="main-content" class="ai-page-main">
-    <div class="container ai-studio">
+    <div class="container">
+      <div class="ai-mobile-tabs" id="ai-mobile-tabs" role="tablist" aria-label="AI Studio Views">
+        <button type="button" class="ai-mobile-tab is-active" id="ai-tab-chat" data-ai-view="chat" role="tab" aria-selected="true">
+          AI Chat
+        </button>
+        <button type="button" class="ai-mobile-tab" id="ai-tab-route" data-ai-view="route" role="tab" aria-selected="false">
+          Route Blueprint <span class="ai-tab-badge" id="ai-tab-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container ai-studio" id="ai-studio" data-mobile-view="chat">
       <section class="ai-chat-card" aria-label="AI Sri Lanka Route Chat">
         <header class="seylom-ai-head">
           <div class="seylom-ai-head__title">
             <span class="seylom-ai-head__kicker" id="seylom-ai-kicker">SEYLOM AI ASSISTANT</span>
-            <h1 class="seylom-ai-head__name" style="margin:0;">Sri Lanka Route Planner Chat</h1>
+            <h1 class="seylom-ai-head__name" style="margin:0;">Sri Lanka Route Architect</h1>
           </div>
           <div class="seylom-ai-head__actions">
-            <a href="./plan" class="seylom-ai-icon-btn" style="text-decoration:none; display:inline-flex; align-items:center;">Trip Planner</a>
-            <button type="button" class="seylom-ai-icon-btn" id="seylom-ai-reset" title="Start new chat">New Chat</button>
+            <button type="button" class="seylom-ai-icon-btn" id="seylom-ai-builder-toggle" aria-expanded="false">Quick Build</button>
+            <a href="./plan" class="seylom-ai-icon-btn" style="text-decoration:none; display:inline-flex; align-items:center;">Planner</a>
+            <button type="button" class="seylom-ai-icon-btn" id="seylom-ai-reset" title="Start new chat">Reset</button>
           </div>
         </header>
+
+        <div class="ai-quick-builder" id="ai-quick-builder" hidden>
+          <div class="ai-qb-row">
+            <span class="ai-qb-label">Nights</span>
+            <div class="ai-qb-pills" data-qb-group="nights">
+              <button type="button" class="ai-qb-pill" data-qb-val="5 nights">5N</button>
+              <button type="button" class="ai-qb-pill is-active" data-qb-val="7 nights">7N</button>
+              <button type="button" class="ai-qb-pill" data-qb-val="10 nights">10N</button>
+              <button type="button" class="ai-qb-pill" data-qb-val="14 nights">14N</button>
+            </div>
+          </div>
+          <div class="ai-qb-row">
+            <span class="ai-qb-label">Season</span>
+            <div class="ai-qb-pills" data-qb-group="season">
+              <button type="button" class="ai-qb-pill is-active" data-qb-val="in February">Dec–Apr (South/Hills)</button>
+              <button type="button" class="ai-qb-pill" data-qb-val="in July">May–Sep (East/Culture)</button>
+              <button type="button" class="ai-qb-pill" data-qb-val="in November">Oct–Nov</button>
+            </div>
+          </div>
+          <div class="ai-qb-row">
+            <span class="ai-qb-label">Vibe</span>
+            <div class="ai-qb-pills" data-qb-group="vibe">
+              <button type="button" class="ai-qb-pill is-active" data-qb-val="for a couple with scenic train, wildlife safari & beaches">Couple Highlights</button>
+              <button type="button" class="ai-qb-pill" data-qb-val="for a family with elephants, gentle pace & calm beaches">Family</button>
+              <button type="button" class="ai-qb-pill" data-qb-val="with luxury boutique stays, tea estates & coastal villas">Boutique Luxury</button>
+            </div>
+          </div>
+          <button type="button" class="seylom-ai-apply-btn" id="ai-qb-submit">Generate Custom Route &rarr;</button>
+        </div>
 
         <div class="seylom-ai-starters" id="seylom-ai-starters"></div>
 
@@ -134,8 +175,8 @@
             type="text"
             id="seylom-ai-input"
             class="seylom-ai-input"
-            maxlength="600"
-            placeholder="Describe your trip (e.g. 7 nights in March, beaches & train)..."
+            maxlength="700"
+            placeholder="Ask in English, Sinhala, or refine stops (e.g. swap Galle for Hiriketiya)..."
             autocomplete="off"
           />
           <button type="submit" class="seylom-ai-send" id="seylom-ai-send">Send</button>
@@ -147,7 +188,7 @@
           <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.35rem;">LIVE ROUTE DRAFT</span>
           <h2 class="display-serif" style="font-size:1.3rem; margin:0 0 0.5rem;">Your AI Route Blueprint</h2>
           <p style="margin:0; font-size:0.86rem; color:var(--ink-secondary); line-height:1.55;">
-            Ask for an itinerary on the left (in English, Sinhala, or any language) — your suggested Sri Lanka stops and nights will appear here, ready to load straight into the Trip Planner.
+            Ask for an itinerary or tap Quick Build — your suggested Sri Lanka stops, hotel &amp; dining tips, and live multi-currency estimate will appear here, ready to fine-tune and load into the Trip Planner.
           </p>
         </div>
       </aside>

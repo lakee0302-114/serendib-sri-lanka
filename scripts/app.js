@@ -5700,6 +5700,27 @@
     });
 
     if (isPlanPage() && window.location.search && window.location.search.indexOf('ai=1') !== -1 && state.savedStopIds.length) {
+      try {
+        var aiPrefs = JSON.parse(localStorage.getItem('serendib_ai_prefs_v1') || 'null');
+        if (aiPrefs && typeof aiPrefs === 'object') {
+          if (aiPrefs.month && state.locale && state.locale.months && state.locale.months[aiPrefs.month]) {
+            state.planner.month = aiPrefs.month;
+          }
+          if (Number(aiPrefs.travelers) >= 1 && Number(aiPrefs.travelers) <= 30) {
+            state.planner.travelers = Math.round(Number(aiPrefs.travelers));
+          }
+          if (['relaxed', 'balanced', 'explorer'].indexOf(aiPrefs.pace) !== -1) {
+            state.planner.pace = aiPrefs.pace;
+          }
+          if (['hotels', 'boutique', 'teaSanctuary'].indexOf(aiPrefs.stayTier) !== -1) {
+            state.planner.stayTier = aiPrefs.stayTier;
+          }
+          if (['chauffeur', 'railChauffeur', 'luxurySuv'].indexOf(aiPrefs.transport) !== -1) {
+            state.planner.transport = aiPrefs.transport;
+          }
+          localStorage.removeItem('serendib_ai_prefs_v1');
+        }
+      } catch (e) {}
       setPlannerStep(2);
       renderPlannerModal();
     }

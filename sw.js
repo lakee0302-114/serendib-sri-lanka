@@ -1,5 +1,5 @@
 /* Seylom Travels & Tours — Offline-First PWA Service Worker */
-const CACHE_NAME = 'serendib-pwa-v47';
+const CACHE_NAME = 'serendib-pwa-v48';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -1,10 +1,11 @@
-/* Seylom Travels & Tours — Dedicated /ai Route Planner Page & Site Launcher */
+/* Seylom Travels & Tours — Upgraded AI Sri Lanka Route Architect (/ai) */
 (function () {
   'use strict';
 
   var CHAT_STORAGE_KEY = 'seylom_ai_chat_v1';
   var ROUTE_STORAGE_KEY = 'serendib_saved_route_v2';
   var NIGHTS_STORAGE_KEY = 'serendib_route_nights_v2';
+  var AI_PREFS_STORAGE_KEY = 'serendib_ai_prefs_v1';
 
   var STOP_NAMES = {
     'sigiriya': 'Sigiriya Rock Fortress',
@@ -45,16 +46,17 @@
   };
 
   var STARTER_PROMPTS = [
-    { label: '7N Couple: Train & Beach', prompt: '7 nights in February for a couple: scenic train, safari & beaches' },
-    { label: '10N Grand Island', prompt: '10 nights grand Sri Lanka highlights with culture, hills & coast' },
-    { label: '6N July East Coast', prompt: '6 nights in July: Cultural Triangle & sunny East Coast beaches' },
-    { label: '8N Family Safari & Beach', prompt: '8 nights relaxed family trip with elephants, tea country & beach' }
+    { label: '7N Couple: Train & Beach', prompt: '7 nights in February for a couple: scenic train, safari & south coast beaches' },
+    { label: '10N Grand Island', prompt: '10 nights grand Sri Lanka highlights with Cultural Triangle, tea hills, safari & Galle' },
+    { label: '6N July East Coast', prompt: '6 nights in July: Cultural Triangle & sunny East Coast beaches in Nilaveli' },
+    { label: '8N Family Safari & Beach', prompt: '8 nights relaxed family trip for 4 guests with elephants, gentle hills & calm beach' }
   ];
 
   var state = {
     sending: false,
     uid: '',
     interactionId: '',
+    mobileView: 'chat',
     messages: []
   };
 
@@ -73,6 +75,15 @@
 
   function getLocalKey() {
     return state.uid ? (CHAT_STORAGE_KEY + '_' + state.uid) : CHAT_STORAGE_KEY;
+  }
+
+  function formatEstUsd(usd) {
+    var val = Number(usd) || 0;
+    if (!val) return '';
+    if (window.SERENDIB_EXTRAS && typeof window.SERENDIB_EXTRAS.formatPrice === 'function') {
+      return window.SERENDIB_EXTRAS.formatPrice(val);
+    }
+    return '$' + Math.round(val).toLocaleString('en-US');
   }
 
   function loadSession() {
@@ -105,10 +116,15 @@
     state.messages = [
       {
         role: 'bot',
-        text: 'Ayubowan! Tell me how many nights you have, your travel month, and what you enjoy (beaches, scenic train, wildlife safaris, heritage, or tea country) — I will design a custom Sri Lanka route you can load directly into the Trip Planner.',
+        text: 'Ayubowan! Tell me how many nights you have, your travel month, and what you enjoy (beaches, scenic train, wildlife safaris, heritage, or tea country) — or tap Quick Build above. I will design a custom Sri Lanka route with hotel & dining picks and a live cost estimate.',
         stops: [],
         routeTitle: '',
-        month: ''
+        month: '',
+        followUpSuggestions: [
+          '7 nights in March: train, safari & south coast',
+          '9 nights honeymoon in boutique villas',
+          'Best Sri Lanka places to visit in August?'
+        ]
       }
     ];
     try { localStorage.removeItem(getLocalKey()); } catch (e) {}
@@ -122,7 +138,7 @@
   function updateSyncBadge(user) {
     var kicker = document.getElementById('seylom-ai-kicker');
     if (kicker) {
-      kicker.textContent = state.uid ? 'SEYLOM AI · SAVED TO ACCOUNT' : 'SEYLOM AI ASSISTANT';
+      kicker.textContent = state.uid ? 'SEYLOM AI · SAVED TO ACCOUNT' : 'SEYLOM AI ARCHITECT';
     }
     var accLbl = document.getElementById('ai-account-label');
     if (accLbl) {
@@ -141,6 +157,27 @@
       : 'https://seylomlk.com/api/ai-route-chat';
   }
 
+  function getLatestRouteMsgIndex() {
+    for (var i = state.messages.length - 1; i >= 0; i--) {
+      var m = state.messages[i];
+      if (m && m.role === 'bot' && Array.isArray(m.stops) && m.stops.length) return i;
+    }
+    return -1;
+  }
+
+  function getCurrentContextStops() {
+    var latestIdx = getLatestRouteMsgIndex();
+    if (latestIdx !== -1) return state.messages[latestIdx].stops;
+    try {
+      var ids = JSON.parse(localStorage.getItem(ROUTE_STORAGE_KEY) || '[]');
+      var nMap = JSON.parse(localStorage.getItem(NIGHTS_STORAGE_KEY) || '{}') || {};
+      if (Array.isArray(ids) && ids.length) {
+        return ids.map(function (id) { return { id: id, nights: Number(nMap[id]) || 2 }; });
+      }
+    } catch (e) {}
+    return [];
+  }
+
   function offlineFallback(message) {
     var q = String(message || '').toLowerCase();
     var m = q.match(/(\d{1,2})/);
@@ -148,141 +185,309 @@
     var isEast = /\b(may|jun|jul|aug|sep|east|trinco|nilaveli|arugam)\b/i.test(q);
     var base = isEast
       ? [
-          { id: 'sigiriya', nights: 2, reason: 'Cultural Triangle fortress & heritage' },
-          { id: 'kandy', nights: 1, reason: 'Temple of the Tooth & highland gateway' },
-          { id: 'nilaveli', nights: 2, reason: 'Calm east-coast beach & coral reef' },
-          { id: 'ella', nights: 2, reason: 'Tea estates & Nine Arch Bridge' }
+          { id: 'sigiriya', nights: 2, reason: 'Sunrise climb at Sigiriya & Dambulla caves', hotelTip: 'Water Garden Sigiriya / Aliya Resort', diningTip: 'Village clay-pot rice & curry' },
+          { id: 'kandy', nights: 1, reason: 'Sacred Temple of the Tooth & lake walk', hotelTip: 'The Kandy House / Cinnamon Citadel', diningTip: 'Empire Cafe temple square' },
+          { id: 'nilaveli', nights: 2, reason: 'Calm east-coast beach & Pigeon Island reef', hotelTip: 'Jungle Beach by Uga / Trinco Blu', diningTip: 'Fresh east-coast crab curry' },
+          { id: 'ella', nights: 2, reason: 'Scenic tea highlands & Nine Arch Bridge', hotelTip: '98 Acres Resort / EKHO Ella', diningTip: 'Cafe Chill & Ceylon highland tea' }
         ]
       : [
-          { id: 'sigiriya', nights: 2, reason: 'Ancient rock fortress & cave temples' },
-          { id: 'kandy', nights: 1, reason: 'Sacred hill capital & train departure' },
-          { id: 'ella', nights: 2, reason: 'Scenic hill-country train & tea viewpoints' },
-          { id: 'yala', nights: 1, reason: 'Leopard & elephant jeep safari' },
-          { id: 'galle', nights: 1, reason: 'Dutch Fort & southern beaches' }
+          { id: 'sigiriya', nights: 2, reason: 'Ancient Lion Rock Fortress & Pidurangala sunset', hotelTip: 'Jetwing Vil Uyana / Cinnamon Lodge', diningTip: 'Traditional rural Sri Lankan feast' },
+          { id: 'kandy', nights: 1, reason: 'Hill capital & morning scenic train departure', hotelTip: 'Kings Pavilion / Earls Regency', diningTip: 'Empire Cafe Kandy' },
+          { id: 'ella', nights: 2, reason: 'Scenic hill-country train arrival & tea ridges', hotelTip: '98 Acres Resort / Mountain Heavens', diningTip: 'Cafe Chill Ella' },
+          { id: 'yala', nights: 1, reason: 'Dawn private jeep safari for leopards & elephants', hotelTip: 'Cinnamon Wild Yala / Chena Huts', diningTip: 'Outdoor grilled seafood dinner' },
+          { id: 'galle', nights: 1, reason: 'UNESCO Dutch Fort & southern coastline', hotelTip: 'Galle Fort Hotel / Jetwing Lighthouse', diningTip: 'The Tuna & The Crab Dutch Hospital' }
         ];
     var sum = 0;
     var stops = [];
     for (var i = 0; i < base.length; i++) {
       if (sum >= target) break;
       var n = Math.max(1, Math.min(base[i].nights, target - sum));
-      stops.push({ id: base[i].id, nights: n, reason: base[i].reason });
+      stops.push({
+        id: base[i].id,
+        nights: n,
+        reason: base[i].reason,
+        hotelTip: base[i].hotelTip,
+        diningTip: base[i].diningTip
+      });
       sum += n;
     }
     if (sum < target && stops.length) stops[stops.length - 1].nights += (target - sum);
     return {
-      reply: 'Here is a balanced ' + target + '-night Sri Lanka route matched to smooth driving times. Tap the button below to load it into your Trip Planner.',
-      routeTitle: target + '-Night Sri Lanka Route',
+      reply: 'Here is a balanced ' + target + '-night Sri Lanka route matched to smooth driving times. You can tweak nights below or load the full plan into the Trip Planner.',
+      routeTitle: target + '-Night Sri Lanka Signature Route',
       month: isEast ? 'JUL' : 'FEB',
-      stops: stops
+      travelers: 2,
+      pace: 'balanced',
+      stayTier: 'hotels',
+      transport: 'railChauffeur',
+      estimatedUsdPerPerson: target * 160,
+      stops: stops,
+      followUpSuggestions: [
+        'Upgrade to luxury boutique stays',
+        'Swap beach to Mirissa or Hiriketiya',
+        'Add 2 more nights to this route'
+      ]
     };
   }
 
-  function applyRouteToPlanner(stops, month) {
-    if (!Array.isArray(stops) || !stops.length) return;
+  function applyRouteToPlanner(msg) {
+    if (!msg || !Array.isArray(msg.stops) || !msg.stops.length) return;
     var ids = [];
     var nightsMap = {};
     try {
       nightsMap = JSON.parse(localStorage.getItem(NIGHTS_STORAGE_KEY) || '{}') || {};
     } catch (e) { nightsMap = {}; }
 
-    stops.forEach(function (s) {
+    msg.stops.forEach(function (s) {
       if (!s || !s.id) return;
       ids.push(s.id);
       nightsMap[s.id] = Math.min(7, Math.max(1, Number(s.nights) || 2));
     });
 
+    var aiPrefs = {
+      month: msg.month || '',
+      travelers: Number(msg.travelers) > 0 ? Number(msg.travelers) : 0,
+      pace: msg.pace || '',
+      stayTier: msg.stayTier || '',
+      transport: msg.transport || ''
+    };
+
     try {
       localStorage.setItem(ROUTE_STORAGE_KEY, JSON.stringify(ids));
       localStorage.setItem(NIGHTS_STORAGE_KEY, JSON.stringify(nightsMap));
+      localStorage.setItem(AI_PREFS_STORAGE_KEY, JSON.stringify(aiPrefs));
     } catch (e) {}
 
     window.location.href = './plan?ai=1';
   }
 
+  function copyRouteSummary(msg, btnEl) {
+    if (!msg || !Array.isArray(msg.stops) || !msg.stops.length) return;
+    var totalN = msg.stops.reduce(function (a, s) { return a + (Number(s.nights) || 1); }, 0);
+    var lines = [
+      'SEYLOM TRAVELS & TOURS — ' + (msg.routeTitle || (totalN + '-Night Sri Lanka Route')),
+      (msg.month ? 'Best Month: ' + msg.month + ' · ' : '') + totalN + ' Nights' +
+        (msg.estimatedUsdPerPerson ? ' · Est. ~' + formatEstUsd(msg.estimatedUsdPerPerson) + ' / guest' : ''),
+      ''
+    ];
+    msg.stops.forEach(function (s, i) {
+      lines.push((i + 1) + '. ' + resolveStopLabel(s.id) + ' (' + s.nights + 'N) — ' + (s.reason || ''));
+      if (s.hotelTip) lines.push('   Stay: ' + s.hotelTip);
+      if (s.diningTip) lines.push('   Dine: ' + s.diningTip);
+    });
+    lines.push('', 'Plan online: https://seylomlk.com/plan');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lines.join('\n')).then(function () {
+        if (btnEl) {
+          var prev = btnEl.textContent;
+          btnEl.textContent = 'Copied';
+          setTimeout(function () { btnEl.textContent = prev; }, 1600);
+        }
+      });
+    }
+  }
+
+  function adjustMsgStop(msgIdx, stopIdx, delta, removeFlag) {
+    var msg = state.messages[msgIdx];
+    if (!msg || !Array.isArray(msg.stops) || !msg.stops[stopIdx]) return;
+    var oldTotalN = msg.stops.reduce(function (a, s) { return a + (Number(s.nights) || 1); }, 0) || 1;
+    var perNightUsd = msg.estimatedUsdPerPerson ? (msg.estimatedUsdPerPerson / oldTotalN) : 0;
+
+    if (removeFlag) {
+      if (msg.stops.length <= 1) return;
+      msg.stops.splice(stopIdx, 1);
+    } else {
+      var cur = Number(msg.stops[stopIdx].nights) || 1;
+      msg.stops[stopIdx].nights = Math.min(7, Math.max(1, cur + delta));
+    }
+
+    if (perNightUsd > 0) {
+      var newTotalN = msg.stops.reduce(function (a, s) { return a + (Number(s.nights) || 1); }, 0);
+      msg.estimatedUsdPerPerson = Math.round(perNightUsd * newTotalN);
+    }
+    saveSession(true);
+    renderMessages();
+  }
+
   function buildRouteCardHtml(m, idxAttr) {
     var totalN = m.stops.reduce(function (acc, s) { return acc + (Number(s.nights) || 1); }, 0);
+    var guests = Number(m.travelers) > 0 ? Number(m.travelers) : 2;
+    var perGuestStr = m.estimatedUsdPerPerson ? formatEstUsd(m.estimatedUsdPerPerson) : '';
+    var totalGroupStr = m.estimatedUsdPerPerson ? formatEstUsd(m.estimatedUsdPerPerson * guests) : '';
+
+    var estBarHtml = perGuestStr
+      ? '<div class="seylom-ai-estimate-bar">' +
+        '<span>Est. <strong>~' + esc(perGuestStr) + '</strong> / guest</span>' +
+        '<span>Total (' + guests + ' guests): <strong>~' + esc(totalGroupStr) + '</strong></span>' +
+        '</div>'
+      : '';
+
     return (
       '<div class="seylom-ai-route-card">' +
       '<div class="seylom-ai-route-card__head">' +
       '<span class="seylom-ai-route-card__title">' + esc(m.routeTitle || 'Suggested Sri Lanka Route') + '</span>' +
       '<span class="seylom-ai-route-card__meta">' + totalN + 'N' + (m.month ? ' · ' + esc(m.month) : '') + '</span>' +
       '</div>' +
+      estBarHtml +
       '<ul class="seylom-ai-route-stops">' +
       m.stops.map(function (s, sIdx) {
-        return '<li><strong>' + (sIdx + 1) + '. ' + esc(resolveStopLabel(s.id)) + ' · ' + esc(s.nights) + (Number(s.nights) === 1 ? ' night' : ' nights') + '</strong>' +
-          (s.reason ? '<span>' + esc(s.reason) + '</span>' : '') + '</li>';
+        return (
+          '<li>' +
+          '<div class="seylom-ai-stop-top">' +
+          '<strong>' + (sIdx + 1) + '. ' + esc(resolveStopLabel(s.id)) + ' · ' + esc(s.nights) + 'N</strong>' +
+          '<div class="seylom-ai-stop-ctrls">' +
+          '<button type="button" class="seylom-ai-mini-btn" data-ai-adj="-1" data-msg-idx="' + idxAttr + '" data-stop-idx="' + sIdx + '" aria-label="Fewer nights">&minus;</button>' +
+          '<button type="button" class="seylom-ai-mini-btn" data-ai-adj="1" data-msg-idx="' + idxAttr + '" data-stop-idx="' + sIdx + '" aria-label="More nights">+</button>' +
+          (m.stops.length > 1 ? '<button type="button" class="seylom-ai-mini-btn" data-ai-rm="1" data-msg-idx="' + idxAttr + '" data-stop-idx="' + sIdx + '" aria-label="Remove stop">&times;</button>' : '') +
+          '</div></div>' +
+          (s.reason ? '<span>' + esc(s.reason) + '</span>' : '') +
+          ((s.hotelTip || s.diningTip)
+            ? '<div class="seylom-ai-stop-tips">' +
+              (s.hotelTip ? '<div>Stay: ' + esc(s.hotelTip) + '</div>' : '') +
+              (s.diningTip ? '<div>Dine: ' + esc(s.diningTip) + '</div>' : '') +
+              '</div>'
+            : '') +
+          '</li>'
+        );
       }).join('') +
       '</ul>' +
-      '<button type="button" class="seylom-ai-apply-btn" data-ai-apply="' + idxAttr + '">Load Route into Trip Planner &rarr;</button>' +
+      '<div class="seylom-ai-card-actions">' +
+      '<button type="button" class="seylom-ai-apply-btn" data-ai-apply="' + idxAttr + '">Load Full Plan into Trip Planner &rarr;</button>' +
+      '<button type="button" class="seylom-ai-copy-btn" data-ai-copy="' + idxAttr + '">Copy</button>' +
+      '</div>' +
       '</div>'
     );
   }
 
+  function bindCardControls(container) {
+    if (!container) return;
+    container.querySelectorAll('[data-ai-apply]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = Number(btn.getAttribute('data-ai-apply'));
+        applyRouteToPlanner(state.messages[idx]);
+      });
+    });
+    container.querySelectorAll('[data-ai-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = Number(btn.getAttribute('data-ai-copy'));
+        copyRouteSummary(state.messages[idx], btn);
+      });
+    });
+    container.querySelectorAll('[data-ai-adj]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        adjustMsgStop(
+          Number(btn.getAttribute('data-msg-idx')),
+          Number(btn.getAttribute('data-stop-idx')),
+          Number(btn.getAttribute('data-ai-adj')),
+          false
+        );
+      });
+    });
+    container.querySelectorAll('[data-ai-rm]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        adjustMsgStop(
+          Number(btn.getAttribute('data-msg-idx')),
+          Number(btn.getAttribute('data-stop-idx')),
+          0,
+          true
+        );
+      });
+    });
+    container.querySelectorAll('[data-ai-followup]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        sendMessage(btn.getAttribute('data-ai-followup'));
+      });
+    });
+  }
+
+  function updateMobileTabCount(latestIdx) {
+    var badge = document.getElementById('ai-tab-count');
+    if (!badge) return;
+    if (latestIdx === -1) {
+      badge.hidden = true;
+      return;
+    }
+    var count = state.messages[latestIdx].stops.length;
+    badge.textContent = String(count);
+    badge.hidden = !count;
+  }
+
   function renderAsidePreview() {
     var aside = document.getElementById('seylom-ai-live-route');
+    var latestIdx = getLatestRouteMsgIndex();
+    updateMobileTabCount(latestIdx);
     if (!aside) return;
-    var latestIdx = -1;
-    for (var i = state.messages.length - 1; i >= 0; i--) {
-      if (state.messages[i] && state.messages[i].role === 'bot' && Array.isArray(state.messages[i].stops) && state.messages[i].stops.length) {
-        latestIdx = i;
-        break;
-      }
-    }
+
     if (latestIdx === -1) {
       aside.innerHTML =
         '<span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.35rem;">LIVE ROUTE DRAFT</span>' +
         '<h2 class="display-serif" style="font-size:1.3rem; margin:0 0 0.5rem;">Your AI Route Blueprint</h2>' +
-        '<p style="margin:0; font-size:0.86rem; color:var(--ink-secondary); line-height:1.55;">Ask for an itinerary on the left (in English, Sinhala, or any language) — your suggested Sri Lanka stops and nights will appear here, ready to load straight into the Trip Planner.</p>';
+        '<p style="margin:0; font-size:0.86rem; color:var(--ink-secondary); line-height:1.55;">Ask for an itinerary or tap Quick Build — your suggested Sri Lanka stops, hotel &amp; dining tips, and live multi-currency estimate will appear here, ready to fine-tune and load into the Trip Planner.</p>';
       return;
     }
     var msg = state.messages[latestIdx];
     aside.innerHTML =
       '<span class="mono-label" style="color:var(--accent-tea); display:block; margin-bottom:0.35rem;">LATEST AI ROUTE</span>' +
       buildRouteCardHtml(msg, latestIdx);
-    var btn = aside.querySelector('[data-ai-apply]');
-    if (btn) {
-      btn.addEventListener('click', function () {
-        applyRouteToPlanner(msg.stops, msg.month);
-      });
-    }
+    bindCardControls(aside);
   }
 
   function renderMessages() {
     var box = document.getElementById('seylom-ai-messages');
     if (!box) return;
+    var lastIdx = state.messages.length - 1;
     var html = state.messages.map(function (m, idx) {
       if (m.role === 'user') {
         return '<div class="seylom-ai-msg seylom-ai-msg--user">' + esc(m.text) + '</div>';
       }
       var routeHtml = (Array.isArray(m.stops) && m.stops.length) ? buildRouteCardHtml(m, idx) : '';
-      return '<div class="seylom-ai-msg seylom-ai-msg--bot">' + esc(m.text) + routeHtml + '</div>';
+      var followHtml = (!state.sending && idx === lastIdx && Array.isArray(m.followUpSuggestions) && m.followUpSuggestions.length)
+        ? '<div class="seylom-ai-followups">' +
+          m.followUpSuggestions.map(function (f) {
+            return '<button type="button" class="seylom-ai-followup-btn" data-ai-followup="' + esc(f) + '">' + esc(f) + ' &rarr;</button>';
+          }).join('') +
+          '</div>'
+        : '';
+      return '<div class="seylom-ai-msg seylom-ai-msg--bot">' + esc(m.text) + routeHtml + followHtml + '</div>';
     }).join('');
 
     if (state.sending) {
-      html += '<div class="seylom-ai-msg seylom-ai-msg--bot seylom-ai-typing">Designing your Sri Lanka route...</div>';
+      html += '<div class="seylom-ai-msg seylom-ai-msg--bot seylom-ai-typing">Designing your Sri Lanka route, stays &amp; estimate...</div>';
     }
     box.innerHTML = html;
     box.scrollTop = box.scrollHeight;
 
-    box.querySelectorAll('[data-ai-apply]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var idx = Number(btn.getAttribute('data-ai-apply'));
-        var msg = state.messages[idx];
-        if (msg && Array.isArray(msg.stops)) {
-          applyRouteToPlanner(msg.stops, msg.month);
-        }
-      });
-    });
+    bindCardControls(box);
 
     var sendBtn = document.getElementById('seylom-ai-send');
     if (sendBtn) sendBtn.disabled = state.sending;
     renderAsidePreview();
   }
 
+  function setMobileView(view) {
+    state.mobileView = view === 'route' ? 'route' : 'chat';
+    var studio = document.getElementById('ai-studio');
+    if (studio) studio.setAttribute('data-mobile-view', state.mobileView);
+    document.querySelectorAll('[data-ai-view]').forEach(function (tab) {
+      var active = tab.getAttribute('data-ai-view') === state.mobileView;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
   function sendMessage(rawText) {
     var text = String(rawText || '').trim();
     if (!text || state.sending) return;
 
+    setMobileView('chat');
+    var qb = document.getElementById('ai-quick-builder');
+    var qbToggle = document.getElementById('seylom-ai-builder-toggle');
+    if (qb && !qb.hidden) {
+      qb.hidden = true;
+      if (qbToggle) qbToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    var contextStops = getCurrentContextStops();
     state.messages.push({ role: 'user', text: text });
     state.sending = true;
     saveSession();
@@ -296,7 +501,8 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         message: text,
-        previousInteractionId: state.interactionId || ''
+        previousInteractionId: state.interactionId || '',
+        currentStops: contextStops
       })
     })
       .then(function (res) {
@@ -311,7 +517,13 @@
           text: data.reply || 'Here is a suggested Sri Lanka route.',
           routeTitle: data.routeTitle || '',
           month: data.month || '',
-          stops: Array.isArray(data.stops) ? data.stops : []
+          travelers: data.travelers || 0,
+          pace: data.pace || '',
+          stayTier: data.stayTier || '',
+          transport: data.transport || '',
+          estimatedUsdPerPerson: data.estimatedUsdPerPerson || 0,
+          stops: Array.isArray(data.stops) ? data.stops : [],
+          followUpSuggestions: Array.isArray(data.followUpSuggestions) ? data.followUpSuggestions : []
         });
       })
       .catch(function () {
@@ -321,7 +533,13 @@
           text: fb.reply,
           routeTitle: fb.routeTitle,
           month: fb.month,
-          stops: fb.stops
+          travelers: fb.travelers,
+          pace: fb.pace,
+          stayTier: fb.stayTier,
+          transport: fb.transport,
+          estimatedUsdPerPerson: fb.estimatedUsdPerPerson,
+          stops: fb.stops,
+          followUpSuggestions: fb.followUpSuggestions
         });
       })
       .finally(function () {
@@ -331,8 +549,48 @@
       });
   }
 
+  function bindQuickBuilder() {
+    var toggle = document.getElementById('seylom-ai-builder-toggle');
+    var panel = document.getElementById('ai-quick-builder');
+    var submit = document.getElementById('ai-qb-submit');
+    if (!toggle || !panel) return;
+
+    toggle.addEventListener('click', function () {
+      var nextOpen = panel.hidden;
+      panel.hidden = !nextOpen;
+      toggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    });
+
+    panel.querySelectorAll('[data-qb-group]').forEach(function (grp) {
+      grp.querySelectorAll('.ai-qb-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          grp.querySelectorAll('.ai-qb-pill').forEach(function (p) { p.classList.remove('is-active'); });
+          pill.classList.add('is-active');
+        });
+      });
+    });
+
+    if (submit) {
+      submit.addEventListener('click', function () {
+        var parts = ['Design a Sri Lanka route for'];
+        panel.querySelectorAll('[data-qb-group]').forEach(function (grp) {
+          var act = grp.querySelector('.ai-qb-pill.is-active');
+          if (act) parts.push(act.getAttribute('data-qb-val'));
+        });
+        sendMessage(parts.join(' '));
+      });
+    }
+  }
+
   function mountDedicatedAiPage() {
     loadSession();
+    bindQuickBuilder();
+
+    document.querySelectorAll('[data-ai-view]').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        setMobileView(tab.getAttribute('data-ai-view'));
+      });
+    });
 
     var startersBox = document.getElementById('seylom-ai-starters');
     if (startersBox) {
@@ -350,6 +608,7 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         resetWelcome(true);
+        setMobileView('chat');
         renderMessages();
       });
     }
@@ -362,6 +621,10 @@
         if (input) sendMessage(input.value);
       });
     }
+
+    window.addEventListener('serendib:currency-change', function () {
+      renderMessages();
+    });
 
     renderMessages();
 
