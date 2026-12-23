@@ -11,7 +11,7 @@
   if (!EXTRAS) return;
 
   var CURRENCY_STORAGE_KEY = 'serendib_currency_v1';
-  var RATES_CACHE_KEY = 'serendib_fx_rates_v2';
+  var RATES_CACHE_KEY = 'serendib_fx_rates_v3';
   var WEATHER_CACHE_PREFIX = 'serendib_wx_v1_';
 
   var state = {
@@ -118,8 +118,8 @@
         var cached = JSON.parse(localStorage.getItem(RATES_CACHE_KEY) || 'null');
         if (cached && cached.ts && cached.rates) {
           applyRatesMap(cached.rates, cached.ts);
-          // Still fetch fresh rates if cache is older than 15 minutes
-          if (Date.now() - cached.ts < 15 * 60 * 1000) {
+          // Still fetch fresh rates if cache is older than 3 minutes
+          if (Date.now() - cached.ts < 3 * 60 * 1000) {
             onCurrencyUpdated();
             return;
           }
@@ -129,20 +129,27 @@
 
     if (typeof fetch !== 'function') return;
 
-    fetch('https://open.er-api.com/v6/latest/USD')
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('primary fx failed')); })
+    fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('realtime fx failed')); })
       .then(function (json) {
-        if (!json || !json.rates) throw new Error('invalid fx payload');
-        saveAndApplyLiveRates(json.rates);
+        if (!json || !json.data || !json.data.rates) throw new Error('invalid realtime fx');
+        saveAndApplyLiveRates(json.data.rates);
       })
       .catch(function () {
-        // Secondary live FX fallback (ECB / Frankfurter)
-        fetch('https://api.frankfurter.dev/v1/latest?base=USD')
-          .then(function (r) { return r.ok ? r.json() : null; })
+        fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('primary fx failed')); })
           .then(function (json) {
-            if (json && json.rates) saveAndApplyLiveRates(json.rates);
+            if (!json || !json.rates) throw new Error('invalid fx payload');
+            saveAndApplyLiveRates(json.rates);
           })
-          .catch(function () {});
+          .catch(function () {
+            fetch('https://api.frankfurter.dev/v1/latest?base=USD')
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (json) {
+                if (json && json.rates) saveAndApplyLiveRates(json.rates);
+              })
+              .catch(function () {});
+          });
       });
   }
 
@@ -159,8 +166,9 @@
 
   function applyRatesMap(ratesObj, ts) {
     Object.keys(state.rates).forEach(function (code) {
-      if (typeof ratesObj[code] === 'number' && ratesObj[code] > 0) {
-        state.rates[code].rate = ratesObj[code];
+      var num = Number(ratesObj[code]);
+      if (Number.isFinite(num) && num > 0) {
+        state.rates[code].rate = num;
       }
     });
     state.fxLive = true;
@@ -168,7 +176,7 @@
   }
 
   function getFxStatusLine() {
-    var lkr = (state.rates.LKR && state.rates.LKR.rate) ? state.rates.LKR.rate.toFixed(1) : '298.0';
+    var lkr = (state.rates.LKR && state.rates.LKR.rate) ? state.rates.LKR.rate.toFixed(2) : '333.50';
     if (!state.fxLive) return 'FX · 1 USD ≈ Rs ' + lkr;
     var mins = Math.max(0, Math.round((Date.now() - state.fxUpdatedTs) / 60000));
     var ago = mins <= 1 ? 'live now' : (mins + 'm ago');
