@@ -458,6 +458,71 @@
 }
 
 /* Tool 5: Show-to-Waiter Allergy & Dietary Flashcards */
+.dietary-composer {
+  margin-bottom: 1.15rem;
+  padding: 1.05rem 1.15rem;
+  border-radius: 16px;
+  border: 1px solid rgba(47, 110, 98, 0.28);
+  background: rgba(47, 110, 98, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.dietary-composer__hint {
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.dietary-composer__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.dietary-composer__input {
+  flex: 1 1 260px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.6rem 0.9rem;
+  border-radius: 11px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-cream);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.dietary-composer__input:focus {
+  outline: 2px solid var(--accent-tea);
+  outline-offset: 1px;
+}
+
+.dietary-composer__btn {
+  min-height: 46px;
+  white-space: nowrap;
+  justify-content: center;
+}
+
+.dietary-composer__status {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  min-height: 1.1em;
+}
+
+.dietary-composer__status.is-success {
+  color: #1f5349;
+  font-weight: 600;
+}
+
+.dietary-composer__status.is-error {
+  color: #a33c2c;
+  font-weight: 600;
+}
+
 .dietary-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -475,6 +540,62 @@
   flex-direction: column;
   gap: 0.4rem;
   transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.dietary-card--custom {
+  border-color: rgba(47, 110, 98, 0.45);
+  background: rgba(47, 110, 98, 0.04);
+}
+
+.dietary-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.dietary-card__badge {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(47, 110, 98, 0.14);
+  color: #1f5349;
+  font-weight: 600;
+}
+
+.dietary-card__remove {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--ink-secondary);
+  background: rgba(0, 0, 0, 0.06);
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.dietary-card__remove:hover {
+  background: rgba(163, 60, 44, 0.16);
+  color: #a33c2c;
+}
+
+.dietary-card__orig {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  font-style: italic;
+}
+
+.dietary-modal__orig {
+  margin: -0.45rem 0 0.75rem;
+  font-size: 0.88rem;
+  color: #5b6963;
+  font-style: italic;
 }
 
 .dietary-card:hover {
@@ -625,4 +746,20 @@
     text-align: left;
     width: 100%;
   }
+  .dietary-composer__btn {
+    width: 100%;
+  }
+}
+
+[data-theme="dark"] .dietary-card__badge {
+  background: rgba(114, 196, 178, 0.18);
+  color: #9ae0cf;
+}
+
+[data-theme="dark"] .dietary-composer__status.is-success {
+  color: #8ee0cb;
+}
+
+[data-theme="dark"] .dietary-card__remove {
+  background: rgba(255, 255, 255, 0.1);
 }

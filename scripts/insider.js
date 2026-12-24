@@ -384,6 +384,33 @@
     }
   ];
 
+  var CUSTOM_DIETARY_KEY = 'seylom_custom_allergy_cards_v1';
+
+  function getTranslateEndpoint() {
+    var host = (window.location && window.location.hostname) || '';
+    if (host === 'seylomlk.com' || host === 'www.seylomlk.com') {
+      return '/api/translate-allergy-card';
+    }
+    return 'https://seylomlk.com/api/translate-allergy-card';
+  }
+
+  function loadCustomDietaryCards() {
+    try {
+      var raw = localStorage.getItem(CUSTOM_DIETARY_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter(function (c) { return c && c.si; }) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveCustomDietaryCards(cards) {
+    try {
+      localStorage.setItem(CUSTOM_DIETARY_KEY, JSON.stringify(cards.slice(0, 20)));
+    } catch (_) {}
+  }
+
   function openDietaryFullscreen(card) {
     var backdrop = document.getElementById('dietary-modal-backdrop');
     if (!backdrop) {
@@ -394,6 +421,7 @@
         '<div class="dietary-modal" role="dialog" aria-modal="true" aria-label="Show to Waiter Card">' +
         '<div class="dietary-modal__kicker">SHOW THIS SCREEN TO YOUR WAITER</div>' +
         '<div class="dietary-modal__title" id="dm-en"></div>' +
+        '<div class="dietary-modal__orig" id="dm-orig"></div>' +
         '<div class="dietary-modal__si" id="dm-si"></div>' +
         '<div class="dietary-modal__ta" id="dm-ta"></div>' +
         '<button type="button" class="btn btn--primary" id="dm-close" style="min-width:140px; justify-content:center;">Close Card</button>' +
@@ -403,31 +431,148 @@
         if (e.target === backdrop || (e.target && e.target.id === 'dm-close')) backdrop.hidden = true;
       });
     }
-    document.getElementById('dm-en').textContent = card.en;
-    document.getElementById('dm-si').textContent = card.si;
-    document.getElementById('dm-ta').textContent = card.ta;
+    document.getElementById('dm-en').textContent = card.en || '';
+    var origEl = document.getElementById('dm-orig');
+    if (origEl) {
+      if (card.original && card.original !== card.en) {
+        origEl.textContent = card.original;
+        origEl.hidden = false;
+      } else {
+        origEl.textContent = '';
+        origEl.hidden = true;
+      }
+    }
+    document.getElementById('dm-si').textContent = card.si || '';
+    var taEl = document.getElementById('dm-ta');
+    if (taEl) {
+      taEl.textContent = card.ta || '';
+      taEl.hidden = !card.ta;
+    }
     backdrop.hidden = false;
   }
 
   function renderDietaryPanel(panel) {
     panel.innerHTML =
-      '<p class="insider-panel__lead">Tap any card below to expand it full-screen in large Sinhala and Tamil text so you can show it directly to restaurant staff anywhere in Sri Lanka (including noting Maldive fish / umbalakada for vegans).</p>' +
-      '<div class="dietary-grid">' +
-      DIETARY_CARDS.map(function (c, i) {
-        return '<button type="button" class="dietary-card" data-diet-idx="' + i + '">' +
+      '<p class="insider-panel__lead">Tap any card below to expand it full-screen in large Sinhala text so you can show it directly to restaurant staff anywhere in Sri Lanka. You can also add your own custom request in <strong>any language</strong> — it will be translated and displayed in clear Sinhala.</p>' +
+      '<form class="dietary-composer" id="dietary-composer" novalidate>' +
+      '<div class="dietary-composer__head">' +
+      '<span class="insider-card__kicker">CUSTOM WAITER CARD &middot; ANY LANGUAGE &rarr; SINHALA</span>' +
+      '<p class="dietary-composer__hint">Type your allergy, religious diet, or food note in English, French, German, Japanese, Arabic, Russian, or any other language.</p>' +
+      '</div>' +
+      '<div class="dietary-composer__row">' +
+      '<input type="text" id="dietary-custom-input" class="dietary-composer__input" maxlength="220" placeholder="e.g. I am allergic to eggs &amp; sesame / Je suis allergique aux œufs / 卵アレルギーです" aria-label="Enter custom allergy or dietary request in any language">' +
+      '<button type="submit" id="dietary-custom-submit" class="btn btn--primary dietary-composer__btn">Translate to Sinhala &amp; Add</button>' +
+      '</div>' +
+      '<div class="dietary-composer__status" id="dietary-custom-status" role="status" aria-live="polite"></div>' +
+      '</form>' +
+      '<div class="dietary-grid" id="dietary-cards-grid"></div>';
+
+    var grid = panel.querySelector('#dietary-cards-grid');
+    var form = panel.querySelector('#dietary-composer');
+    var input = panel.querySelector('#dietary-custom-input');
+    var submitBtn = panel.querySelector('#dietary-custom-submit');
+    var statusEl = panel.querySelector('#dietary-custom-status');
+
+    function drawCards() {
+      var customCards = loadCustomDietaryCards();
+      var allCards = customCards.map(function (c, idx) {
+        return { card: c, isCustom: true, customIdx: idx };
+      }).concat(DIETARY_CARDS.map(function (c, idx) {
+        return { card: c, isCustom: false, baseIdx: idx };
+      }));
+
+      grid.innerHTML = allCards.map(function (entry, i) {
+        var c = entry.card;
+        var badgeHtml = entry.isCustom
+          ? '<div class="dietary-card__top">' +
+            '<span class="dietary-card__badge">CUSTOM &middot; ' + esc((c.lang || 'AUTO').toUpperCase()) + ' &rarr; SINHALA</span>' +
+            '<span class="dietary-card__remove" role="button" tabindex="0" data-remove-custom="' + entry.customIdx + '" aria-label="Remove custom card">&times;</span>' +
+            '</div>'
+          : '';
+        var origHtml = (entry.isCustom && c.original && c.original !== c.en)
+          ? '<span class="dietary-card__orig">' + esc(c.original) + '</span>'
+          : '';
+        return '<button type="button" class="dietary-card' + (entry.isCustom ? ' dietary-card--custom' : '') + '" data-diet-all="' + i + '">' +
+          badgeHtml +
           '<span class="dietary-card__en">' + esc(c.en) + '</span>' +
+          origHtml +
           '<span class="dietary-card__si">' + esc(c.si) + '</span>' +
-          '<span class="dietary-card__ta">' + esc(c.ta) + '</span>' +
+          (c.ta ? '<span class="dietary-card__ta">' + esc(c.ta) + '</span>' : '') +
           '<span class="dietary-card__cta">Tap to show full screen &rarr;</span>' +
           '</button>';
-      }).join('') +
-      '</div>';
+      }).join('');
 
-    panel.querySelectorAll('[data-diet-idx]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var card = DIETARY_CARDS[Number(btn.getAttribute('data-diet-idx'))];
-        if (card) openDietaryFullscreen(card);
+      grid.querySelectorAll('[data-remove-custom]').forEach(function (rm) {
+        function doRemove(ev) {
+          ev.stopPropagation();
+          ev.preventDefault();
+          var idx = Number(rm.getAttribute('data-remove-custom'));
+          var list = loadCustomDietaryCards();
+          list.splice(idx, 1);
+          saveCustomDietaryCards(list);
+          drawCards();
+          if (statusEl) {
+            statusEl.textContent = 'Custom card removed.';
+            statusEl.className = 'dietary-composer__status';
+          }
+        }
+        rm.addEventListener('click', doRemove);
+        rm.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') doRemove(ev);
+        });
       });
+
+      grid.querySelectorAll('[data-diet-all]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var entry = allCards[Number(btn.getAttribute('data-diet-all'))];
+          if (entry && entry.card) openDietaryFullscreen(entry.card);
+        });
+      });
+    }
+
+    drawCards();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var rawText = (input.value || '').trim();
+      if (!rawText) {
+        statusEl.textContent = 'Please type an allergy or dietary note first.';
+        statusEl.className = 'dietary-composer__status is-error';
+        input.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Translating to Sinhala…';
+      statusEl.textContent = 'Translating your note into clear Sri Lankan Sinhala…';
+      statusEl.className = 'dietary-composer__status';
+
+      fetch(getTranslateEndpoint(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ text: rawText })
+      })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+        .then(function (res) {
+          if (!res.ok || !res.data || !res.data.ok || !res.data.card) {
+            throw new Error((res.data && res.data.error) || 'Translation failed');
+          }
+          var list = loadCustomDietaryCards();
+          list.unshift(res.data.card);
+          saveCustomDietaryCards(list);
+          input.value = '';
+          drawCards();
+          statusEl.textContent = 'Added in Sinhala! Tap your new card below anytime to show it full screen.';
+          statusEl.className = 'dietary-composer__status is-success';
+        })
+        .catch(function (err) {
+          statusEl.textContent = (err && err.message) ? err.message : 'Could not translate right now. Please try again.';
+          statusEl.className = 'dietary-composer__status is-error';
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Translate to Sinhala & Add';
+        });
     });
   }
 
