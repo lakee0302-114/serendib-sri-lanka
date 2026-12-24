@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/main.css?v=25" />
   <link rel="stylesheet" href="./styles/extras.css" />
+  <link rel="stylesheet" href="./styles/insider.css" />
   <link rel="stylesheet" href="./styles/ai-chat.css" />
 </head>
 <body>
@@ -183,6 +184,33 @@
           </div>
         </section>
 
+        <!-- Sri Lanka Insider Suite (7 Exclusive Tourist Tools) -->
+        <section class="insider-suite" id="insider-suite" aria-labelledby="insider-heading">
+          <div class="insider-head">
+            <span class="mono-label insider-head__eyebrow">EXCLUSIVE SRI LANKA INSIDER TOOLS</span>
+            <h2 class="display-serif insider-head__title" id="insider-heading">Plan Like a Local Before You Land</h2>
+            <p class="insider-head__sub">Interactive train seat &amp; booking guides, official ticket fee calculator, realistic road drive times, monthly wildlife radar, Sinhala/Tamil allergy cards, and transparent chauffeur terms.</p>
+          </div>
+
+          <div class="insider-tabs" role="tablist" aria-label="Sri Lanka Insider Tools">
+            <button type="button" role="tab" class="insider-tab is-active" id="insider-tab-train" aria-controls="insider-panel-train" aria-selected="true" data-insider-tab="train">Scenic Train</button>
+            <button type="button" role="tab" class="insider-tab" id="insider-tab-tickets" aria-controls="insider-panel-tickets" aria-selected="false" data-insider-tab="tickets">Ticket Calculator</button>
+            <button type="button" role="tab" class="insider-tab" id="insider-tab-drives" aria-controls="insider-panel-drives" aria-selected="false" data-insider-tab="drives">Drive Times</button>
+            <button type="button" role="tab" class="insider-tab" id="insider-tab-wildlife" aria-controls="insider-panel-wildlife" aria-selected="false" data-insider-tab="wildlife">Wildlife Radar</button>
+            <button type="button" role="tab" class="insider-tab" id="insider-tab-dietary" aria-controls="insider-panel-dietary" aria-selected="false" data-insider-tab="dietary">Allergy Cards</button>
+            <button type="button" role="tab" class="insider-tab" id="insider-tab-chauffeur" aria-controls="insider-panel-chauffeur" aria-selected="false" data-insider-tab="chauffeur">Chauffeur Policy</button>
+            <button type="button" role="tab" class="insider-tab" id="insider-tab-survival" aria-controls="insider-panel-survival" aria-selected="false" data-insider-tab="survival">Apps, SIM &amp; SOS</button>
+          </div>
+
+          <div class="insider-panel" role="tabpanel" id="insider-panel-train" aria-labelledby="insider-tab-train" data-insider-panel="train"></div>
+          <div class="insider-panel" role="tabpanel" id="insider-panel-tickets" aria-labelledby="insider-tab-tickets" data-insider-panel="tickets" hidden></div>
+          <div class="insider-panel" role="tabpanel" id="insider-panel-drives" aria-labelledby="insider-tab-drives" data-insider-panel="drives" hidden></div>
+          <div class="insider-panel" role="tabpanel" id="insider-panel-wildlife" aria-labelledby="insider-tab-wildlife" data-insider-panel="wildlife" hidden></div>
+          <div class="insider-panel" role="tabpanel" id="insider-panel-dietary" aria-labelledby="insider-tab-dietary" data-insider-panel="dietary" hidden></div>
+          <div class="insider-panel" role="tabpanel" id="insider-panel-chauffeur" aria-labelledby="insider-tab-chauffeur" data-insider-panel="chauffeur" hidden></div>
+          <div class="insider-panel" role="tabpanel" id="insider-panel-survival" aria-labelledby="insider-tab-survival" data-insider-panel="survival" hidden></div>
+        </section>
+
         <div class="info-cta-banner">
           <div>
             <span class="mono-label" style="color:var(--accent-brass); display:block; margin-bottom:0.4rem;">SEYLOM ROUTE STUDIO</span>
@@ -251,6 +279,7 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
   <script defer src="./scripts/toolkit.js"></script>
+  <script defer src="./scripts/insider.js"></script>
   <script defer src="./scripts/site-nav.js"></script>
   <script defer src="./scripts/ai-chat.js"></script>
 </body>
