@@ -104,15 +104,20 @@
   gap: 0.45rem;
 }
 
-.insider-card--dark {
+.insider-card.insider-card--dark {
   background: #163029;
   color: #f6f2e9;
   border-color: rgba(199, 162, 96, 0.35);
 }
 
-.insider-card--dark p,
-.insider-card--dark li {
-  color: rgba(246, 242, 233, 0.84);
+.insider-card.insider-card--dark h3,
+.insider-card.insider-card--dark strong {
+  color: #ffffff;
+}
+
+.insider-card.insider-card--dark p,
+.insider-card.insider-card--dark li {
+  color: rgba(246, 242, 233, 0.9);
 }
 
 .insider-card__kicker {
@@ -123,8 +128,8 @@
   color: var(--accent-tea);
 }
 
-.insider-card--dark .insider-card__kicker {
-  color: #d8b36a;
+.insider-card.insider-card--dark .insider-card__kicker {
+  color: #e2be76;
 }
 
 .insider-card h3 {
