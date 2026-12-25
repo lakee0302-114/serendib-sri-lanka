@@ -547,15 +547,33 @@
       statusEl.textContent = 'Translating your note into clear Sri Lankan Sinhala…';
       statusEl.className = 'dietary-composer__status';
 
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timerId = controller ? setTimeout(function () { controller.abort(); }, 35000) : null;
+
       fetch(getTranslateEndpoint(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ text: rawText })
+        body: JSON.stringify({ text: rawText }),
+        signal: controller ? controller.signal : undefined
       })
-        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+        .then(function (r) {
+          return r.text().then(function (txt) {
+            var parsed = null;
+            try { parsed = txt ? JSON.parse(txt) : null; } catch (_) {}
+            return { ok: r.ok, status: r.status, data: parsed };
+          });
+        })
         .then(function (res) {
           if (!res.ok || !res.data || !res.data.ok || !res.data.card) {
-            throw new Error((res.data && res.data.error) || 'Translation failed');
+            var errMsg = 'Could not translate right now. Please try again.';
+            if (res.data && typeof res.data.error === 'string') {
+              errMsg = res.data.error;
+            } else if (res.data && res.data.error && typeof res.data.error.message === 'string') {
+              errMsg = res.data.error.message;
+            } else if (res.status === 504 || res.status === 502) {
+              errMsg = 'Server took too long to respond. Please tap Translate again.';
+            }
+            throw new Error(errMsg);
           }
           var list = loadCustomDietaryCards();
           list.unshift(res.data.card);
@@ -566,10 +584,17 @@
           statusEl.className = 'dietary-composer__status is-success';
         })
         .catch(function (err) {
-          statusEl.textContent = (err && err.message) ? err.message : 'Could not translate right now. Please try again.';
+          var msg = 'Could not translate right now. Please try again.';
+          if (err && err.name === 'AbortError') {
+            msg = 'Request timed out. Please tap Translate again.';
+          } else if (err && typeof err.message === 'string' && err.message !== '[object Object]') {
+            msg = err.message;
+          }
+          statusEl.textContent = msg;
           statusEl.className = 'dietary-composer__status is-error';
         })
         .finally(function () {
+          if (timerId) clearTimeout(timerId);
           submitBtn.disabled = false;
           submitBtn.textContent = 'Translate to Sinhala & Add';
         });

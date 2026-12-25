@@ -74,7 +74,8 @@ module.exports = async function handler(req, res) {
       input: `Translate this traveler dining/allergy note into Sri Lankan Sinhala and Tamil:\n${text}`,
       system_instruction: SYSTEM_INSTRUCTION,
       generation_config: {
-        thinking_level: 'low'
+        thinking_level: 'minimal',
+        max_output_tokens: 300
       },
       response_format: {
         type: 'text',
