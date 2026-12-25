@@ -49,10 +49,11 @@
 }
 
 .currency-popover {
-  position: absolute;
-  top: calc(100% + 0.55rem);
-  right: 0;
-  min-width: 268px;
+  position: fixed;
+  top: 66px;
+  right: 16px;
+  min-width: 276px;
+  max-width: calc(100vw - 24px);
   max-height: min(76dvh, 520px);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -60,12 +61,12 @@
   color: var(--ink-primary);
   border: 1px solid var(--hairline-strong);
   border-radius: 16px;
-  padding: 0.5rem;
-  box-shadow: var(--shadow-elevated);
-  z-index: 940;
+  padding: 0.55rem;
+  box-shadow: 0 22px 54px rgba(10, 20, 16, 0.28);
+  z-index: 9999;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.22rem;
+  gap: 0.24rem;
 }
 
 .currency-popover[hidden] {
@@ -73,22 +74,15 @@
 }
 
 @media (max-width: 639px) {
-  .currency-wrap {
-    position: static;
-  }
-
   .currency-popover {
-    position: fixed;
-    top: calc(var(--header-h, 64px) + 0.35rem);
-    left: 0.75rem;
-    right: 0.75rem;
+    left: 12px;
+    right: 12px;
     min-width: 0;
     max-width: none;
     max-height: min(74dvh, 470px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.35rem;
     padding: 0.65rem;
-    box-shadow: 0 22px 54px rgba(10, 20, 16, 0.28);
   }
 
   .currency-popover .currency-fx-bar {

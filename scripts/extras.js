@@ -286,17 +286,31 @@
     });
   }
 
+  function positionCurrencyPopover(trigger, popover) {
+    if (!trigger || !popover) return;
+    var rect = trigger.getBoundingClientRect();
+    var topPx = Math.max(54, Math.round(rect.bottom + 8));
+    popover.style.top = topPx + 'px';
+    if (window.innerWidth <= 639) {
+      popover.style.left = '12px';
+      popover.style.right = '12px';
+    } else {
+      popover.style.left = 'auto';
+      var rightPx = Math.max(12, Math.round(window.innerWidth - rect.right));
+      popover.style.right = rightPx + 'px';
+    }
+  }
+
   function initCurrencySwitcher() {
     mountMobileMenuCurrencyBar();
     mountPhoneQuickCurrencyBar();
     var actions = document.querySelector('.header-actions');
     var trigger = document.getElementById('currency-trigger');
     var popover = document.getElementById('currency-popover');
-    var wrap = trigger ? trigger.closest('.currency-wrap') : null;
 
     if (!trigger && actions) {
       var curObj = state.rates[state.currency] || state.rates.USD || { symbol: '$', code: 'USD' };
-      wrap = document.createElement('div');
+      var wrap = document.createElement('div');
       wrap.className = 'currency-wrap';
       wrap.innerHTML =
         '<button type="button" class="icon-pill-btn currency-pill-btn" id="currency-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="currency-popover" aria-label="Select currency" title="Real-Time Currency Converter">' +
@@ -304,8 +318,7 @@
         '<span class="currency-pill-sym" id="currency-sym">' + esc(String(curObj.symbol || '$').trim()) + '</span>' +
         '<span id="currency-badge">' + esc(state.currency) + '</span>' +
         '<svg class="currency-pill-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
-        '</button>' +
-        '<div class="currency-popover" id="currency-popover" role="menu" aria-label="Currency Selector" hidden></div>';
+        '</button>';
 
       var langWrap = actions.querySelector('.lang-wrap');
       if (langWrap && langWrap.parentNode === actions) {
@@ -314,33 +327,97 @@
         actions.insertBefore(wrap, actions.firstChild);
       }
       trigger = document.getElementById('currency-trigger');
-      popover = document.getElementById('currency-popover');
     }
 
-    if (!trigger || !popover || trigger.dataset.bound) return;
-    trigger.dataset.bound = '1';
+    if (!popover) {
+      popover = document.createElement('div');
+      popover.className = 'currency-popover';
+      popover.id = 'currency-popover';
+      popover.setAttribute('role', 'menu');
+      popover.setAttribute('aria-label', 'Currency Selector');
+      popover.hidden = true;
+    }
+
+    // Portal popover directly to document.body so header backdrop-filter / z-index never traps or clips it
+    if (popover.parentNode !== document.body) {
+      document.body.appendChild(popover);
+    }
+
+    if (!trigger || document.documentElement.dataset.currencyDelegated) {
+      updateCurrencyHeaderBadge();
+      renderCurrencyOptions(popover);
+      return;
+    }
+    document.documentElement.dataset.currencyDelegated = '1';
+
     updateCurrencyHeaderBadge();
     renderCurrencyOptions(popover);
 
-    trigger.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = popover.hidden;
-      popover.hidden = !open;
-      trigger.setAttribute('aria-expanded', String(open));
-      if (open) renderCurrencyOptions(popover);
-    });
+    function openOrTogglePopover(btn) {
+      var pop = document.getElementById('currency-popover');
+      if (!pop || !btn) return;
+      var langPop = document.getElementById('lang-popover');
+      var langTrig = document.getElementById('lang-trigger');
+      if (langPop && !langPop.hidden) {
+        langPop.hidden = true;
+        if (langTrig) langTrig.setAttribute('aria-expanded', 'false');
+      }
+      var willOpen = pop.hidden;
+      if (willOpen) {
+        renderCurrencyOptions(pop);
+        positionCurrencyPopover(btn, pop);
+        pop.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        pop.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
 
     document.addEventListener('click', function (e) {
-      if (!popover.hidden && !wrap.contains(e.target)) {
-        popover.hidden = true;
-        trigger.setAttribute('aria-expanded', 'false');
+      var trigBtn = e.target && e.target.closest ? e.target.closest('#currency-trigger') : null;
+      if (trigBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        openOrTogglePopover(trigBtn);
+        return;
+      }
+      var moreBtn = e.target && e.target.closest ? e.target.closest('#phone-cur-more') : null;
+      if (moreBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        var mainTrig = document.getElementById('currency-trigger') || moreBtn;
+        var pop = document.getElementById('currency-popover');
+        if (pop) {
+          renderCurrencyOptions(pop);
+          positionCurrencyPopover(mainTrig, pop);
+          pop.hidden = false;
+          if (mainTrig.id === 'currency-trigger') mainTrig.setAttribute('aria-expanded', 'true');
+        }
+        return;
+      }
+      var popEl = document.getElementById('currency-popover');
+      var mainBtn = document.getElementById('currency-trigger');
+      if (popEl && !popEl.hidden && !popEl.contains(e.target)) {
+        popEl.hidden = true;
+        if (mainBtn) mainBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      var popEl = document.getElementById('currency-popover');
+      var mainBtn = document.getElementById('currency-trigger');
+      if (popEl && !popEl.hidden && mainBtn) {
+        positionCurrencyPopover(mainBtn, popEl);
       }
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !popover.hidden) {
-        popover.hidden = true;
-        trigger.setAttribute('aria-expanded', 'false');
+      var popEl = document.getElementById('currency-popover');
+      var mainBtn = document.getElementById('currency-trigger');
+      if (e.key === 'Escape' && popEl && !popEl.hidden) {
+        popEl.hidden = true;
+        if (mainBtn) mainBtn.setAttribute('aria-expanded', 'false');
       }
     });
   }
@@ -373,7 +450,8 @@
     }
 
     popover.querySelectorAll('[data-pick-currency]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
         state.currency = btn.dataset.pickCurrency;
         try { localStorage.setItem(CURRENCY_STORAGE_KEY, state.currency); } catch (e) {}
         updateCurrencyHeaderBadge();
@@ -1470,7 +1548,7 @@
   function initPwa() {
     if ('serviceWorker' in navigator && window.location.protocol.indexOf('http') === 0) {
       var hadController = Boolean(navigator.serviceWorker.controller);
-      navigator.serviceWorker.register('./sw.js?v=58', { updateViaCache: 'none' })
+      navigator.serviceWorker.register('./sw.js?v=59', { updateViaCache: 'none' })
         .then(function (reg) {
           if (reg && typeof reg.update === 'function') reg.update();
           if (reg && reg.waiting) reg.waiting.postMessage('SKIP_WAITING');
@@ -1491,8 +1569,8 @@
       navigator.serviceWorker.addEventListener('controllerchange', function () {
         if (!hadController) return;
         try {
-          if (sessionStorage.getItem('seylom_sw_reloaded_v58')) return;
-          sessionStorage.setItem('seylom_sw_reloaded_v58', '1');
+          if (sessionStorage.getItem('seylom_sw_reloaded_v59')) return;
+          sessionStorage.setItem('seylom_sw_reloaded_v59', '1');
         } catch (e) {}
         window.location.reload();
       });
