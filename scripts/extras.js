@@ -1548,7 +1548,7 @@
   function initPwa() {
     if ('serviceWorker' in navigator && window.location.protocol.indexOf('http') === 0) {
       var hadController = Boolean(navigator.serviceWorker.controller);
-      navigator.serviceWorker.register('./sw.js?v=59', { updateViaCache: 'none' })
+      navigator.serviceWorker.register('./sw.js?v=60', { updateViaCache: 'none' })
         .then(function (reg) {
           if (reg && typeof reg.update === 'function') reg.update();
           if (reg && reg.waiting) reg.waiting.postMessage('SKIP_WAITING');
@@ -1569,8 +1569,8 @@
       navigator.serviceWorker.addEventListener('controllerchange', function () {
         if (!hadController) return;
         try {
-          if (sessionStorage.getItem('seylom_sw_reloaded_v59')) return;
-          sessionStorage.setItem('seylom_sw_reloaded_v59', '1');
+          if (sessionStorage.getItem('seylom_sw_reloaded_v60')) return;
+          sessionStorage.setItem('seylom_sw_reloaded_v60', '1');
         } catch (e) {}
         window.location.reload();
       });
@@ -1752,11 +1752,15 @@
     setStaysTab: setStaysTab
   };
 
-  if (window.SERENDIB_EXTRAS) {
-    window.SERENDIB_EXTRAS.formatPrice = formatPrice;
-    window.SERENDIB_EXTRAS.formatLkrRange = formatLkrRange;
-    window.SERENDIB_EXTRAS.getCurrency = window.SerendibExtras.getCurrency;
-  }
+  try {
+    if (window.SERENDIB_EXTRAS) {
+      window.SERENDIB_EXTRAS = Object.assign({}, window.SERENDIB_EXTRAS, {
+        formatPrice: formatPrice,
+        formatLkrRange: formatLkrRange,
+        getCurrency: window.SerendibExtras.getCurrency
+      });
+    }
+  } catch (e) {}
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
