@@ -984,7 +984,7 @@
           }
           var st = statusLabels[data.status] || data.status || 'Received';
           var quoteStr = (Number(data.quotedPriceUsd) > 0)
-            ? '<div class="track-res-row"><span>Quoted Price</span><strong>$' + Number(data.quotedPriceUsd).toLocaleString('en-US') + ' USD</strong></div>'
+            ? '<div class="track-res-row"><span>Quoted Price</span><strong>' + escapeHtml((window.SerendibExtras && window.SerendibExtras.formatPrice) ? window.SerendibExtras.formatPrice(data.quotedPriceUsd) : ('$' + Number(data.quotedPriceUsd).toLocaleString('en-US') + ' USD')) + '</strong></div>'
             : '';
           trackResult.innerHTML =
             '<div class="track-res-box">' +

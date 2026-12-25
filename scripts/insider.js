@@ -22,10 +22,9 @@
 
   function formatUsdLive(usd) {
     var val = Math.round(Number(usd) || 0);
-    if (window.SERENDIB_EXTRAS && typeof window.SERENDIB_EXTRAS.formatPrice === 'function') {
-      var converted = window.SERENDIB_EXTRAS.formatPrice(val);
-      var cur = window.SERENDIB_EXTRAS.getCurrency ? window.SERENDIB_EXTRAS.getCurrency() : 'USD';
-      return cur === 'USD' ? converted : (converted + ' ($' + val.toLocaleString('en-US') + ' USD)');
+    var api = window.SerendibExtras || window.SERENDIB_EXTRAS;
+    if (api && typeof api.formatPrice === 'function') {
+      return api.formatPrice(val);
     }
     return '$' + val.toLocaleString('en-US') + ' USD';
   }
@@ -145,7 +144,7 @@
           '<input type="checkbox" data-tk-id="' + esc(t.id) + '"' + (on ? ' checked' : '') + ' />' +
           '<div class="ticket-item__body">' +
           '<div class="ticket-item__title"><span>' + esc(t.name) + '</span><span>' + esc(formatUsdLive(lineUsd)) + '</span></div>' +
-          '<div class="ticket-item__sub">' + esc(t.note) + ' · Adult $' + t.adultUsd + (t.jeepUsd ? (' + $' + t.jeepUsd + '/jeep') : '') + '</div>' +
+          '<div class="ticket-item__sub">' + esc(t.note) + ' · Adult ' + esc(formatUsdLive(t.adultUsd)) + (t.jeepUsd ? (' + ' + esc(formatUsdLive(t.jeepUsd)) + '/jeep') : '') + '</div>' +
           '</div></label>'
         );
       }).join('') +
@@ -626,7 +625,7 @@
       '<li><span class="insider-mark insider-mark--no">&times;</span><span><strong>Monument &amp; National Park Tickets:</strong> Paid at official gates (use our Ticket Calculator tab to estimate).</span></li>' +
       '<li><span class="insider-mark insider-mark--no">&times;</span><span><strong>Personal Meals &amp; Drinks:</strong> Lunches, dinners, and drinks outside your hotel meal plan.</span></li>' +
       '<li><span class="insider-mark insider-mark--no">&times;</span><span><strong>Optional Activities:</strong> Whale-watching boats, cooking classes, or spa treatments unless requested in your package.</span></li>' +
-      '<li><span class="insider-mark insider-mark--no">&times;</span><span><strong>Customary Driver Tip:</strong> Voluntary at the end of your trip (typically $10–$15 USD per day for great service).</span></li>' +
+      '<li><span class="insider-mark insider-mark--no">&times;</span><span><strong>Customary Driver Tip:</strong> Voluntary at the end of your trip (typically ' + esc(formatUsdLive(10)) + '–' + esc(formatUsdLive(15)) + ' per day for great service).</span></li>' +
       '</ul>' +
       '</article>' +
       '</div>';
@@ -647,7 +646,7 @@
       '<article class="insider-card">' +
       '<span class="insider-card__kicker">MOBILE DATA &amp; ESIM</span>' +
       '<h3>Dialog &amp; Mobitel at BIA</h3>' +
-      '<p>Official 24/7 <strong>Dialog</strong> and <strong>Mobitel</strong> counters sit right inside the Airport Arrival Lobby. Tourist SIM/eSIM packs (30–50 GB for 30 days) cost roughly $6–$10 USD and activate in 5 minutes with your passport.</p>' +
+      '<p>Official 24/7 <strong>Dialog</strong> and <strong>Mobitel</strong> counters sit right inside the Airport Arrival Lobby. Tourist SIM/eSIM packs (30–50 GB for 30 days) cost roughly ' + esc(formatUsdLive(6)) + '–' + esc(formatUsdLive(10)) + ' and activate in 5 minutes with your passport.</p>' +
       '</article>' +
       '<article class="insider-card">' +
       '<span class="insider-card__kicker">CASH &amp; TEMPLE RULES</span>' +
@@ -705,13 +704,22 @@
     });
 
     window.addEventListener('serendib:currency-change', function () {
-      var tkPanel = root.querySelector('[data-insider-panel="tickets"]');
-      if (tkPanel && tkPanel.dataset.rendered) {
-        renderTicketsPanel(tkPanel);
-      }
+      ['tickets', 'chauffeur', 'survival'].forEach(function (k) {
+        var p = root.querySelector('[data-insider-panel="' + k + '"]');
+        if (p && p.dataset.rendered && RENDERERS[k]) {
+          RENDERERS[k](p);
+        }
+      });
     });
 
-    activate('train');
+    var initialTab = 'train';
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var requested = String(params.get('tool') || '').toLowerCase();
+      if (requested && RENDERERS[requested]) initialTab = requested;
+    } catch (_) {}
+
+    activate(initialTab);
   }
 
   if (document.readyState === 'loading') {

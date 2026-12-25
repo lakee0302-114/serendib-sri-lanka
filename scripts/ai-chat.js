@@ -80,8 +80,9 @@
   function formatEstUsd(usd) {
     var val = Number(usd) || 0;
     if (!val) return '';
-    if (window.SERENDIB_EXTRAS && typeof window.SERENDIB_EXTRAS.formatPrice === 'function') {
-      return window.SERENDIB_EXTRAS.formatPrice(val);
+    var api = window.SerendibExtras || window.SERENDIB_EXTRAS;
+    if (api && typeof api.formatPrice === 'function') {
+      return api.formatPrice(val);
     }
     return '$' + Math.round(val).toLocaleString('en-US');
   }

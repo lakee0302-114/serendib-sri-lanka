@@ -177,13 +177,14 @@
   }
 
   function costLabel(row) {
-    var X = window.SerendibExtras;
+    var X = window.SerendibExtras || window.SERENDIB_EXTRAS;
     if (row.usd) {
-      var usdText = 'USD ' + row.usd[0] + '–' + row.usd[1];
-      if (X && X.getCurrency && X.getCurrency() !== 'USD' && X.formatPrice) {
-        return usdText + ' <span class="toolkit-cost__alt">(' + esc(X.formatPrice(row.usd[0])) + ' – ' + esc(X.formatPrice(row.usd[1])) + ')</span>';
+      if (X && X.formatPrice) {
+        return row.usd[0] === row.usd[1]
+          ? esc(X.formatPrice(row.usd[0]))
+          : esc(X.formatPrice(row.usd[0])) + ' – ' + esc(X.formatPrice(row.usd[1]));
       }
-      return usdText;
+      return 'USD ' + row.usd[0] + '–' + row.usd[1];
     }
     var lkrText = row.lkr[0] === row.lkr[1]
       ? 'Rs ' + fmtLkr(row.lkr[0])
@@ -192,7 +193,7 @@
       var conv = row.lkr[0] === row.lkr[1]
         ? X.formatLkrRange(row.lkr[0], row.lkr[0]).split(' – ')[0]
         : X.formatLkrRange(row.lkr[0], row.lkr[1]);
-      return lkrText + ' <span class="toolkit-cost__alt">(' + esc(conv) + ')</span>';
+      return esc(conv);
     }
     return lkrText;
   }

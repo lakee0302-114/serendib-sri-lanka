@@ -832,6 +832,16 @@
     }).join('');
   }
 
+  function formatGuideUsd(usd) {
+    var num = Number(usd) || 0;
+    if (!num) return '';
+    var api = window.SerendibExtras || window.SERENDIB_EXTRAS;
+    if (api && typeof api.formatPrice === 'function') {
+      return api.formatPrice(num);
+    }
+    return '$' + Math.round(num).toLocaleString('en-US');
+  }
+
   function renderDestinations() {
     if (!dom.atlasGrid) return;
     var all = getOrderedDestinations();
@@ -873,7 +883,7 @@
     dom.atlasGrid.innerHTML = filtered.map(function (dest) {
       var saved = state.savedStopIds.indexOf(dest.id) !== -1;
       var badgeHtml = dest.badge ? '<span class="dest-card__badge">' + escapeHtml(dest.badge) + '</span>' : '';
-      var priceLabel = dest.pricePerNightUsd ? ' · $' + escapeHtml(dest.pricePerNightUsd) + '/nt' : '';
+      var priceLabel = dest.pricePerNightUsd ? ' · ' + escapeHtml(formatGuideUsd(dest.pricePerNightUsd)) + '/nt' : '';
       return (
         '<article class="dest-card" data-dest-id="' + dest.id + '">' +
         '<div class="dest-card__media" data-open-dossier="' + dest.id + '" role="button" tabindex="0" aria-label="' + dest.name + '">' + badgeHtml + '<img src="' + dest.image + '" alt="' + dest.imageAlt + '" loading="lazy" decoding="async" /></div>' +
@@ -1915,7 +1925,7 @@
       '<div><span class="mono-label">' + d.fromColombo + '</span><strong>' + dest.driveFromColombo + '</strong></div>' +
       '<div><span class="mono-label">' + d.primeWindow + '</span><strong>' + dest.bestTime + '</strong></div>' +
       '<div><span class="mono-label">' + d.bestDaylight + '</span><strong>' + dest.daylightWindow + '</strong></div>' +
-      (dest.pricePerNightUsd ? '<div><span class="mono-label">GUIDE RATE</span><strong>$' + escapeHtml(dest.pricePerNightUsd) + ' / night</strong></div>' : '') +
+      (dest.pricePerNightUsd ? '<div><span class="mono-label">GUIDE RATE</span><strong>' + escapeHtml(formatGuideUsd(dest.pricePerNightUsd)) + ' / night</strong></div>' : '') +
       '</div>' +
       '<h3 class="mono-label" style="color:var(--accent-terracotta); margin:0 0 0.5rem;">' + d.highlightsHeading + '</h3>' +
       '<ul class="dossier-list">' + dest.highlights.map(function (item) { return '<li>' + item + '</li>'; }).join('') + '</ul>' +
@@ -3560,7 +3570,7 @@
         '<span class="planner-dest-card__check" aria-hidden="true">' + (selected ? '&#10003;' : (locked ? '&ndash;' : '+')) + '</span>' +
         '</div>' +
         '<div class="planner-dest-card__info">' +
-        '<div class="planner-dest-card__meta"><span>' + dest.number + ' · ' + dest.region + '</span><span>' + getStopNights(dest) + nightsUnit + (dest.pricePerNightUsd ? ' · $' + escapeHtml(dest.pricePerNightUsd) + '/nt' : '') + '</span></div>' +
+        '<div class="planner-dest-card__meta"><span>' + dest.number + ' · ' + dest.region + '</span><span>' + getStopNights(dest) + nightsUnit + (dest.pricePerNightUsd ? ' · ' + escapeHtml(formatGuideUsd(dest.pricePerNightUsd)) + '/nt' : '') + '</span></div>' +
         '<span class="planner-dest-card__name">' + dest.name + '</span>' +
         '</div></button>'
       );
@@ -5736,6 +5746,12 @@
         }
       });
     }
+
+    window.addEventListener('serendib:currency-change', function () {
+      renderDestinations();
+      if (state.planner.open) renderPlannerModal();
+      if (state.activeDossierId && typeof openDossier === 'function') openDossier(state.activeDossierId);
+    });
   }
 
   if (document.readyState === 'loading') {

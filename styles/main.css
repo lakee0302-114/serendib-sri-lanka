@@ -7222,3 +7222,133 @@ section[id],
     scroll-snap-align: start;
   }
 }
+
+/* ==========================================================================
+   Homepage Feature Discovery Hub (.suite-strip)
+   ========================================================================== */
+.suite-strip {
+  padding: clamp(2.1rem, 4vw, 3.2rem) 0;
+  background: var(--bg-cream);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.suite-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.35rem;
+}
+
+.suite-strip__kicker {
+  display: block;
+  color: var(--accent-tea);
+  margin-bottom: 0.28rem;
+}
+
+.suite-strip__title {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.18;
+  color: var(--ink-primary);
+}
+
+.suite-strip__note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  max-width: 34ch;
+}
+
+.suite-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.suite-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding: 1rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-limestone);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.suite-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-tea);
+  box-shadow: 0 10px 24px rgba(18, 36, 30, 0.07);
+}
+
+.suite-card--accent {
+  background: #163029;
+  border-color: rgba(199, 162, 96, 0.38);
+  color: #f6f2e9;
+}
+
+.suite-card--accent p {
+  color: rgba(246, 242, 233, 0.86);
+}
+
+.suite-card__num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-tea);
+}
+
+.suite-card--accent .suite-card__num {
+  color: #e2be76;
+}
+
+.suite-card h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.28;
+  font-weight: 700;
+}
+
+.suite-card--accent h3 {
+  color: #ffffff;
+}
+
+.suite-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.44;
+  color: var(--ink-secondary);
+}
+
+.suite-card__cta {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  font-weight: 600;
+}
+
+.suite-card--accent .suite-card__cta {
+  color: #f2cf88;
+}
+
+@media (max-width: 980px) {
+  .suite-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .suite-grid {
+    grid-template-columns: 1fr;
+  }
+}

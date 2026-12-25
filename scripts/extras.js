@@ -1543,6 +1543,12 @@
     setStaysTab: setStaysTab
   };
 
+  if (window.SERENDIB_EXTRAS) {
+    window.SERENDIB_EXTRAS.formatPrice = formatPrice;
+    window.SERENDIB_EXTRAS.formatLkrRange = formatLkrRange;
+    window.SERENDIB_EXTRAS.getCurrency = window.SerendibExtras.getCurrency;
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else {
