@@ -184,6 +184,10 @@
   }
 
   function updateCurrencyHeaderBadge() {
+    var curObj = state.rates[state.currency] || state.rates.USD || { symbol: '$', code: 'USD' };
+    var sym = String(curObj.symbol || '$').trim();
+    var symEl = document.getElementById('currency-sym');
+    if (symEl) symEl.textContent = sym;
     var badge = document.getElementById('currency-badge');
     if (badge) badge.textContent = state.currency;
     var dot = document.getElementById('currency-live-dot');
@@ -191,18 +195,71 @@
       dot.classList.toggle('is-live', state.fxLive);
       dot.title = getFxStatusLine();
     }
+    syncMobileMenuCurrencyBar();
+  }
+
+  function syncMobileMenuCurrencyBar() {
+    var bar = document.getElementById('mobile-nav-currency-bar');
+    if (!bar) return;
+    bar.querySelectorAll('[data-mob-currency]').forEach(function (btn) {
+      var on = btn.getAttribute('data-mob-currency') === state.currency;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function mountMobileMenuCurrencyBar() {
+    var mobileNav = document.getElementById('mobile-nav');
+    if (!mobileNav || document.getElementById('mobile-nav-currency-wrap')) return;
+
+    var box = document.createElement('div');
+    box.className = 'mobile-nav__currency';
+    box.id = 'mobile-nav-currency-wrap';
+    var codes = Object.keys(state.rates);
+    box.innerHTML =
+      '<div class="mobile-nav__currency-label">CURRENCY</div>' +
+      '<div class="mobile-nav__currency-chips" id="mobile-nav-currency-bar" role="group" aria-label="Select currency">' +
+      codes.map(function (code) {
+        var c = state.rates[code];
+        var active = code === state.currency ? ' is-active' : '';
+        return '<button type="button" class="mobile-nav__currency-chip' + active + '" data-mob-currency="' + esc(code) + '" aria-pressed="' + (code === state.currency ? 'true' : 'false') + '">' +
+          '<span class="mobile-nav__currency-sym">' + esc(String(c.symbol || '').trim()) + '</span> ' + esc(code) +
+          '</button>';
+      }).join('') +
+      '</div>';
+
+    var footer = mobileNav.querySelector('.mobile-nav__footer');
+    if (footer && footer.parentNode === mobileNav) {
+      mobileNav.insertBefore(box, footer);
+    } else {
+      mobileNav.appendChild(box);
+    }
+
+    box.querySelectorAll('[data-mob-currency]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.currency = btn.getAttribute('data-mob-currency');
+        try { localStorage.setItem(CURRENCY_STORAGE_KEY, state.currency); } catch (e) {}
+        updateCurrencyHeaderBadge();
+        renderCurrencyOptions(document.getElementById('currency-popover'));
+        onCurrencyUpdated();
+      });
+    });
   }
 
   function initCurrencySwitcher() {
+    mountMobileMenuCurrencyBar();
     var actions = document.querySelector('.header-actions');
     if (!actions || document.getElementById('currency-trigger')) return;
 
+    var curObj = state.rates[state.currency] || state.rates.USD || { symbol: '$', code: 'USD' };
     var wrap = document.createElement('div');
     wrap.className = 'currency-wrap';
     wrap.innerHTML =
-      '<button type="button" class="icon-pill-btn" id="currency-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="currency-popover" aria-label="Select currency" title="Real-Time Currency Converter">' +
+      '<button type="button" class="icon-pill-btn currency-pill-btn" id="currency-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="currency-popover" aria-label="Select currency" title="Real-Time Currency Converter">' +
       '<span class="live-fx-dot" id="currency-live-dot" aria-hidden="true"></span>' +
+      '<span class="currency-pill-sym" id="currency-sym">' + esc(String(curObj.symbol || '$').trim()) + '</span>' +
       '<span id="currency-badge">' + esc(state.currency) + '</span>' +
+      '<svg class="currency-pill-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
       '</button>' +
       '<div class="currency-popover" id="currency-popover" role="menu" aria-label="Currency Selector" hidden></div>';
 

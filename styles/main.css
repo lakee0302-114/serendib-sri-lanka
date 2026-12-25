@@ -7348,7 +7348,130 @@ section[id],
 }
 
 @media (max-width: 560px) {
+  .suite-strip {
+    padding: 1.55rem 0;
+  }
+
+  .suite-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .suite-card {
+    padding: 0.82rem 0.85rem;
+    border-radius: 13px;
+    gap: 0.3rem;
+  }
+
+  .suite-card h3 {
+    font-size: 0.9rem;
+  }
+
+  .suite-card p {
+    font-size: 0.77rem;
+    line-height: 1.38;
+  }
+
+  .suite-card__cta {
+    font-size: 0.64rem;
+    padding-top: 0.25rem;
+  }
+}
+
+@media (max-width: 345px) {
   .suite-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Phone-First Usability Polish: Clear Currency Pill, Scrollable Menu & Inputs
+   ========================================================================== */
+@media (max-width: 1079px) {
+  .mobile-nav {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain !important;
+    touch-action: pan-y !important;
+    justify-content: flex-start !important;
+    gap: 0.65rem;
+  }
+
+  .mobile-nav__links {
+    margin-block: 0.65rem !important;
+    gap: 0.1rem !important;
+  }
+
+  .mobile-nav__links a {
+    font-size: clamp(1.22rem, 4.4vw, 1.62rem) !important;
+    padding-block: 0.46rem !important;
+    min-height: 44px;
+    align-items: center !important;
+  }
+
+  .mobile-nav__footer {
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .site-header .header-inner {
+    padding-inline: 0.75rem;
+    gap: 0.35rem;
+  }
+
+  .site-header .header-actions {
+    gap: 0.18rem;
+  }
+
+  .site-header .currency-wrap {
+    display: inline-flex !important;
+  }
+
+  .site-header #currency-trigger {
+    min-height: 36px;
+    padding-inline: 0.48rem !important;
+    font-size: 0.73rem;
+    gap: 0.2rem;
+  }
+
+  .site-header #lang-trigger {
+    padding-inline: 0.34rem;
+    gap: 0.2rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 400px) {
+  /* On narrow 360px-393px phones, keep account pill compact so Currency pill always has full room */
+  .site-header .account-trigger__label {
+    max-width: 52px;
+    font-size: 0.71rem;
+  }
+
+  .site-header .account-trigger.is-signed-in .account-trigger__label,
+  .site-header .account-trigger.is-active-page .account-trigger__label {
+    display: none !important;
+  }
+
+  .site-header .account-trigger.is-signed-in,
+  .site-header .account-trigger.is-active-page {
+    padding-inline: 0.42rem;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Prevent mobile browser zoom-jump on form focus */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="search"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    font-size: 16px;
   }
 }

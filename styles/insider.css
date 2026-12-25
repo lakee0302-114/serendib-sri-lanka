@@ -731,6 +731,29 @@
 }
 
 @media (max-width: 639px) {
+  .insider-suite {
+    padding: 1.05rem 0.95rem;
+    border-radius: 18px;
+  }
+  .insider-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.42rem;
+  }
+  .insider-tab {
+    justify-content: center;
+    text-align: center;
+    min-height: 44px;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.8rem;
+  }
+  .insider-tab:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .ticket-stepper button {
+    min-width: 42px;
+    min-height: 42px;
+  }
   .insider-grid-2,
   .insider-grid-3,
   .ticket-grid,

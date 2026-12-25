@@ -356,10 +356,29 @@ body.ai-page .seylom-ai-fab {
 
 @media (max-width: 767px) {
   .seylom-ai-fab {
-    right: 0.85rem;
-    bottom: calc(5.2rem + env(safe-area-inset-bottom));
-    padding: 0.55rem 0.92rem;
-    font-size: 0.8rem;
+    right: 0.7rem;
+    bottom: calc(5.05rem + env(safe-area-inset-bottom));
+    min-height: 40px;
+    padding: 0.44rem 0.78rem;
+    font-size: 0.76rem;
+    box-shadow: 0 8px 20px rgba(14, 24, 20, 0.22);
+  }
+
+  body:has(.currency-popover:not([hidden])) .seylom-ai-fab,
+  body:has(.lang-popover:not([hidden])) .seylom-ai-fab,
+  body:has(.dietary-modal-backdrop:not([hidden])) .seylom-ai-fab {
+    display: none !important;
+  }
+
+  .ai-qb-pill,
+  .seylom-ai-followup-btn {
+    min-height: 38px;
+    padding: 0.35rem 0.78rem;
+  }
+
+  .seylom-ai-mini-btn {
+    min-width: 34px;
+    min-height: 34px;
   }
 
   body.plan-page .seylom-ai-fab {

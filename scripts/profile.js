@@ -1005,6 +1005,11 @@
         e.preventDefault();
         runTrack(trackInput.value);
       });
+      window.addEventListener('serendib:currency-change', function () {
+        if (!trackResult.hidden && trackInput.value.trim()) {
+          runTrack(trackInput.value);
+        }
+      });
       try {
         var qsRef = new URLSearchParams(window.location.search).get('ref');
         if (qsRef) runTrack(qsRef);
