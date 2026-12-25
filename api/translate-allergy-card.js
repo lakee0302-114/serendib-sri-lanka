@@ -70,7 +70,7 @@ module.exports = async function handler(req, res) {
     const ai = new GoogleGenAI({ apiKey });
 
     const interaction = await ai.interactions.create({
-      model: 'gemini-helium',
+      model: 'gemini-3.5-flash-lite',
       input: `Translate this traveler dining/allergy note into Sri Lankan Sinhala and Tamil:\n${text}`,
       system_instruction: SYSTEM_INSTRUCTION,
       generation_config: {
