@@ -36,9 +36,37 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
+  function syncHeaderAuth() {
+    var labels = document.querySelectorAll('.account-trigger__label');
+    var triggers = document.querySelectorAll('.account-trigger');
+    if (!labels.length) return;
+
+    function applyUser(user) {
+      var signedIn = Boolean(user);
+      var text = signedIn ? 'My Profile' : 'Sign In';
+      labels.forEach(function (el) {
+        el.textContent = text;
+        if (signedIn) el.removeAttribute('data-i18n');
+      });
+      triggers.forEach(function (btn) {
+        btn.setAttribute('title', text);
+        btn.classList.toggle('is-signed-in', signedIn);
+      });
+    }
+
+    if (window.SERENDIB_FIREBASE && typeof window.SERENDIB_FIREBASE.onAuthChange === 'function') {
+      window.SERENDIB_FIREBASE.onAuthChange(applyUser);
+    }
+  }
+
+  function boot() {
     init();
+    syncHeaderAuth();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();
