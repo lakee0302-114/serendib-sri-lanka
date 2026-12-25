@@ -407,7 +407,7 @@
       var meta = DESTINATIONS_META[i];
       var ov = overrides[meta.id];
       if (ov && ov.hidden && !includeHidden) continue;
-      var merged = Object.assign({}, meta, locDest[meta.id]);
+      var merged = Object.assign({}, meta, enDest[meta.id] || {}, locDest[meta.id] || {});
       if (enDest[meta.id] && enDest[meta.id].name) {
         merged.name = enDest[meta.id].name;
       }
@@ -765,14 +765,15 @@
   function renderAtlasFilterRail() {
     if (!dom.atlasFilterRail) return;
     var filters = state.locale.ui.atlas.filters;
-    var order = ['all', 'cultural', 'highlands', 'south', 'wildlife', 'northeast'];
+    var order = ['all', 'surf', 'cultural', 'highlands', 'south', 'wildlife', 'northeast'];
     var activeTotal = getMergedDestinations().length;
 
     dom.atlasFilterRail.innerHTML = order.map(function (key) {
       var active = state.activeRegion === key;
+      var rawLabel = filters[key] || (key === 'surf' ? 'Surfing' : key);
       var label = key === 'all' && activeTotal !== DESTINATIONS_META.length
-        ? filters.all.replace(/\(\d+\)/, '(' + activeTotal + ')')
-        : filters[key];
+        ? rawLabel.replace(/\d+/, String(activeTotal))
+        : rawLabel;
       return (
         '<button type="button" class="filter-chip ' + (active ? 'is-active' : '') + '" ' +
         'data-region="' + key + '" role="tab" aria-selected="' + active + '">' +
@@ -848,7 +849,9 @@
     var q = String(state.atlasQuery || '').trim().toLowerCase();
     var filtered = state.activeRegion === 'all'
       ? all
-      : all.filter(function (d) { return d.regionKey === state.activeRegion; });
+      : (state.activeRegion === 'surf'
+          ? all.filter(function (d) { return Boolean(d.surfSpot); })
+          : all.filter(function (d) { return d.regionKey === state.activeRegion; }));
     if (q) {
       filtered = filtered.filter(function (d) {
         return [d.name, d.region, d.badge, d.summary].join(' ').toLowerCase().indexOf(q) !== -1;

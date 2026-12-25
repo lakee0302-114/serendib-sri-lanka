@@ -67,6 +67,7 @@
       number: '07',
       sinhala: 'උණවටුන',
       regionKey: 'south',
+      surfSpot: true,
       coords: "06°00'36\"N · 80°14'56\"E",
       idealNights: 2,
       image: './assets/images/unawatuna-beach.jpg',
@@ -77,6 +78,7 @@
       number: '08',
       sinhala: 'මිරිස්ස',
       regionKey: 'south',
+      surfSpot: true,
       coords: "05°56'54\"N · 80°27'31\"E",
       idealNights: 2,
       image: './assets/images/mirissa-bay.jpg',
@@ -87,6 +89,8 @@
       number: '09',
       sinhala: 'වැලිගම බොක්ක',
       regionKey: 'south',
+      surfSpot: true,
+      badge: 'Beginner Surf',
       coords: "05°58'20\"N · 80°25'45\"E",
       idealNights: 2,
       image: './assets/images/weligama-bay.jpg',
@@ -177,6 +181,8 @@
       number: '18',
       sinhala: 'ආරුගම් බොක්ක',
       regionKey: 'northeast',
+      surfSpot: true,
+      badge: 'World Surf Point',
       coords: "06°50'25\"N · 81°49'50\"E",
       idealNights: 3,
       image: './assets/images/arugam-passikudah.jpg',
@@ -347,10 +353,77 @@
       number: '35',
       sinhala: 'හිරිකැටිය',
       regionKey: 'south',
+      surfSpot: true,
+      badge: 'Surf Cove',
       coords: "05°58'16\"N · 80°42'56\"E",
       idealNights: 2,
       image: './assets/images/hiriketiya-bay.jpg',
       imageAlt: 'Palm-fringed turquoise horseshoe bay of Hiriketiya near Dikwella'
+    },
+    {
+      id: 'ahangama',
+      number: '36',
+      sinhala: 'අහංගම සහ කබලාන',
+      regionKey: 'south',
+      surfSpot: true,
+      badge: 'Surf Mecca',
+      pricePerNightUsd: 135,
+      coords: "05°58'12\"N · 80°21'46\"E",
+      idealNights: 3,
+      image: './assets/images/ahangama-kabalana.jpg',
+      imageAlt: 'Clean reef and beach surf waves rolling into Ahangama and Kabalana shore'
+    },
+    {
+      id: 'midigama',
+      number: '37',
+      sinhala: 'මිදිගම',
+      regionKey: 'south',
+      surfSpot: true,
+      badge: 'Reef Breaks',
+      pricePerNightUsd: 115,
+      coords: "05°57'52\"N · 80°23'35\"E",
+      idealNights: 2,
+      image: './assets/images/midigama-reef.jpg',
+      imageAlt: 'Turquoise tropical coral reef surf lineup and fishing boats along Midigama coast'
+    },
+    {
+      id: 'hikkaduwa',
+      number: '38',
+      sinhala: 'හික්කඩුව',
+      regionKey: 'south',
+      surfSpot: true,
+      badge: 'Classic Surf',
+      pricePerNightUsd: 130,
+      coords: "06°08'22\"N · 80°05'58\"E",
+      idealNights: 2,
+      image: './assets/images/hikkaduwa-surf.jpg',
+      imageAlt: 'Aerial view of Hikkaduwa and Narigama golden surf beach and turquoise reef'
+    },
+    {
+      id: 'peanut-farm',
+      number: '39',
+      sinhala: 'පොතුවිල් · පීනට් ෆාම්',
+      regionKey: 'northeast',
+      surfSpot: true,
+      badge: 'Point Break',
+      pricePerNightUsd: 110,
+      coords: "06°46'18\"N · 81°49'12\"E",
+      idealNights: 2,
+      image: './assets/images/pottuvil-whiskey-point.jpg',
+      imageAlt: 'Right-hand surf point wave wrapping around golden granite boulders near Pottuvil and Arugam Bay'
+    },
+    {
+      id: 'madiha',
+      number: '40',
+      sinhala: 'මදිහ සහ පොල්හේන',
+      regionKey: 'south',
+      surfSpot: true,
+      badge: 'Reef & Lagoon',
+      pricePerNightUsd: 120,
+      coords: "05°56'15\"N · 80°31'12\"E",
+      idealNights: 2,
+      image: './assets/images/madiha-surf.jpg',
+      imageAlt: 'Coastal coral reef surf break at Madiha beach near Matara at dusk'
     }
   ];
 
@@ -436,7 +509,12 @@
     'devon-ella': { coords: [6.9515, 80.6301], rail: false, highland: true },
     ambewela: { coords: [6.8981, 80.8022], rail: true, highland: true },
     hakgala: { coords: [6.9274, 80.8201], rail: false, highland: true },
-    hiriketiya: { coords: [5.9712, 80.7156], rail: false, highland: false }
+    hiriketiya: { coords: [5.9712, 80.7156], rail: false, highland: false },
+    ahangama: { coords: [5.9700, 80.3628], rail: true, highland: false },
+    midigama: { coords: [5.9644, 80.3931], rail: true, highland: false },
+    hikkaduwa: { coords: [6.1395, 80.0994], rail: true, highland: false },
+    'peanut-farm': { coords: [6.7717, 81.8200], rail: false, highland: false },
+    madiha: { coords: [5.9375, 80.5200], rail: true, highland: false }
   };
 
   var DINING_GUIDE = {
@@ -580,6 +658,26 @@
     hiriketiya: [
       { style: 'seafood', spot: 'Smoke & Bitters', detail: "Asia's 50 Best acclaimed smokehouse & cocktail bar by Hiriketiya" },
       { style: 'cafe', spot: 'Dots Bay House', detail: 'Beachfront café & restaurant right on Hiriketiya horseshoe bay' }
+    ],
+    ahangama: [
+      { style: 'cafe', spot: 'Cactus Ahangama', detail: 'Beachfront specialty coffee & post-surf brunch overlooking Kabalana coast' },
+      { style: 'seafood', spot: 'Hotel de Uncles', detail: 'Beloved retro Sri Lankan seafood, hoppers & cocktail spot in Ahangama' }
+    ],
+    midigama: [
+      { style: 'cafe', spot: 'Cheeky Monkey Midigama', detail: 'Oceanfront surf café right in front of Lazy Left reef break' },
+      { style: 'local', spot: "Ram's Surf Restaurant", detail: 'Classic reef-side veranda watching barrels peel across Rams right-hander' }
+    ],
+    hikkaduwa: [
+      { style: 'cafe', spot: 'Salty Swamis Cafe & Surf Shop', detail: 'Specialty espresso, sourdough brunch & handcrafted surfboards on the beach' },
+      { style: 'seafood', spot: 'Top Secret Beach Restaurant', detail: 'Toes-in-the-sand grilled prawns, snapper & sunset drinks on Narigama beach' }
+    ],
+    'peanut-farm': [
+      { style: 'local', spot: 'Peanut Farm Beach Cafe', detail: 'Rustic palm-thatch surf shack serving fresh fruit juices, roti & rice-and-curry between sessions' },
+      { style: 'cafe', spot: 'Whiskey Point Surf Lounge', detail: 'Laid-back beachfront hangout for cold king coconuts and grilled catch after dawn patrol' }
+    ],
+    madiha: [
+      { style: 'seafood', spot: "The Doctor's House Madiha", detail: 'Historic 200-year-old Dutch hospital turned open-air surf garden, wood-fired pizza & seafood bar' },
+      { style: 'cafe', spot: 'oko. Madiha', detail: 'Minimalist coastal espresso & smoothie-bowl café steps from Madiha reef' }
     ]
   };
 
@@ -905,7 +1003,12 @@
     'ravana-ella': 'ella',
     'devon-ella': 'nuwara-eliya',
     ambewela: 'nuwara-eliya',
-    hakgala: 'nuwara-eliya'
+    hakgala: 'nuwara-eliya',
+    ahangama: 'weligama',
+    midigama: 'weligama',
+    hikkaduwa: 'galle',
+    'peanut-farm': 'arugam-bay',
+    madiha: 'mirissa'
   };
 
   function getHotelsForDestination(destId) {
@@ -1071,7 +1174,12 @@
     udawalawe: 'yala',
     kumana: 'yala',
     nilaveli: 'trinco-jaffna',
-    panadura: 'colombo'
+    panadura: 'colombo',
+    ahangama: 'weligama',
+    midigama: 'weligama',
+    hikkaduwa: 'galle',
+    'peanut-farm': 'arugam-bay',
+    madiha: 'weligama'
   };
 
   function getVillasForDestination(destId) {

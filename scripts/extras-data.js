@@ -186,6 +186,32 @@
       description: 'Warm tropical beach breaks in Weligama for beginners or Arugam Bay’s well-known right-hand point break with ISA-certified local instructors.'
     },
     {
+      id: 'south-reef-surf',
+      category: 'ocean',
+      badge: 'Reef Surfing',
+      title: 'Ahangama, Kabalana & Midigama Reef Sessions',
+      location: 'Ahangama / Midigama / Hikkaduwa',
+      destId: 'ahangama',
+      duration: 'Half Day (Dawn Patrol)',
+      bestSeason: 'Nov – Apr',
+      priceUsd: 45,
+      image: './assets/images/ahangama-kabalana.jpg',
+      description: 'Guided morning surf transfers across Kabalana The Rock, Midigama Lazy Left & Plantations, Madiha Reef, and Hikkaduwa Main Reef matched to swell direction.'
+    },
+    {
+      id: 'east-point-surf',
+      category: 'ocean',
+      badge: 'Point Breaks',
+      title: 'Peanut Farm & Whiskey Point Surf Safari',
+      location: 'Pottuvil & Arugam Bay',
+      destId: 'peanut-farm',
+      duration: 'Half Day (4x4 Tuk-Tuk Transfer)',
+      bestSeason: 'May – Oct',
+      priceUsd: 42,
+      image: './assets/images/pottuvil-whiskey-point.jpg',
+      description: 'Ride Sri Lanka’s longest golden-sand right-hand point breaks at Peanut Farm and Whiskey Point with board rack transport along Pottuvil’s wild coast.'
+    },
+    {
       id: 'tea-estate-tour',
       category: 'highlands',
       badge: 'Tea Heritage',
@@ -387,7 +413,12 @@
     { id: 'gal-9', cat: 'heritage', title: 'Dambulla Painted Cave Murals', place: 'Dambulla', image: './assets/images/culture/temple-murals.jpg' },
     { id: 'gal-10', cat: 'wildlife', title: 'Udawalawe Elephant Herds', place: 'Udawalawe', image: './assets/images/udawalawe-elephants.jpg' },
     { id: 'gal-11', cat: 'coast', title: 'Nilaveli & Trincomalee Bay', place: 'Trincomalee', image: './assets/images/east-coast-trinco.jpg' },
-    { id: 'gal-12', cat: 'culture', title: 'Authentic Clay-Pot Rice & Curry', place: 'Colombo & Kandy', image: './assets/images/culture/rice-and-curry.jpg' }
+    { id: 'gal-12', cat: 'culture', title: 'Authentic Clay-Pot Rice & Curry', place: 'Colombo & Kandy', image: './assets/images/culture/rice-and-curry.jpg' },
+    { id: 'gal-13', cat: 'coast', title: 'Kabalana & Ahangama Surf Lineup', place: 'Ahangama', image: './assets/images/ahangama-kabalana.jpg' },
+    { id: 'gal-14', cat: 'coast', title: 'Midigama Turquoise Reef Coast', place: 'Midigama', image: './assets/images/midigama-reef.jpg' },
+    { id: 'gal-15', cat: 'coast', title: 'Hikkaduwa & Narigama Surf Bay', place: 'Hikkaduwa', image: './assets/images/hikkaduwa-surf.jpg' },
+    { id: 'gal-16', cat: 'coast', title: 'Pottuvil & Whiskey Point Break', place: 'Pottuvil', image: './assets/images/pottuvil-whiskey-point.jpg' },
+    { id: 'gal-17', cat: 'coast', title: 'Madiha Coral Reef at Twilight', place: 'Madiha, Matara', image: './assets/images/madiha-surf.jpg' }
   ];
 
   // Facts and links verified against the official sources on 8 Dec 2026.

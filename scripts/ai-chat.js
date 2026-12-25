@@ -42,13 +42,19 @@
     'devon-ella': 'Devon Falls',
     'ambewela': 'Ambewela Pastures',
     'hakgala': 'Hakgala Botanical Gardens',
-    'hiriketiya': 'Hiriketiya Horseshoe Bay'
+    'hiriketiya': 'Hiriketiya Horseshoe Bay',
+    'ahangama': 'Ahangama & Kabalana Surf',
+    'midigama': 'Midigama Reefs',
+    'hikkaduwa': 'Hikkaduwa Surf Coast',
+    'peanut-farm': 'Peanut Farm & Whiskey Point',
+    'madiha': 'Madiha & Polhena Reef'
   };
 
   var STARTER_PROMPTS = [
     { label: '7N Couple: Train & Beach', prompt: '7 nights in February for a couple: scenic train, safari & south coast beaches' },
+    { label: '8N Surf & South Coast', prompt: '8 nights Sri Lanka surfing route covering Ahangama, Midigama, Weligama & Hiriketiya' },
     { label: '10N Grand Island', prompt: '10 nights grand Sri Lanka highlights with Cultural Triangle, tea hills, safari & Galle' },
-    { label: '6N July East Coast', prompt: '6 nights in July: Cultural Triangle & sunny East Coast beaches in Nilaveli' },
+    { label: '6N July East Coast Surf', prompt: '6 nights in July: Cultural Triangle & East Coast surfing at Arugam Bay and Peanut Farm' },
     { label: '8N Family Safari & Beach', prompt: '8 nights relaxed family trip for 4 guests with elephants, gentle hills & calm beach' }
   ];
 

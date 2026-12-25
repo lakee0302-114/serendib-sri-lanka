@@ -11,7 +11,8 @@ const VALID_STOPS = new Set([
   'udawalawe', 'anuradhapura', 'dambulla', 'horton-plains', 'rekawa-turtle',
   'arugam-bay', 'colombo', 'sri-pada', 'riverston', 'pinnawala', 'peradeniya',
   'nonpareil', 'panadura', 'sinharaja', 'kanneliya', 'matale', 'thalpe',
-  'kitulgala', 'ravana-ella', 'devon-ella', 'ambewela', 'hakgala', 'hiriketiya'
+  'kitulgala', 'ravana-ella', 'devon-ella', 'ambewela', 'hakgala', 'hiriketiya',
+  'ahangama', 'midigama', 'hikkaduwa', 'peanut-farm', 'madiha'
 ]);
 
 const VALID_MONTHS = new Set([
@@ -28,11 +29,11 @@ const SYSTEM_INSTRUCTION = [
   'STRICT RULES:',
   '1. NEVER use emojis anywhere in any field.',
   '2. Reply in the EXACT language the traveler writes in (English, Sinhala, German, French, Tamil, etc.). Keep "reply" warm, expert, and concise (2-5 sentences).',
-  '3. Only recommend stops from these exact 35 Sri Lanka destination IDs:',
+  '3. Only recommend stops from these exact 40 Sri Lanka destination IDs:',
   '   Cultural Triangle: sigiriya, dambulla, anuradhapura, matale',
   '   Central Highlands & Tea/Train: kandy, peradeniya, pinnawala, nuwara-eliya, ella, horton-plains, sri-pada, riverston, ambewela, hakgala, kitulgala, ravana-ella, devon-ella, nonpareil',
-  '   South & West Coast (sunniest Dec-Apr): galle, unawatuna, thalpe, mirissa, weligama, hiriketiya, rekawa-turtle, colombo, panadura',
-  '   East & North Coast (sunniest May-Sep): trinco-jaffna, nilaveli, arugam-bay',
+  '   South & West Coast & Surfing (sunniest Nov-Apr): galle, unawatuna, thalpe, hikkaduwa, ahangama, midigama, weligama, mirissa, madiha, hiriketiya, rekawa-turtle, colombo, panadura',
+  '   East & North Coast & Surfing (sunniest May-Oct): trinco-jaffna, nilaveli, arugam-bay, peanut-farm',
   '   Wildlife & Rainforests: yala, udawalawe, kumana, sinharaja, kanneliya',
   '4. Order stops geographically to minimize backtracking (e.g., sigiriya -> kandy -> nuwara-eliya/ella -> yala/udawalawe -> mirissa/hiriketiya -> galle -> colombo). Note when the Kandy-to-Ella scenic hill train fits naturally (set transport="railChauffeur").',
   '5. For every stop in "stops", include:',

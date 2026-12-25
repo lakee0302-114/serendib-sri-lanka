@@ -89,7 +89,8 @@
       "titleEm": "the island",
       "subcopy": "Open any destination for drive times, dining notes, and season tips.",
       "filters": {
-        "all": "All 35",
+        "all": "All 40",
+        "surf": "Surfing",
         "cultural": "Cultural",
         "highlands": "Highlands",
         "south": "South & West",
@@ -1322,6 +1323,91 @@
       "culinaryNote": "Wood-fired sourdough pizza, smoothie bowls & line-caught grilled mahi-mahi beside the cove.",
       "etiquette": "Keep the narrow horseshoe bay welcoming by giving beginners plenty of room on inside peaks.",
       "region": "South Coast"
+    },
+    "ahangama": {
+      "name": "Ahangama & Kabalana",
+      "tagline": "Kabalana 'The Rock' A-frame waves, boutique surf villas & café culture",
+      "elevation": "Sea Level",
+      "driveFromColombo": "2h 15m",
+      "bestTime": "Nov–Apr (Dry Season Swell)",
+      "daylightWindow": "06:00 – 09:30 & 16:30",
+      "summary": "Sri Lanka's stylish South Coast surf hub, pairing Kabalana's famous A-frame reef peak and mellow inside sandbars with palm-shaded design villas and specialty coffee spots.",
+      "highlights": [
+        "Paddle out at dawn to Kabalana ('The Rock') for punchy A-frame lefts and rights when offshore winds blow glass-clean.",
+        "Ride forgiving sandy beach breaks along Kabalana's middle stretch — ideal for longboarders and progressing intermediates.",
+        "Unwind at oceanfront specialty coffee roasters, rooftop yoga shalas, and stilt-fisherman viewpoints between sessions."
+      ],
+      "culinaryNote": "Post-surf coconut flat whites, wood-fired sourdough, and spicy southern ambul thiyal tuna curry.",
+      "etiquette": "Respect the tight takeoff zone at The Rock and never photograph stilt fishermen on private poles without asking first.",
+      "region": "South Coast · Surfing"
+    },
+    "midigama": {
+      "name": "Midigama",
+      "tagline": "World-class coral reef breaks — Lazy Left, Lazy Right, Plantations & Rams",
+      "elevation": "Sea Level",
+      "driveFromColombo": "2h 20m",
+      "bestTime": "Nov–Apr (Peak Reef Season)",
+      "daylightWindow": "06:00 – 09:30 & 16:15",
+      "summary": "A laid-back palm-fringed surf village tucked between Ahangama and Weligama, celebrated for having the highest concentration of quality coral reef breaks on the South Coast.",
+      "highlights": [
+        "Carve long, mellow, deep-water walls at Lazy Left — one of Sri Lanka's best reef waves for goofy-footers and intermediates.",
+        "Surf consistent coconut-lined peaks at Plantations and Coconut Point just a two-minute walk down the coast.",
+        "Watch experienced barrel riders tackle Rams, a fast hollow right-hander breaking over shallow coral right in front of shore."
+      ],
+      "culinaryNote": "Chilled king coconuts, banana-roti breakfasts, and freshly grilled reef fish overlooking Lazy Left.",
+      "etiquette": "Booties help over shallow urchin-dotted coral at Rams; yield cleanly to the surfer deepest on the peak.",
+      "region": "South Coast · Surfing"
+    },
+    "hikkaduwa": {
+      "name": "Hikkaduwa",
+      "tagline": "Sri Lanka's original surf town — Main Reef, Benny's, Narigama & sea turtles",
+      "elevation": "Sea Level",
+      "driveFromColombo": "1h 50m",
+      "bestTime": "Nov–Apr (West-South Swell)",
+      "daylightWindow": "06:15 – 10:00 & 16:30",
+      "summary": "Where Sri Lanka's surf story began in the 1970s — combining reliable A-frame reef breaks and wide sandy beach peaks at Narigama with a shallow marine coral sanctuary.",
+      "highlights": [
+        "Surf Main Reef, North Jetty, and Benny's for fast, clean dry-season swells less than two hours south of Colombo.",
+        "Catch fun, forgiving beach-break peaks along the wide four-kilometre golden stretch of Narigama Beach.",
+        "Snorkel calm morning shallows beside Hikkaduwa Coral Sanctuary where wild green sea turtles cruise near shore."
+      ],
+      "culinaryNote": "Chargrilled jumbo prawns, Jaffna-spiced crab, and tropical smoothie bowls right on Narigama sand.",
+      "etiquette": "Never touch, feed, or crowd wild sea turtles in the shallows, and keep surfboards clear of swimming zones.",
+      "region": "South-West Coast · Surfing"
+    },
+    "peanut-farm": {
+      "name": "Peanut Farm & Whiskey Point",
+      "tagline": "Wild East Coast granite-boulder right-hand point breaks near Pottuvil",
+      "elevation": "Sea Level",
+      "driveFromColombo": "6h 15m",
+      "bestTime": "May–Oct (East Coast Surf Season)",
+      "daylightWindow": "05:45 – 09:30 & 16:00",
+      "summary": "Two legendary, unspoiled golden-sand point breaks flanking Pottuvil and Arugam Bay — offering long, peeling right-hand waves backed by wild dunes, lagoons, and granite boulders.",
+      "highlights": [
+        "Ride Peanut Farm's twin right-hand points — a mellow beginner-friendly inside section and a fast, walling main point.",
+        "Catch sunrise glass at Whiskey Point, where long peelers wrap cleanly around sun-warmed coastal boulders.",
+        "Spot wild elephants and peacocks along the sandy jungle tuk-tuk track heading out to Peanut Farm lagoon."
+      ],
+      "culinaryNote": "Wood-hearth coconut sambol roti, fresh lime soda, and East Coast lagoon prawn curry in palm-thatch shacks.",
+      "etiquette": "Travel the Peanut Farm forest track slowly and stay inside your vehicle if wild elephants cross near dusk.",
+      "region": "East Coast · Surfing"
+    },
+    "madiha": {
+      "name": "Madiha & Polhena",
+      "tagline": "Crystal-clear southern reef waves beside Polhena's calm turtle lagoon",
+      "elevation": "Sea Level",
+      "driveFromColombo": "2h 35m",
+      "bestTime": "Nov–Apr (Clean Morning Glass)",
+      "daylightWindow": "06:00 – 09:30 & 16:30",
+      "summary": "A quiet, emerald-water coastal pocket just beyond Mirissa where hollow reef lefts and rights at Madiha Point meet the reef-protected natural swimming lagoon of Polhena.",
+      "highlights": [
+        "Surf Madiha Point's crystal-clear left and right reef walls before mid-morning sea breezes pick up.",
+        "Swim and snorkel safely inside neighboring Polhena's natural coral-ringed lagoon alongside reef fish and sea turtles.",
+        "Gather at sunset in sleepy seaside gardens and heritage courtyard cafés along Madiha's quiet coastal lane."
+      ],
+      "culinaryNote": "Wood-fired thin-crust pizzas, tuna poke bowls, and Matara buffalo curd drizzled with kithul treacle.",
+      "etiquette": "Check tide height before paddling Madiha Reef — mid-to-high tide offers safer clearance over the coral shelf.",
+      "region": "South Coast · Surfing"
     }
   },
   "months": {
