@@ -88,9 +88,9 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/main.css?v=26" />
-  <link rel="stylesheet" href="./styles/extras.css?v=19" />
-  <link rel="stylesheet" href="./styles/ai-chat.css?v=19" />
+  <link rel="stylesheet" href="./styles/main.css?v=27" />
+  <link rel="stylesheet" href="./styles/extras.css?v=21" />
+  <link rel="stylesheet" href="./styles/ai-chat.css?v=21" />
 </head>
 <body>
   <a class="skip-link" href="#top" data-i18n="nav.skipToContent">Skip to main content</a>
@@ -144,6 +144,17 @@
           <div class="lang-popover" id="lang-popover" role="menu" aria-label="Language Selector" hidden>
             <!-- Populated dynamically from scripts/locales/index.js -->
           </div>
+        </div>
+
+        <!-- Real-Time Currency Switcher (Instant HTML render on phone & desktop) -->
+        <div class="currency-wrap" id="currency-wrap">
+          <button type="button" class="icon-pill-btn currency-pill-btn" id="currency-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="currency-popover" aria-label="Select currency" title="Real-Time Currency Converter">
+            <span class="live-fx-dot" id="currency-live-dot" aria-hidden="true"></span>
+            <span class="currency-pill-sym" id="currency-sym">$</span>
+            <span id="currency-badge">USD</span>
+            <svg class="currency-pill-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="currency-popover" id="currency-popover" role="menu" aria-label="Currency Selector" hidden></div>
         </div>
 
         <!-- Route Shortlist Drawer Trigger -->
@@ -331,6 +342,29 @@
       </div>
     </section>
 
+    <!-- Phone-First Instant Currency & Quick Jump Strip -->
+    <div class="phone-quick-bar" id="phone-quick-bar" aria-label="Quick currency and mobile shortcuts">
+      <div class="container phone-quick-bar__inner">
+        <div class="phone-quick-bar__row">
+          <span class="phone-quick-bar__label">CURRENCY</span>
+          <div class="phone-quick-bar__chips" id="phone-quick-currencies" role="group" aria-label="Quick currency selector">
+            <button type="button" class="phone-cur-chip is-active" data-quick-cur="USD">$ USD</button>
+            <button type="button" class="phone-cur-chip" data-quick-cur="LKR">Rs LKR</button>
+            <button type="button" class="phone-cur-chip" data-quick-cur="EUR">&euro; EUR</button>
+            <button type="button" class="phone-cur-chip" data-quick-cur="GBP">&pound; GBP</button>
+            <button type="button" class="phone-cur-chip" data-quick-cur="AUD">A$ AUD</button>
+            <button type="button" class="phone-cur-chip phone-cur-chip--more" id="phone-cur-more">More &#9662;</button>
+          </div>
+        </div>
+        <div class="phone-quick-bar__jumps" aria-label="Popular mobile sections">
+          <a href="#surfing" class="phone-jump-pill phone-jump-pill--surf">Surfing Beaches</a>
+          <a href="./ai" class="phone-jump-pill">AI Route Chat</a>
+          <a href="./plan" class="phone-jump-pill">Build Trip</a>
+          <a href="./info#insider-suite" class="phone-jump-pill">Insider Tools</a>
+        </div>
+      </div>
+    </div>
+
     <!-- Seylom Interactive Tools & Feature Discovery Hub -->
     <section class="suite-strip" id="tools-hub" aria-labelledby="suite-hub-heading">
       <div class="container">
@@ -440,6 +474,23 @@
             <span class="atlas-expand-arrow" aria-hidden="true">&#8595;</span>
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- Famous Sri Lanka Surfing Beaches Showcase -->
+    <section class="section surf-showcase" id="surfing" aria-labelledby="surfing-heading">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="mono-label surf-showcase__kicker">INDIAN OCEAN SWELLS &middot; SOUTH &amp; EAST COASTS</span>
+            <h2 class="display-serif section-heading" id="surfing-heading">
+              <span>Famous Surfing Beaches</span>
+              <em>across Sri Lanka</em>
+            </h2>
+            <p class="section-sub-hint">Year-round warm-water waves: South-West reef &amp; beach breaks from November to April, and legendary East Coast point breaks from May to October.</p>
+          </div>
+        </div>
+        <div class="surf-showcase-grid" id="surf-showcase-grid" aria-live="polite"></div>
       </div>
     </section>
 
@@ -1386,8 +1437,8 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
-  <script defer src="./scripts/app.js?v=20"></script>
-  <script defer src="./scripts/extras.js?v=19"></script>
-  <script defer src="./scripts/ai-chat.js?v=20"></script>
+  <script defer src="./scripts/app.js?v=21"></script>
+  <script defer src="./scripts/extras.js?v=21"></script>
+  <script defer src="./scripts/ai-chat.js?v=21"></script>
 </body>
 </html>

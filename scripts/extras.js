@@ -196,6 +196,46 @@
       dot.title = getFxStatusLine();
     }
     syncMobileMenuCurrencyBar();
+    syncPhoneQuickCurrencyBar();
+  }
+
+  function syncPhoneQuickCurrencyBar() {
+    var box = document.getElementById('phone-quick-currencies');
+    if (!box) return;
+    box.querySelectorAll('[data-quick-cur]').forEach(function (btn) {
+      var on = btn.getAttribute('data-quick-cur') === state.currency;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function mountPhoneQuickCurrencyBar() {
+    var box = document.getElementById('phone-quick-currencies');
+    if (!box || box.dataset.bound) return;
+    box.dataset.bound = '1';
+    box.querySelectorAll('[data-quick-cur]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.currency = btn.getAttribute('data-quick-cur');
+        try { localStorage.setItem(CURRENCY_STORAGE_KEY, state.currency); } catch (e) {}
+        updateCurrencyHeaderBadge();
+        renderCurrencyOptions(document.getElementById('currency-popover'));
+        onCurrencyUpdated();
+      });
+    });
+    var moreBtn = document.getElementById('phone-cur-more');
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var trigger = document.getElementById('currency-trigger');
+        var popover = document.getElementById('currency-popover');
+        if (popover) {
+          renderCurrencyOptions(popover);
+          popover.hidden = false;
+          if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    }
+    syncPhoneQuickCurrencyBar();
   }
 
   function syncMobileMenuCurrencyBar() {
@@ -248,30 +288,38 @@
 
   function initCurrencySwitcher() {
     mountMobileMenuCurrencyBar();
+    mountPhoneQuickCurrencyBar();
     var actions = document.querySelector('.header-actions');
-    if (!actions || document.getElementById('currency-trigger')) return;
-
-    var curObj = state.rates[state.currency] || state.rates.USD || { symbol: '$', code: 'USD' };
-    var wrap = document.createElement('div');
-    wrap.className = 'currency-wrap';
-    wrap.innerHTML =
-      '<button type="button" class="icon-pill-btn currency-pill-btn" id="currency-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="currency-popover" aria-label="Select currency" title="Real-Time Currency Converter">' +
-      '<span class="live-fx-dot" id="currency-live-dot" aria-hidden="true"></span>' +
-      '<span class="currency-pill-sym" id="currency-sym">' + esc(String(curObj.symbol || '$').trim()) + '</span>' +
-      '<span id="currency-badge">' + esc(state.currency) + '</span>' +
-      '<svg class="currency-pill-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
-      '</button>' +
-      '<div class="currency-popover" id="currency-popover" role="menu" aria-label="Currency Selector" hidden></div>';
-
-    var langWrap = actions.querySelector('.lang-wrap');
-    if (langWrap && langWrap.parentNode === actions) {
-      actions.insertBefore(wrap, langWrap.nextSibling);
-    } else {
-      actions.insertBefore(wrap, actions.firstChild);
-    }
-
     var trigger = document.getElementById('currency-trigger');
     var popover = document.getElementById('currency-popover');
+    var wrap = trigger ? trigger.closest('.currency-wrap') : null;
+
+    if (!trigger && actions) {
+      var curObj = state.rates[state.currency] || state.rates.USD || { symbol: '$', code: 'USD' };
+      wrap = document.createElement('div');
+      wrap.className = 'currency-wrap';
+      wrap.innerHTML =
+        '<button type="button" class="icon-pill-btn currency-pill-btn" id="currency-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="currency-popover" aria-label="Select currency" title="Real-Time Currency Converter">' +
+        '<span class="live-fx-dot" id="currency-live-dot" aria-hidden="true"></span>' +
+        '<span class="currency-pill-sym" id="currency-sym">' + esc(String(curObj.symbol || '$').trim()) + '</span>' +
+        '<span id="currency-badge">' + esc(state.currency) + '</span>' +
+        '<svg class="currency-pill-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+        '</button>' +
+        '<div class="currency-popover" id="currency-popover" role="menu" aria-label="Currency Selector" hidden></div>';
+
+      var langWrap = actions.querySelector('.lang-wrap');
+      if (langWrap && langWrap.parentNode === actions) {
+        actions.insertBefore(wrap, langWrap.nextSibling);
+      } else {
+        actions.insertBefore(wrap, actions.firstChild);
+      }
+      trigger = document.getElementById('currency-trigger');
+      popover = document.getElementById('currency-popover');
+    }
+
+    if (!trigger || !popover || trigger.dataset.bound) return;
+    trigger.dataset.bound = '1';
+    updateCurrencyHeaderBadge();
     renderCurrencyOptions(popover);
 
     trigger.addEventListener('click', function (e) {
@@ -1421,7 +1469,33 @@
      ------------------------------------------------------------------------ */
   function initPwa() {
     if ('serviceWorker' in navigator && window.location.protocol.indexOf('http') === 0) {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      var hadController = Boolean(navigator.serviceWorker.controller);
+      navigator.serviceWorker.register('./sw.js?v=58', { updateViaCache: 'none' })
+        .then(function (reg) {
+          if (reg && typeof reg.update === 'function') reg.update();
+          if (reg && reg.waiting) reg.waiting.postMessage('SKIP_WAITING');
+          if (reg) {
+            reg.addEventListener('updatefound', function () {
+              var nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', function () {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  nw.postMessage('SKIP_WAITING');
+                }
+              });
+            });
+          }
+        })
+        .catch(function () {});
+
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController) return;
+        try {
+          if (sessionStorage.getItem('seylom_sw_reloaded_v58')) return;
+          sessionStorage.setItem('seylom_sw_reloaded_v58', '1');
+        } catch (e) {}
+        window.location.reload();
+      });
     }
   }
 

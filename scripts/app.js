@@ -926,8 +926,76 @@
         toggleSavedStop(btn.dataset.toggleStop);
       });
     });
+    renderSurfShowcase();
     renderHotelsSection();
     renderVillasSection();
+  }
+
+  var FEATURED_SURF_IDS = [
+    'ahangama',
+    'midigama',
+    'weligama',
+    'hiriketiya',
+    'arugam-bay',
+    'peanut-farm',
+    'hikkaduwa',
+    'madiha'
+  ];
+
+  function renderSurfShowcase() {
+    var surfGrid = document.getElementById('surf-showcase-grid');
+    if (!surfGrid || !state.locale) return;
+    var all = getMergedDestinations();
+    var byId = {};
+    all.forEach(function (d) { byId[d.id] = d; });
+    var t = state.locale.ui.atlas;
+
+    var surfPlaces = FEATURED_SURF_IDS.map(function (id) { return byId[id]; }).filter(Boolean);
+    surfGrid.innerHTML = surfPlaces.map(function (dest) {
+      var saved = state.savedStopIds.indexOf(dest.id) !== -1;
+      var badgeText = dest.badge || (dest.bestTime ? String(dest.bestTime).split('(')[0].trim() : 'Surf Spot');
+      var rateNum = dest.pricePerNightUsd || 115;
+      var priceLabel = ' · ' + escapeHtml(formatGuideUsd(rateNum)) + '/nt';
+      return (
+        '<article class="dest-card surf-card" data-dest-id="' + dest.id + '">' +
+        '<div class="dest-card__media" data-open-dossier="' + dest.id + '" role="button" tabindex="0" aria-label="' + escapeHtml(dest.name) + '">' +
+        '<span class="dest-card__badge">' + escapeHtml(badgeText) + '</span>' +
+        '<img src="' + dest.image + '" alt="' + escapeHtml(dest.imageAlt) + '" loading="lazy" decoding="async" />' +
+        '</div>' +
+        '<div class="dest-card__body">' +
+        '<div class="dest-card__meta">' +
+        '<span class="mono-label">' + escapeHtml(dest.bestTime || dest.region) + '</span>' +
+        '<span class="mono-label" style="opacity:0.85;">' + dest.idealNights + t.nightsUnit + priceLabel + '</span>' +
+        '</div>' +
+        '<h3 class="dest-card__title" data-open-dossier="' + dest.id + '">' + escapeHtml(dest.name) + '</h3>' +
+        '<p class="dest-card__tagline">' + escapeHtml(dest.tagline || dest.summary || '') + '</p>' +
+        '<div class="dest-card__footer">' +
+        '<button type="button" class="text-link-btn" data-open-dossier="' + dest.id + '">' + t.dossierBtn + ' &rarr;</button>' +
+        '<button type="button" class="add-stop-btn ' + (saved ? 'is-saved' : '') + '" data-toggle-stop="' + dest.id + '" aria-pressed="' + saved + '">' +
+        (saved ? t.savedStop : t.addStop) + '</button>' +
+        '</div></div></article>'
+      );
+    }).join('');
+
+    surfGrid.querySelectorAll('[data-open-dossier]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        openDossierSheet(el.dataset.openDossier);
+      });
+      if (el.tagName !== 'BUTTON') {
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDossierSheet(el.dataset.openDossier);
+          }
+        });
+      }
+    });
+
+    surfGrid.querySelectorAll('[data-toggle-stop]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        toggleSavedStop(btn.dataset.toggleStop);
+      });
+    });
   }
 
   function addDaysIso(iso, days) {

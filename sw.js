@@ -1,14 +1,13 @@
 /* Seylom Travels & Tours — Offline-First PWA Service Worker */
-const CACHE_NAME = 'serendib-pwa-v57';
+const CACHE_NAME = 'serendib-pwa-v58';
 const CORE_ASSETS = [
   './',
-  './index.html',
-  './plan.html',
-  './ai.html',
-  './info.html',
-  './profile.html',
-  './privacy.html',
-  './terms.html',
+  './plan',
+  './ai',
+  './info',
+  './profile',
+  './privacy',
+  './terms',
   './styles/tokens.css',
   './styles/main.css',
   './styles/plan.css',
@@ -37,20 +36,37 @@ const CORE_ASSETS = [
 ];
 
 const CLEAN_ROUTE_MAP = {
-  '/': './index.html',
-  '/index': './index.html',
-  '/plan': './plan.html',
-  '/ai': './ai.html',
-  '/info': './info.html',
-  '/profile': './profile.html',
-  '/privacy': './privacy.html',
-  '/terms': './terms.html'
+  '/': './',
+  '/index': './',
+  '/index.html': './',
+  '/plan': './plan',
+  '/plan.html': './plan',
+  '/ai': './ai',
+  '/ai.html': './ai',
+  '/info': './info',
+  '/info.html': './info',
+  '/profile': './profile',
+  '/profile.html': './profile',
+  '/privacy': './privacy',
+  '/privacy.html': './privacy',
+  '/terms': './terms',
+  '/terms.html': './terms'
 };
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.allSettled(
+        CORE_ASSETS.map((u) => cache.add(new Request(u, { cache: 'reload' })))
+      ))
+      .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event && event.data === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {
@@ -65,8 +81,8 @@ function matchNavigationOffline(req, pathname) {
   return caches.match(req, { ignoreSearch: true }).then((cached) => {
     if (cached) return cached;
     const mapped = CLEAN_ROUTE_MAP[pathname];
-    if (mapped) return caches.match(mapped);
-    return caches.match('./index.html');
+    if (mapped) return caches.match(mapped, { ignoreSearch: true });
+    return caches.match('./', { ignoreSearch: true });
   });
 }
 
@@ -96,9 +112,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for HTML/JS/CSS with clean-URL offline fallback
+  // Always bypass stale HTTP subresource cache for HTML/JS/CSS when online
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();

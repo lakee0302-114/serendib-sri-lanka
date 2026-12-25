@@ -33,10 +33,10 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/main.css?v=26" />
-  <link rel="stylesheet" href="./styles/plan.css?v=19" />
-  <link rel="stylesheet" href="./styles/extras.css?v=19" />
-  <link rel="stylesheet" href="./styles/ai-chat.css?v=19" />
+  <link rel="stylesheet" href="./styles/main.css?v=27" />
+  <link rel="stylesheet" href="./styles/plan.css?v=21" />
+  <link rel="stylesheet" href="./styles/extras.css?v=21" />
+  <link rel="stylesheet" href="./styles/ai-chat.css?v=21" />
 </head>
 <body class="plan-page">
   <a class="skip-link" href="#top" data-i18n="nav.skipToContent">Skip to main content</a>
@@ -90,6 +90,16 @@
           <div class="lang-popover" id="lang-popover" role="menu" aria-label="Language Selector" hidden>
             <!-- Populated dynamically from scripts/locales/index.js -->
           </div>
+        </div>
+
+        <div class="currency-wrap" id="currency-wrap">
+          <button type="button" class="icon-pill-btn currency-pill-btn" id="currency-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="currency-popover" aria-label="Select currency" title="Real-Time Currency Converter">
+            <span class="live-fx-dot" id="currency-live-dot" aria-hidden="true"></span>
+            <span class="currency-pill-sym" id="currency-sym">$</span>
+            <span id="currency-badge">USD</span>
+            <svg class="currency-pill-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="currency-popover" id="currency-popover" role="menu" aria-label="Currency Selector" hidden></div>
         </div>
 
         <!-- Route Shortlist Drawer Trigger -->
@@ -674,8 +684,8 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
-  <script defer src="./scripts/app.js?v=20"></script>
-  <script defer src="./scripts/extras.js?v=19"></script>
-  <script defer src="./scripts/ai-chat.js?v=20"></script>
+  <script defer src="./scripts/app.js?v=21"></script>
+  <script defer src="./scripts/extras.js?v=21"></script>
+  <script defer src="./scripts/ai-chat.js?v=21"></script>
 </body>
 </html>

@@ -7474,4 +7474,159 @@ section[id],
   textarea {
     font-size: 16px;
   }
+
+  /* Better thumb comfort on destination & surf cards on phones */
+  .dest-card__body {
+    padding: 0.68rem 0.72rem 0.72rem !important;
+  }
+
+  .dest-card__title {
+    font-size: 0.94rem !important;
+  }
+
+  .dest-card__footer .add-stop-btn {
+    min-height: 36px !important;
+    padding: 0.3rem 0.62rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 999px;
+  }
+
+  .dest-card__footer .text-link-btn {
+    min-height: 36px !important;
+    font-size: 0.77rem !important;
+  }
+}
+
+/* ==========================================================================
+   Phone Quick-Currency & Jump Bar + Surfing Sri Lanka Showcase (#surfing)
+   ========================================================================== */
+.phone-quick-bar {
+  display: none;
+  background: #163029;
+  color: #f6f2e9;
+  border-bottom: 1px solid rgba(216, 179, 106, 0.25);
+  padding: 0.7rem 0;
+}
+
+@media (max-width: 900px) {
+  .phone-quick-bar {
+    display: block;
+  }
+}
+
+.phone-quick-bar__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+}
+
+.phone-quick-bar__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.phone-quick-bar__label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: #e2be76;
+  flex-shrink: 0;
+}
+
+.phone-quick-bar__chips,
+.phone-quick-bar__jumps {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.phone-quick-bar__chips::-webkit-scrollbar,
+.phone-quick-bar__jumps::-webkit-scrollbar {
+  display: none;
+}
+
+.phone-cur-chip {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0.28rem 0.64rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f6f2e9;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.phone-cur-chip.is-active {
+  background: #e2be76;
+  border-color: #e2be76;
+  color: #13251f;
+  font-weight: 700;
+}
+
+.phone-cur-chip--more {
+  border-style: dashed;
+  color: #e2be76;
+}
+
+.phone-jump-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0.28rem 0.74rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f6f2e9;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.phone-jump-pill--surf {
+  background: rgba(47, 150, 128, 0.28);
+  border-color: rgba(126, 224, 198, 0.45);
+  color: #b7f5e3;
+}
+
+/* Surfing Showcase Section */
+.surf-showcase {
+  background: var(--bg-limestone);
+  border-top: 1px solid var(--hairline);
+}
+
+.surf-showcase__kicker {
+  display: block;
+  color: var(--accent-tea);
+  margin-bottom: 0.35rem;
+}
+
+.surf-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-top: 1.35rem;
+}
+
+@media (max-width: 1119px) {
+  .surf-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .surf-showcase-grid {
+    grid-template-columns: 1fr;
+  }
 }
