@@ -5,6 +5,78 @@
 
   var CHECKED_ON = 'December 2026';
   var PACK_STORAGE_KEY = 'serendib_packing_v1';
+  var CUSTOM_PHRASES_KEY = 'seylom_custom_phrases_v1';
+
+  function getPhraseEndpoint() {
+    var host = (window.location && window.location.hostname) || '';
+    if (host === 'seylomlk.com' || host === 'www.seylomlk.com') {
+      return '/api/translate-phrase';
+    }
+    return 'https://seylomlk.com/api/translate-phrase';
+  }
+
+  function loadCustomPhrases() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(CUSTOM_PHRASES_KEY) || '[]');
+      return Array.isArray(raw) ? raw.filter(function (p) { return p && p.si && p.ta; }) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveCustomPhrases(list) {
+    try {
+      localStorage.setItem(CUSTOM_PHRASES_KEY, JSON.stringify(list.slice(0, 30)));
+    } catch (e) {}
+  }
+
+  function openPhraseFullscreen(p) {
+    var backdrop = document.getElementById('phrase-fs-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'phrase-fs-backdrop';
+      backdrop.className = 'phrase-fs-backdrop';
+      backdrop.innerHTML =
+        '<div class="phrase-fs-modal" role="dialog" aria-modal="true" aria-label="Full-screen phrase preview">' +
+        '<div class="phrase-fs-modal__kicker">SHOW OR SAY THIS PHRASE</div>' +
+        '<div class="phrase-fs-modal__en" id="pfs-en"></div>' +
+        '<div class="phrase-fs-modal__orig" id="pfs-orig"></div>' +
+        '<div class="phrase-fs-modal__box">' +
+        '<span class="phrase-fs-modal__tag">SINHALA</span>' +
+        '<div class="phrase-fs-modal__script" id="pfs-si" lang="si"></div>' +
+        '<div class="phrase-fs-modal__say" id="pfs-si-say"></div>' +
+        '</div>' +
+        '<div class="phrase-fs-modal__box">' +
+        '<span class="phrase-fs-modal__tag">TAMIL</span>' +
+        '<div class="phrase-fs-modal__script" id="pfs-ta" lang="ta"></div>' +
+        '<div class="phrase-fs-modal__say" id="pfs-ta-say"></div>' +
+        '</div>' +
+        '<button type="button" class="btn btn--primary" id="pfs-close" style="min-width:140px;justify-content:center;">Close</button>' +
+        '</div>';
+      document.body.appendChild(backdrop);
+      backdrop.addEventListener('click', function (ev) {
+        if (ev.target === backdrop || (ev.target && ev.target.id === 'pfs-close')) {
+          backdrop.hidden = true;
+        }
+      });
+    }
+    document.getElementById('pfs-en').textContent = p.en || '';
+    var origEl = document.getElementById('pfs-orig');
+    if (origEl) {
+      if (p.original && p.original !== p.en) {
+        origEl.textContent = p.original;
+        origEl.hidden = false;
+      } else {
+        origEl.textContent = '';
+        origEl.hidden = true;
+      }
+    }
+    document.getElementById('pfs-si').textContent = p.si || '';
+    document.getElementById('pfs-si-say').textContent = p.siSay || '';
+    document.getElementById('pfs-ta').textContent = p.ta || '';
+    document.getElementById('pfs-ta-say').textContent = p.taSay || '';
+    backdrop.hidden = false;
+  }
 
   /* ------------------------------------------------------------------------
      Phrasebook: English, Sinhala and Tamil with easy pronunciation
@@ -214,46 +286,130 @@
   /* ------------------------------------------------------------------------
      Renderers
      ------------------------------------------------------------------------ */
-  var phraseState = { group: 'basics', query: '' };
+  var phraseState = { group: 'basics', query: '', preview: null };
+
+  function buildPhraseCardHtml(p, opts) {
+    opts = opts || {};
+    var origLine = (p.original && p.original !== p.en)
+      ? '<p class="phrase-card__orig">' + esc(p.original) + '</p>'
+      : '';
+    var topBadge = opts.isCustom
+      ? '<div class="phrase-card__top">' +
+        '<span class="phrase-card__badge">SAVED &middot; ' + esc((p.lang || 'CUSTOM').toUpperCase()) + '</span>' +
+        '<button type="button" class="phrase-card__remove" data-remove-phrase="' + opts.customIdx + '" aria-label="Remove saved phrase">&times;</button>' +
+        '</div>'
+      : '';
+    return (
+      '<article class="phrase-card' + (opts.isCustom ? ' phrase-card--custom' : '') + '">' +
+      topBadge +
+      '<h4 class="phrase-card__en">' + esc(p.en) + '</h4>' +
+      origLine +
+      '<div class="phrase-card__langs">' +
+      '<div class="phrase-card__lang" lang="si">' +
+      '<span class="phrase-card__tag">Sinhala</span>' +
+      '<span class="phrase-card__script">' + esc(p.si) + '</span>' +
+      '<span class="phrase-card__say">' + esc(p.siSay || '') + '</span>' +
+      '<button type="button" class="phrase-card__copy" data-copy="' + esc(p.si) + '" aria-label="Copy Sinhala: ' + esc(p.en) + '">Copy</button>' +
+      '</div>' +
+      '<div class="phrase-card__lang" lang="ta">' +
+      '<span class="phrase-card__tag">Tamil</span>' +
+      '<span class="phrase-card__script">' + esc(p.ta) + '</span>' +
+      '<span class="phrase-card__say">' + esc(p.taSay || '') + '</span>' +
+      '<button type="button" class="phrase-card__copy" data-copy="' + esc(p.ta) + '" aria-label="Copy Tamil: ' + esc(p.en) + '">Copy</button>' +
+      '</div>' +
+      '</div>' +
+      (opts.isCustom ? '<button type="button" class="phrase-card__fs-link" data-fs-custom="' + opts.customIdx + '">Show full screen &rarr;</button>' : '') +
+      '</article>'
+    );
+  }
+
+  function renderPhrasePreview(root) {
+    var wrap = root.querySelector('#phrase-preview-wrap');
+    if (!wrap) return;
+    var p = phraseState.preview;
+    if (!p) {
+      wrap.hidden = true;
+      wrap.innerHTML = '';
+      return;
+    }
+    var origLine = (p.original && p.original !== p.en)
+      ? '<div class="phrase-preview__orig">Original (' + esc(p.lang || 'Auto') + '): “' + esc(p.original) + '”</div>'
+      : '';
+    wrap.hidden = false;
+    wrap.innerHTML =
+      '<div class="phrase-preview">' +
+      '<div class="phrase-preview__head">' +
+      '<span class="phrase-card__badge phrase-card__badge--preview">LIVE PREVIEW &middot; ' + esc((p.lang || 'AUTO').toUpperCase()) + ' &rarr; SINHALA &amp; TAMIL</span>' +
+      '<button type="button" class="phrase-preview__close" data-preview-clear aria-label="Close preview">&times;</button>' +
+      '</div>' +
+      '<h4 class="phrase-card__en" style="margin-bottom:0.25rem;">' + esc(p.en) + '</h4>' +
+      origLine +
+      '<div class="phrase-card__langs" style="margin-top:0.65rem;">' +
+      '<div class="phrase-card__lang" lang="si">' +
+      '<span class="phrase-card__tag">Sinhala</span>' +
+      '<span class="phrase-card__script">' + esc(p.si) + '</span>' +
+      '<span class="phrase-card__say">' + esc(p.siSay || '') + '</span>' +
+      '<button type="button" class="phrase-card__copy" data-copy="' + esc(p.si) + '" aria-label="Copy Sinhala">Copy</button>' +
+      '</div>' +
+      '<div class="phrase-card__lang" lang="ta">' +
+      '<span class="phrase-card__tag">Tamil</span>' +
+      '<span class="phrase-card__script">' + esc(p.ta) + '</span>' +
+      '<span class="phrase-card__say">' + esc(p.taSay || '') + '</span>' +
+      '<button type="button" class="phrase-card__copy" data-copy="' + esc(p.ta) + '" aria-label="Copy Tamil">Copy</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="phrase-preview__actions">' +
+      '<button type="button" class="btn btn--primary phrase-preview__save" data-preview-save>+ Save to My Phrases</button>' +
+      '<button type="button" class="btn btn--outline phrase-preview__fs" data-preview-fs>Full-Screen View</button>' +
+      '</div>' +
+      '</div>';
+  }
 
   function renderPhrases(root) {
     var body = root.querySelector('[data-toolkit-body="phrases"]');
     if (!body) return;
+    var customList = loadCustomPhrases();
+    if (phraseState.group === 'custom' && !customList.length) {
+      phraseState.group = 'basics';
+    }
+
     var q = phraseState.query.trim().toLowerCase();
-    var list = PHRASES.filter(function (p) {
-      if (q) return (p.en + ' ' + p.siSay + ' ' + p.taSay).toLowerCase().indexOf(q) !== -1;
-      return p.g === phraseState.group;
-    });
+    var groupsToRender = customList.length
+      ? [{ id: 'custom', label: 'My Phrases (' + customList.length + ')' }].concat(PHRASE_GROUPS)
+      : PHRASE_GROUPS;
 
     var chips = root.querySelector('[data-toolkit-phrase-chips]');
     if (chips) {
-      chips.innerHTML = PHRASE_GROUPS.map(function (g) {
+      chips.innerHTML = groupsToRender.map(function (g) {
         var active = !q && g.id === phraseState.group;
         return '<button type="button" class="filter-chip' + (active ? ' is-active' : '') + '" data-phrase-group="' + g.id + '" aria-pressed="' + active + '">' + esc(g.label) + '</button>';
       }).join('');
     }
 
-    body.innerHTML = list.length ? list.map(function (p, i) {
-      return (
-        '<article class="phrase-card">' +
-        '<h4 class="phrase-card__en">' + esc(p.en) + '</h4>' +
-        '<div class="phrase-card__langs">' +
-        '<div class="phrase-card__lang" lang="si">' +
-        '<span class="phrase-card__tag">Sinhala</span>' +
-        '<span class="phrase-card__script">' + esc(p.si) + '</span>' +
-        '<span class="phrase-card__say">' + esc(p.siSay) + '</span>' +
-        '<button type="button" class="phrase-card__copy" data-copy="' + esc(p.si) + '" aria-label="Copy Sinhala: ' + esc(p.en) + '">Copy</button>' +
-        '</div>' +
-        '<div class="phrase-card__lang" lang="ta">' +
-        '<span class="phrase-card__tag">Tamil</span>' +
-        '<span class="phrase-card__script">' + esc(p.ta) + '</span>' +
-        '<span class="phrase-card__say">' + esc(p.taSay) + '</span>' +
-        '<button type="button" class="phrase-card__copy" data-copy="' + esc(p.ta) + '" aria-label="Copy Tamil: ' + esc(p.en) + '">Copy</button>' +
-        '</div>' +
-        '</div>' +
-        '</article>'
-      );
-    }).join('') : '<p class="toolkit-empty">No phrase matches that word. Try “water”, “price” or “help”.</p>';
+    var html = '';
+    if (q) {
+      var matchedCustom = customList.map(function (c, idx) { return { item: c, idx: idx }; }).filter(function (entry) {
+        var p = entry.item;
+        return (p.en + ' ' + (p.original || '') + ' ' + p.si + ' ' + (p.siSay || '') + ' ' + p.ta + ' ' + (p.taSay || '')).toLowerCase().indexOf(q) !== -1;
+      });
+      var matchedBuiltIn = PHRASES.filter(function (p) {
+        return (p.en + ' ' + p.siSay + ' ' + p.taSay).toLowerCase().indexOf(q) !== -1;
+      });
+      html = matchedCustom.map(function (entry) {
+        return buildPhraseCardHtml(entry.item, { isCustom: true, customIdx: entry.idx });
+      }).join('') + matchedBuiltIn.map(function (p) {
+        return buildPhraseCardHtml(p);
+      }).join('');
+    } else if (phraseState.group === 'custom') {
+      html = customList.map(function (p, idx) {
+        return buildPhraseCardHtml(p, { isCustom: true, customIdx: idx });
+      }).join('');
+    } else {
+      var list = PHRASES.filter(function (p) { return p.g === phraseState.group; });
+      html = list.map(function (p) { return buildPhraseCardHtml(p); }).join('');
+    }
+
+    body.innerHTML = html || '<p class="toolkit-empty">No phrase matches that word. Try “water”, “price” or convert any custom phrase above.</p>';
   }
 
   function renderCosts(root) {
@@ -471,6 +627,51 @@
         copyText(copyBtn);
         return;
       }
+      if (e.target.closest('[data-preview-clear]')) {
+        phraseState.preview = null;
+        renderPhrasePreview(root);
+        return;
+      }
+      if (e.target.closest('[data-preview-fs]')) {
+        if (phraseState.preview) openPhraseFullscreen(phraseState.preview);
+        return;
+      }
+      if (e.target.closest('[data-preview-save]')) {
+        if (phraseState.preview) {
+          var saved = loadCustomPhrases();
+          saved.unshift(phraseState.preview);
+          saveCustomPhrases(saved);
+          phraseState.group = 'custom';
+          phraseState.query = '';
+          var sInp = root.querySelector('[data-toolkit-phrase-search]');
+          if (sInp) sInp.value = '';
+          phraseState.preview = null;
+          renderPhrasePreview(root);
+          renderPhrases(root);
+          var stEl = root.querySelector('#phrase-custom-status');
+          if (stEl) {
+            stEl.textContent = 'Saved to My Phrases! Available offline anytime.';
+            stEl.className = 'phrase-composer__status is-success';
+          }
+        }
+        return;
+      }
+      var rmPhrase = e.target.closest('[data-remove-phrase]');
+      if (rmPhrase) {
+        var rIdx = Number(rmPhrase.getAttribute('data-remove-phrase'));
+        var curList = loadCustomPhrases();
+        curList.splice(rIdx, 1);
+        saveCustomPhrases(curList);
+        renderPhrases(root);
+        return;
+      }
+      var fsCustom = e.target.closest('[data-fs-custom]');
+      if (fsCustom) {
+        var cIdx = Number(fsCustom.getAttribute('data-fs-custom'));
+        var cItem = loadCustomPhrases()[cIdx];
+        if (cItem) openPhraseFullscreen(cItem);
+        return;
+      }
       if (e.target.closest('[data-pack-reset]')) {
         savePacked({});
         renderPacking(root);
@@ -494,6 +695,81 @@
       search.addEventListener('input', function () {
         phraseState.query = search.value;
         renderPhrases(root);
+      });
+    }
+
+    var composer = root.querySelector('#phrase-composer');
+    if (composer) {
+      composer.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var inp = root.querySelector('#phrase-custom-input');
+        var btn = root.querySelector('#phrase-custom-submit');
+        var st = root.querySelector('#phrase-custom-status');
+        var raw = (inp && inp.value ? inp.value : '').trim();
+        if (!raw) {
+          if (st) {
+            st.textContent = 'Please type a phrase or question in any language first.';
+            st.className = 'phrase-composer__status is-error';
+          }
+          if (inp) inp.focus();
+          return;
+        }
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Converting…';
+        }
+        if (st) {
+          st.textContent = 'Converting into Sinhala and Tamil with pronunciation…';
+          st.className = 'phrase-composer__status';
+        }
+
+        var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+
+        fetch(getPhraseEndpoint(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ text: raw }),
+          signal: ctrl ? ctrl.signal : undefined
+        })
+          .then(function (r) {
+            return r.text().then(function (txt) {
+              var parsed = null;
+              try { parsed = txt ? JSON.parse(txt) : null; } catch (_) {}
+              return { ok: r.ok, status: r.status, data: parsed };
+            });
+          })
+          .then(function (res) {
+            if (!res.ok || !res.data || !res.data.ok || !res.data.phrase) {
+              var errMsg = 'Could not convert phrase right now. Please try again.';
+              if (res.data && typeof res.data.error === 'string') errMsg = res.data.error;
+              else if (res.data && res.data.error && typeof res.data.error.message === 'string') errMsg = res.data.error.message;
+              throw new Error(errMsg);
+            }
+            phraseState.preview = res.data.phrase;
+            if (inp) inp.value = '';
+            renderPhrasePreview(root);
+            if (st) {
+              st.textContent = 'Preview ready below — copy, view full screen, or save to My Phrases.';
+              st.className = 'phrase-composer__status is-success';
+            }
+          })
+          .catch(function (err) {
+            var msg = 'Could not convert phrase right now. Please try again.';
+            if (err && err.name === 'AbortError') msg = 'Request timed out. Please tap Convert again.';
+            else if (err && typeof err.message === 'string' && err.message !== '[object Object]') msg = err.message;
+            if (st) {
+              st.textContent = msg;
+              st.className = 'phrase-composer__status is-error';
+            }
+          })
+          .finally(function () {
+            if (tid) clearTimeout(tid);
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = 'Convert & Preview';
+            }
+          });
       });
     }
 

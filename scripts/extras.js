@@ -195,95 +195,6 @@
       dot.classList.toggle('is-live', state.fxLive);
       dot.title = getFxStatusLine();
     }
-    syncMobileMenuCurrencyBar();
-    syncPhoneQuickCurrencyBar();
-  }
-
-  function syncPhoneQuickCurrencyBar() {
-    var box = document.getElementById('phone-quick-currencies');
-    if (!box) return;
-    box.querySelectorAll('[data-quick-cur]').forEach(function (btn) {
-      var on = btn.getAttribute('data-quick-cur') === state.currency;
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-
-  function mountPhoneQuickCurrencyBar() {
-    var box = document.getElementById('phone-quick-currencies');
-    if (!box || box.dataset.bound) return;
-    box.dataset.bound = '1';
-    box.querySelectorAll('[data-quick-cur]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.currency = btn.getAttribute('data-quick-cur');
-        try { localStorage.setItem(CURRENCY_STORAGE_KEY, state.currency); } catch (e) {}
-        updateCurrencyHeaderBadge();
-        renderCurrencyOptions(document.getElementById('currency-popover'));
-        onCurrencyUpdated();
-      });
-    });
-    var moreBtn = document.getElementById('phone-cur-more');
-    if (moreBtn) {
-      moreBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var trigger = document.getElementById('currency-trigger');
-        var popover = document.getElementById('currency-popover');
-        if (popover) {
-          renderCurrencyOptions(popover);
-          popover.hidden = false;
-          if (trigger) trigger.setAttribute('aria-expanded', 'true');
-        }
-      });
-    }
-    syncPhoneQuickCurrencyBar();
-  }
-
-  function syncMobileMenuCurrencyBar() {
-    var bar = document.getElementById('mobile-nav-currency-bar');
-    if (!bar) return;
-    bar.querySelectorAll('[data-mob-currency]').forEach(function (btn) {
-      var on = btn.getAttribute('data-mob-currency') === state.currency;
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-
-  function mountMobileMenuCurrencyBar() {
-    var mobileNav = document.getElementById('mobile-nav');
-    if (!mobileNav || document.getElementById('mobile-nav-currency-wrap')) return;
-
-    var box = document.createElement('div');
-    box.className = 'mobile-nav__currency';
-    box.id = 'mobile-nav-currency-wrap';
-    var codes = Object.keys(state.rates);
-    box.innerHTML =
-      '<div class="mobile-nav__currency-label">CURRENCY</div>' +
-      '<div class="mobile-nav__currency-chips" id="mobile-nav-currency-bar" role="group" aria-label="Select currency">' +
-      codes.map(function (code) {
-        var c = state.rates[code];
-        var active = code === state.currency ? ' is-active' : '';
-        return '<button type="button" class="mobile-nav__currency-chip' + active + '" data-mob-currency="' + esc(code) + '" aria-pressed="' + (code === state.currency ? 'true' : 'false') + '">' +
-          '<span class="mobile-nav__currency-sym">' + esc(String(c.symbol || '').trim()) + '</span> ' + esc(code) +
-          '</button>';
-      }).join('') +
-      '</div>';
-
-    var footer = mobileNav.querySelector('.mobile-nav__footer');
-    if (footer && footer.parentNode === mobileNav) {
-      mobileNav.insertBefore(box, footer);
-    } else {
-      mobileNav.appendChild(box);
-    }
-
-    box.querySelectorAll('[data-mob-currency]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.currency = btn.getAttribute('data-mob-currency');
-        try { localStorage.setItem(CURRENCY_STORAGE_KEY, state.currency); } catch (e) {}
-        updateCurrencyHeaderBadge();
-        renderCurrencyOptions(document.getElementById('currency-popover'));
-        onCurrencyUpdated();
-      });
-    });
   }
 
   function positionCurrencyPopover(trigger, popover) {
@@ -302,8 +213,6 @@
   }
 
   function initCurrencySwitcher() {
-    mountMobileMenuCurrencyBar();
-    mountPhoneQuickCurrencyBar();
     var actions = document.querySelector('.header-actions');
     var trigger = document.getElementById('currency-trigger');
     var popover = document.getElementById('currency-popover');
@@ -380,20 +289,6 @@
         e.preventDefault();
         e.stopPropagation();
         openOrTogglePopover(trigBtn);
-        return;
-      }
-      var moreBtn = e.target && e.target.closest ? e.target.closest('#phone-cur-more') : null;
-      if (moreBtn) {
-        e.preventDefault();
-        e.stopPropagation();
-        var mainTrig = document.getElementById('currency-trigger') || moreBtn;
-        var pop = document.getElementById('currency-popover');
-        if (pop) {
-          renderCurrencyOptions(pop);
-          positionCurrencyPopover(mainTrig, pop);
-          pop.hidden = false;
-          if (mainTrig.id === 'currency-trigger') mainTrig.setAttribute('aria-expanded', 'true');
-        }
         return;
       }
       var popEl = document.getElementById('currency-popover');
@@ -1509,37 +1404,18 @@
     var totalUsd = stayUsd + transportUsd + expUsd;
     var perPersonUsd = Math.round(totalUsd / guests);
 
-    var quickCurrencies = ['USD', 'EUR', 'GBP', 'AUD', 'LKR'];
-    var curChipsHtml = quickCurrencies.map(function (code) {
-      var active = state.currency === code ? ' is-active' : '';
-      return '<button type="button" class="estimator-cur-btn' + active + '" data-est-cur="' + code + '">' + code + '</button>';
-    }).join('');
-
     el.innerHTML =
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">' +
       '<span class="mono-label" style="color:var(--accent-terracotta);">LIVE TRIP ESTIMATE (' + esc(state.currency) + ')</span>' +
       '<span class="live-fx-dot ' + (state.fxLive ? 'is-live' : '') + '" title="' + esc(getFxStatusLine()) + '"></span>' +
       '</div>' +
       '<div class="price-estimator-card__total">' + esc(formatPrice(totalUsd)) + '</div>' +
-      '<div style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.45rem;">~' + esc(formatPrice(perPersonUsd)) + ' per guest · ' + totalNights + ' nights · ' + guests + ' guests (' + rooms + ' room' + (rooms > 1 ? 's' : '') + ')</div>' +
-      '<div class="estimator-cur-bar" role="group" aria-label="Estimate currency">' + curChipsHtml + '</div>' +
+      '<div style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.55rem;">~' + esc(formatPrice(perPersonUsd)) + ' per guest · ' + totalNights + ' nights · ' + guests + ' guests (' + rooms + ' room' + (rooms > 1 ? 's' : '') + ')</div>' +
       '<div class="price-estimator-rows">' +
       '<div class="price-estimator-row"><span>Stays (' + rooms + '× ' + totalNights + 'N)</span><strong>' + esc(formatPrice(stayUsd)) + '</strong></div>' +
       '<div class="price-estimator-row"><span>Private Transport</span><strong>' + esc(formatPrice(transportUsd)) + '</strong></div>' +
       '<div class="price-estimator-row"><span>Safaris, Rail &amp; Sights</span><strong>' + esc(formatPrice(expUsd)) + '</strong></div>' +
       '</div>';
-
-    el.querySelectorAll('[data-est-cur]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var nextCode = btn.getAttribute('data-est-cur');
-        if (!nextCode || !state.rates[nextCode]) return;
-        state.currency = nextCode;
-        try { localStorage.setItem(CURRENCY_STORAGE_KEY, state.currency); } catch (e) {}
-        updateCurrencyHeaderBadge();
-        renderCurrencyOptions(document.getElementById('currency-popover'));
-        onCurrencyUpdated();
-      });
-    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1548,7 +1424,7 @@
   function initPwa() {
     if ('serviceWorker' in navigator && window.location.protocol.indexOf('http') === 0) {
       var hadController = Boolean(navigator.serviceWorker.controller);
-      navigator.serviceWorker.register('./sw.js?v=60', { updateViaCache: 'none' })
+      navigator.serviceWorker.register('./sw.js?v=61', { updateViaCache: 'none' })
         .then(function (reg) {
           if (reg && typeof reg.update === 'function') reg.update();
           if (reg && reg.waiting) reg.waiting.postMessage('SKIP_WAITING');
@@ -1569,8 +1445,8 @@
       navigator.serviceWorker.addEventListener('controllerchange', function () {
         if (!hadController) return;
         try {
-          if (sessionStorage.getItem('seylom_sw_reloaded_v60')) return;
-          sessionStorage.setItem('seylom_sw_reloaded_v60', '1');
+          if (sessionStorage.getItem('seylom_sw_reloaded_v61')) return;
+          sessionStorage.setItem('seylom_sw_reloaded_v61', '1');
         } catch (e) {}
         window.location.reload();
       });

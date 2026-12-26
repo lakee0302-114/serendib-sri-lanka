@@ -22,8 +22,8 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/main.css?v=27" />
-  <link rel="stylesheet" href="./styles/extras.css?v=22" />
+  <link rel="stylesheet" href="./styles/main.css?v=28" />
+  <link rel="stylesheet" href="./styles/extras.css?v=24" />
   <link rel="stylesheet" href="./styles/insider.css?v=21" />
   <link rel="stylesheet" href="./styles/ai-chat.css?v=21" />
 </head>
@@ -170,7 +170,19 @@
           </div>
 
           <div class="toolkit-panel" role="tabpanel" id="toolkit-panel-phrases" aria-labelledby="toolkit-tab-phrases" data-toolkit-panel="phrases" tabindex="0">
-            <p class="toolkit-panel__lead">Most people in tourist areas speak some English, but a few words in Sinhala or Tamil earn big smiles. Tap <strong>Copy</strong> to paste a phrase into a chat or show it on your phone.</p>
+            <p class="toolkit-panel__lead">Most people in tourist areas speak some English, but a few words in Sinhala or Tamil earn big smiles. Tap <strong>Copy</strong> to paste a phrase into a chat or show it on your phone — or convert your own phrase from <strong>any language</strong> below.</p>
+            <form class="phrase-composer" id="phrase-composer" novalidate>
+              <div class="phrase-composer__head">
+                <span class="mono-label phrase-composer__kicker">CUSTOM PHRASE CONVERTER &middot; ANY LANGUAGE &rarr; SINHALA &amp; TAMIL</span>
+                <p class="phrase-composer__hint">Type any question or sentence in any language to preview it in Sinhala &amp; Tamil with easy pronunciation.</p>
+              </div>
+              <div class="phrase-composer__row">
+                <input type="text" id="phrase-custom-input" class="phrase-composer__input" maxlength="220" placeholder="e.g. Where can I rent a surfboard? / Combien coûte le tuk-tuk ? / 駅はどこですか？" aria-label="Enter phrase in any language" autocomplete="off" />
+                <button type="submit" id="phrase-custom-submit" class="btn btn--primary phrase-composer__btn">Convert &amp; Preview</button>
+              </div>
+              <div class="phrase-composer__status" id="phrase-custom-status" role="status" aria-live="polite"></div>
+              <div class="phrase-preview-wrap" id="phrase-preview-wrap" hidden></div>
+            </form>
             <div class="toolkit-phrase-tools">
               <input type="search" class="toolkit-search" data-toolkit-phrase-search placeholder="Search phrases, e.g. water" aria-label="Search phrases" autocomplete="off" />
               <div class="toolkit-chips" data-toolkit-phrase-chips></div>
@@ -283,12 +295,12 @@
   <script defer src="./scripts/locales/en.js"></script>
   <script defer src="./scripts/locales/en-gb.js"></script>
   <script defer src="./scripts/extras-data.js?v=20"></script>
-  <script defer src="./scripts/extras.js?v=23"></script>
+  <script defer src="./scripts/extras.js?v=24"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
-  <script defer src="./scripts/toolkit.js"></script>
+  <script defer src="./scripts/toolkit.js?v=24"></script>
   <script defer src="./scripts/insider.js?v=19"></script>
   <script defer src="./scripts/site-nav.js?v=19"></script>
   <script defer src="./scripts/ai-chat.js?v=20"></script>
