@@ -12,7 +12,7 @@ const SYSTEM_INSTRUCTION = [
   'STRICT RULES:',
   '1. NEVER use emojis anywhere.',
   '2. "english": Clear, concise English meaning of the phrase (max 90 characters).',
-  '3. "sinhala": Natural everyday spoken Sri Lankan Sinhala in Sinhala script (සිංහල).',
+  '3. "sinhala": Accurate, natural everyday spoken Sri Lankan Sinhala in Sinhala script (සිංහල) that directly translates the exact meaning (e.g. rent = කුලියට ගන්න, train station = දුම්රිය ස්ථානය, beach = වෙරළ, how much = කීයද). Ensure "sinhala" and "sinhalaSay" match word-for-word.',
   '4. "sinhalaSay": Easy-to-read hyphenated phonetic pronunciation of the Sinhala phrase for tourists (e.g. "may-ka kee-ya-da" or "du-ra-ka-tha-na-ya ko-he-da").',
   '5. "tamil": Natural polite spoken Sri Lankan Tamil in Tamil script (தமிழ்).',
   '6. "tamilSay": Easy-to-read hyphenated phonetic pronunciation of the Tamil phrase for tourists (e.g. "i-dhu ev-va-la-vu").',
@@ -74,7 +74,7 @@ module.exports = async function handler(req, res) {
     const ai = new GoogleGenAI({ apiKey });
 
     const interaction = await ai.interactions.create({
-      model: 'gemini-3.5-flash-lite',
+      model: 'gemini-3.8-flash',
       input: `Convert this traveler phrase into spoken Sri Lankan Sinhala and Tamil with phonetic pronunciation:\n${text}`,
       system_instruction: SYSTEM_INSTRUCTION,
       generation_config: {
