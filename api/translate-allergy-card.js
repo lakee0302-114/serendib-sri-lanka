@@ -69,20 +69,38 @@ module.exports = async function handler(req, res) {
     const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI({ apiKey });
 
-    const interaction = await ai.interactions.create({
-      model: 'gemini-3.8-flash',
-      input: `Translate this traveler dining/allergy note into Sri Lankan Sinhala and Tamil:\n${text}`,
-      system_instruction: SYSTEM_INSTRUCTION,
-      generation_config: {
-        thinking_level: 'minimal',
-        max_output_tokens: 300
-      },
-      response_format: {
-        type: 'text',
-        mime_type: 'application/json',
-        schema: RESPONSE_SCHEMA
-      }
-    });
+    let interaction;
+    try {
+      interaction = await ai.interactions.create({
+        model: 'gemini-2.5-flash',
+        input: `Translate this traveler dining/allergy note into Sri Lankan Sinhala and Tamil:\n${text}`,
+        system_instruction: SYSTEM_INSTRUCTION,
+        generation_config: {
+          thinking_level: 'low',
+          max_output_tokens: 360
+        },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: RESPONSE_SCHEMA
+        }
+      });
+    } catch (_) {
+      interaction = await ai.interactions.create({
+        model: 'gemini-3.5-flash-lite',
+        input: `Translate this traveler dining/allergy note into Sri Lankan Sinhala and Tamil:\n${text}`,
+        system_instruction: SYSTEM_INSTRUCTION,
+        generation_config: {
+          thinking_level: 'low',
+          max_output_tokens: 360
+        },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: RESPONSE_SCHEMA
+        }
+      });
+    }
 
     const rawText = interaction && interaction.output_text ? interaction.output_text : '';
     const parsed = JSON.parse(rawText);
