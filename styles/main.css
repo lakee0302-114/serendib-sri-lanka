@@ -7530,3 +7530,305 @@ section[id],
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Full-Screen "Launching Soon" Gate + Owner Preview Bar
+   ========================================================================== */
+html.is-launch-gated,
+html.is-launch-gated body {
+  overflow: hidden !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #0d1c17 !important;
+}
+
+html.is-launch-gated body > *:not(#seylom-launch-gate) {
+  display: none !important;
+}
+
+.launch-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #0d1c17;
+  color: #f6f2e9;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+}
+
+.launch-gate__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url('../assets/images/hero-sigiriya.jpg') center 42% / cover no-repeat;
+  opacity: 0.34;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.launch-gate__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(20, 48, 39, 0.55) 0%, rgba(10, 22, 18, 0.92) 75%),
+    linear-gradient(180deg, rgba(9, 20, 16, 0.8) 0%, rgba(13, 28, 23, 0.66) 45%, rgba(8, 18, 14, 0.95) 100%);
+  pointer-events: none;
+}
+
+.launch-gate__shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: clamp(1.2rem, 3vw, 2.2rem) clamp(1.1rem, 4vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.launch-gate__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(246, 242, 233, 0.14);
+}
+
+.launch-gate__brand {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: #ffffff;
+}
+
+.launch-gate__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 190, 118, 0.48);
+  background: rgba(226, 190, 118, 0.12);
+  color: #efd296;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.launch-gate__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e2be76;
+  box-shadow: 0 0 0 3px rgba(226, 190, 118, 0.24);
+}
+
+.launch-gate__center {
+  max-width: 780px;
+  margin: auto 0;
+}
+
+.launch-gate__kicker {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: #e2be76;
+  margin-bottom: 0.85rem;
+}
+
+.launch-gate__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display, 'Lora', Georgia, serif);
+  font-size: clamp(1.9rem, 4.6vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.launch-gate__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: #f0d49a;
+}
+
+.launch-gate__lead {
+  margin: 0 0 1.85rem;
+  max-width: 64ch;
+  font-size: clamp(0.92rem, 1.4vw, 1.05rem);
+  line-height: 1.65;
+  color: rgba(246, 242, 233, 0.84);
+}
+
+.launch-gate__pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.launch-gate__pillar {
+  padding: 0.95rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid rgba(246, 242, 233, 0.14);
+  background: rgba(15, 33, 27, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.launch-gate__pillar strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.launch-gate__pillar span {
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: rgba(246, 242, 233, 0.74);
+}
+
+.launch-gate__pillar a {
+  color: #efd296;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.launch-gate__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(246, 242, 233, 0.12);
+  font-size: 0.78rem;
+  color: rgba(246, 242, 233, 0.62);
+}
+
+.launch-gate__preview-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.launch-gate__preview-toggle {
+  background: transparent;
+  border: 1px solid rgba(246, 242, 233, 0.2);
+  color: rgba(246, 242, 233, 0.75);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  min-height: 32px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.launch-gate__preview-toggle:hover {
+  border-color: rgba(226, 190, 118, 0.55);
+  color: #ffffff;
+}
+
+.launch-gate__preview-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.launch-gate__preview-form[hidden],
+.launch-gate__preview-err[hidden] {
+  display: none !important;
+}
+
+.launch-gate__preview-input {
+  min-height: 34px;
+  width: 150px;
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(246, 242, 233, 0.28);
+  background: rgba(8, 18, 15, 0.85);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.launch-gate__preview-btn {
+  min-height: 34px;
+  padding: 0.3rem 0.75rem;
+  border-radius: 8px;
+  border: 0;
+  background: #e2be76;
+  color: #10211c;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.launch-gate__preview-err {
+  color: #fca5a5;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.seylom-preview-bar {
+  position: fixed;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 9500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.45rem 0.38rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(16, 33, 28, 0.92);
+  border: 1px solid rgba(226, 190, 118, 0.48);
+  color: #efd296;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.seylom-preview-bar__btn {
+  min-height: 28px;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 0;
+  background: #e2be76;
+  color: #10211c;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .launch-gate__pillars {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .launch-gate__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  body:has(.mobile-bottom-bar) .seylom-preview-bar {
+    bottom: calc(5.05rem + env(safe-area-inset-bottom));
+    left: 0.7rem;
+  }
+}

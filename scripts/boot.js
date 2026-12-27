@@ -74,4 +74,138 @@
       window.SERENDIB_LOAD_LOCALE(savedLang);
     }
   } catch (e) {}
+
+  /* ------------------------------------------------------------------------
+     Full-Screen "Launching Soon" Gate + Owner Preview Mode
+     ------------------------------------------------------------------------ */
+  var LAUNCH_GATE_ENABLED = true;
+  var PREVIEW_STORAGE_KEY = 'seylom_owner_preview_v1';
+  var PREVIEW_ACCESS_CODE = 'seylom2026';
+
+  var pathname = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '';
+  var isAdminRoute = pathname.indexOf('/admin') === 0 || pathname.indexOf('admin.html') !== -1;
+
+  if (LAUNCH_GATE_ENABLED && !isAdminRoute) {
+    var previewUnlocked = false;
+    try {
+      var qs = new URLSearchParams(window.location.search || '');
+      if (qs.get('lock') === '1') {
+        localStorage.removeItem(PREVIEW_STORAGE_KEY);
+        qs.delete('lock');
+        if (window.history && window.history.replaceState) {
+          var cleanLockUrl = window.location.pathname + (qs.toString() ? '?' + qs.toString() : '') + (window.location.hash || '');
+          window.history.replaceState(null, '', cleanLockUrl);
+        }
+      } else if (qs.get('preview') === PREVIEW_ACCESS_CODE) {
+        localStorage.setItem(PREVIEW_STORAGE_KEY, '1');
+        qs.delete('preview');
+        if (window.history && window.history.replaceState) {
+          var cleanPrevUrl = window.location.pathname + (qs.toString() ? '?' + qs.toString() : '') + (window.location.hash || '');
+          window.history.replaceState(null, '', cleanPrevUrl);
+        }
+      }
+      previewUnlocked = localStorage.getItem(PREVIEW_STORAGE_KEY) === '1';
+    } catch (e) {}
+
+    if (!previewUnlocked) {
+      document.documentElement.classList.add('is-launch-gated');
+      var mountLaunchGate = function () {
+        if (!document.body || document.getElementById('seylom-launch-gate')) return;
+        var gate = document.createElement('div');
+        gate.id = 'seylom-launch-gate';
+        gate.className = 'launch-gate';
+        gate.setAttribute('role', 'region');
+        gate.setAttribute('aria-label', 'Seylom Travels & Tours — Launching Soon');
+        gate.innerHTML =
+          '<div class="launch-gate__bg" aria-hidden="true"></div>' +
+          '<div class="launch-gate__scrim" aria-hidden="true"></div>' +
+          '<div class="launch-gate__shell">' +
+            '<header class="launch-gate__top">' +
+              '<span class="launch-gate__brand">SEYLOM</span>' +
+              '<span class="launch-gate__pill"><span class="launch-gate__dot" aria-hidden="true"></span>LAUNCHING SOON</span>' +
+            '</header>' +
+            '<div class="launch-gate__center">' +
+              '<span class="launch-gate__kicker">SEYLOM TRAVELS &amp; TOURS &middot; SRI LANKA</span>' +
+              '<h1 class="launch-gate__title">A New Standard for Private Journeys Across <em>Sri Lanka</em> Is Arriving Soon.</h1>' +
+              '<p class="launch-gate__lead">We are putting the finishing touches on our digital travel studio — featuring private chauffeur-guided itineraries, scenic highland train routes, wildlife safaris, and curated coastal stays. Online trip requests and bookings will open shortly.</p>' +
+              '<div class="launch-gate__pillars">' +
+                '<div class="launch-gate__pillar"><strong>Private Chauffeur-Guides</strong><span>Island-wide bespoke road &amp; rail journeys</span></div>' +
+                '<div class="launch-gate__pillar"><strong>40 Curated Destinations</strong><span>Cultural Triangle, Tea Hills, Safaris &amp; Surfing</span></div>' +
+                '<div class="launch-gate__pillar"><strong>Bookings Opening Soon</strong><span>Pre-launch enquiries: <a href="mailto:travels@seylomlk.com">travels@seylomlk.com</a></span></div>' +
+              '</div>' +
+            '</div>' +
+            '<footer class="launch-gate__foot">' +
+              '<span>&copy; 2026 Seylom Travels &amp; Tours. All Rights Reserved.</span>' +
+              '<div class="launch-gate__preview-wrap">' +
+                '<button type="button" class="launch-gate__preview-toggle" id="lg-preview-toggle">Owner Preview</button>' +
+                '<form class="launch-gate__preview-form" id="lg-preview-form" hidden novalidate>' +
+                  '<input type="password" id="lg-preview-code" class="launch-gate__preview-input" placeholder="Enter preview code" aria-label="Owner preview access code" autocomplete="off" />' +
+                  '<button type="submit" class="launch-gate__preview-btn">Unlock</button>' +
+                  '<span class="launch-gate__preview-err" id="lg-preview-err" hidden>Invalid code</span>' +
+                '</form>' +
+              '</div>' +
+            '</footer>' +
+          '</div>';
+
+        document.body.appendChild(gate);
+
+        var toggleBtn = document.getElementById('lg-preview-toggle');
+        var formEl = document.getElementById('lg-preview-form');
+        var codeInp = document.getElementById('lg-preview-code');
+        var errEl = document.getElementById('lg-preview-err');
+
+        if (toggleBtn && formEl) {
+          toggleBtn.addEventListener('click', function () {
+            var opening = formEl.hidden;
+            formEl.hidden = !opening;
+            if (opening && codeInp) codeInp.focus();
+          });
+        }
+        if (formEl && codeInp) {
+          formEl.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var val = (codeInp.value || '').trim();
+            if (val === PREVIEW_ACCESS_CODE) {
+              try { localStorage.setItem(PREVIEW_STORAGE_KEY, '1'); } catch (e) {}
+              window.location.reload();
+            } else if (errEl) {
+              errEl.hidden = false;
+              codeInp.value = '';
+              codeInp.focus();
+            }
+          });
+        }
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mountLaunchGate);
+      } else {
+        mountLaunchGate();
+      }
+    } else {
+      var mountPreviewBadge = function () {
+        if (!document.body || document.getElementById('seylom-preview-bar')) return;
+        var badge = document.createElement('div');
+        badge.id = 'seylom-preview-bar';
+        badge.className = 'seylom-preview-bar';
+        badge.innerHTML =
+          '<span>Preview Mode</span>' +
+          '<button type="button" id="seylom-preview-lock" class="seylom-preview-bar__btn">Show Launching Soon</button>';
+        document.body.appendChild(badge);
+        var lockBtn = document.getElementById('seylom-preview-lock');
+        if (lockBtn) {
+          lockBtn.addEventListener('click', function () {
+            try { localStorage.removeItem(PREVIEW_STORAGE_KEY); } catch (e) {}
+            window.location.reload();
+          });
+        }
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mountPreviewBadge);
+      } else {
+        mountPreviewBadge();
+      }
+    }
+  }
 })();
