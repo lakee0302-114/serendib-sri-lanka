@@ -137,7 +137,7 @@
           '<div class="launch-gate__shell">' +
             '<header class="launch-gate__top">' +
               '<div class="launch-gate__brand-wrap">' +
-                '<span class="launch-gate__brand" id="lg-secret-brand">SEYLOM</span>' +
+                '<span class="launch-gate__brand">SEYLOM</span>' +
                 '<span class="launch-gate__brand-sep" aria-hidden="true"></span>' +
                 '<span class="launch-gate__brand-sub">TRAVELS &amp; TOURS &middot; SRI LANKA</span>' +
               '</div>' +
@@ -195,13 +195,6 @@
 
             '<footer class="launch-gate__foot">' +
               '<span>&copy; 2026 Seylom Travels &amp; Tours. All Rights Reserved.</span>' +
-              '<div class="launch-gate__foot-right">' +
-                '<form class="launch-gate__preview-form" id="lg-preview-form" hidden novalidate>' +
-                  '<input type="password" id="lg-preview-code" class="launch-gate__preview-input" placeholder="Access code" aria-label="Access code" autocomplete="off" />' +
-                  '<button type="submit" class="launch-gate__preview-btn">Enter</button>' +
-                  '<span class="launch-gate__preview-err" id="lg-preview-err" hidden>Invalid</span>' +
-                '</form>' +
-              '</div>' +
             '</footer>' +
           '</div>';
 
@@ -248,42 +241,6 @@
               bgSlides[j].classList.toggle('is-active', j === activeIdx);
             }
           }, 7000);
-        }
-
-        /* Secret 5-tap unlock on SEYLOM wordmark */
-        var brandEl = document.getElementById('lg-secret-brand');
-        var formEl = document.getElementById('lg-preview-form');
-        var codeInp = document.getElementById('lg-preview-code');
-        var errEl = document.getElementById('lg-preview-err');
-        var tapCount = 0;
-        var tapTimer = null;
-
-        if (brandEl && formEl) {
-          brandEl.addEventListener('click', function () {
-            tapCount += 1;
-            if (tapTimer) clearTimeout(tapTimer);
-            if (tapCount >= 5) {
-              tapCount = 0;
-              formEl.hidden = !formEl.hidden;
-              if (!formEl.hidden && codeInp) codeInp.focus();
-              return;
-            }
-            tapTimer = setTimeout(function () { tapCount = 0; }, 2500);
-          });
-        }
-        if (formEl && codeInp) {
-          formEl.addEventListener('submit', function (ev) {
-            ev.preventDefault();
-            var val = (codeInp.value || '').trim();
-            if (val === PREVIEW_ACCESS_CODE) {
-              try { localStorage.setItem(PREVIEW_STORAGE_KEY, '1'); } catch (e) {}
-              window.location.reload();
-            } else if (errEl) {
-              errEl.hidden = false;
-              codeInp.value = '';
-              codeInp.focus();
-            }
-          });
         }
       };
 
