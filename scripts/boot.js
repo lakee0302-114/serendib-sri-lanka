@@ -142,7 +142,6 @@
                 '<span class="launch-gate__brand-sub">TRAVELS &amp; TOURS &middot; SRI LANKA</span>' +
               '</div>' +
               '<div class="launch-gate__top-meta">' +
-                '<span class="launch-gate__clock" id="lg-colombo-clock">COLOMBO &middot; SRI LANKA</span>' +
                 '<span class="launch-gate__pill"><span class="launch-gate__dot" aria-hidden="true"></span>LAUNCHING SOON</span>' +
               '</div>' +
             '</header>' +
@@ -197,7 +196,6 @@
             '<footer class="launch-gate__foot">' +
               '<span>&copy; 2026 Seylom Travels &amp; Tours. All Rights Reserved.</span>' +
               '<div class="launch-gate__foot-right">' +
-                '<span class="launch-gate__foot-note">Colombo, Sri Lanka &middot; Digital Platform Opening Soon</span>' +
                 '<form class="launch-gate__preview-form" id="lg-preview-form" hidden novalidate>' +
                   '<input type="password" id="lg-preview-code" class="launch-gate__preview-input" placeholder="Access code" aria-label="Access code" autocomplete="off" />' +
                   '<button type="submit" class="launch-gate__preview-btn">Enter</button>' +
@@ -208,23 +206,6 @@
           '</div>';
 
         document.body.appendChild(gate);
-
-        /* Live Colombo local time readout */
-        var clockEl = document.getElementById('lg-colombo-clock');
-        var updateColomboClock = function () {
-          if (!clockEl) return;
-          try {
-            var fmt = new Intl.DateTimeFormat('en-US', {
-              timeZone: 'Asia/Colombo',
-              hour: '2-digit',
-              minute: '2-digit',
-              hour12: true
-            });
-            clockEl.textContent = 'COLOMBO \u00B7 ' + fmt.format(new Date()) + ' IST';
-          } catch (e) {}
-        };
-        updateColomboClock();
-        setInterval(updateColomboClock, 30000);
 
         /* Copy email micro-action */
         var copyBtn = document.getElementById('lg-copy-email');
