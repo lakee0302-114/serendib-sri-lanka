@@ -109,11 +109,11 @@
 
     if (!previewUnlocked) {
       document.documentElement.classList.add('is-launch-gated');
-      var BG_IMAGES = [
-        '/assets/images/hero-sigiriya.jpg',
-        '/assets/images/ella-train.jpg',
-        '/assets/images/hero-tea-estate.jpg',
-        '/assets/images/hero-beach.jpg'
+      var SCENES = [
+        { img: '/assets/images/hero-sigiriya.jpg', label: 'Sigiriya', caption: 'Sigiriya Rock Fortress, Cultural Triangle', pos: 'center 38%' },
+        { img: '/assets/images/ella-train.jpg', label: 'Ella', caption: 'Nine Arch Bridge, Hill Country Rail', pos: 'center 48%' },
+        { img: '/assets/images/hero-tea-estate.jpg', label: 'Tea Hills', caption: 'Ceylon Tea Highlands, Nuwara Eliya', pos: 'center 50%' },
+        { img: '/assets/images/hero-beach.jpg', label: 'South Coast', caption: 'Palm Coastline, Southern Sri Lanka', pos: 'center 55%' }
       ];
 
       var mountLaunchGate = function () {
@@ -122,79 +122,72 @@
         gate.id = 'seylom-launch-gate';
         gate.className = 'launch-gate';
         gate.setAttribute('role', 'region');
-        gate.setAttribute('aria-label', 'Seylom Travels & Tours — Launching Soon');
+        gate.setAttribute('aria-label', 'Seylom Travels & Tours');
 
         var bgSlidesHtml = '';
-        for (var i = 0; i < BG_IMAGES.length; i++) {
+        var sceneBtnsHtml = '';
+        for (var i = 0; i < SCENES.length; i++) {
           bgSlidesHtml +=
-            '<div class="launch-gate__bg-slide' + (i === 0 ? ' is-active' : '') + '" data-lg-bg="' + i + '" style="background-image:url(\'' + BG_IMAGES[i] + '\')"></div>';
+            '<div class="launch-gate__bg-slide' + (i === 0 ? ' is-active' : '') + '" data-lg-bg="' + i + '" style="background-image:url(\'' + SCENES[i].img + '\');background-position:' + SCENES[i].pos + '"></div>';
+          sceneBtnsHtml +=
+            '<button type="button" class="launch-gate__scene-btn' + (i === 0 ? ' is-active' : '') + '" data-lg-scene="' + i + '">' + SCENES[i].label + '</button>';
         }
 
         gate.innerHTML =
           '<div class="launch-gate__stage" aria-hidden="true">' + bgSlidesHtml + '</div>' +
           '<div class="launch-gate__scrim" aria-hidden="true"></div>' +
-          '<div class="launch-gate__glow" aria-hidden="true"></div>' +
           '<div class="launch-gate__shell">' +
             '<header class="launch-gate__top">' +
               '<div class="launch-gate__brand-wrap">' +
                 '<span class="launch-gate__brand">SEYLOM</span>' +
                 '<span class="launch-gate__brand-sep" aria-hidden="true"></span>' +
-                '<span class="launch-gate__brand-sub">TRAVELS &amp; TOURS &middot; SRI LANKA</span>' +
+                '<span class="launch-gate__brand-sub">Seylom Travels &amp; Tours</span>' +
               '</div>' +
-              '<div class="launch-gate__top-meta">' +
-                '<span class="launch-gate__pill"><span class="launch-gate__dot" aria-hidden="true"></span>LAUNCHING SOON</span>' +
-              '</div>' +
+              '<span class="launch-gate__status">Website Launching Soon</span>' +
             '</header>' +
 
-            '<div class="launch-gate__hero">' +
-              '<div class="launch-gate__eyebrow-row">' +
-                '<span class="launch-gate__eyebrow-rule" aria-hidden="true"></span>' +
-                '<span class="launch-gate__kicker">PRIVATE ISLAND TRAVEL STUDIO &middot; 2026 EDITION</span>' +
-                '<span class="launch-gate__eyebrow-rule launch-gate__eyebrow-rule--rev" aria-hidden="true"></span>' +
-              '</div>' +
-              '<h1 class="launch-gate__title">A New Standard for Planning Private <em>Sri Lanka</em> Journeys Is Arriving Soon.</h1>' +
-              '<p class="launch-gate__lead">Our upcoming smart travel platform combines bespoke private chauffeur-guided journeys with first-of-their-kind Sri Lanka digital tools — built to make route planning, local communication, and on-island travel effortless. Online bookings open shortly.</p>' +
+            '<div class="launch-gate__body">' +
+              '<div class="launch-gate__intro">' +
+                '<p class="launch-gate__overtitle">Private Journeys in Sri Lanka</p>' +
+                '<h1 class="launch-gate__title">Tailor-Made Travel Across <em>Sri Lanka,</em> Opening Soon.</h1>' +
+                '<p class="launch-gate__lead">We are putting the final touches on our website for private chauffeur-guided tours, scenic hill-country train journeys, wildlife safaris, surf coasts, and boutique stays. Online trip planning and bookings will open shortly.</p>' +
 
-              '<div class="launch-gate__actions">' +
-                '<a class="launch-gate__cta-primary" href="mailto:travels@seylomlk.com?subject=Pre-Launch%20Private%20Journey%20Enquiry%20%E2%80%94%20Seylom%20Travels">' +
-                  '<span>Private Pre-Launch Enquiry</span>' +
-                  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>' +
-                '</a>' +
-                '<div class="launch-gate__email-box">' +
-                  '<span class="launch-gate__email-label">PRE-LAUNCH DESK</span>' +
-                  '<div class="launch-gate__email-row">' +
-                    '<a href="mailto:travels@seylomlk.com" class="launch-gate__email-link">travels@seylomlk.com</a>' +
-                    '<button type="button" class="launch-gate__copy-btn" id="lg-copy-email">Copy</button>' +
+                '<div class="launch-gate__bar">' +
+                  '<div class="launch-gate__contact">' +
+                    '<a class="launch-gate__cta-primary" href="mailto:travels@seylomlk.com?subject=Private%20Sri%20Lanka%20Tour%20Enquiry">' +
+                      '<span>Enquire: travels@seylomlk.com</span>' +
+                    '</a>' +
+                    '<button type="button" class="launch-gate__copy-btn" id="lg-copy-email">Copy email</button>' +
+                  '</div>' +
+                  '<div class="launch-gate__scenes" aria-label="Photographs of Sri Lanka">' +
+                    sceneBtnsHtml +
                   '</div>' +
                 '</div>' +
               '</div>' +
 
-              '<div class="launch-gate__pillars">' +
-                '<div class="launch-gate__pillar">' +
-                  '<span class="launch-gate__pillar-tag">01 &middot; AI ROUTE ARCHITECT</span>' +
-                  '<strong>Multilingual AI Trip Planner</strong>' +
-                  '<span>Chat in any language to craft custom day-by-day Sri Lanka routes, stays &amp; dining</span>' +
+              '<div class="launch-gate__ledger" aria-label="What is coming on our website">' +
+                '<div class="launch-gate__ledger-item">' +
+                  '<strong>Multilingual Route Planner</strong>' +
+                  '<span>Chat in your own language to shape a custom day-by-day Sri Lanka route with hotel and dining ideas.</span>' +
                 '</div>' +
-                '<div class="launch-gate__pillar">' +
-                  '<span class="launch-gate__pillar-tag">02 &middot; SMART TRIP BUILDER</span>' +
-                  '<strong>40 Places &amp; Live Currency</strong>' +
-                  '<span>Interactive island map, night counter, surf hubs &amp; real-time multi-currency rates</span>' +
+                '<div class="launch-gate__ledger-item">' +
+                  '<strong>40 Destinations &amp; Live Currency</strong>' +
+                  '<span>Interactive island map covering heritage sites, tea hills, safaris, and surf bays in your preferred currency.</span>' +
                 '</div>' +
-                '<div class="launch-gate__pillar">' +
-                  '<span class="launch-gate__pillar-tag">03 &middot; LOCAL LANGUAGE AI</span>' +
-                  '<strong>Sinhala &amp; Tamil Live Cards</strong>' +
-                  '<span>Translate any phrase or food allergy into full-screen local waiter &amp; travel cards</span>' +
+                '<div class="launch-gate__ledger-item">' +
+                  '<strong>Sinhala &amp; Tamil Travel Cards</strong>' +
+                  '<span>Convert any phrase or food allergy note into clear Sinhala and Tamil cards to show local staff.</span>' +
                 '</div>' +
-                '<div class="launch-gate__pillar">' +
-                  '<span class="launch-gate__pillar-tag">04 &middot; INSIDER SUITE &amp; OFFLINE</span>' +
-                  '<strong>Train Seats, Radar &amp; Offline</strong>' +
-                  '<span>Ella scenic train seat calculator, 12-month wildlife &amp; weather radar, fees &amp; offline access</span>' +
+                '<div class="launch-gate__ledger-item">' +
+                  '<strong>Train Seats, Seasons &amp; Offline</strong>' +
+                  '<span>Ella train seat guide, monthly wildlife and weather calendar, monument ticket fees, and offline access.</span>' +
                 '</div>' +
               '</div>' +
             '</div>' +
 
             '<footer class="launch-gate__foot">' +
               '<span>&copy; 2026 Seylom Travels &amp; Tours. All Rights Reserved.</span>' +
+              '<span class="launch-gate__caption" id="lg-photo-caption">' + SCENES[0].caption + '</span>' +
             '</footer>' +
           '</div>';
 
@@ -206,10 +199,10 @@
           copyBtn.addEventListener('click', function () {
             var emailText = 'travels@seylomlk.com';
             var markCopied = function () {
-              copyBtn.textContent = 'Copied';
+              copyBtn.textContent = 'Email copied';
               copyBtn.classList.add('is-copied');
               setTimeout(function () {
-                copyBtn.textContent = 'Copy';
+                copyBtn.textContent = 'Copy email';
                 copyBtn.classList.remove('is-copied');
               }, 2000);
             };
@@ -231,17 +224,39 @@
           });
         }
 
-        /* Ambient background crossfade */
+        /* Scene switcher & gentle photographic crossfade */
         var activeIdx = 0;
         var bgSlides = gate.querySelectorAll('[data-lg-bg]');
-        if (bgSlides.length > 1) {
-          setInterval(function () {
-            activeIdx = (activeIdx + 1) % bgSlides.length;
-            for (var j = 0; j < bgSlides.length; j++) {
-              bgSlides[j].classList.toggle('is-active', j === activeIdx);
-            }
-          }, 7000);
+        var sceneBtns = gate.querySelectorAll('[data-lg-scene]');
+        var captionEl = document.getElementById('lg-photo-caption');
+        var timer = null;
+
+        var showScene = function (idx) {
+          activeIdx = ((idx % SCENES.length) + SCENES.length) % SCENES.length;
+          for (var j = 0; j < SCENES.length; j++) {
+            var on = j === activeIdx;
+            if (bgSlides[j]) bgSlides[j].classList.toggle('is-active', on);
+            if (sceneBtns[j]) sceneBtns[j].classList.toggle('is-active', on);
+          }
+          if (captionEl) captionEl.textContent = SCENES[activeIdx].caption;
+        };
+
+        var startTimer = function () {
+          if (timer) clearInterval(timer);
+          timer = setInterval(function () {
+            showScene(activeIdx + 1);
+          }, 7200);
+        };
+
+        for (var k = 0; k < sceneBtns.length; k++) {
+          (function (idx) {
+            sceneBtns[idx].addEventListener('click', function () {
+              showScene(idx);
+              startTimer();
+            });
+          })(k);
         }
+        startTimer();
       };
 
       if (document.readyState === 'loading') {
