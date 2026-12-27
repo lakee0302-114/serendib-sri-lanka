@@ -7607,6 +7607,8 @@ html.is-launch-gated body > *:not(#seylom-launch-gate) {
   font-weight: 600;
   letter-spacing: 0.32em;
   color: #ffffff;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .launch-gate__pill {

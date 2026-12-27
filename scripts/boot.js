@@ -121,7 +121,7 @@
           '<div class="launch-gate__scrim" aria-hidden="true"></div>' +
           '<div class="launch-gate__shell">' +
             '<header class="launch-gate__top">' +
-              '<span class="launch-gate__brand">SEYLOM</span>' +
+              '<span class="launch-gate__brand" id="lg-secret-brand">SEYLOM</span>' +
               '<span class="launch-gate__pill"><span class="launch-gate__dot" aria-hidden="true"></span>LAUNCHING SOON</span>' +
             '</header>' +
             '<div class="launch-gate__center">' +
@@ -136,29 +136,34 @@
             '</div>' +
             '<footer class="launch-gate__foot">' +
               '<span>&copy; 2026 Seylom Travels &amp; Tours. All Rights Reserved.</span>' +
-              '<div class="launch-gate__preview-wrap">' +
-                '<button type="button" class="launch-gate__preview-toggle" id="lg-preview-toggle">Owner Preview</button>' +
-                '<form class="launch-gate__preview-form" id="lg-preview-form" hidden novalidate>' +
-                  '<input type="password" id="lg-preview-code" class="launch-gate__preview-input" placeholder="Enter preview code" aria-label="Owner preview access code" autocomplete="off" />' +
-                  '<button type="submit" class="launch-gate__preview-btn">Unlock</button>' +
-                  '<span class="launch-gate__preview-err" id="lg-preview-err" hidden>Invalid code</span>' +
-                '</form>' +
-              '</div>' +
+              '<form class="launch-gate__preview-form" id="lg-preview-form" hidden novalidate>' +
+                '<input type="password" id="lg-preview-code" class="launch-gate__preview-input" placeholder="Access code" aria-label="Access code" autocomplete="off" />' +
+                '<button type="submit" class="launch-gate__preview-btn">Enter</button>' +
+                '<span class="launch-gate__preview-err" id="lg-preview-err" hidden>Invalid</span>' +
+              '</form>' +
             '</footer>' +
           '</div>';
 
         document.body.appendChild(gate);
 
-        var toggleBtn = document.getElementById('lg-preview-toggle');
+        var brandEl = document.getElementById('lg-secret-brand');
         var formEl = document.getElementById('lg-preview-form');
         var codeInp = document.getElementById('lg-preview-code');
         var errEl = document.getElementById('lg-preview-err');
+        var tapCount = 0;
+        var tapTimer = null;
 
-        if (toggleBtn && formEl) {
-          toggleBtn.addEventListener('click', function () {
-            var opening = formEl.hidden;
-            formEl.hidden = !opening;
-            if (opening && codeInp) codeInp.focus();
+        if (brandEl && formEl) {
+          brandEl.addEventListener('click', function () {
+            tapCount += 1;
+            if (tapTimer) clearTimeout(tapTimer);
+            if (tapCount >= 5) {
+              tapCount = 0;
+              formEl.hidden = !formEl.hidden;
+              if (!formEl.hidden && codeInp) codeInp.focus();
+              return;
+            }
+            tapTimer = setTimeout(function () { tapCount = 0; }, 2500);
           });
         }
         if (formEl && codeInp) {
