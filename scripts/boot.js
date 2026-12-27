@@ -136,9 +136,7 @@
           '<div class="launch-gate__shell">' +
             '<header class="launch-gate__top">' +
               '<div class="launch-gate__brand-wrap">' +
-                '<span class="launch-gate__brand">SEYLOM</span>' +
-                '<span class="launch-gate__brand-sep" aria-hidden="true"></span>' +
-                '<span class="launch-gate__brand-sub">Seylom Travels &amp; Tours</span>' +
+                '<img src="/assets/images/seylom-logo-light.png" alt="Seylom Travels &amp; Tours" class="launch-gate__logo" width="900" height="256" />' +
               '</div>' +
               '<span class="launch-gate__status">Opening Soon</span>' +
             '</header>' +

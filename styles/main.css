@@ -7636,6 +7636,65 @@ html.is-launch-gated body > *:not(#seylom-launch-gate) {
   gap: 0.85rem;
 }
 
+.launch-gate__logo {
+  display: block;
+  height: clamp(40px, 5vw, 56px);
+  width: auto;
+  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.34));
+}
+
+/* Official Brand Logo (automatic light/dark swap) */
+.brand-logo {
+  display: block;
+  height: 35px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.site-header:not(.is-scrolled) .brand-logo--light {
+  filter: drop-shadow(0 1px 8px rgba(0, 0, 0, 0.35));
+}
+
+.site-footer .brand-logo {
+  height: 44px;
+}
+
+.brand-logo--dark {
+  display: none;
+}
+
+.site-header.is-scrolled .brand-logo--light {
+  display: none;
+}
+
+.site-header.is-scrolled .brand-logo--dark {
+  display: block;
+}
+
+[data-theme="dark"] .site-header.is-scrolled .brand-logo--light {
+  display: block;
+}
+
+[data-theme="dark"] .site-header.is-scrolled .brand-logo--dark {
+  display: none;
+}
+
+.mobile-nav .brand-logo--light {
+  display: none;
+}
+
+.mobile-nav .brand-logo--dark {
+  display: block;
+}
+
+[data-theme="dark"] .mobile-nav .brand-logo--light {
+  display: block;
+}
+
+[data-theme="dark"] .mobile-nav .brand-logo--dark {
+  display: none;
+}
+
 .launch-gate__brand {
   font-size: 1.02rem;
   font-weight: 700;
@@ -7895,6 +7954,14 @@ html.is-launch-gated body > *:not(#seylom-launch-gate) {
 }
 
 @media (max-width: 767px) {
+  .brand-logo {
+    height: 30px;
+  }
+
+  .launch-gate__logo {
+    height: 38px;
+  }
+
   .launch-gate__brand-sep,
   .launch-gate__brand-sub {
     display: none;
