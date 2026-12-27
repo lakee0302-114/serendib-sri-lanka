@@ -109,6 +109,49 @@
 
     if (!previewUnlocked) {
       document.documentElement.classList.add('is-launch-gated');
+      var CHAPTERS = [
+        {
+          num: '01',
+          region: 'CULTURAL TRIANGLE',
+          shortTitle: 'Cultural Triangle',
+          shortMeta: 'Sigiriya & Sacred Cities',
+          title: 'Sigiriya & Ancient Citadels',
+          sub: '5th-century sky fortress, royal water gardens & UNESCO sacred capitals.',
+          coords: '7.9570\u00B0 N, 80.7603\u00B0 E',
+          img: '/assets/images/hero-sigiriya.jpg'
+        },
+        {
+          num: '02',
+          region: 'CEYLON TEA HIGHLANDS',
+          shortTitle: 'Tea Highlands',
+          shortMeta: 'Ella Nine Arch Rail',
+          title: 'Nine Arch Rail & Cloud Estates',
+          sub: 'Planters\u2019 bungalows, emerald tea ridges & iconic misty valley viaducts.',
+          coords: '6.8768\u00B0 N, 81.0608\u00B0 E',
+          img: '/assets/images/ella-train.jpg'
+        },
+        {
+          num: '03',
+          region: 'WILD NATIONAL PARKS',
+          shortTitle: 'Wildlife Safaris',
+          shortMeta: 'Yala & Udawalawe',
+          title: 'Yala Leopards & Elephant Plains',
+          sub: 'Private dawn naturalist game drives across Yala, Wilpattu & Udawalawe.',
+          coords: '6.3728\u00B0 N, 81.5169\u00B0 E',
+          img: '/assets/images/yala-leopard.jpg'
+        },
+        {
+          num: '04',
+          region: 'SOUTHERN & EAST COASTS',
+          shortTitle: 'Coasts & Surfing',
+          shortMeta: 'Galle, Villas & Reefs',
+          title: 'Boutique Villas & Tropical Surf Bays',
+          sub: 'Galle Fort heritage suites, palm-fringed coves & warm Indian Ocean point breaks.',
+          coords: '5.9722\u00B0 N, 80.4265\u00B0 E',
+          img: '/assets/images/hero-beach.jpg'
+        }
+      ];
+
       var mountLaunchGate = function () {
         if (!document.body || document.getElementById('seylom-launch-gate')) return;
         var gate = document.createElement('div');
@@ -116,36 +159,227 @@
         gate.className = 'launch-gate';
         gate.setAttribute('role', 'region');
         gate.setAttribute('aria-label', 'Seylom Travels & Tours — Launching Soon');
+
+        var bgSlidesHtml = '';
+        var frameImgsHtml = '';
+        var chapterBtnsHtml = '';
+        for (var i = 0; i < CHAPTERS.length; i++) {
+          var ch = CHAPTERS[i];
+          var activeCls = i === 0 ? ' is-active' : '';
+          bgSlidesHtml +=
+            '<div class="launch-gate__bg-slide' + activeCls + '" data-lg-bg="' + i + '" style="background-image:url(\'' + ch.img + '\')"></div>';
+          frameImgsHtml +=
+            '<img class="launch-gate__frame-img' + activeCls + '" data-lg-img="' + i + '" src="' + ch.img + '" alt="' + ch.title + '" ' + (i === 0 ? 'loading="eager"' : 'loading="lazy"') + ' />';
+          chapterBtnsHtml +=
+            '<button type="button" class="launch-gate__chapter-btn' + activeCls + '" data-lg-select="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' +
+              '<span class="launch-gate__chapter-top">' +
+                '<span class="launch-gate__chapter-num">' + ch.num + '</span>' +
+                '<span class="launch-gate__chapter-ind" aria-hidden="true"></span>' +
+              '</span>' +
+              '<strong class="launch-gate__chapter-name">' + ch.shortTitle + '</strong>' +
+              '<span class="launch-gate__chapter-meta">' + ch.shortMeta + '</span>' +
+            '</button>';
+        }
+
         gate.innerHTML =
-          '<div class="launch-gate__bg" aria-hidden="true"></div>' +
+          '<div class="launch-gate__stage" aria-hidden="true">' + bgSlidesHtml + '</div>' +
           '<div class="launch-gate__scrim" aria-hidden="true"></div>' +
+          '<div class="launch-gate__glow" aria-hidden="true"></div>' +
           '<div class="launch-gate__shell">' +
             '<header class="launch-gate__top">' +
-              '<span class="launch-gate__brand" id="lg-secret-brand">SEYLOM</span>' +
-              '<span class="launch-gate__pill"><span class="launch-gate__dot" aria-hidden="true"></span>LAUNCHING SOON</span>' +
-            '</header>' +
-            '<div class="launch-gate__center">' +
-              '<span class="launch-gate__kicker">SEYLOM TRAVELS &amp; TOURS &middot; SRI LANKA</span>' +
-              '<h1 class="launch-gate__title">A New Standard for Private Journeys Across <em>Sri Lanka</em> Is Arriving Soon.</h1>' +
-              '<p class="launch-gate__lead">We are putting the finishing touches on our digital travel studio — featuring private chauffeur-guided itineraries, scenic highland train routes, wildlife safaris, and curated coastal stays. Online trip requests and bookings will open shortly.</p>' +
-              '<div class="launch-gate__pillars">' +
-                '<div class="launch-gate__pillar"><strong>Private Chauffeur-Guides</strong><span>Island-wide bespoke road &amp; rail journeys</span></div>' +
-                '<div class="launch-gate__pillar"><strong>40 Curated Destinations</strong><span>Cultural Triangle, Tea Hills, Safaris &amp; Surfing</span></div>' +
-                '<div class="launch-gate__pillar"><strong>Bookings Opening Soon</strong><span>Pre-launch enquiries: <a href="mailto:travels@seylomlk.com">travels@seylomlk.com</a></span></div>' +
+              '<div class="launch-gate__brand-wrap">' +
+                '<span class="launch-gate__brand" id="lg-secret-brand">SEYLOM</span>' +
+                '<span class="launch-gate__brand-sep" aria-hidden="true"></span>' +
+                '<span class="launch-gate__brand-sub">TRAVELS &amp; TOURS &middot; SRI LANKA</span>' +
               '</div>' +
+              '<div class="launch-gate__top-meta">' +
+                '<span class="launch-gate__clock" id="lg-colombo-clock">COLOMBO &middot; SRI LANKA</span>' +
+                '<span class="launch-gate__pill"><span class="launch-gate__dot" aria-hidden="true"></span>LAUNCHING SOON</span>' +
+              '</div>' +
+            '</header>' +
+
+            '<div class="launch-gate__grid">' +
+              '<div class="launch-gate__editorial">' +
+                '<div class="launch-gate__eyebrow-row">' +
+                  '<span class="launch-gate__eyebrow-rule" aria-hidden="true"></span>' +
+                  '<span class="launch-gate__kicker">PRIVATE ISLAND TRAVEL STUDIO &middot; 2026 EDITION</span>' +
+                '</div>' +
+                '<h1 class="launch-gate__title">A New Standard for Private Journeys Across <em>Sri Lanka</em> Is Arriving Soon.</h1>' +
+                '<p class="launch-gate__lead">We are putting the finishing touches on our digital travel studio — uniting private chauffeur-guided itineraries, scenic highland train routes, naturalist wildlife safaris, surf coasts, and handpicked boutique stays. Online trip planning and bookings will open shortly.</p>' +
+
+                '<div class="launch-gate__actions">' +
+                  '<a class="launch-gate__cta-primary" href="mailto:travels@seylomlk.com?subject=Pre-Launch%20Private%20Journey%20Enquiry%20%E2%80%94%20Seylom%20Travels">' +
+                    '<span>Private Pre-Launch Enquiry</span>' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>' +
+                  '</a>' +
+                  '<div class="launch-gate__email-box">' +
+                    '<span class="launch-gate__email-label">CONCIERGE DESK</span>' +
+                    '<div class="launch-gate__email-row">' +
+                      '<a href="mailto:travels@seylomlk.com" class="launch-gate__email-link">travels@seylomlk.com</a>' +
+                      '<button type="button" class="launch-gate__copy-btn" id="lg-copy-email">Copy</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="launch-gate__pillars">' +
+                  '<div class="launch-gate__pillar">' +
+                    '<span class="launch-gate__pillar-tag">01 &middot; CURATED ATLAS</span>' +
+                    '<strong>40 Island Destinations</strong>' +
+                    '<span>Cultural Triangle, Tea Hills, Safaris &amp; Surfing</span>' +
+                  '</div>' +
+                  '<div class="launch-gate__pillar">' +
+                    '<span class="launch-gate__pillar-tag">02 &middot; BESPOKE ROUTES</span>' +
+                    '<strong>Private Chauffeur-Guides</strong>' +
+                    '<span>Tailored door-to-door road &amp; scenic rail journeys</span>' +
+                  '</div>' +
+                  '<div class="launch-gate__pillar">' +
+                    '<span class="launch-gate__pillar-tag">03 &middot; BOUTIQUE STAYS</span>' +
+                    '<strong>Colombo Studio Concierge</strong>' +
+                    '<span>Heritage villas, tea bungalows &amp; 24/7 on-island care</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<aside class="launch-gate__showcase" aria-label="Sri Lanka Destination Preview">' +
+                '<div class="launch-gate__frame">' +
+                  frameImgsHtml +
+                  '<div class="launch-gate__frame-scrim" aria-hidden="true"></div>' +
+                  '<div class="launch-gate__frame-top">' +
+                    '<span class="launch-gate__frame-tag" id="lg-chapter-tag">CHAPTER 01 / 04 &middot; CULTURAL TRIANGLE</span>' +
+                    '<span class="launch-gate__frame-coords" id="lg-chapter-coords">7.9570&deg; N, 80.7603&deg; E</span>' +
+                  '</div>' +
+                  '<div class="launch-gate__frame-bottom">' +
+                    '<h2 class="launch-gate__frame-title" id="lg-chapter-title">Sigiriya &amp; Ancient Citadels</h2>' +
+                    '<p class="launch-gate__frame-sub" id="lg-chapter-sub">5th-century sky fortress, royal water gardens &amp; UNESCO sacred capitals.</p>' +
+                  '</div>' +
+                  '<div class="launch-gate__progress" aria-hidden="true"><span class="launch-gate__progress-fill" id="lg-progress-fill"></span></div>' +
+                '</div>' +
+                '<div class="launch-gate__chapters" role="tablist" aria-label="Preview Sri Lanka Regions">' +
+                  chapterBtnsHtml +
+                '</div>' +
+              '</aside>' +
             '</div>' +
+
             '<footer class="launch-gate__foot">' +
               '<span>&copy; 2026 Seylom Travels &amp; Tours. All Rights Reserved.</span>' +
-              '<form class="launch-gate__preview-form" id="lg-preview-form" hidden novalidate>' +
-                '<input type="password" id="lg-preview-code" class="launch-gate__preview-input" placeholder="Access code" aria-label="Access code" autocomplete="off" />' +
-                '<button type="submit" class="launch-gate__preview-btn">Enter</button>' +
-                '<span class="launch-gate__preview-err" id="lg-preview-err" hidden>Invalid</span>' +
-              '</form>' +
+              '<div class="launch-gate__foot-right">' +
+                '<span class="launch-gate__foot-note">Colombo, Sri Lanka &middot; Digital Platform Opening Soon</span>' +
+                '<form class="launch-gate__preview-form" id="lg-preview-form" hidden novalidate>' +
+                  '<input type="password" id="lg-preview-code" class="launch-gate__preview-input" placeholder="Access code" aria-label="Access code" autocomplete="off" />' +
+                  '<button type="submit" class="launch-gate__preview-btn">Enter</button>' +
+                  '<span class="launch-gate__preview-err" id="lg-preview-err" hidden>Invalid</span>' +
+                '</form>' +
+              '</div>' +
             '</footer>' +
           '</div>';
 
         document.body.appendChild(gate);
 
+        /* Live Colombo local time readout */
+        var clockEl = document.getElementById('lg-colombo-clock');
+        var updateColomboClock = function () {
+          if (!clockEl) return;
+          try {
+            var fmt = new Intl.DateTimeFormat('en-US', {
+              timeZone: 'Asia/Colombo',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: true
+            });
+            clockEl.textContent = 'COLOMBO \u00B7 ' + fmt.format(new Date()) + ' IST';
+          } catch (e) {}
+        };
+        updateColomboClock();
+        setInterval(updateColomboClock, 30000);
+
+        /* Copy email micro-action */
+        var copyBtn = document.getElementById('lg-copy-email');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            var emailText = 'travels@seylomlk.com';
+            var markCopied = function () {
+              copyBtn.textContent = 'Copied';
+              copyBtn.classList.add('is-copied');
+              setTimeout(function () {
+                copyBtn.textContent = 'Copy';
+                copyBtn.classList.remove('is-copied');
+              }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(emailText).then(markCopied).catch(function () {});
+            } else {
+              try {
+                var ta = document.createElement('textarea');
+                ta.value = emailText;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                markCopied();
+              } catch (e) {}
+            }
+          });
+        }
+
+        /* Interactive 4-chapter showcase + ambient background cycle */
+        var activeIdx = 0;
+        var cycleTimer = null;
+        var bgSlides = gate.querySelectorAll('[data-lg-bg]');
+        var frameImgs = gate.querySelectorAll('[data-lg-img]');
+        var chapterBtns = gate.querySelectorAll('[data-lg-select]');
+        var tagEl = document.getElementById('lg-chapter-tag');
+        var coordsEl = document.getElementById('lg-chapter-coords');
+        var titleEl = document.getElementById('lg-chapter-title');
+        var subEl = document.getElementById('lg-chapter-sub');
+        var progEl = document.getElementById('lg-progress-fill');
+
+        var restartProgress = function () {
+          if (!progEl) return;
+          progEl.classList.remove('is-running');
+          void progEl.offsetWidth;
+          progEl.classList.add('is-running');
+        };
+
+        var setChapter = function (idx) {
+          activeIdx = ((idx % CHAPTERS.length) + CHAPTERS.length) % CHAPTERS.length;
+          var item = CHAPTERS[activeIdx];
+          for (var j = 0; j < CHAPTERS.length; j++) {
+            var isAct = j === activeIdx;
+            if (bgSlides[j]) bgSlides[j].classList.toggle('is-active', isAct);
+            if (frameImgs[j]) frameImgs[j].classList.toggle('is-active', isAct);
+            if (chapterBtns[j]) {
+              chapterBtns[j].classList.toggle('is-active', isAct);
+              chapterBtns[j].setAttribute('aria-pressed', isAct ? 'true' : 'false');
+            }
+          }
+          if (tagEl) tagEl.textContent = 'CHAPTER ' + item.num + ' / 04 \u00B7 ' + item.region;
+          if (coordsEl) coordsEl.textContent = item.coords;
+          if (titleEl) titleEl.textContent = item.title;
+          if (subEl) subEl.textContent = item.sub;
+          restartProgress();
+        };
+
+        var startCycle = function () {
+          if (cycleTimer) clearInterval(cycleTimer);
+          restartProgress();
+          cycleTimer = setInterval(function () {
+            setChapter(activeIdx + 1);
+          }, 6800);
+        };
+
+        for (var k = 0; k < chapterBtns.length; k++) {
+          (function (idx) {
+            chapterBtns[idx].addEventListener('click', function () {
+              setChapter(idx);
+              startCycle();
+            });
+          })(k);
+        }
+        startCycle();
+
+        /* Secret 5-tap unlock on SEYLOM wordmark */
         var brandEl = document.getElementById('lg-secret-brand');
         var formEl = document.getElementById('lg-preview-form');
         var codeInp = document.getElementById('lg-preview-code');
