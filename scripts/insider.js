@@ -605,27 +605,27 @@
      ------------------------------------------------------------------------ */
   function renderChauffeurPanel(panel) {
     panel.innerHTML =
-      '<p class="insider-panel__lead">No hidden charges or awkward conversations on the road. Here is our transparent private chauffeur-guide policy across every Seylom Travels &amp; Tours journey.</p>' +
+      '<p class="insider-panel__lead">When you land in Sri Lanka with Seylom Travels &amp; Tours, we take complete care of you from airport arrival to departure — providing your dedicated private vehicle, licensed guide, and transparent all-in ground support with zero hidden charges.</p>' +
       '<div class="insider-grid-2">' +
       '<article class="insider-card">' +
-      '<span class="insider-card__kicker">INCLUDED IN YOUR QUOTE</span>' +
-      '<h3>Always Covered by Seylom</h3>' +
+      '<span class="insider-card__kicker">INCLUDED IN EVERY SEYLOM TRIP</span>' +
+      '<h3>Always Covered &amp; Handled by Us</h3>' +
       '<ul class="insider-list">' +
-      '<li><span class="insider-mark insider-mark--yes">&#10003;</span><span><strong>Driver Meals &amp; Accommodation:</strong> Your chauffeur\'s quarters and meals are fully covered — you never pay extra for them.</span></li>' +
-      '<li><span class="insider-mark insider-mark--yes">&#10003;</span><span><strong>Fuel, Expressway Tolls &amp; Parking:</strong> All highway tolls, airport parking, and fuel for your agreed itinerary.</span></li>' +
-      '<li><span class="insider-mark insider-mark--yes">&#10003;</span><span><strong>Private Air-Conditioned Vehicle:</strong> Sedan, KDH Van, or SUV matched to your group &amp; luggage count.</span></li>' +
-      '<li><span class="insider-mark insider-mark--yes">&#10003;</span><span><strong>Flexible Photo &amp; Tea Stops:</strong> Pause freely for king coconuts, waterfalls, or viewpoints along the route.</span></li>' +
-      '<li><span class="insider-mark insider-mark--yes">&#10003;</span><span><strong>Luggage Transfer During Train Legs:</strong> Your driver brings your suitcases to the arrival station.</span></li>' +
+      '<li><span class="insider-mark insider-mark--yes">&#10003;</span><span><strong>Airport Meet, Greet &amp; Drop-Off:</strong> Personal welcome inside Bandaranaike Airport (CMB) arrivals and timely return for your flight home.</span></li>' +
+      '<li><span class="insider-mark insider-mark--yes">&#10003;</span><span><strong>Dedicated A/C Vehicle &amp; Licensed Guide:</strong> Private Sedan, SUV, High-Roof KDH Van, or Mini-Coach + licensed English/multilingual guide exclusively for your group.</span></li>' +
+      '<li><span class="insider-mark insider-mark--yes">&#10003;</span><span><strong>Fuel, Tolls, Parking &amp; Driver Stay:</strong> All highway tolls, fuel, parking, and your guide\'s meals &amp; accommodation are 100% covered by us.</span></li>' +
+      '<li><span class="insider-mark insider-mark--yes">&#10003;</span><span><strong>Luggage Transfer on Scenic Train Days:</strong> Ride the Ella train hands-free while your driver brings your bags to the arrival station.</span></li>' +
+      '<li><span class="insider-mark insider-mark--yes">&#10003;</span><span><strong>24/7 On-Island Care:</strong> Flexible photo/food stops, dietary assistance, and round-the-clock trip coordinator support.</span></li>' +
       '</ul>' +
       '</article>' +
       '<article class="insider-card">' +
-      '<span class="insider-card__kicker">NOT INCLUDED (PAID DIRECTLY)</span>' +
-      '<h3>Transparent Guest Extras</h3>' +
+      '<span class="insider-card__kicker">FLEXIBLE EXTRAS (PRE-BOOKED OR PAY DIRECT)</span>' +
+      '<h3>Tailored to How You Prefer</h3>' +
       '<ul class="insider-list">' +
-      '<li><span class="insider-mark insider-mark--no">&times;</span><span><strong>Monument &amp; National Park Tickets:</strong> Paid at official gates (use our Ticket Calculator tab to estimate).</span></li>' +
-      '<li><span class="insider-mark insider-mark--no">&times;</span><span><strong>Personal Meals &amp; Drinks:</strong> Lunches, dinners, and drinks outside your hotel meal plan.</span></li>' +
-      '<li><span class="insider-mark insider-mark--no">&times;</span><span><strong>Optional Activities:</strong> Whale-watching boats, cooking classes, or spa treatments unless requested in your package.</span></li>' +
-      '<li><span class="insider-mark insider-mark--no">&times;</span><span><strong>Customary Driver Tip:</strong> Voluntary at the end of your trip (typically ' + esc(formatUsdLive(10)) + '–' + esc(formatUsdLive(15)) + ' per day for great service).</span></li>' +
+      '<li><span class="insider-mark insider-mark--yes">&#10003;</span><span><strong>Monument, Train &amp; Safari Jeep Tickets:</strong> We can bundle all entrance permits, reserved train seats &amp; private 4x4 safari jeeps into your package — or let you pay official gate rates directly.</span></li>' +
+      '<li><span class="insider-mark insider-mark--no">&times;</span><span><strong>Personal Meals Outside Hotel Plan:</strong> Daytime lunches, café stops, and personal drinks (your guide recommends clean, trusted local spots).</span></li>' +
+      '<li><span class="insider-mark insider-mark--no">&times;</span><span><strong>Optional Experiences:</strong> Surf lessons, whale-watching boats, or Ayurveda spa sessions unless added to your itinerary.</span></li>' +
+      '<li><span class="insider-mark insider-mark--no">&times;</span><span><strong>Voluntary Guide Tip:</strong> Always optional at the end of your journey (typically ' + esc(formatUsdLive(10)) + '–' + esc(formatUsdLive(15)) + ' per day for great care).</span></li>' +
       '</ul>' +
       '</article>' +
       '</div>';

@@ -7532,6 +7532,235 @@ section[id],
 }
 
 /* ==========================================================================
+   End-to-End Full-Care Section (Vehicles, Guides & Airport-to-Airport Care)
+   ========================================================================== */
+.full-care-section {
+  background: var(--bg-limestone);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.full-care__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: end;
+  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.full-care__kicker {
+  display: block;
+  color: var(--accent-brass);
+  margin-bottom: 0.45rem;
+}
+
+.full-care__badge-box {
+  padding: 1.15rem 1.3rem;
+  border-radius: var(--radius-card);
+  background: var(--bg-forest);
+  color: var(--ink-on-dark);
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.full-care__badge-box strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f5e5c0;
+}
+
+.full-care__badge-box span {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-on-dark-muted);
+}
+
+.full-care__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 3.6vw, 2.85rem);
+}
+
+.full-care__step {
+  padding: 1.25rem 1.25rem 1.3rem;
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.full-care__step-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-terracotta);
+}
+
+.full-care__step h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.28;
+}
+
+.full-care__step p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+.full-care__fleet-wrap {
+  padding: clamp(1.25rem, 2.6vw, 1.9rem);
+  border-radius: 22px;
+  background: var(--bg-sandstone);
+  border: 1px solid var(--hairline-strong);
+}
+
+.full-care__fleet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.full-care__fleet-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.full-care__fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.fleet-card {
+  padding: 1.15rem 1.2rem;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.fleet-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--hairline-strong);
+}
+
+.fleet-card--featured {
+  border-color: color-mix(in oklab, var(--accent-terracotta) 48%, var(--hairline));
+}
+
+.fleet-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.fleet-card__cap {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.fleet-card__tag {
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-soft-amber);
+  color: var(--accent-terracotta);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.fleet-card h4 {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.28;
+}
+
+.fleet-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  flex: 1 1 auto;
+}
+
+.fleet-card__btn {
+  margin-top: 0.45rem;
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+  font-size: 0.84rem;
+}
+
+.planner-care-banner {
+  margin-bottom: 1rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: 14px;
+  background: var(--status-optimal-soft);
+  border: 1px solid color-mix(in oklab, var(--accent-terracotta) 32%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+.planner-care-banner strong {
+  color: var(--accent-terracotta);
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .full-care__head {
+    grid-template-columns: 1fr;
+  }
+
+  .full-care__steps,
+  .full-care__fleet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .full-care__steps,
+  .full-care__fleet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-care__fleet-wrap {
+    padding: 1rem;
+    border-radius: 18px;
+  }
+}
+
+/* ==========================================================================
    Full-Screen Editorial "Launching Soon" Gate + Owner Preview Bar
    ========================================================================== */
 html.is-launch-gated,

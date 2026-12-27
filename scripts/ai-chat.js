@@ -123,7 +123,7 @@
     state.messages = [
       {
         role: 'bot',
-        text: 'Ayubowan! Tell me how many nights you have, your travel month, and what you enjoy (beaches, scenic train, wildlife safaris, heritage, or tea country) — or tap Quick Build above. I will design a custom Sri Lanka route with hotel & dining picks and a live cost estimate.',
+        text: 'Ayubowan! At Seylom Travels & Tours, we take complete care of you from airport pickup to departure — providing your private A/C vehicle, licensed personal guide, handpicked hotels, train tickets, and safaris. Tell me how many nights you have, your travel month, and your group size (or tap Quick Build above) and I will shape your custom Sri Lanka route.',
         stops: [],
         routeTitle: '',
         month: '',

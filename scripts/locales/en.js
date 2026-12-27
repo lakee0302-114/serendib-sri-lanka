@@ -6,7 +6,7 @@
     "label": "English",
     "native": "English",
     "dir": "ltr",
-    "pageTitle": "Seylom Travels | Private Sri Lanka Tours & Route Planner"
+    "pageTitle": "Seylom Travels & Tours | Private Vehicles, Personal Guides & Full-Care Sri Lanka Trips"
   },
   "ui": {
     "brandSub": "ශ්‍රී ලංකා",
@@ -17,7 +17,7 @@
       "journal": "Stories",
       "fieldNotes": "FAQ",
       "myRoute": "Saved",
-      "planJourney": "Plan a Trip",
+      "planJourney": "Plan My Trip",
       "openRouteMobile": "Open Saved Stops",
       "deskCoord": "COLOMBO 03 · GALLE ROAD",
       "hotels": "Hotels",
@@ -34,10 +34,10 @@
       "lightLabel": "Day"
     },
     "hero": {
-      "coord": "SEYLOM TRAVELS · COLOMBO",
-      "titleStart": "Your Journey Through",
-      "titleEm": "Sri Lanka.",
-      "subtitle": "Private chauffeur-guides, scenic hill country trains, wildlife safaris, and coastal stays across the island.",
+      "coord": "SEYLOM TRAVELS & TOURS · SRI LANKA",
+      "titleStart": "Land in Sri Lanka.",
+      "titleEm": "We Take Care of Everything.",
+      "subtitle": "From airport pickup to your flight home: your own private A/C vehicle, licensed personal guide, handpicked hotels, hill train seats, and wildlife safaris, all arranged by our team.",
       "ctaPrimary": "Explore Destinations",
       "ctaSecondary": "Weather by Month",
       "plate": "SIGIRIYA",
@@ -154,14 +154,14 @@
     "fieldNotes": {
       "eyebrow": "TIPS",
       "titleStart": "Travel answers",
-      "titleEm": "from Colombo",
-      "subcopy": "Straight answers from our drivers and Colombo office."
+      "titleEm": "from our guides",
+      "subcopy": "Straight answers from our licensed chauffeur-guides and Sri Lanka trip coordinators."
     },
     "contact": {
-      "eyebrow": "PLAN",
-      "titleStart": "Build your",
-      "titleEm": "Sri Lanka itinerary",
-      "subcopy": "Takes about two minutes to send your dates and saved stops.",
+      "eyebrow": "FULL-SERVICE TRIP",
+      "titleStart": "Plan your hosted",
+      "titleEm": "Sri Lanka journey",
+      "subcopy": "Send your dates and stops — we arrange your private vehicle, personal guide, stays, and every ticket.",
       "shortlistLabel": "YOUR PLACES",
       "emptyShortlist": "No places picked yet. Tap + Add above.",
       "nightsSuggested": "nights",
@@ -198,9 +198,9 @@
       "presetHint": "Choose one and change it later, or pick your own places in step 2.",
       "sendIntro": "Add your name and email, then press the button below. No payment is taken on this website.",
       "nextStepsHeading": "What happens next",
-      "nextStep1": "You send us your plan: places, dates and contact details.",
-      "nextStep2": "We reply to your email to talk through the details.",
-      "nextStep3": "Nothing is booked or paid on this website. A booking is confirmed only when you receive our written confirmation by email.",
+      "nextStep1": "You send us your route, dates, and preferred vehicle & stay style.",
+      "nextStep2": "Our team replies by email with your tailored full-care quote — including your private A/C vehicle, licensed personal guide, hotels, train seats, and safaris.",
+      "nextStep3": "Nothing is charged automatically here. Your full-service trip is confirmed once you approve our written itinerary by email.",
       "failedBadge": "NOT SENT",
       "failedHeading": "Sorry, {name}. We could not confirm that your request was sent.",
       "failedSub": "Check your internet connection and try again. Your plan is still here, and you can copy it.",
@@ -210,8 +210,8 @@
       "emailUsBtn": "Email us",
       "whatsappBtn": "WhatsApp us",
       "nightsMismatch": "Your dates cover {dates} nights, but your places add up to {places} nights. Adjust the nights in step 2, or send the plan as it is.",
-      "eyebrow": "SEYLOM TRAVELS",
-      "title": "Plan Your Sri Lanka Journey",
+      "eyebrow": "SEYLOM TRAVELS & TOURS · FULL-CARE HOSTING",
+      "title": "Plan Your Hosted Sri Lanka Trip",
       "closeLabel": "Close trip builder",
       "step1Tab": "1. Dates & Style",
       "step2Tab": "2. Locations & Route",
@@ -256,11 +256,13 @@
           "sub": "Charming eco & local stays"
         }
       },
-      "transportHeading": "How would you like to travel?",
+      "transportHeading": "Your Private Vehicle & Personal Guide (Provided by Us)",
       "transports": {
-        "chauffeur": "Private Car + Driver",
-        "rail": "Scenic Train + Car",
-        "suv": "4x4 Safari Jeep + Driver"
+        "chauffeur": "Private Sedan + Guide (1–2 Guests)",
+        "suv": "Private SUV + Guide (2–3 Guests)",
+        "van": "High-Roof Van + Guide (4–7 Guests)",
+        "coach": "Mini-Coach + National Guide (8+ Guests)",
+        "rail": "Private Vehicle + Guide + Hill Train"
       },
       "foodHeading": "Where & What to Eat",
       "foodStyles": {
@@ -404,12 +406,12 @@
       "hidePw": "Hide"
     },
     "footer": {
-      "blurb": "Small Sri Lankan tour company off Galle Road in Colombo 03. Private cars with drivers, hill country trains and local guesthouses across the island.",
+      "blurb": "End-to-end private travel care across Sri Lanka. We provide your dedicated A/C vehicle, licensed personal guide, handpicked hotels & villas, scenic train tickets, wildlife safaris, and 24/7 support from airport arrival to departure.",
       "greeting": "ආයුබෝවන් · வணக்கம் · WELCOME",
       "colExplore": "Menu",
       "colRegions": "Regions",
       "colDesk": "Contact",
-      "deskNote": "Colombo 03 · Kandy · Galle",
+      "deskNote": "Island-Wide Private Vehicles & Licensed Guides",
       "copyright": "© 2026 Seylom Travels & Tours. All Rights Reserved.",
       "privacy": "Privacy Policy",
       "terms": "Terms of Service",
@@ -695,12 +697,12 @@
         {
           "id": "transport",
           "icon": "",
-          "badge": "PickMe · Uber · Rail",
-          "title": "Getting Around: Trains, Tuk-Tuks & Cars",
+          "badge": "Private Fleet · Licensed Guides · Rail",
+          "title": "Your Private Vehicle, Guide & Scenic Trains",
           "points": [
-            "Use PickMe or Uber in Colombo, Kandy, and Galle for metered tuk-tuk and car fares.",
-            "Hill roads average 35–40 km/h: a private A/C car with chauffeur-guide is the fastest way between towns.",
-            "Reserved train seats (including Kandy–Ella) open 30 days ahead on the Sri Lanka Railways booking site: up to 5 seats per booking, paid by card."
+            "Every Seylom trip includes your own private A/C vehicle (Sedan, SUV, High-Roof KDH Van, or Mini-Coach) and licensed personal guide from airport pickup to departure.",
+            "On the Kandy–Ella scenic hill train, we arrange your seats while your driver carries your luggage by road and meets you at the arrival station.",
+            "For short evening hops inside Colombo, Kandy, or Galle, your driver is on hand — or metered PickMe / Uber rides are also available."
           ]
         },
         {

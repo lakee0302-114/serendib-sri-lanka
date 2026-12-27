@@ -26,7 +26,7 @@
   <meta property="og:url" content="https://seylomlk.com/plan" />
   <meta property="og:image" content="https://seylomlk.com/assets/images/hero-sigiriya.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script src="./scripts/boot.js?v=39"></script>
+  <script src="./scripts/boot.js?v=40"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,7 +35,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/main.css?v=35" />
+  <link rel="stylesheet" href="./styles/main.css?v=36" />
   <link rel="stylesheet" href="./styles/plan.css?v=21" />
   <link rel="stylesheet" href="./styles/extras.css?v=24" />
   <link rel="stylesheet" href="./styles/ai-chat.css?v=21" />
@@ -305,7 +305,7 @@
             </div>
 
             <div class="planner-block">
-              <h3 class="planner-label" data-i18n="planner.transportHeading">How would you like to travel?</h3>
+              <h3 class="planner-label" data-i18n="planner.transportHeading">Your Private Vehicle &amp; Personal Guide (Provided by Us)</h3>
               <div class="transport-pills" id="planner-transport-pills"></div>
               <div class="planner-other-wrap" id="planner-transport-other-wrap" hidden>
                 <input type="text" id="pln-transport-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherTransportPlaceholder" placeholder="e.g. Private van, tuk-tuk, domestic flight..." aria-label="Custom transport preference" />
@@ -360,6 +360,10 @@
 
           <!-- Step 3: Day-by-Day Blueprint Review + Cloud Save / Concierge Form -->
           <div class="planner-step-pane" id="planner-pane-3" hidden>
+            <div class="planner-care-banner">
+              <strong>Complete Seylom Care Included With Every Trip:</strong>
+              <span>Airport pickup &amp; drop-off &middot; Dedicated A/C vehicle (fuel, tolls &amp; driver stay covered) &middot; Licensed personal guide &middot; Hotels, train seats &amp; safaris arranged &middot; 24/7 on-island support.</span>
+            </div>
             <div class="planner-send-intro">
               <h3 data-i18n="planner.saveConciergeHeading">Send your trip request</h3>
               <p data-i18n="planner.sendIntro">Add your name and email, then press the button below. No payment is taken on this website.</p>
@@ -678,16 +682,16 @@
 
   <script defer src="./scripts/contact.js"></script>
   <script defer src="./scripts/data.js?v=20"></script>
-  <script defer src="./scripts/extras-data.js?v=20"></script>
+  <script defer src="./scripts/extras-data.js?v=21"></script>
   <script defer src="./scripts/locales/index.js"></script>
-  <script defer src="./scripts/locales/en.js?v=20"></script>
+  <script defer src="./scripts/locales/en.js?v=21"></script>
   <script defer src="./scripts/locales/en-gb.js"></script>
-  <script defer src="./scripts/extras.js?v=24"></script>
+  <script defer src="./scripts/extras.js?v=25"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
-  <script defer src="./scripts/app.js?v=21"></script>
-  <script defer src="./scripts/ai-chat.js?v=21"></script>
+  <script defer src="./scripts/app.js?v=22"></script>
+  <script defer src="./scripts/ai-chat.js?v=22"></script>
 </body>
 </html>

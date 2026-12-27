@@ -143,13 +143,13 @@
 
             '<div class="launch-gate__body">' +
               '<div class="launch-gate__intro">' +
-                '<p class="launch-gate__overtitle">Sri Lanka Trips &amp; Travel Guide</p>' +
-                '<h1 class="launch-gate__title">An Easy Way to Plan <em>Sri Lanka</em> Is Opening Soon.</h1>' +
-                '<p class="launch-gate__lead">We are finishing our new website to help you plan your Sri Lanka holiday easily. Private drivers, hill train rides, safaris, surf beaches, and nice hotels. Online booking opens very soon.</p>' +
+                '<p class="launch-gate__overtitle">Complete Private Travel Care in Sri Lanka</p>' +
+                '<h1 class="launch-gate__title">Land in <em>Sri Lanka.</em> We Take Care of Everything.</h1>' +
+                '<p class="launch-gate__lead">From airport pickup to your flight home, our team looks after your whole holiday. We provide your private air-conditioned vehicle, personal licensed guide, hotel bookings, scenic train seats, and wildlife safaris so you can relax and enjoy Sri Lanka. Online booking opens very soon.</p>' +
 
                 '<div class="launch-gate__bar">' +
                   '<div class="launch-gate__contact">' +
-                    '<a class="launch-gate__cta-primary" href="mailto:travels@seylomlk.com?subject=Sri%20Lanka%20Trip%20Question">' +
+                    '<a class="launch-gate__cta-primary" href="mailto:travels@seylomlk.com?subject=Full-Service%20Sri%20Lanka%20Trip%20Enquiry">' +
                       '<span>Email us: travels@seylomlk.com</span>' +
                     '</a>' +
                     '<button type="button" class="launch-gate__copy-btn" id="lg-copy-email">Copy email</button>' +
@@ -157,28 +157,28 @@
                 '</div>' +
               '</div>' +
 
-              '<div class="launch-gate__features-wrap" aria-label="Website options coming soon">' +
-                '<p class="launch-gate__features-label">What you can do on our website soon</p>' +
+              '<div class="launch-gate__features-wrap" aria-label="How we take care of your trip">' +
+                '<p class="launch-gate__features-label">Everything we provide &amp; what is coming on our website</p>' +
                 '<div class="launch-gate__ledger">' +
                   '<div class="launch-gate__ledger-item">' +
-                    '<span class="launch-gate__item-tag">Trip Chat</span>' +
-                    '<strong>Plan Your Trip by Chat</strong>' +
-                    '<span>Write in your own language and get a day-by-day Sri Lanka plan with hotel and food ideas.</span>' +
+                    '<span class="launch-gate__item-tag">Vehicles &amp; Guide</span>' +
+                    '<strong>Private Vehicle &amp; Personal Guide</strong>' +
+                    '<span>Your own clean A/C car, SUV, van, or mini-coach with a friendly licensed guide from airport arrival to departure.</span>' +
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +
-                    '<span class="launch-gate__item-tag">Map &amp; Prices</span>' +
+                    '<span class="launch-gate__item-tag">Full Trip Care</span>' +
+                    '<strong>Stays, Trains &amp; Safaris Handled</strong>' +
+                    '<span>We book your hotels, villas, Ella hill train seats with luggage transfer, and private 4x4 safari jeeps.</span>' +
+                  '</div>' +
+                  '<div class="launch-gate__ledger-item">' +
+                    '<span class="launch-gate__item-tag">Custom Route</span>' +
                     '<strong>40 Places &amp; Live Prices</strong>' +
-                    '<span>See the map, pick your stops, count your nights, and see all prices in your own money.</span>' +
+                    '<span>Plan your trip by chat in your language or pick stops on our map, with prices shown in your own money.</span>' +
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +
-                    '<span class="launch-gate__item-tag">Language Help</span>' +
-                    '<strong>Sinhala &amp; Tamil Cards</strong>' +
-                    '<span>Turn any sentence or food allergy into a big Sinhala and Tamil card to show local people.</span>' +
-                  '</div>' +
-                  '<div class="launch-gate__ledger-item">' +
-                    '<span class="launch-gate__item-tag">Travel Tools</span>' +
-                    '<strong>Trains, Weather &amp; Offline</strong>' +
-                    '<span>Check Ella train seat tips, best months for wildlife, ticket prices, and use saved info offline.</span>' +
+                    '<span class="launch-gate__item-tag">24/7 Support</span>' +
+                    '<strong>Local Help &amp; Travel Tools</strong>' +
+                    '<span>Sinhala and Tamil food-allergy cards, live weather, offline travel info, and our team ready to help anytime.</span>' +
                   '</div>' +
                 '</div>' +
               '</div>' +

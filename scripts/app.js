@@ -66,7 +66,7 @@
       hotelStar: 'all',
       villaTier: 'all',
       hotelByStop: {},
-      transport: '',
+      transport: 'chauffeur',
       pace: '',
       groupType: '',
       suggestedByAnswers: false,
@@ -2705,6 +2705,14 @@
     return (p.stays[state.planner.stayTier] || p.stays.boutique).title;
   }
 
+  var FALLBACK_TRANSPORTS = {
+    chauffeur: 'Private Sedan + Guide (1–2 Guests)',
+    suv: 'Private SUV + Guide (2–3 Guests)',
+    van: 'High-Roof Van + Guide (4–7 Guests)',
+    coach: 'Mini-Coach + National Guide (8+ Guests)',
+    rail: 'Private Vehicle + Guide + Hill Train'
+  };
+
   function getTransportDisplayLabel(p) {
     if (!state.planner.transport) {
       return p.notSelected || '—';
@@ -2712,7 +2720,7 @@
     if (state.planner.transport === 'other') {
       return state.planner.customTransport.trim() || (p.otherOption || 'Other');
     }
-    return p.transports[state.planner.transport] || p.transports.chauffeur;
+    return (p.transports && p.transports[state.planner.transport]) || FALLBACK_TRANSPORTS[state.planner.transport] || (p.transports && p.transports.chauffeur) || FALLBACK_TRANSPORTS.chauffeur;
   }
 
   function getEffectiveFoodPrefs(p) {
@@ -3450,10 +3458,12 @@
       });
     });
 
-    var transportOrder = ['chauffeur', 'rail', 'suv', 'other'];
+    var transportOrder = ['chauffeur', 'suv', 'van', 'coach', 'rail', 'other'];
     dom.plannerTransportPills.innerHTML = transportOrder.map(function (key) {
       var active = state.planner.transport === key;
-      var label = key === 'other' ? (p.otherOption || 'Other') : p.transports[key];
+      var label = key === 'other'
+        ? (p.otherOption || 'Other')
+        : ((p.transports && p.transports[key]) || FALLBACK_TRANSPORTS[key] || key);
       return '<button type="button" class="transport-pill ' + (active ? 'is-active' : '') + '" data-pln-transport="' + key + '">' +
         escapeHtml(label) + '</button>';
     }).join('');
@@ -4531,6 +4541,23 @@
      Quick Finder, Copy & Planner Triggers
      ------------------------------------------------------------------------ */
   function initForms() {
+    document.querySelectorAll('[data-pick-vehicle]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var vKey = btn.getAttribute('data-pick-vehicle') || 'chauffeur';
+        if (isPlanPage()) {
+          state.planner.transport = vKey;
+          if (vKey === 'van' && state.planner.travelers < 4) state.planner.travelers = 4;
+          if (vKey === 'coach' && state.planner.travelers < 8) state.planner.travelers = 8;
+          setPlannerStep(1);
+          renderPlannerModal();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          window.location.href = './plan?vehicle=' + encodeURIComponent(vKey);
+        }
+      });
+    });
+
     document.querySelectorAll('[data-open-planner]').forEach(function (trigger) {
       trigger.addEventListener('click', function (e) {
         e.preventDefault();
@@ -5716,6 +5743,12 @@
     try {
       var urlParams = new URLSearchParams(window.location.search || '');
       if (isPlanPage()) {
+        var preVehicle = urlParams.get('vehicle');
+        if (preVehicle && (FALLBACK_TRANSPORTS[preVehicle] || preVehicle === 'other')) {
+          state.planner.transport = preVehicle;
+          if (preVehicle === 'van' && state.planner.travelers < 4) state.planner.travelers = 4;
+          if (preVehicle === 'coach' && state.planner.travelers < 8) state.planner.travelers = 8;
+        }
         if (urlParams.get('editTrip') === '1') {
           var rawEdit = sessionStorage.getItem('serendib_edit_trip_v1');
           if (rawEdit) {

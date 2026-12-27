@@ -81,7 +81,7 @@
     ]
   }
   </script>
-  <script src="./scripts/boot.js?v=39"></script>
+  <script src="./scripts/boot.js?v=40"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -90,7 +90,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/main.css?v=35" />
+  <link rel="stylesheet" href="./styles/main.css?v=36" />
   <link rel="stylesheet" href="./styles/extras.css?v=24" />
   <link rel="stylesheet" href="./styles/ai-chat.css?v=21" />
 </head>
@@ -104,6 +104,7 @@
       </a>
 
       <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="#full-care">Vehicles &amp; Care</a>
         <a href="#atlas" data-i18n="nav.atlas">Places</a>
         <a href="#compass" data-i18n="nav.compass">When to Go</a>
         <a href="#itineraries" data-i18n="nav.itineraries">Sample Trips</a>
@@ -225,14 +226,15 @@
     </div>
 
     <nav class="mobile-nav__links" aria-label="Mobile sections">
-      <a href="#atlas"><em style="font-style:normal;" data-i18n="nav.atlas">Places</em> <span>01</span></a>
-      <a href="#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>02</span></a>
-      <a href="#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>03</span></a>
-      <a href="#stays"><em style="font-style:normal;">Stays</em> <span>04</span></a>
-      <a href="#explore"><em style="font-style:normal;">Explore Categories</em> <span>05</span></a>
-      <a href="./info"><em style="font-style:normal;" data-i18n="nav.travelInfo">Travel Info</em> <span>06</span></a>
-      <a href="#contact" data-open-planner><em style="font-style:normal;" data-i18n="nav.planJourney">Plan Trip</em> <span>07</span></a>
-      <a href="./profile" id="mobile-account-trigger"><em style="font-style:normal;" data-i18n="account.navAccountMobile">My Profile</em> <span>08</span></a>
+      <a href="#full-care"><em style="font-style:normal;">Vehicles &amp; Full Care</em> <span>01</span></a>
+      <a href="#atlas"><em style="font-style:normal;" data-i18n="nav.atlas">Places</em> <span>02</span></a>
+      <a href="#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>03</span></a>
+      <a href="#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>04</span></a>
+      <a href="#stays"><em style="font-style:normal;">Stays</em> <span>05</span></a>
+      <a href="#explore"><em style="font-style:normal;">Explore Categories</em> <span>06</span></a>
+      <a href="./info"><em style="font-style:normal;" data-i18n="nav.travelInfo">Travel Info</em> <span>07</span></a>
+      <a href="#contact" data-open-planner><em style="font-style:normal;" data-i18n="nav.planJourney">Plan Trip</em> <span>08</span></a>
+      <a href="./profile" id="mobile-account-trigger"><em style="font-style:normal;" data-i18n="account.navAccountMobile">My Profile</em> <span>09</span></a>
     </nav>
 
     <div class="mobile-nav__footer">
@@ -314,20 +316,20 @@
       <div class="container hero__content">
         <div>
           <h1 class="display-serif hero__title">
-            <span data-i18n="hero.titleStart">Your Journey Through</span>
-            <em data-i18n="hero.titleEm">Sri Lanka.</em>
+            <span data-i18n="hero.titleStart">Land in Sri Lanka.</span>
+            <em data-i18n="hero.titleEm">We Take Care of Everything.</em>
           </h1>
           <p class="hero__subtitle" data-i18n="hero.subtitle">
-            Private chauffeur-guides, scenic hill country trains, wildlife safaris, and coastal stays across the island.
+            From airport pickup to your flight home: your own private A/C vehicle, licensed personal guide, handpicked hotels, hill train seats, and wildlife safaris, all arranged by our team.
           </p>
           <div class="hero__bottom-row">
             <div class="hero__actions">
               <button type="button" class="btn btn--primary" data-open-planner>
-                <span data-i18n="nav.planJourney">Plan a Trip</span>
+                <span data-i18n="nav.planJourney">Plan My Hosted Trip</span>
                 <span class="arrow-icon" aria-hidden="true">&rarr;</span>
               </button>
-              <a href="#atlas" class="btn btn--ghost-light" data-i18n="hero.ctaPrimary">
-                Explore Destinations
+              <a href="#full-care" class="btn btn--ghost-light">
+                Vehicles, Guide &amp; Full Care
               </a>
             </div>
             <div class="hero__dots" id="hero-dots" role="tablist" aria-label="Choose background scene">
@@ -339,6 +341,106 @@
               <button type="button" class="hero__dot" data-hero-dot="5" role="tab" aria-selected="false" aria-label="Colombo"></button>
               <button type="button" class="hero__dot" data-hero-dot="6" role="tab" aria-selected="false" aria-label="Stilt Fishermen"></button>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete End-to-End Care: Vehicles, Licensed Guides & Airport-to-Airport Hosting -->
+    <section class="section full-care-section" id="full-care" aria-labelledby="full-care-heading">
+      <div class="container">
+        <div class="full-care__head">
+          <div>
+            <span class="mono-label full-care__kicker">END-TO-END PRIVATE HOSTING &middot; AIRPORT TO AIRPORT</span>
+            <h2 class="display-serif section-heading" id="full-care-heading">
+              <span>You Just Arrive.</span>
+              <em>We Handle Vehicles, Guides &amp; Every Detail.</em>
+            </h2>
+            <p class="section-sub-hint">When you travel to Sri Lanka with Seylom, you never have to worry about transport, drivers, bags, tickets, or road routes. One dedicated team looks after you from the moment you land until your flight home.</p>
+          </div>
+          <div class="full-care__badge-box">
+            <strong>100% Private &amp; All-Inclusive</strong>
+            <span>Fuel, expressway tolls, parking, and your chauffeur-guide&rsquo;s meals &amp; accommodation are always covered by us.</span>
+          </div>
+        </div>
+
+        <!-- 4-Step Airport-to-Airport Care Promise -->
+        <div class="full-care__steps" aria-label="How we take care of you from arrival to departure">
+          <article class="full-care__step">
+            <span class="full-care__step-num">STEP 01 &middot; ARRIVAL</span>
+            <h3>Airport Welcome &amp; Pickup</h3>
+            <p>Your personal licensed guide greets you inside Bandaranaike Airport (CMB) arrivals, helps with local SIMs or currency, and walks you straight to your private A/C vehicle.</p>
+          </article>
+
+          <article class="full-care__step">
+            <span class="full-care__step-num">STEP 02 &middot; ON THE ROAD</span>
+            <h3>Your Own Vehicle &amp; Guide</h3>
+            <p>The same trusted chauffeur-guide and private vehicle stay exclusively with your group across the island. Pause anytime for viewpoints, king coconuts, waterfalls, or meals.</p>
+          </article>
+
+          <article class="full-care__step">
+            <span class="full-care__step-num">STEP 03 &middot; STAYS &amp; TICKETS</span>
+            <h3>Hotels, Trains &amp; Safaris Booked</h3>
+            <p>We arrange your hotels &amp; villas, reserve scenic Ella train seats (your driver carries your heavy bags and meets you at the arrival station), and book private 4x4 safari jeeps.</p>
+          </article>
+
+          <article class="full-care__step">
+            <span class="full-care__step-num">STEP 04 &middot; 24/7 CARE</span>
+            <h3>Safe Travel Until Departure</h3>
+            <p>Dietary &amp; allergy support, safe local dining picks, 24/7 backup from our Sri Lanka coordinator desk, and timely drop-off at the airport for your flight home.</p>
+          </article>
+        </div>
+
+        <!-- Private Vehicle Fleet & Guide Options -->
+        <div class="full-care__fleet-wrap">
+          <div class="full-care__fleet-head">
+            <div>
+              <span class="mono-label full-care__kicker">OUR PRIVATE FLEET &amp; LICENSED GUIDES</span>
+              <h3 class="display-serif full-care__fleet-title">Private Vehicles Matched to Your Group</h3>
+            </div>
+            <a href="./info?tool=chauffeur#insider-suite" class="text-link-btn">View Transparent Included Policy &rarr;</a>
+          </div>
+
+          <div class="full-care__fleet-grid">
+            <article class="fleet-card">
+              <div class="fleet-card__top">
+                <span class="fleet-card__cap">1&ndash;2 Guests &middot; 2 Suitcases</span>
+                <span class="fleet-card__tag">Chauffeur-Guide Included</span>
+              </div>
+              <h4>Comfort Sedan / Hybrid Car</h4>
+              <p>Air-conditioned modern sedan for solo travelers, couples, and honeymoons, driven by a licensed English-speaking chauffeur-guide.</p>
+              <button type="button" class="btn btn--outline fleet-card__btn" data-pick-vehicle="chauffeur">Plan With Sedan &amp; Guide &rarr;</button>
+            </article>
+
+            <article class="fleet-card">
+              <div class="fleet-card__top">
+                <span class="fleet-card__cap">2&ndash;3 Guests &middot; 3&ndash;4 Suitcases</span>
+                <span class="fleet-card__tag">Chauffeur-Guide Included</span>
+              </div>
+              <h4>Premium SUV / 4x4 Cruiser</h4>
+              <p>Extra legroom and high ground clearance for winding tea-estate roads, long island loops, and national park approaches.</p>
+              <button type="button" class="btn btn--outline fleet-card__btn" data-pick-vehicle="suv">Plan With SUV &amp; Guide &rarr;</button>
+            </article>
+
+            <article class="fleet-card fleet-card--featured">
+              <div class="fleet-card__top">
+                <span class="fleet-card__cap">4&ndash;7 Guests &middot; 7 Bags + Surfboards</span>
+                <span class="fleet-card__tag">Most Popular for Families</span>
+              </div>
+              <h4>High-Roof Touring Van (KDH)</h4>
+              <p>Spacious dual-A/C high-roof van with reclining seats and generous luggage space for families, friend groups, and surf boards.</p>
+              <button type="button" class="btn btn--primary fleet-card__btn" data-pick-vehicle="van">Plan With Van &amp; Guide &rarr;</button>
+            </article>
+
+            <article class="fleet-card">
+              <div class="fleet-card__top">
+                <span class="fleet-card__cap">8&ndash;16+ Guests &middot; Full Luggage Bay</span>
+                <span class="fleet-card__tag">Driver + National Guide</span>
+              </div>
+              <h4>Private Mini-Coach</h4>
+              <p>Dedicated touring coach with a professional driver plus a licensed National Tour Guide for extended families and private groups.</p>
+              <button type="button" class="btn btn--outline fleet-card__btn" data-pick-vehicle="coach">Plan With Mini-Coach &rarr;</button>
+            </article>
           </div>
         </div>
       </div>
@@ -1139,6 +1241,10 @@
 
           <!-- Step 3: Day-by-Day Blueprint Review + Cloud Save / Concierge Form -->
           <div class="planner-step-pane" id="planner-pane-3" hidden>
+            <div class="planner-care-banner">
+              <strong>Complete Seylom Care Included With Every Trip:</strong>
+              <span>Airport pickup &amp; drop-off &middot; Dedicated A/C vehicle (fuel, tolls &amp; driver stay covered) &middot; Licensed personal guide &middot; Hotels, train seats &amp; safaris arranged &middot; 24/7 on-island support.</span>
+            </div>
             <div class="planner-send-intro">
               <h3 data-i18n="planner.saveConciergeHeading">Send your trip request</h3>
               <p data-i18n="planner.sendIntro">Add your name and email, then press the button below. No payment is taken on this website.</p>
@@ -1408,16 +1514,16 @@
 
   <script defer src="./scripts/contact.js"></script>
   <script defer src="./scripts/data.js?v=20"></script>
-  <script defer src="./scripts/extras-data.js?v=20"></script>
+  <script defer src="./scripts/extras-data.js?v=21"></script>
   <script defer src="./scripts/locales/index.js"></script>
-  <script defer src="./scripts/locales/en.js?v=20"></script>
+  <script defer src="./scripts/locales/en.js?v=21"></script>
   <script defer src="./scripts/locales/en-gb.js"></script>
-  <script defer src="./scripts/extras.js?v=24"></script>
+  <script defer src="./scripts/extras.js?v=25"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
-  <script defer src="./scripts/app.js?v=21"></script>
-  <script defer src="./scripts/ai-chat.js?v=21"></script>
+  <script defer src="./scripts/app.js?v=22"></script>
+  <script defer src="./scripts/ai-chat.js?v=22"></script>
 </body>
 </html>

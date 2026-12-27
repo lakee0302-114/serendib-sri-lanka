@@ -470,16 +470,16 @@
     },
     {
       id: 'transport',
-      title: 'Trains, Tuk-Tuks & Cars',
-      badge: 'Rail · PickMe · Chauffeur',
+      title: 'Private Vehicles, Guides & Scenic Trains',
+      badge: 'Private Fleet · Licensed Guides · Rail',
       points: [
-        'Use the PickMe or Uber apps in Colombo, Kandy and Galle for upfront tuk-tuk and car fares.',
-        'Hill roads average 35–40 km/h, so a private air-conditioned car with a chauffeur-guide is the fastest way between towns.',
-        'Reserved train seats (including Kandy–Ella) open 30 days ahead on the Sri Lanka Railways booking site: up to 5 seats per booking, paid by card.'
+        'Every Seylom trip includes your own private air-conditioned vehicle (Sedan, SUV, High-Roof KDH Van, or Mini-Coach) and licensed personal guide from airport pickup to departure.',
+        'On the Kandy–Ella scenic hill train, we secure your seats while your driver carries your luggage by road and meets you right at the arrival station.',
+        'For optional short evening rides inside Colombo, Kandy, or Galle, your driver is on hand — or metered PickMe and Uber apps are also available.'
       ],
       links: [
-        { label: 'Book train seats (Sri Lanka Railways)', url: 'https://seatreservation.railway.gov.lk/' },
-        { label: 'PickMe', url: 'https://pickme.lk/' }
+        { label: 'Sri Lanka Railways Seat Portal', url: 'https://seatreservation.railway.gov.lk/' },
+        { label: 'PickMe App', url: 'https://pickme.lk/' }
       ]
     },
     {
