@@ -204,8 +204,8 @@
                   '<span class="launch-gate__eyebrow-rule" aria-hidden="true"></span>' +
                   '<span class="launch-gate__kicker">PRIVATE ISLAND TRAVEL STUDIO &middot; 2026 EDITION</span>' +
                 '</div>' +
-                '<h1 class="launch-gate__title">A New Standard for Private Journeys Across <em>Sri Lanka</em> Is Arriving Soon.</h1>' +
-                '<p class="launch-gate__lead">We are putting the finishing touches on our digital travel studio — uniting private chauffeur-guided itineraries, scenic highland train routes, naturalist wildlife safaris, surf coasts, and handpicked boutique stays. Online trip planning and bookings will open shortly.</p>' +
+                '<h1 class="launch-gate__title">A New Standard for Planning Private <em>Sri Lanka</em> Journeys Is Arriving Soon.</h1>' +
+                '<p class="launch-gate__lead">Our upcoming smart travel platform combines bespoke private chauffeur-guided journeys with first-of-their-kind Sri Lanka digital tools — built to make route planning, local communication, and on-island travel effortless. Online bookings open shortly.</p>' +
 
                 '<div class="launch-gate__actions">' +
                   '<a class="launch-gate__cta-primary" href="mailto:travels@seylomlk.com?subject=Pre-Launch%20Private%20Journey%20Enquiry%20%E2%80%94%20Seylom%20Travels">' +
@@ -213,7 +213,7 @@
                     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>' +
                   '</a>' +
                   '<div class="launch-gate__email-box">' +
-                    '<span class="launch-gate__email-label">CONCIERGE DESK</span>' +
+                    '<span class="launch-gate__email-label">PRE-LAUNCH DESK</span>' +
                     '<div class="launch-gate__email-row">' +
                       '<a href="mailto:travels@seylomlk.com" class="launch-gate__email-link">travels@seylomlk.com</a>' +
                       '<button type="button" class="launch-gate__copy-btn" id="lg-copy-email">Copy</button>' +
@@ -223,19 +223,24 @@
 
                 '<div class="launch-gate__pillars">' +
                   '<div class="launch-gate__pillar">' +
-                    '<span class="launch-gate__pillar-tag">01 &middot; CURATED ATLAS</span>' +
-                    '<strong>40 Island Destinations</strong>' +
-                    '<span>Cultural Triangle, Tea Hills, Safaris &amp; Surfing</span>' +
+                    '<span class="launch-gate__pillar-tag">01 &middot; AI ROUTE ARCHITECT</span>' +
+                    '<strong>Multilingual AI Trip Planner</strong>' +
+                    '<span>Chat in any language to craft custom day-by-day Sri Lanka routes, stays &amp; dining</span>' +
                   '</div>' +
                   '<div class="launch-gate__pillar">' +
-                    '<span class="launch-gate__pillar-tag">02 &middot; BESPOKE ROUTES</span>' +
-                    '<strong>Private Chauffeur-Guides</strong>' +
-                    '<span>Tailored door-to-door road &amp; scenic rail journeys</span>' +
+                    '<span class="launch-gate__pillar-tag">02 &middot; SMART TRIP BUILDER</span>' +
+                    '<strong>40 Places &amp; Live Currency</strong>' +
+                    '<span>Interactive island map, night counter, surf hubs &amp; real-time multi-currency rates</span>' +
                   '</div>' +
                   '<div class="launch-gate__pillar">' +
-                    '<span class="launch-gate__pillar-tag">03 &middot; BOUTIQUE STAYS</span>' +
-                    '<strong>Colombo Studio Concierge</strong>' +
-                    '<span>Heritage villas, tea bungalows &amp; 24/7 on-island care</span>' +
+                    '<span class="launch-gate__pillar-tag">03 &middot; LOCAL LANGUAGE AI</span>' +
+                    '<strong>Sinhala &amp; Tamil Live Cards</strong>' +
+                    '<span>Translate any phrase or food allergy into full-screen local waiter &amp; travel cards</span>' +
+                  '</div>' +
+                  '<div class="launch-gate__pillar">' +
+                    '<span class="launch-gate__pillar-tag">04 &middot; INSIDER SUITE &amp; OFFLINE</span>' +
+                    '<strong>Train Seats, Radar &amp; Offline</strong>' +
+                    '<span>Ella scenic train seat calculator, 12-month wildlife &amp; weather radar, fees &amp; offline access</span>' +
                   '</div>' +
                 '</div>' +
               '</div>' +
