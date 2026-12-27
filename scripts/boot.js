@@ -138,7 +138,7 @@
               '<div class="launch-gate__brand-wrap">' +
                 '<img src="/assets/images/seylom-logo-light.png" alt="Seylom Travels &amp; Tours" class="launch-gate__logo" width="900" height="256" />' +
               '</div>' +
-              '<span class="launch-gate__status">Opening Soon</span>' +
+              '<span class="launch-gate__status">Coming Soon</span>' +
             '</header>' +
 
             '<div class="launch-gate__body">' +
