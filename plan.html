@@ -379,6 +379,24 @@
                 <input id="pln-email" name="email" type="email" maxlength="160" autocomplete="email" data-i18n-placeholder="contact.emailPlaceholder" placeholder="you@domain.com" required />
               </div>
 
+              <div class="form-group">
+                <label for="pln-guide-lang">Preferred Guide Language</label>
+                <select id="pln-guide-lang" name="guideLanguage">
+                  <option value="English">English (Included)</option>
+                  <option value="German">German-Speaking Guide</option>
+                  <option value="French">French-Speaking Guide</option>
+                  <option value="Russian">Russian-Speaking Guide</option>
+                  <option value="Arabic">Arabic-Speaking Guide</option>
+                  <option value="Chinese / Japanese">Chinese / Japanese Guide</option>
+                  <option value="Other">Other Language (Specify in notes)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="pln-flight">Flight / Airport Pickup (Optional)</label>
+                <input id="pln-flight" name="flightInfo" type="text" maxlength="120" placeholder="e.g. UL 504 · Arriving 08:30 AM at CMB" />
+              </div>
+
               <div class="form-group field-full">
                 <label for="pln-origin" data-i18n="planner.originLabel">Flying From (Optional)</label>
                 <input id="pln-origin" name="origin" type="text" maxlength="120" autocomplete="country-name" data-i18n-placeholder="planner.originPlaceholder" placeholder="London / Dubai / Singapore" />
@@ -684,14 +702,14 @@
   <script defer src="./scripts/data.js?v=20"></script>
   <script defer src="./scripts/extras-data.js?v=21"></script>
   <script defer src="./scripts/locales/index.js"></script>
-  <script defer src="./scripts/locales/en.js?v=21"></script>
+  <script defer src="./scripts/locales/en.js?v=22"></script>
   <script defer src="./scripts/locales/en-gb.js"></script>
-  <script defer src="./scripts/extras.js?v=25"></script>
+  <script defer src="./scripts/extras.js?v=26"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
-  <script defer src="./scripts/app.js?v=22"></script>
+  <script defer src="./scripts/app.js?v=23"></script>
   <script defer src="./scripts/ai-chat.js?v=22"></script>
 </body>
 </html>

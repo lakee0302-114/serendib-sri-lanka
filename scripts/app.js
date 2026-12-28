@@ -1269,7 +1269,7 @@
         '<h3 class="hotel-card__title">' + escapeHtml(item.hotel.name) + '</h3>' +
         '<p class="hotel-card__note">' + escapeHtml(getLocalizedStayNote(item.hotel.note, false, starLabel.replace(/^\u2605\s*/, ''), item.dest.name, item.hotel.name)) + '</p>' +
         '<div class="hotel-card__links">' +
-        '<a href="' + urls.bookingUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(hUi.checkBooking || 'Check on Booking.com') + ' &rarr;</a>' +
+        '<a href="./plan?dest=' + encodeURIComponent(item.dest.id) + '&amp;hotel=' + encodeURIComponent(item.hotel.name) + '&amp;stayType=hotels">' + escapeHtml(hUi.checkBooking || 'Include in My Trip') + ' &rarr;</a>' +
         '<a href="' + urls.googleUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(dUi.openGoogleMaps || 'Google Maps') + '</a>' +
         '<a href="' + urls.appleUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(dUi.openAppleMaps || 'Apple Maps') + '</a>' +
         '</div></div></article>'
@@ -1431,7 +1431,7 @@
         '<h3 class="hotel-card__title">' + escapeHtml(item.villa.name) + '</h3>' +
         '<p class="hotel-card__note">' + escapeHtml(getLocalizedStayNote(item.villa.note, true, tierLabel.replace(/^\u2605\s*/, ''), item.dest.name, item.villa.name)) + '</p>' +
         '<div class="hotel-card__links">' +
-        '<a href="' + urls.bookingUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(hUi.checkBooking || 'Check on Booking.com') + ' &rarr;</a>' +
+        '<a href="./plan?dest=' + encodeURIComponent(item.dest.id) + '&amp;hotel=' + encodeURIComponent(item.villa.name) + '&amp;stayType=boutique">' + escapeHtml(hUi.checkBooking || 'Include in My Trip') + ' &rarr;</a>' +
         '<a href="' + urls.googleUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(dUi.openGoogleMaps || 'Google Maps') + '</a>' +
         '<a href="' + urls.appleUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(dUi.openAppleMaps || 'Apple Maps') + '</a>' +
         '</div></div></article>'
@@ -2033,7 +2033,7 @@
                 '<strong>' + escapeHtml(h.name) + '</strong>' +
                 '<span>' + escapeHtml(h.note) + '</span>' +
                 '<div class="dossier-nearby__links" style="margin-top:0.25rem;">' +
-                '<a class="dossier-nearby__link" href="' + hUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Booking.com</a>' +
+                '<a class="dossier-nearby__link" href="./plan?dest=' + encodeURIComponent(dest.id) + '&amp;hotel=' + encodeURIComponent(h.name) + '">Include in Trip &rarr;</a>' +
                 '<a class="dossier-nearby__link" href="' + hUrls.googleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' +
                 '<a class="dossier-nearby__link" href="' + hUrls.appleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps</a>' +
                 '</div></div>';
@@ -3814,9 +3814,8 @@
             '</div>' +
             (pickedUrls
               ? '<div class="stop-hotel-book-bar">' +
-                '<span>' + escapeHtml(p.bookLabel || 'Book') + ' <strong>' + escapeHtml(pickedHotel) + '</strong>:</span>' +
-                '<a href="' + pickedUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml((state.locale.ui.hotels && state.locale.ui.hotels.checkBooking) || 'Check on Booking.com') + ' &rarr;</a>' +
-                '<a href="' + pickedUrls.bookingAreaUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(p.otherNearby || 'Other available nearby') + ' &rarr;</a>' +
+                '<span>Arranged by Seylom: <strong>' + escapeHtml(pickedHotel) + '</strong></span>' +
+                '<a href="' + pickedUrls.googleUrl + '" target="_blank" rel="noopener noreferrer">View on Google Maps &rarr;</a>' +
                 '</div>'
               : '') +
             '</div>'
@@ -3942,7 +3941,7 @@
             (entry.legText ? '<div><strong>' + p.transferLabel + ':</strong> ' + entry.legText + '</div>' : '') +
             '<div><strong>' + p.seeLabel + ':</strong> ' + entry.stop.highlights[0] + '</div>' +
             '<div><strong>' + p.eatLabel + ':</strong> ' + entry.dining.spot + ' — ' + entry.dining.detail + '</div>' +
-            (chosenHotel && hUrls ? '<div class="day-review-hotel"><strong>' + (isVillasStaySelected() ? 'Villa:' : 'Hotel:') + '</strong> ' + escapeHtml(chosenHotel) + ' · <a href="' + hUrls.bookingUrl + '" target="_blank" rel="noopener noreferrer">Check on Booking.com</a> · <a href="' + hUrls.bookingAreaUrl + '" target="_blank" rel="noopener noreferrer">Nearby available</a></div>' : '') +
+            (chosenHotel && hUrls ? '<div class="day-review-hotel"><strong>' + (isVillasStaySelected() ? 'Villa (Arranged by Seylom):' : 'Hotel (Arranged by Seylom):') + '</strong> ' + escapeHtml(chosenHotel) + ' · <a href="' + hUrls.googleUrl + '" target="_blank" rel="noopener noreferrer">View on Map</a></div>' : '') +
             '</div></div>'
           );
         }).join('')
@@ -4372,7 +4371,11 @@
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
 
     var origin = (document.getElementById('pln-origin') ? document.getElementById('pln-origin').value : '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 120);
-    var notes = (document.getElementById('pln-notes') ? document.getElementById('pln-notes').value : '').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').trim().slice(0, 1000);
+    var guideLang = (document.getElementById('pln-guide-lang') ? document.getElementById('pln-guide-lang').value : 'English').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 60) || 'English';
+    var flightInfo = (document.getElementById('pln-flight') ? document.getElementById('pln-flight').value : '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 120);
+    var rawNotes = (document.getElementById('pln-notes') ? document.getElementById('pln-notes').value : '').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').trim().slice(0, 900);
+    var carePrefix = 'Guide Language: ' + guideLang + (flightInfo ? ' | Airport Pickup / Flight: ' + flightInfo : '');
+    var notes = (carePrefix + (rawNotes ? '\n' + rawNotes : '')).slice(0, 1000);
     var schedule = buildDetailedSchedule();
     var p = state.locale.ui.planner;
     var stopObjects = getSavedStopObjects();
@@ -4437,6 +4440,8 @@
       transport: transportVal,
       transportDisplay: transportDisplay,
       customTransport: state.planner.customTransport,
+      guideLanguage: guideLang,
+      flightInfo: flightInfo,
       foodPrefs: effectiveFood,
       foodOther: state.planner.foodOtherEnabled ? state.planner.customFood : '',
       interests: effectiveInterests,
@@ -5303,7 +5308,7 @@
             (entry.diningSpot ? '<div><strong>' + escapeHtml(p.eatLabel) + ':</strong> ' + escapeHtml(entry.diningSpot) + (entry.diningDetail ? ' — ' + escapeHtml(entry.diningDetail) : '') + '</div>' : '') +
             (entry.hotelName ? (function () {
               var hu = getHotelMapUrls(entry.hotelName, { id: entry.stopId, name: entry.stopName });
-              return '<div class="day-review-hotel"><strong>Hotel:</strong> ' + escapeHtml(entry.hotelName) + ' · <a href="' + hu.bookingUrl + '" target="_blank" rel="noopener noreferrer">Check on Booking.com</a> · <a href="' + hu.bookingAreaUrl + '" target="_blank" rel="noopener noreferrer">Nearby available</a></div>';
+              return '<div class="day-review-hotel"><strong>Stay (Arranged by Seylom):</strong> ' + escapeHtml(entry.hotelName) + ' · <a href="' + hu.googleUrl + '" target="_blank" rel="noopener noreferrer">View on Map</a></div>';
             })() : '') +
             '</div></div></article>'
           );
@@ -5748,6 +5753,21 @@
           state.planner.transport = preVehicle;
           if (preVehicle === 'van' && state.planner.travelers < 4) state.planner.travelers = 4;
           if (preVehicle === 'coach' && state.planner.travelers < 8) state.planner.travelers = 8;
+        }
+        var preDest = urlParams.get('dest');
+        var preHotel = urlParams.get('hotel');
+        var preStayType = urlParams.get('stayType');
+        if (preStayType === 'hotels' || preStayType === 'boutique') {
+          state.planner.stayTier = preStayType;
+        }
+        if (preDest && data.DESTINATIONS && data.DESTINATIONS.some(function (d) { return d.id === preDest; })) {
+          if (state.savedStopIds.indexOf(preDest) === -1) {
+            state.savedStopIds.push(preDest);
+            saveRouteIds();
+          }
+          if (preHotel) {
+            state.planner.hotelByStop[preDest] = preHotel.slice(0, 120);
+          }
         }
         if (urlParams.get('editTrip') === '1') {
           var rawEdit = sessionStorage.getItem('serendib_edit_trip_v1');

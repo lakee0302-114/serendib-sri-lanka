@@ -75,7 +75,7 @@
         "@type": "TouristDestination",
         "@id": "https://seylomlk.com/#srilanka",
         "name": "Sri Lanka",
-        "description": "Island travel guide covering 35 Sri Lanka destinations including Sigiriya, Kandy, Ella, Nuwara Eliya, Galle, Mirissa, Yala, and Trincomalee.",
+        "description": "Private full-care Sri Lanka tours with dedicated vehicles, licensed guides, and 40 island destinations including Sigiriya, Kandy, Ella, Nuwara Eliya, Galle, Mirissa, Yala, and Trincomalee.",
         "touristType": ["Cultural Tourism", "Wildlife Safari", "Beach Holiday", "Tea Country Rail"]
       }
     ]
@@ -459,10 +459,10 @@
 
         <div class="suite-grid">
           <a href="./ai" class="suite-card suite-card--accent">
-            <span class="suite-card__num">01 &middot; AI ARCHITECT</span>
-            <h3>AI Route Chat</h3>
-            <p>Chat in any language to generate a day-by-day Sri Lanka itinerary with hotel &amp; dining tips.</p>
-            <span class="suite-card__cta">Open AI Planner &rarr;</span>
+            <span class="suite-card__num">01 &middot; ROUTE CHAT</span>
+            <h3>Multilingual Route Chat</h3>
+            <p>Chat in any language to shape a day-by-day Sri Lanka route with hotel &amp; dining picks.</p>
+            <span class="suite-card__cta">Open Route Chat &rarr;</span>
           </a>
 
           <a href="./plan" class="suite-card">
@@ -502,7 +502,7 @@
 
           <a href="#compass" class="suite-card">
             <span class="suite-card__num">07 &middot; LIVE ISLAND DATA</span>
-            <h3>Live Weather &amp; 35 Places</h3>
+            <h3>Live Weather &amp; 40 Places</h3>
             <p>Real-time weather across 8 hubs, monsoon compass, curated hotels, villas &amp; traditional cuisine.</p>
             <span class="suite-card__cta">View Weather &amp; Places &rarr;</span>
           </a>
@@ -510,7 +510,7 @@
           <a href="./profile" class="suite-card">
             <span class="suite-card__num">08 &middot; YOUR ACCOUNT</span>
             <h3>Saved Trips &amp; Tracker</h3>
-            <p>Save routes &amp; AI chats to your account and track your booking inquiry status in real time.</p>
+            <p>Save routes &amp; trip chats to your account and track your booking inquiry status in real time.</p>
             <span class="suite-card__cta">Open My Profile &rarr;</span>
           </a>
         </div>
@@ -896,7 +896,7 @@
           <div class="explore-panel__head">
             <p class="explore-panel__desc">Switch between places, hotels, villas, or see your saved route on the map.</p>
             <div class="filter-rail" id="island-map-filters" role="group" aria-label="Map layers">
-              <button type="button" class="filter-chip is-active" data-map-layer="places">Places (20)</button>
+              <button type="button" class="filter-chip is-active" data-map-layer="places">Places (40)</button>
               <button type="button" class="filter-chip" data-map-layer="hotels">Hotels</button>
               <button type="button" class="filter-chip" data-map-layer="villas">Villas</button>
               <button type="button" class="filter-chip" data-map-layer="route">My Route</button>
@@ -1036,6 +1036,8 @@
           <a href="./privacy" style="color:var(--ink-on-dark-muted);" data-i18n="footer.privacy">Privacy Policy</a>
           &nbsp;&middot;&nbsp;
           <a href="./terms" style="color:var(--ink-on-dark-muted);" data-i18n="footer.terms">Terms of Service</a>
+          &nbsp;&middot;&nbsp;
+          <a href="./terms#refund-policy" style="color:var(--ink-on-dark-muted);">Refund Policy</a>
         </span>
       </div>
     </div>
@@ -1258,6 +1260,24 @@
               <div class="form-group">
                 <label for="pln-email" data-i18n="planner.emailLabel">Email Address</label>
                 <input id="pln-email" name="email" type="email" maxlength="160" autocomplete="email" data-i18n-placeholder="contact.emailPlaceholder" placeholder="you@domain.com" required />
+              </div>
+
+              <div class="form-group">
+                <label for="pln-guide-lang">Preferred Guide Language</label>
+                <select id="pln-guide-lang" name="guideLanguage">
+                  <option value="English">English (Included)</option>
+                  <option value="German">German-Speaking Guide</option>
+                  <option value="French">French-Speaking Guide</option>
+                  <option value="Russian">Russian-Speaking Guide</option>
+                  <option value="Arabic">Arabic-Speaking Guide</option>
+                  <option value="Chinese / Japanese">Chinese / Japanese Guide</option>
+                  <option value="Other">Other Language (Specify in notes)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="pln-flight">Flight / Airport Pickup (Optional)</label>
+                <input id="pln-flight" name="flightInfo" type="text" maxlength="120" placeholder="e.g. UL 504 · Arriving 08:30 AM at CMB" />
               </div>
 
               <div class="form-group field-full">
@@ -1516,14 +1536,14 @@
   <script defer src="./scripts/data.js?v=20"></script>
   <script defer src="./scripts/extras-data.js?v=21"></script>
   <script defer src="./scripts/locales/index.js"></script>
-  <script defer src="./scripts/locales/en.js?v=21"></script>
+  <script defer src="./scripts/locales/en.js?v=22"></script>
   <script defer src="./scripts/locales/en-gb.js"></script>
-  <script defer src="./scripts/extras.js?v=25"></script>
+  <script defer src="./scripts/extras.js?v=26"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
-  <script defer src="./scripts/app.js?v=22"></script>
+  <script defer src="./scripts/app.js?v=23"></script>
   <script defer src="./scripts/ai-chat.js?v=22"></script>
 </body>
 </html>
