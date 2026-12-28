@@ -91,82 +91,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Official Entrance Ticket & Safari Fee Calculator
+     2. Ticket Calculator removed (handled by Seylom quotes)
      ------------------------------------------------------------------------ */
-  var TICKETS = [
-    { id: 'sigiriya', name: 'Sigiriya Rock Fortress', adultUsd: 36, childUsd: 18, jeepUsd: 0, note: 'UNESCO Lion Rock + Museum', checked: true },
-    { id: 'kandy-tooth', name: 'Temple of the Sacred Tooth (Kandy)', adultUsd: 7, childUsd: 0, jeepUsd: 0, note: 'Foreign visitor gate ticket', checked: true },
-    { id: 'dambulla', name: 'Dambulla Cave Temple', adultUsd: 7, childUsd: 0, jeepUsd: 0, note: 'Golden Temple & painted caves', checked: false },
-    { id: 'polonnaruwa', name: 'Polonnaruwa Ancient City', adultUsd: 30, childUsd: 15, jeepUsd: 0, note: 'Full archaeological complex', checked: false },
-    { id: 'horton', name: 'Horton Plains National Park', adultUsd: 35, childUsd: 18, jeepUsd: 0, note: 'Gate fee + service & VAT', checked: false },
-    { id: 'yala', name: 'Yala National Park (Half-Day Safari)', adultUsd: 43, childUsd: 22, jeepUsd: 65, note: 'Park gate ticket + private 4x4 jeep (up to 6 guests)', checked: true },
-    { id: 'udawalawe', name: 'Udawalawe Elephant Safari', adultUsd: 40, childUsd: 20, jeepUsd: 55, note: 'Park gate ticket + private 4x4 jeep (up to 6 guests)', checked: false },
-    { id: 'minneriya', name: 'Minneriya / Kaudulla Safari', adultUsd: 40, childUsd: 20, jeepUsd: 55, note: 'Elephant Gathering park ticket + private 4x4 jeep', checked: false }
-  ];
-
-  var ticketState = {
-    adults: 2,
-    children: 0,
-    selected: { sigiriya: true, 'kandy-tooth': true, yala: true }
-  };
-
-  function renderTicketsPanel(panel) {
-    var totalUsd = 0;
-    var jeeps = Math.max(1, Math.ceil((ticketState.adults + ticketState.children) / 6));
-    TICKETS.forEach(function (t) {
-      if (!ticketState.selected[t.id]) return;
-      totalUsd += (t.adultUsd * ticketState.adults) + (t.childUsd * ticketState.children) + (t.jeepUsd * jeeps);
-    });
-
-    panel.innerHTML =
-      '<p class="insider-panel__lead">Know official Sri Lanka monument and national park fees before you arrive. Figures reflect standard foreign-visitor gate rates including park VAT and private safari jeep where noted.</p>' +
-      '<div class="ticket-controls">' +
-      '<div class="ticket-steppers">' +
-      '<div class="ticket-stepper"><span>Adults</span>' +
-      '<button type="button" data-tk-adj="adults" data-delta="-1" aria-label="Fewer adults">&minus;</button>' +
-      '<span>' + ticketState.adults + '</span>' +
-      '<button type="button" data-tk-adj="adults" data-delta="1" aria-label="More adults">+</button></div>' +
-      '<div class="ticket-stepper"><span>Children (6–12)</span>' +
-      '<button type="button" data-tk-adj="children" data-delta="-1" aria-label="Fewer children">&minus;</button>' +
-      '<span>' + ticketState.children + '</span>' +
-      '<button type="button" data-tk-adj="children" data-delta="1" aria-label="More children">+</button></div>' +
-      '</div>' +
-      '<div class="ticket-total-box">' +
-      '<strong>' + esc(formatUsdLive(totalUsd)) + '</strong>' +
-      '<span>Estimated official gate + safari jeep total</span>' +
-      '</div></div>' +
-      '<div class="ticket-grid">' +
-      TICKETS.map(function (t) {
-        var on = Boolean(ticketState.selected[t.id]);
-        var lineUsd = (t.adultUsd * ticketState.adults) + (t.childUsd * ticketState.children) + (t.jeepUsd * jeeps);
-        return (
-          '<label class="ticket-item' + (on ? ' is-checked' : '') + '">' +
-          '<input type="checkbox" data-tk-id="' + esc(t.id) + '"' + (on ? ' checked' : '') + ' />' +
-          '<div class="ticket-item__body">' +
-          '<div class="ticket-item__title"><span>' + esc(t.name) + '</span><span>' + esc(formatUsdLive(lineUsd)) + '</span></div>' +
-          '<div class="ticket-item__sub">' + esc(t.note) + ' · Adult ' + esc(formatUsdLive(t.adultUsd)) + (t.jeepUsd ? (' + ' + esc(formatUsdLive(t.jeepUsd)) + '/jeep') : '') + '</div>' +
-          '</div></label>'
-        );
-      }).join('') +
-      '</div>';
-
-    panel.querySelectorAll('[data-tk-adj]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var field = btn.getAttribute('data-tk-adj');
-        var delta = Number(btn.getAttribute('data-delta'));
-        if (field === 'adults') ticketState.adults = Math.min(20, Math.max(1, ticketState.adults + delta));
-        if (field === 'children') ticketState.children = Math.min(12, Math.max(0, ticketState.children + delta));
-        renderTicketsPanel(panel);
-      });
-    });
-
-    panel.querySelectorAll('[data-tk-id]').forEach(function (cb) {
-      cb.addEventListener('change', function () {
-        ticketState.selected[cb.getAttribute('data-tk-id')] = cb.checked;
-        renderTicketsPanel(panel);
-      });
-    });
-  }
 
   /* ------------------------------------------------------------------------
      3. Realistic Sri Lanka Drive-Time & Stopover Finder
@@ -632,21 +558,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Apps, Airport SIM, ATMs & Survival Guide
+     7. Airport SIM, ATMs & Survival Guide
      ------------------------------------------------------------------------ */
   function renderSurvivalPanel(panel) {
     panel.innerHTML =
-      '<p class="insider-panel__lead">Everything practical for your first 24 hours after landing at Bandaranaike International Airport (CMB) — apps, mobile data, cash, and official 24/7 helplines.</p>' +
-      '<div class="insider-grid-3">' +
-      '<article class="insider-card">' +
-      '<span class="insider-card__kicker">RIDE APPS</span>' +
-      '<h3>PickMe &amp; Uber</h3>' +
-      '<p>Download <strong>PickMe</strong> (Sri Lanka\'s local ride app) and <strong>Uber</strong> for metered tuk-tuks and short city rides in Colombo, Kandy, and Galle. In hill-country &amp; safari regions, pre-arranged private transport is essential.</p>' +
-      '</article>' +
+      '<p class="insider-panel__lead">Everything practical for your first 24 hours after landing at Bandaranaike International Airport (CMB) — mobile data, ATMs, temple etiquette, and official 24/7 helplines.</p>' +
+      '<div class="insider-grid-2">' +
       '<article class="insider-card">' +
       '<span class="insider-card__kicker">MOBILE DATA &amp; ESIM</span>' +
       '<h3>Dialog &amp; Mobitel at BIA</h3>' +
-      '<p>Official 24/7 <strong>Dialog</strong> and <strong>Mobitel</strong> counters sit right inside the Airport Arrival Lobby. Tourist SIM/eSIM packs (30–50 GB for 30 days) cost roughly ' + esc(formatUsdLive(6)) + '–' + esc(formatUsdLive(10)) + ' and activate in 5 minutes with your passport.</p>' +
+      '<p>Official 24/7 <strong>Dialog</strong> and <strong>Mobitel</strong> counters sit right inside the Airport Arrival Lobby (your guide will assist you on arrival). Tourist SIM/eSIM packs (30–50 GB for 30 days) cost roughly ' + esc(formatUsdLive(6)) + '–' + esc(formatUsdLive(10)) + ' and activate in 5 minutes with your passport.</p>' +
       '</article>' +
       '<article class="insider-card">' +
       '<span class="insider-card__kicker">CASH &amp; TEMPLE RULES</span>' +
@@ -666,7 +587,6 @@
      ------------------------------------------------------------------------ */
   var RENDERERS = {
     train: renderTrainPanel,
-    tickets: renderTicketsPanel,
     drives: renderDrivesPanel,
     wildlife: renderWildlifePanel,
     dietary: renderDietaryPanel,
@@ -704,7 +624,7 @@
     });
 
     window.addEventListener('serendib:currency-change', function () {
-      ['tickets', 'chauffeur', 'survival'].forEach(function (k) {
+      ['chauffeur', 'survival'].forEach(function (k) {
         var p = root.querySelector('[data-insider-panel="' + k + '"]');
         if (p && p.dataset.rendered && RENDERERS[k]) {
           RENDERERS[k](p);
