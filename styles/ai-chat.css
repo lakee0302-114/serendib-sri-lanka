@@ -71,32 +71,84 @@ body.ai-page .seylom-ai-fab {
 .ai-studio {
   flex: 1 1 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.85fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.48fr) minmax(310px, 0.85fr);
+  gap: 1.35rem;
   align-items: start;
 }
 
 .ai-chat-card {
   display: flex;
   flex-direction: column;
-  height: min(76dvh, 720px);
-  min-height: 480px;
-  border-radius: 20px;
+  height: min(78dvh, 720px);
+  min-height: 500px;
+  border-radius: 22px;
   border: 1px solid var(--hairline-strong, rgba(20, 40, 34, 0.16));
-  background: var(--bg-cream, #f9f7f2);
+  background: var(--bg-surface, #ffffff);
   color: var(--ink-primary, #18231f);
-  box-shadow: 0 16px 40px rgba(10, 20, 16, 0.08);
+  box-shadow: 0 18px 46px rgba(10, 20, 16, 0.08);
   overflow: hidden;
 }
 
 .ai-route-aside__card {
   position: sticky;
   top: calc(var(--header-h, 70px) + 1rem);
-  padding: 1.25rem;
-  border-radius: 20px;
+  padding: 1.35rem;
+  border-radius: 22px;
   border: 1px solid var(--hairline-strong, rgba(20, 40, 34, 0.15));
   background: var(--bg-cream, #f9f7f2);
-  box-shadow: 0 12px 32px rgba(10, 20, 16, 0.06);
+  box-shadow: 0 14px 36px rgba(10, 20, 16, 0.06);
+}
+
+.ai-aside-steps {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.ai-aside-steps li {
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--hairline, rgba(20, 40, 34, 0.1));
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.ai-aside-steps strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-primary, #18231f);
+}
+
+.ai-aside-steps span {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-secondary, #4e5954);
+}
+
+.ai-aside-care {
+  padding: 0.8rem 0.95rem;
+  border-radius: 12px;
+  background: #163029;
+  color: #f6f2e9;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.ai-aside-care strong {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ebd096;
+}
+
+.ai-aside-care span {
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: rgba(246, 242, 233, 0.86);
 }
 
 .seylom-ai-head {
@@ -104,10 +156,33 @@ body.ai-page .seylom-ai-fab {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.95rem 1.15rem;
-  background: #163029;
+  padding: 0.95rem 1.2rem;
+  background: linear-gradient(135deg, #132a23 0%, #1b3b31 100%);
   color: #f6f2e9;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.seylom-ai-head__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  min-width: 0;
+}
+
+.seylom-ai-head__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(226, 190, 118, 0.18);
+  border: 1px solid rgba(226, 190, 118, 0.45);
+  color: #f2d59b;
+  font-family: var(--font-display, 'Lora', Georgia, serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .seylom-ai-head__title {
@@ -151,76 +226,144 @@ body.ai-page .seylom-ai-fab {
 
 .seylom-ai-starters {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.42rem;
-  padding: 0.65rem 1rem;
-  overflow-x: auto;
-  scrollbar-width: none;
+  padding: 0.72rem 1.15rem;
   border-bottom: 1px solid var(--hairline, rgba(20, 40, 34, 0.1));
   background: var(--bg-limestone, #f2efe8);
   flex-shrink: 0;
 }
 
-.seylom-ai-starters::-webkit-scrollbar {
-  display: none;
-}
-
 .seylom-ai-chip {
   flex: 0 0 auto;
-  min-height: 36px;
-  padding: 0.32rem 0.78rem;
+  min-height: 33px;
+  padding: 0.28rem 0.75rem;
   border-radius: 999px;
-  border: 1px solid var(--hairline-strong, rgba(20, 40, 34, 0.18));
-  background: var(--bg-cream, #ffffff);
+  border: 1px solid var(--hairline-strong, rgba(20, 40, 34, 0.16));
+  background: var(--bg-surface, #ffffff);
   color: var(--ink-primary, #18231f);
-  font-size: 0.77rem;
+  font-size: 0.76rem;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 
 .seylom-ai-chip:hover {
-  border-color: var(--accent-tea, #2f6e62);
+  border-color: var(--accent-tea, #245c51);
+  background: var(--accent-soft-amber, rgba(36, 92, 81, 0.08));
+  transform: translateY(-1px);
 }
 
 .seylom-ai-messages {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 1.05rem;
+  padding: 1.15rem 1.2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.9rem;
+  background: var(--bg-cream, #fbfaf7);
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
 
+.seylom-ai-msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  max-width: 90%;
+}
+
+.seylom-ai-msg-row--bot {
+  align-self: flex-start;
+}
+
+.seylom-ai-msg-row--user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.seylom-ai-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: #163029;
+  color: #f2d59b;
+  font-family: var(--font-display, 'Lora', Georgia, serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .seylom-ai-msg {
-  max-width: 88%;
-  padding: 0.78rem 0.98rem;
-  border-radius: 15px;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  padding: 0.85rem 1.05rem;
+  border-radius: 16px;
+  font-size: 0.91rem;
+  line-height: 1.58;
   word-wrap: break-word;
 }
 
 .seylom-ai-msg--bot {
-  align-self: flex-start;
-  background: var(--bg-limestone, #f1ede4);
+  background: var(--bg-surface, #ffffff);
   color: var(--ink-primary, #18231f);
-  border: 1px solid var(--hairline, rgba(20, 40, 34, 0.1));
+  border: 1px solid var(--hairline, rgba(20, 40, 34, 0.11));
   border-bottom-left-radius: 4px;
+  box-shadow: 0 4px 14px rgba(14, 24, 20, 0.04);
 }
 
 .seylom-ai-msg--user {
-  align-self: flex-end;
-  background: #163029;
+  background: linear-gradient(135deg, #163029 0%, #20463b 100%);
   color: #f6f2e9;
   border-bottom-right-radius: 4px;
+  box-shadow: 0 4px 14px rgba(14, 24, 20, 0.12);
+}
+
+.seylom-ai-care-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+  margin-top: 0.72rem;
+}
+
+.seylom-ai-care-pill {
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: var(--status-optimal-soft, rgba(47, 110, 98, 0.1));
+  color: var(--accent-terracotta, #245c51);
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
 .seylom-ai-typing {
-  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
   color: var(--ink-muted, #626d68);
-  font-style: italic;
+}
+
+.seylom-ai-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.seylom-ai-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-tea, #245c51);
+  animation: seylomDotPulse 1.2s infinite ease-in-out;
+}
+
+.seylom-ai-dots span:nth-child(2) { animation-delay: 0.18s; }
+.seylom-ai-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes seylomDotPulse {
+  0%, 80%, 100% { opacity: 0.28; transform: scale(0.82); }
+  40% { opacity: 1; transform: scale(1); }
 }
 
 .seylom-ai-route-card {
@@ -329,8 +472,11 @@ body.ai-page .seylom-ai-fab {
 
 .seylom-ai-send {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   min-height: 46px;
-  padding: 0 1.15rem;
+  padding: 0 1.2rem;
   border-radius: 12px;
   border: 0;
   background: #163029;
@@ -338,6 +484,12 @@ body.ai-page .seylom-ai-fab {
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.seylom-ai-send:hover:not(:disabled) {
+  background: #20463b;
+  transform: translateY(-1px);
 }
 
 .seylom-ai-send:disabled {
@@ -395,13 +547,50 @@ body.ai-page .seylom-ai-fab {
   }
 
   .ai-chat-card {
-    height: calc(100dvh - var(--header-h, 62px) - 5.9rem - env(safe-area-inset-bottom));
-    min-height: 400px;
+    height: calc(100dvh - var(--header-h, 62px) - 8.6rem - env(safe-area-inset-bottom));
+    min-height: 390px;
     border-radius: 16px;
   }
 
+  .seylom-ai-head {
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    padding: 0.78rem 0.9rem;
+  }
+
+  .seylom-ai-head__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .seylom-ai-icon-btn {
+    min-height: 34px;
+    padding: 0 0.7rem;
+    font-size: 0.75rem;
+  }
+
+  .seylom-ai-starters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0.55rem 0.85rem;
+  }
+
+  .seylom-ai-starters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .seylom-ai-msg-row {
+    max-width: 96%;
+  }
+
+  .seylom-ai-avatar {
+    display: none;
+  }
+
   .seylom-ai-msg {
-    max-width: 94%;
+    padding: 0.76rem 0.92rem;
+    font-size: 0.87rem;
   }
 }
 

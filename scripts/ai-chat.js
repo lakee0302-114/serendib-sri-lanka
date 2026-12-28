@@ -428,13 +428,19 @@
     if (latestIdx === -1) {
       aside.innerHTML =
         '<span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.35rem;">LIVE ROUTE DRAFT</span>' +
-        '<h2 class="display-serif" style="font-size:1.3rem; margin:0 0 0.5rem;">Your AI Route Blueprint</h2>' +
-        '<p style="margin:0; font-size:0.86rem; color:var(--ink-secondary); line-height:1.55;">Ask for an itinerary or tap Quick Build — your suggested Sri Lanka stops, hotel &amp; dining tips, and live multi-currency estimate will appear here, ready to fine-tune and load into the Trip Planner.</p>';
+        '<h2 class="display-serif" style="font-size:1.35rem; margin:0 0 0.5rem;">Your Route Blueprint</h2>' +
+        '<p style="margin:0 0 1rem; font-size:0.86rem; color:var(--ink-secondary); line-height:1.58;">Ask for a trip plan or tap Quick Build — your Sri Lanka stops, stays, dining ideas, and live cost estimate appear right here.</p>' +
+        '<ol class="ai-aside-steps">' +
+        '<li><strong>1. Share dates &amp; group</strong><span>Tell us how many nights, month, and who is traveling.</span></li>' +
+        '<li><strong>2. Review stops &amp; cost</strong><span>Adjust nights per place and see prices in your currency.</span></li>' +
+        '<li><strong>3. Load into Trip Planner</strong><span>Send your route to our team for full airport-to-airport care.</span></li>' +
+        '</ol>' +
+        '<div class="ai-aside-care"><strong>Included with every Seylom trip</strong><span>Airport pickup &middot; Private A/C vehicle &middot; Licensed guide &middot; Hotels, trains &amp; safaris arranged</span></div>';
       return;
     }
     var msg = state.messages[latestIdx];
     aside.innerHTML =
-      '<span class="mono-label" style="color:var(--accent-tea); display:block; margin-bottom:0.35rem;">LATEST AI ROUTE</span>' +
+      '<span class="mono-label" style="color:var(--accent-tea); display:block; margin-bottom:0.35rem;">LATEST ROUTE DRAFT</span>' +
       buildRouteCardHtml(msg, latestIdx);
     bindCardControls(aside);
   }
@@ -445,8 +451,20 @@
     var lastIdx = state.messages.length - 1;
     var html = state.messages.map(function (m, idx) {
       if (m.role === 'user') {
-        return '<div class="seylom-ai-msg seylom-ai-msg--user">' + esc(m.text) + '</div>';
+        return (
+          '<div class="seylom-ai-msg-row seylom-ai-msg-row--user">' +
+          '<div class="seylom-ai-msg seylom-ai-msg--user">' + esc(m.text) + '</div>' +
+          '</div>'
+        );
       }
+      var careHtml = (idx === 0 && !m.stops.length)
+        ? '<div class="seylom-ai-care-pills">' +
+          '<span class="seylom-ai-care-pill">Airport Pickup</span>' +
+          '<span class="seylom-ai-care-pill">Private A/C Vehicle</span>' +
+          '<span class="seylom-ai-care-pill">Licensed Guide</span>' +
+          '<span class="seylom-ai-care-pill">Hotels &amp; Safaris</span>' +
+          '</div>'
+        : '';
       var routeHtml = (Array.isArray(m.stops) && m.stops.length) ? buildRouteCardHtml(m, idx) : '';
       var followHtml = (!state.sending && idx === lastIdx && Array.isArray(m.followUpSuggestions) && m.followUpSuggestions.length)
         ? '<div class="seylom-ai-followups">' +
@@ -455,11 +473,22 @@
           }).join('') +
           '</div>'
         : '';
-      return '<div class="seylom-ai-msg seylom-ai-msg--bot">' + esc(m.text) + routeHtml + followHtml + '</div>';
+      return (
+        '<div class="seylom-ai-msg-row seylom-ai-msg-row--bot">' +
+        '<span class="seylom-ai-avatar" aria-hidden="true">S</span>' +
+        '<div class="seylom-ai-msg seylom-ai-msg--bot">' + esc(m.text) + careHtml + routeHtml + followHtml + '</div>' +
+        '</div>'
+      );
     }).join('');
 
     if (state.sending) {
-      html += '<div class="seylom-ai-msg seylom-ai-msg--bot seylom-ai-typing">Designing your Sri Lanka route, stays &amp; estimate...</div>';
+      html +=
+        '<div class="seylom-ai-msg-row seylom-ai-msg-row--bot">' +
+        '<span class="seylom-ai-avatar" aria-hidden="true">S</span>' +
+        '<div class="seylom-ai-msg seylom-ai-msg--bot seylom-ai-typing">' +
+        '<span class="seylom-ai-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
+        '<span>Designing your Sri Lanka route, vehicle &amp; stay estimate...</span>' +
+        '</div></div>';
     }
     box.innerHTML = html;
     box.scrollTop = box.scrollHeight;

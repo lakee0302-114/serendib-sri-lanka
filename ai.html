@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/main.css?v=36" />
   <link rel="stylesheet" href="./styles/extras.css?v=24" />
-  <link rel="stylesheet" href="./styles/ai-chat.css?v=21" />
+  <link rel="stylesheet" href="./styles/ai-chat.css?v=22" />
 </head>
 <body class="ai-page">
   <a class="skip-link" href="#main-content" data-i18n="nav.skipToContent">Skip to main content</a>
@@ -125,9 +125,9 @@
 
   <main id="main-content" class="ai-page-main">
     <div class="container">
-      <div class="ai-mobile-tabs" id="ai-mobile-tabs" role="tablist" aria-label="AI Studio Views">
+      <div class="ai-mobile-tabs" id="ai-mobile-tabs" role="tablist" aria-label="Route Studio Views">
         <button type="button" class="ai-mobile-tab is-active" id="ai-tab-chat" data-ai-view="chat" role="tab" aria-selected="true">
-          AI Chat
+          Route Chat
         </button>
         <button type="button" class="ai-mobile-tab" id="ai-tab-route" data-ai-view="route" role="tab" aria-selected="false">
           Route Blueprint <span class="ai-tab-badge" id="ai-tab-count" hidden>0</span>
@@ -136,11 +136,14 @@
     </div>
 
     <div class="container ai-studio" id="ai-studio" data-mobile-view="chat">
-      <section class="ai-chat-card" aria-label="AI Sri Lanka Route Chat">
+      <section class="ai-chat-card" aria-label="Seylom Sri Lanka Route Chat">
         <header class="seylom-ai-head">
-          <div class="seylom-ai-head__title">
-            <span class="seylom-ai-head__kicker" id="seylom-ai-kicker">SEYLOM AI ASSISTANT</span>
-            <h1 class="seylom-ai-head__name" style="margin:0;">Sri Lanka Route Architect</h1>
+          <div class="seylom-ai-head__brand">
+            <span class="seylom-ai-head__avatar" aria-hidden="true">S</span>
+            <div class="seylom-ai-head__title">
+              <span class="seylom-ai-head__kicker" id="seylom-ai-kicker">SEYLOM ROUTE STUDIO</span>
+              <h1 class="seylom-ai-head__name" style="margin:0;">Sri Lanka Route Architect</h1>
+            </div>
           </div>
           <div class="seylom-ai-head__actions">
             <button type="button" class="seylom-ai-icon-btn" id="seylom-ai-builder-toggle" aria-expanded="false">Quick Build</button>
@@ -191,17 +194,29 @@
             placeholder="Ask in English, Sinhala, or refine stops (e.g. swap Galle for Hiriketiya)..."
             autocomplete="off"
           />
-          <button type="submit" class="seylom-ai-send" id="seylom-ai-send">Send</button>
+          <button type="submit" class="seylom-ai-send" id="seylom-ai-send">
+            <span>Send</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
         </form>
       </section>
 
-      <aside class="ai-route-aside" aria-label="Latest AI Route Summary">
+      <aside class="ai-route-aside" aria-label="Latest Route Summary">
         <div class="ai-route-aside__card" id="seylom-ai-live-route">
           <span class="mono-label" style="color:var(--accent-terracotta); display:block; margin-bottom:0.35rem;">LIVE ROUTE DRAFT</span>
-          <h2 class="display-serif" style="font-size:1.3rem; margin:0 0 0.5rem;">Your AI Route Blueprint</h2>
-          <p style="margin:0; font-size:0.86rem; color:var(--ink-secondary); line-height:1.55;">
-            Ask for an itinerary or tap Quick Build — your suggested Sri Lanka stops, hotel &amp; dining tips, and live multi-currency estimate will appear here, ready to fine-tune and load into the Trip Planner.
+          <h2 class="display-serif" style="font-size:1.35rem; margin:0 0 0.5rem;">Your Route Blueprint</h2>
+          <p style="margin:0 0 1rem; font-size:0.86rem; color:var(--ink-secondary); line-height:1.58;">
+            Ask for a trip plan or tap Quick Build — your Sri Lanka stops, stays, dining ideas, and live cost estimate appear right here.
           </p>
+          <ol class="ai-aside-steps">
+            <li><strong>1. Share dates &amp; group</strong><span>Tell us how many nights, month, and who is traveling.</span></li>
+            <li><strong>2. Review stops &amp; cost</strong><span>Adjust nights per place and see prices in your currency.</span></li>
+            <li><strong>3. Load into Trip Planner</strong><span>Send your route to our team for full airport-to-airport care.</span></li>
+          </ol>
+          <div class="ai-aside-care">
+            <strong>Included with every Seylom trip</strong>
+            <span>Airport pickup &middot; Private A/C vehicle &middot; Licensed guide &middot; Hotels, trains &amp; safaris arranged</span>
+          </div>
         </div>
       </aside>
     </div>
@@ -235,12 +250,12 @@
   <script defer src="./scripts/locales/en.js?v=23"></script>
   <script defer src="./scripts/locales/en-gb.js"></script>
   <script defer src="./scripts/extras-data.js?v=22"></script>
-  <script defer src="./scripts/extras.js?v=27"></script>
+  <script defer src="./scripts/extras.js?v=28"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
   <script defer src="./scripts/site-nav.js?v=19"></script>
-  <script defer src="./scripts/ai-chat.js?v=22"></script>
+  <script defer src="./scripts/ai-chat.js?v=23"></script>
 </body>
 </html>
