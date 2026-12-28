@@ -8194,8 +8194,30 @@ html.is-launch-gated body > *:not(#seylom-launch-gate) {
     height: 30px;
   }
 
+  .launch-gate__shell {
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1.35rem, env(safe-area-inset-bottom));
+    gap: 1.35rem;
+  }
+
+  .launch-gate__scrim {
+    background:
+      linear-gradient(180deg, rgba(14, 26, 22, 0.62) 0%, rgba(14, 26, 22, 0.26) 24%, rgba(13, 25, 21, 0.64) 50%, rgba(11, 23, 19, 0.94) 78%, rgba(10, 21, 17, 0.98) 100%);
+  }
+
+  .launch-gate__top {
+    flex-wrap: nowrap;
+    gap: 0.65rem;
+  }
+
   .launch-gate__logo {
-    height: 38px;
+    height: 34px;
+  }
+
+  .launch-gate__status {
+    font-size: 0.74rem;
+    padding: 0.34rem 0.74rem;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .launch-gate__brand-sep,
@@ -8203,26 +8225,88 @@ html.is-launch-gated body > *:not(#seylom-launch-gate) {
     display: none;
   }
 
+  .launch-gate__body {
+    margin-top: 0.4rem;
+    gap: 1.35rem;
+  }
+
+  .launch-gate__overtitle {
+    font-size: 0.94rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .launch-gate__title {
+    font-size: clamp(1.78rem, 7.6vw, 2.25rem);
+    line-height: 1.15;
+    margin-bottom: 0.7rem;
+  }
+
+  .launch-gate__lead {
+    font-size: 0.92rem;
+    line-height: 1.58;
+    margin-bottom: 1.15rem;
+  }
+
   .launch-gate__contact {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
     width: 100%;
   }
 
   .launch-gate__cta-primary {
-    flex: 1 1 auto;
+    width: 100%;
+    min-height: 48px;
+    font-size: 0.88rem;
+  }
+
+  .launch-gate__copy-btn {
+    width: 100%;
+    min-height: 44px;
+    font-size: 0.84rem;
+  }
+
+  .launch-gate__features-wrap {
+    gap: 0.6rem;
+  }
+
+  .launch-gate__features-label {
+    font-size: 0.8rem;
   }
 
   .launch-gate__ledger {
     grid-template-columns: 1fr;
-    gap: 0.72rem;
+    gap: 0.65rem;
   }
 
   .launch-gate__ledger-item {
-    padding: 0.9rem 0.98rem;
+    padding: 0.85rem 0.95rem;
+    gap: 0.28rem;
+    border-radius: 12px;
+  }
+
+  .launch-gate__ledger-item strong {
+    font-size: 0.96rem;
+  }
+
+  .launch-gate__ledger-item span:not(.launch-gate__item-tag) {
+    font-size: 0.81rem;
+    line-height: 1.46;
   }
 
   .launch-gate__foot {
     flex-direction: column;
     align-items: flex-start;
+    padding-top: 0.25rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .launch-gate__title em {
+    white-space: normal;
+  }
+}
   }
 
   body:has(.mobile-bottom-bar) .seylom-preview-bar {
