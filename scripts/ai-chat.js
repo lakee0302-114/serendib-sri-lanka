@@ -458,7 +458,8 @@
           '</div>'
         );
       }
-      var careHtml = (idx === 0 && !m.stops.length)
+      var hasStops = Array.isArray(m.stops) && m.stops.length > 0;
+      var careHtml = (idx === 0 && !hasStops)
         ? '<div class="seylom-ai-care-pills">' +
           '<span class="seylom-ai-care-pill">Airport Pickup</span>' +
           '<span class="seylom-ai-care-pill">Private A/C Vehicle</span>' +
@@ -466,7 +467,7 @@
           '<span class="seylom-ai-care-pill">Hotels &amp; Safaris</span>' +
           '</div>'
         : '';
-      var routeHtml = (Array.isArray(m.stops) && m.stops.length) ? buildRouteCardHtml(m, idx) : '';
+      var routeHtml = hasStops ? buildRouteCardHtml(m, idx) : '';
       var followHtml = (!state.sending && idx === lastIdx && Array.isArray(m.followUpSuggestions) && m.followUpSuggestions.length)
         ? '<div class="seylom-ai-followups">' +
           m.followUpSuggestions.map(function (f) {
@@ -776,16 +777,26 @@
         }
 
         if (typeof window.SERENDIB_FIREBASE.loadUserAiChat === 'function') {
-          window.SERENDIB_FIREBASE.loadUserAiChat().then(function (cloud) {
-            if (cloud && Array.isArray(cloud.messages) && cloud.messages.length > 1) {
-              state.messages = cloud.messages;
-              state.interactionId = cloud.interactionId || '';
-              saveSession(false);
-            } else {
+          window.SERENDIB_FIREBASE.loadUserAiChat()
+            .then(function (cloud) {
+              if (cloud && Array.isArray(cloud.messages) && cloud.messages.length > 1) {
+                state.messages = cloud.messages.map(function (item) {
+                  return Object.assign({}, item, {
+                    stops: Array.isArray(item && item.stops) ? item.stops : [],
+                    followUpSuggestions: Array.isArray(item && item.followUpSuggestions) ? item.followUpSuggestions : []
+                  });
+                });
+                state.interactionId = cloud.interactionId || '';
+                saveSession(false);
+              } else {
+                loadSession();
+              }
+              renderMessages();
+            })
+            .catch(function () {
               loadSession();
-            }
-            renderMessages();
-          });
+              renderMessages();
+            });
         }
       });
     }
