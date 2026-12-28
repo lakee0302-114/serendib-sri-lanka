@@ -1,5 +1,5 @@
 /* Seylom Travels & Tours — Offline-First PWA Service Worker */
-const CACHE_NAME = 'serendib-pwa-v82';
+const CACHE_NAME = 'serendib-pwa-v83';
 const CORE_ASSETS = [
   './',
   './plan',
@@ -37,6 +37,7 @@ const CORE_ASSETS = [
   './apple-touch-icon.png',
   './assets/images/seylom-logo-light.png',
   './assets/images/seylom-logo-dark.png',
+  './assets/images/ambuluwawa-tower.jpg',
   './manifest.webmanifest'
 ];
 

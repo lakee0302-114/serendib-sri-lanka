@@ -424,6 +424,18 @@
       idealNights: 2,
       image: './assets/images/madiha-surf.jpg',
       imageAlt: 'Coastal coral reef surf break at Madiha beach near Matara at dusk'
+    },
+    {
+      id: 'ambuluwawa',
+      number: '41',
+      sinhala: 'අම්බුළුවාව කුළුණ',
+      regionKey: 'highlands',
+      badge: 'Spiral Tower',
+      pricePerNightUsd: 105,
+      coords: "07°09'49\"N · 80°32'49\"E",
+      idealNights: 1,
+      image: './assets/images/ambuluwawa-tower.jpg',
+      imageAlt: 'White spiral Ambuluwawa Tower rising above misty Central Highlands hills in Gampola'
     }
   ];
 
@@ -514,7 +526,8 @@
     midigama: { coords: [5.9644, 80.3931], rail: true, highland: false },
     hikkaduwa: { coords: [6.1395, 80.0994], rail: true, highland: false },
     'peanut-farm': { coords: [6.7717, 81.8200], rail: false, highland: false },
-    madiha: { coords: [5.9375, 80.5200], rail: true, highland: false }
+    madiha: { coords: [5.9375, 80.5200], rail: true, highland: false },
+    ambuluwawa: { coords: [7.1636, 80.5469], rail: true, highland: true }
   };
 
   var DINING_GUIDE = {
@@ -678,6 +691,10 @@
     madiha: [
       { style: 'seafood', spot: "The Doctor's House Madiha", detail: 'Historic 200-year-old Dutch hospital turned open-air surf garden, wood-fired pizza & seafood bar' },
       { style: 'cafe', spot: 'oko. Madiha', detail: 'Minimalist coastal espresso & smoothie-bowl café steps from Madiha reef' }
+    ],
+    ambuluwawa: [
+      { style: 'local', spot: 'Gampola Heritage Spice Kitchen', detail: 'Hill-country clay-pot rice & curry and jakfruit dishes along the Mahaweli Valley' },
+      { style: 'cafe', spot: 'Highlands Tea & Hopper Pavilion', detail: 'Fresh upcountry BOP tea, crispy egg hoppers, and cardamom kithul sweets near Kandy road' }
     ]
   };
 
@@ -1008,7 +1025,8 @@
     midigama: 'weligama',
     hikkaduwa: 'galle',
     'peanut-farm': 'arugam-bay',
-    madiha: 'mirissa'
+    madiha: 'mirissa',
+    ambuluwawa: 'kandy'
   };
 
   function getHotelsForDestination(destId) {
@@ -1179,7 +1197,8 @@
     midigama: 'weligama',
     hikkaduwa: 'galle',
     'peanut-farm': 'arugam-bay',
-    madiha: 'weligama'
+    madiha: 'weligama',
+    ambuluwawa: 'kandy'
   };
 
   function getVillasForDestination(destId) {

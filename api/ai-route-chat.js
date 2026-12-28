@@ -30,7 +30,7 @@ const VALID_STOPS = new Set([
   'arugam-bay', 'colombo', 'sri-pada', 'riverston', 'pinnawala', 'peradeniya',
   'nonpareil', 'panadura', 'sinharaja', 'kanneliya', 'matale', 'thalpe',
   'kitulgala', 'ravana-ella', 'devon-ella', 'ambewela', 'hakgala', 'hiriketiya',
-  'ahangama', 'midigama', 'hikkaduwa', 'peanut-farm', 'madiha'
+  'ahangama', 'midigama', 'hikkaduwa', 'peanut-farm', 'madiha', 'ambuluwawa'
 ]);
 
 const VALID_MONTHS = new Set([
@@ -50,7 +50,7 @@ const SYSTEM_INSTRUCTION = [
   '2. Reply in the EXACT language the traveler writes in (English, Sinhala, German, French, Tamil, etc.). Keep "reply" warm, expert, and concise (2-5 sentences).',
   '3. Only recommend stops from these exact 40 Sri Lanka destination IDs:',
   '   Cultural Triangle: sigiriya, dambulla, anuradhapura, matale',
-  '   Central Highlands & Tea/Train: kandy, peradeniya, pinnawala, nuwara-eliya, ella, horton-plains, sri-pada, riverston, ambewela, hakgala, kitulgala, ravana-ella, devon-ella, nonpareil',
+  '   Central Highlands & Tea/Train: kandy, peradeniya, pinnawala, nuwara-eliya, ella, horton-plains, sri-pada, riverston, ambewela, hakgala, kitulgala, ravana-ella, devon-ella, nonpareil, ambuluwawa',
   '   South & West Coast & Surfing (sunniest Nov-Apr): galle, unawatuna, thalpe, hikkaduwa, ahangama, midigama, weligama, mirissa, madiha, hiriketiya, rekawa-turtle, colombo, panadura',
   '   East & North Coast & Surfing (sunniest May-Oct): trinco-jaffna, nilaveli, arugam-bay, peanut-farm',
   '   Wildlife & Rainforests: yala, udawalawe, kumana, sinharaja, kanneliya',

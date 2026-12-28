@@ -172,7 +172,7 @@
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +
                     '<span class="launch-gate__item-tag">Custom Route</span>' +
-                    '<strong>40 Places &amp; Live Prices</strong>' +
+                    '<strong>41 Places &amp; Live Prices</strong>' +
                     '<span>Plan your trip by chat in your language or pick stops on our map, with prices shown in your own money.</span>' +
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +

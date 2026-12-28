@@ -47,7 +47,8 @@
     'midigama': 'Midigama Reefs',
     'hikkaduwa': 'Hikkaduwa Surf Coast',
     'peanut-farm': 'Peanut Farm & Whiskey Point',
-    'madiha': 'Madiha & Polhena Reef'
+    'madiha': 'Madiha & Polhena Reef',
+    'ambuluwawa': 'Ambuluwawa Tower (Gampola)'
   };
 
   var STARTER_PROMPTS = [

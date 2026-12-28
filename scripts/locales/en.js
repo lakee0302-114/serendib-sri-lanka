@@ -234,7 +234,7 @@
       "clearStops": "Clear",
       "monthHeading": "Travel Month",
       "destinationsHeading": "Pick places, reorder route & adjust nights ({count} picked)",
-      "filterAll": "All (40)",
+      "filterAll": "All (41)",
       "travelersLabel": "How many guests?",
       "nightsAutoHint": "Suggested length: {nights} nights",
       "stayHeading": "Where would you like to stay?",
@@ -1399,6 +1399,23 @@
       "culinaryNote": "Wood-fired thin-crust pizzas, tuna poke bowls, and Matara buffalo curd drizzled with kithul treacle.",
       "etiquette": "Check tide height before paddling Madiha Reef — mid-to-high tide offers safer clearance over the coral shelf.",
       "region": "South Coast · Surfing"
+    },
+    "ambuluwawa": {
+      "name": "Ambuluwawa Tower",
+      "tagline": "360-degree spiral minaret above the misty Gampola mountain ridge",
+      "elevation": "1,087 m",
+      "driveFromColombo": "3h 30m",
+      "bestTime": "Dec–Apr (Clear Morning Skies)",
+      "daylightWindow": "06:30 – 10:30 & 16:00",
+      "summary": "A dramatic white spiral tower crowning the Ambuluwawa Biodiversity Complex near Gampola, offering sweeping 360-degree panoramas over Sri Pada, the Knuckles Range, and the Mahaweli River valley.",
+      "highlights": [
+        "Climb the narrowing outer spiral staircase of the iconic white tower for uninterrupted highland views above the clouds.",
+        "Explore the multi-religious hilltop sanctuary celebrating harmony across Buddhist, Hindu, Islamic, and Christian shrines.",
+        "Stroll the botanical ridge gardens at sunrise before mid-morning mountain mist rolls across the Gampola valley."
+      ],
+      "culinaryNote": "Freshly brewed central-hill Ceylon tea, warm spiced rotti, and Gampola highland kithul jaggery.",
+      "etiquette": "Wear sturdy footwear with good grip for the narrow upper spiral steps, and dress respectfully when visiting the hilltop shrines.",
+      "region": "Central Highlands · Gampola"
     }
   },
   "months": {
