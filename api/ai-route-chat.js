@@ -238,24 +238,41 @@ module.exports = async function handler(req, res) {
     const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI({ apiKey });
 
-    const params = {
-      model: 'gemini-helium',
-      input: contextualInput,
-      system_instruction: SYSTEM_INSTRUCTION,
-      generation_config: {
-        thinking_level: 'low'
-      },
-      response_format: {
-        type: 'text',
-        mime_type: 'application/json',
-        schema: RESPONSE_SCHEMA
+    const runChat = async (modelName, usePrevId) => {
+      const params = {
+        model: modelName,
+        input: contextualInput,
+        system_instruction: SYSTEM_INSTRUCTION,
+        generation_config: {
+          thinking_level: 'low',
+          max_output_tokens: 1400
+        },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: RESPONSE_SCHEMA
+        }
+      };
+      if (usePrevId && previousId) {
+        params.previous_interaction_id = previousId;
       }
+      return ai.interactions.create(params);
     };
-    if (previousId) {
-      params.previous_interaction_id = previousId;
-    }
 
-    const interaction = await ai.interactions.create(params);
+    let interaction;
+    try {
+      interaction = await runChat('gemini-2.5-flash', true);
+    } catch (e1) {
+      if (previousId) {
+        try {
+          interaction = await runChat('gemini-2.5-flash', false);
+        } catch (e2) {
+          interaction = await runChat('gemini-3.5-flash-lite', false);
+        }
+      } else {
+        interaction = await runChat('gemini-3.5-flash-lite', false);
+      }
+    }
     const rawText = interaction && interaction.output_text ? interaction.output_text : '';
     const parsed = JSON.parse(rawText);
     const clean = sanitizeOutput(parsed, message);
