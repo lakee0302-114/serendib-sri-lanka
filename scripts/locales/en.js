@@ -695,17 +695,6 @@
           ]
         },
         {
-          "id": "transport",
-          "icon": "",
-          "badge": "Private Fleet · Licensed Guides · Rail",
-          "title": "Your Private Vehicle, Guide & Scenic Trains",
-          "points": [
-            "Every Seylom trip includes your own private A/C vehicle (Sedan, SUV, High-Roof KDH Van, or Mini-Coach) and licensed personal guide from airport pickup to departure.",
-            "On the Kandy–Ella scenic hill train, we arrange your seats while your driver carries your luggage by road and meets you at the arrival station.",
-            "For short evening hops inside Colombo, Kandy, or Galle, your driver is on hand — or metered PickMe / Uber rides are also available."
-          ]
-        },
-        {
           "id": "plugs",
           "icon": "",
           "badge": "230V · Type D / M / G",

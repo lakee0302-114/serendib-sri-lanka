@@ -469,20 +469,6 @@
       ]
     },
     {
-      id: 'transport',
-      title: 'Private Vehicles, Guides & Scenic Trains',
-      badge: 'Private Fleet · Licensed Guides · Rail',
-      points: [
-        'Every Seylom trip includes your own private air-conditioned vehicle (Sedan, SUV, High-Roof KDH Van, or Mini-Coach) and licensed personal guide from airport pickup to departure.',
-        'On the Kandy–Ella scenic hill train, we secure your seats while your driver carries your luggage by road and meets you right at the arrival station.',
-        'For optional short evening rides inside Colombo, Kandy, or Galle, your driver is on hand — or metered PickMe and Uber apps are also available.'
-      ],
-      links: [
-        { label: 'Sri Lanka Railways Seat Portal', url: 'https://seatreservation.railway.gov.lk/' },
-        { label: 'PickMe App', url: 'https://pickme.lk/' }
-      ]
-    },
-    {
       id: 'plugs',
       title: 'Power, Water & Dress Code',
       badge: '230 V · Type D / G / M',
