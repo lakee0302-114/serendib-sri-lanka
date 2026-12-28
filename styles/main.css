@@ -7946,12 +7946,19 @@ html.is-launch-gated body > *:not(#seylom-launch-gate) {
 }
 
 .launch-gate__status {
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  color: #f8f6f1;
-  padding-bottom: 0.22rem;
-  border-bottom: 1px solid rgba(248, 246, 241, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #f5e5c0;
+  padding: 0.4rem 0.92rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 229, 192, 0.36);
+  background: rgba(14, 26, 22, 0.46);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
 }
 

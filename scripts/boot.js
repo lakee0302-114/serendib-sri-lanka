@@ -163,22 +163,22 @@
                   '<div class="launch-gate__ledger-item">' +
                     '<span class="launch-gate__item-tag">Vehicles &amp; Guide</span>' +
                     '<strong>Private Vehicle &amp; Personal Guide</strong>' +
-                    '<span>Your own clean A/C car, SUV, van, or mini-coach with a friendly licensed guide from airport arrival to departure.</span>' +
+                    '<span>Your own clean A/C sedan, SUV, van, or mini-coach with a licensed guide in your preferred language, from arrival to departure.</span>' +
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +
                     '<span class="launch-gate__item-tag">Full Trip Care</span>' +
                     '<strong>Stays, Trains &amp; Safaris Handled</strong>' +
-                    '<span>We book your hotels, villas, Ella hill train seats with luggage transfer, and private 4x4 safari jeeps.</span>' +
+                    '<span>Flight-tracked airport pickup, curated hotels and villas, Ella scenic train seats with luggage transfer, and private 4x4 safaris.</span>' +
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +
-                    '<span class="launch-gate__item-tag">Custom Route</span>' +
-                    '<strong>41 Places &amp; Live Prices</strong>' +
-                    '<span>Plan your trip by chat in your language or pick stops on our map, with prices shown in your own money.</span>' +
+                    '<span class="launch-gate__item-tag">41 Places</span>' +
+                    '<strong>41 Island Places &amp; Live Prices</strong>' +
+                    '<span>Sigiriya, Ella, Ambuluwawa Tower, Galle, Yala, and surf coasts — pick stops on our map or plan by chat, with prices in your currency.</span>' +
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +
                     '<span class="launch-gate__item-tag">24/7 Support</span>' +
                     '<strong>Local Help &amp; Travel Tools</strong>' +
-                    '<span>Sinhala and Tamil food-allergy cards, live weather, offline travel info, and our team ready to help anytime.</span>' +
+                    '<span>Sinhala and Tamil food-allergy cards, live island weather, offline travel info, and our team ready to help anytime.</span>' +
                   '</div>' +
                 '</div>' +
               '</div>' +
