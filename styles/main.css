@@ -7807,10 +7807,17 @@ html.is-launch-gated body > *:not(#seylom-launch-gate) {
 
 .launch-gate__stage {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .launch-gate__bg-slide {
@@ -7821,6 +7828,8 @@ html.is-launch-gated body > *:not(#seylom-launch-gate) {
   background-repeat: no-repeat;
   opacity: 0;
   transition: opacity 1100ms ease;
+  transform: translate3d(0, 0, 0);
+  will-change: opacity;
 }
 
 .launch-gate__bg-slide.is-active {
@@ -7829,12 +7838,17 @@ html.is-launch-gated body > *:not(#seylom-launch-gate) {
 
 .launch-gate__scrim {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
   z-index: 1;
   background:
     linear-gradient(180deg, rgba(14, 26, 22, 0.56) 0%, rgba(14, 26, 22, 0.14) 24%, rgba(13, 25, 21, 0.52) 52%, rgba(11, 23, 19, 0.92) 82%, rgba(10, 21, 17, 0.97) 100%),
     linear-gradient(95deg, rgba(11, 23, 19, 0.62) 0%, rgba(11, 23, 19, 0.22) 55%, rgba(11, 23, 19, 0.08) 100%);
   pointer-events: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .launch-gate__shell {
@@ -8218,6 +8232,9 @@ html.is-launch-gated body > *:not(#seylom-launch-gate) {
     padding: 0.34rem 0.74rem;
     white-space: nowrap;
     flex-shrink: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(14, 26, 22, 0.72);
   }
 
   .launch-gate__brand-sep,
@@ -8283,6 +8300,9 @@ html.is-launch-gated body > *:not(#seylom-launch-gate) {
     padding: 0.85rem 0.95rem;
     gap: 0.28rem;
     border-radius: 12px;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(14, 29, 24, 0.86);
   }
 
   .launch-gate__ledger-item strong {
