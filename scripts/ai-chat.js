@@ -61,6 +61,7 @@
   var state = {
     sending: false,
     uid: '',
+    user: null,
     interactionId: '',
     mobileView: 'chat',
     messages: []
@@ -532,6 +533,9 @@
 
   function getAuthTokenPromise() {
     try {
+      if (state.user && typeof state.user.getIdToken === 'function') {
+        return state.user.getIdToken();
+      }
       if (window.firebase && typeof window.firebase.auth === 'function') {
         var cur = window.firebase.auth().currentUser;
         if (cur && typeof cur.getIdToken === 'function') {
@@ -544,7 +548,12 @@
 
   function sendMessage(rawText) {
     var text = String(rawText || '').trim();
-    if (!text || state.sending) return;
+    if (!text) {
+      var inp = document.getElementById('seylom-ai-input');
+      if (inp) inp.focus();
+      return;
+    }
+    if (state.sending) return;
     if (!state.uid) {
       syncAuthGateUI();
       return;
@@ -585,6 +594,11 @@
         });
       })
       .then(function (res) {
+        if (res.status === 401) {
+          var err401 = new Error('AUTH_REQUIRED');
+          err401.code = 401;
+          throw err401;
+        }
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       })
@@ -605,7 +619,18 @@
           followUpSuggestions: Array.isArray(data.followUpSuggestions) ? data.followUpSuggestions : []
         });
       })
-      .catch(function () {
+      .catch(function (err) {
+        if (err && (err.message === 'AUTH_REQUIRED' || err.code === 401)) {
+          state.uid = '';
+          state.user = null;
+          syncAuthGateUI();
+          var authErr = document.getElementById('seylom-ai-auth-err');
+          if (authErr) {
+            authErr.textContent = 'Please sign in to use Seylom Route Chat.';
+            authErr.hidden = false;
+          }
+          return;
+        }
         var fb = offlineFallback(text);
         state.messages.push({
           role: 'bot',
@@ -733,6 +758,7 @@
 
     if (window.SERENDIB_FIREBASE && typeof window.SERENDIB_FIREBASE.onAuthChange === 'function') {
       window.SERENDIB_FIREBASE.onAuthChange(function (user) {
+        state.user = user || null;
         var nextUid = (user && user.uid) ? String(user.uid) : '';
         if (nextUid === state.uid) {
           updateSyncBadge(user);
