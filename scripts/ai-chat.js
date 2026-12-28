@@ -511,9 +511,44 @@
     });
   }
 
+  function syncAuthGateUI() {
+    var signedIn = Boolean(state.uid);
+    var gate = document.getElementById('seylom-ai-auth-gate');
+    var starters = document.getElementById('seylom-ai-starters');
+    var msgs = document.getElementById('seylom-ai-messages');
+    var form = document.getElementById('seylom-ai-form');
+    var qbBtn = document.getElementById('seylom-ai-builder-toggle');
+    var resetBtn = document.getElementById('seylom-ai-reset');
+    var qb = document.getElementById('ai-quick-builder');
+
+    if (gate) gate.hidden = signedIn;
+    if (starters) starters.hidden = !signedIn;
+    if (msgs) msgs.hidden = !signedIn;
+    if (form) form.hidden = !signedIn;
+    if (qbBtn) qbBtn.hidden = !signedIn;
+    if (resetBtn) resetBtn.hidden = !signedIn;
+    if (!signedIn && qb) qb.hidden = true;
+  }
+
+  function getAuthTokenPromise() {
+    try {
+      if (window.firebase && typeof window.firebase.auth === 'function') {
+        var cur = window.firebase.auth().currentUser;
+        if (cur && typeof cur.getIdToken === 'function') {
+          return cur.getIdToken();
+        }
+      }
+    } catch (e) {}
+    return Promise.resolve('');
+  }
+
   function sendMessage(rawText) {
     var text = String(rawText || '').trim();
     if (!text || state.sending) return;
+    if (!state.uid) {
+      syncAuthGateUI();
+      return;
+    }
 
     setMobileView('chat');
     var qb = document.getElementById('ai-quick-builder');
@@ -532,15 +567,23 @@
     var input = document.getElementById('seylom-ai-input');
     if (input) input.value = '';
 
-    fetch(getEndpoint(), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        message: text,
-        previousInteractionId: state.interactionId || '',
-        currentStops: contextStops
+    getAuthTokenPromise()
+      .then(function (idToken) {
+        if (!idToken) throw new Error('AUTH_REQUIRED');
+        return fetch(getEndpoint(), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Authorization': 'Bearer ' + idToken
+          },
+          body: JSON.stringify({
+            message: text,
+            previousInteractionId: state.interactionId || '',
+            currentStops: contextStops
+          })
+        });
       })
-    })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -662,19 +705,43 @@
       renderMessages();
     });
 
+    var googleBtn = document.getElementById('seylom-ai-google-btn');
+    var authErr = document.getElementById('seylom-ai-auth-err');
+    if (googleBtn) {
+      googleBtn.addEventListener('click', function () {
+        if (authErr) authErr.hidden = true;
+        if (window.SERENDIB_FIREBASE && typeof window.SERENDIB_FIREBASE.signInWithGoogle === 'function') {
+          googleBtn.disabled = true;
+          googleBtn.textContent = 'Signing in...';
+          window.SERENDIB_FIREBASE.signInWithGoogle().catch(function (err) {
+            if (authErr) {
+              authErr.textContent = (err && err.message) ? err.message : 'Google sign-in was cancelled. Please try again.';
+              authErr.hidden = false;
+            }
+          }).finally(function () {
+            googleBtn.disabled = false;
+            googleBtn.textContent = 'Continue with Google';
+          });
+        } else {
+          window.location.href = './profile';
+        }
+      });
+    }
+
     renderMessages();
+    syncAuthGateUI();
 
     if (window.SERENDIB_FIREBASE && typeof window.SERENDIB_FIREBASE.onAuthChange === 'function') {
       window.SERENDIB_FIREBASE.onAuthChange(function (user) {
         var nextUid = (user && user.uid) ? String(user.uid) : '';
         if (nextUid === state.uid) {
           updateSyncBadge(user);
+          syncAuthGateUI();
           return;
         }
-        var guestMessages = (!state.uid && state.messages.length > 1) ? state.messages.slice() : null;
-        var guestInteractionId = (!state.uid && state.interactionId) ? state.interactionId : '';
         state.uid = nextUid;
         updateSyncBadge(user);
+        syncAuthGateUI();
 
         if (!nextUid) {
           loadSession();
@@ -688,10 +755,6 @@
               state.messages = cloud.messages;
               state.interactionId = cloud.interactionId || '';
               saveSession(false);
-            } else if (guestMessages && guestMessages.length > 1) {
-              state.messages = guestMessages;
-              state.interactionId = guestInteractionId;
-              saveSession(true);
             } else {
               loadSession();
             }

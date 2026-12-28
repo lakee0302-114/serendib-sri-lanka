@@ -5,6 +5,24 @@ const ALLOWED_ORIGINS = new Set([
   'https://seylom-travels-tours.firebaseapp.com'
 ]);
 
+const FIREBASE_WEB_API_KEY = process.env.FIREBASE_WEB_API_KEY || 'AIzaSyBjBOfzJgnbz7Is5Wwu3SXMQ64QCZtuXFI';
+
+async function verifySignedInToken(idToken) {
+  if (!idToken) return false;
+  const resp = await fetch(
+    `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(FIREBASE_WEB_API_KEY)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken })
+    }
+  );
+  if (!resp.ok) return false;
+  const data = await resp.json();
+  const user = data && Array.isArray(data.users) ? data.users[0] : null;
+  return Boolean(user && user.localId);
+}
+
 const VALID_STOPS = new Set([
   'sigiriya', 'kandy', 'ella', 'trinco-jaffna', 'nilaveli', 'galle',
   'unawatuna', 'mirissa', 'weligama', 'nuwara-eliya', 'yala', 'kumana',
@@ -201,13 +219,20 @@ module.exports = async function handler(req, res) {
     res.setHeader('Vary', 'Origin');
   }
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Authorization');
 
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
   }
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
+  }
+
+  const authHeader = String(req.headers.authorization || '');
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const isSignedIn = await verifySignedInToken(token).catch(() => false);
+  if (!isSignedIn) {
+    return res.status(401).json({ ok: false, error: 'Please sign in to use Seylom Route Chat.' });
   }
 
   const body = req.body && typeof req.body === 'object' ? req.body : {};

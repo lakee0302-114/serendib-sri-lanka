@@ -224,6 +224,96 @@ body.ai-page .seylom-ai-fab {
   white-space: nowrap;
 }
 
+.seylom-ai-auth-gate {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--bg-cream, #fbfaf7);
+}
+
+.seylom-ai-auth-gate[hidden],
+.seylom-ai-starters[hidden],
+.seylom-ai-messages[hidden],
+.seylom-ai-form[hidden] {
+  display: none !important;
+}
+
+.seylom-ai-auth-card {
+  width: min(440px, 100%);
+  padding: 1.65rem 1.45rem;
+  border-radius: 18px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--hairline-strong, rgba(20, 40, 34, 0.16));
+  box-shadow: 0 14px 36px rgba(10, 20, 16, 0.08);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.seylom-ai-auth-card h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.32rem;
+  color: var(--ink-primary, #18231f);
+}
+
+.seylom-ai-auth-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-secondary, #4e5954);
+}
+
+.seylom-ai-auth-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.seylom-ai-auth-google {
+  min-height: 46px;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  border: 0;
+  background: #163029;
+  color: #f6f2e9;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seylom-ai-auth-google:hover {
+  background: #20463b;
+}
+
+.seylom-ai-auth-email {
+  min-height: 44px;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--hairline-strong, rgba(20, 40, 34, 0.2));
+  background: transparent;
+  color: var(--ink-primary, #18231f);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seylom-ai-auth-err {
+  color: #b91c1c !important;
+  font-size: 0.8rem !important;
+  font-weight: 600;
+}
+
 .seylom-ai-starters {
   display: flex;
   flex-wrap: wrap;
@@ -569,7 +659,97 @@ body.ai-page .seylom-ai-fab {
     font-size: 0.75rem;
   }
 
-  .seylom-ai-starters {
+  .seylom-ai-auth-gate {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--bg-cream, #fbfaf7);
+}
+
+.seylom-ai-auth-gate[hidden],
+.seylom-ai-starters[hidden],
+.seylom-ai-messages[hidden],
+.seylom-ai-form[hidden] {
+  display: none !important;
+}
+
+.seylom-ai-auth-card {
+  width: min(440px, 100%);
+  padding: 1.65rem 1.45rem;
+  border-radius: 18px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--hairline-strong, rgba(20, 40, 34, 0.16));
+  box-shadow: 0 14px 36px rgba(10, 20, 16, 0.08);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.seylom-ai-auth-card h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.32rem;
+  color: var(--ink-primary, #18231f);
+}
+
+.seylom-ai-auth-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-secondary, #4e5954);
+}
+
+.seylom-ai-auth-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.seylom-ai-auth-google {
+  min-height: 46px;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  border: 0;
+  background: #163029;
+  color: #f6f2e9;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seylom-ai-auth-google:hover {
+  background: #20463b;
+}
+
+.seylom-ai-auth-email {
+  min-height: 44px;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--hairline-strong, rgba(20, 40, 34, 0.2));
+  background: transparent;
+  color: var(--ink-primary, #18231f);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seylom-ai-auth-err {
+  color: #b91c1c !important;
+  font-size: 0.8rem !important;
+  font-weight: 600;
+}
+
+.seylom-ai-starters {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;

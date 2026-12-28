@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/main.css?v=36" />
   <link rel="stylesheet" href="./styles/extras.css?v=24" />
-  <link rel="stylesheet" href="./styles/ai-chat.css?v=22" />
+  <link rel="stylesheet" href="./styles/ai-chat.css?v=23" />
 </head>
 <body class="ai-page">
   <a class="skip-link" href="#main-content" data-i18n="nav.skipToContent">Skip to main content</a>
@@ -181,11 +181,24 @@
           <button type="button" class="seylom-ai-apply-btn" id="ai-qb-submit">Generate Custom Route &rarr;</button>
         </div>
 
-        <div class="seylom-ai-starters" id="seylom-ai-starters"></div>
+        <div class="seylom-ai-auth-gate" id="seylom-ai-auth-gate">
+          <div class="seylom-ai-auth-card">
+            <span class="seylom-ai-head__avatar" aria-hidden="true">S</span>
+            <h2 class="display-serif">Sign In to Use Route Chat</h2>
+            <p>Create a free account or sign in with Google to chat, design your custom Sri Lanka route, and save it to your profile.</p>
+            <div class="seylom-ai-auth-actions">
+              <button type="button" class="seylom-ai-auth-google" id="seylom-ai-google-btn">Continue with Google</button>
+              <a href="./profile" class="seylom-ai-auth-email">Sign In / Create Account with Email</a>
+            </div>
+            <p class="seylom-ai-auth-err" id="seylom-ai-auth-err" hidden></p>
+          </div>
+        </div>
 
-        <div class="seylom-ai-messages" id="seylom-ai-messages" aria-live="polite"></div>
+        <div class="seylom-ai-starters" id="seylom-ai-starters" hidden></div>
 
-        <form class="seylom-ai-form" id="seylom-ai-form" novalidate>
+        <div class="seylom-ai-messages" id="seylom-ai-messages" aria-live="polite" hidden></div>
+
+        <form class="seylom-ai-form" id="seylom-ai-form" novalidate hidden>
           <input
             type="text"
             id="seylom-ai-input"
@@ -250,12 +263,12 @@
   <script defer src="./scripts/locales/en.js?v=23"></script>
   <script defer src="./scripts/locales/en-gb.js"></script>
   <script defer src="./scripts/extras-data.js?v=22"></script>
-  <script defer src="./scripts/extras.js?v=28"></script>
+  <script defer src="./scripts/extras.js?v=30"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
   <script defer src="./scripts/site-nav.js?v=19"></script>
-  <script defer src="./scripts/ai-chat.js?v=23"></script>
+  <script defer src="./scripts/ai-chat.js?v=24"></script>
 </body>
 </html>
