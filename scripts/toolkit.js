@@ -130,7 +130,7 @@
     { item: 'Kottu roti (local eatery)', lkr: [500, 1000], note: 'Chicken or egg kottu; seafood costs more.' },
     { item: 'Cup of tea at a roadside shop', lkr: [80, 200], note: 'Plain tea is cheaper than milk tea.' },
     { item: 'King coconut from a roadside stall', lkr: [150, 300], note: 'Higher in beach towns and near big sights.' },
-    { item: 'Tuk-tuk by app, about 5 km', lkr: [500, 800], note: 'PickMe and Uber show a fixed price before you ride. Street tuk-tuks: agree the fare first.' },
+    { item: 'Short town tuk-tuk hop (about 3 km)', lkr: [350, 650], note: 'Your private Seylom vehicle covers your full tour; for quick evening hops inside town, agree the fare first.' },
     { item: 'Train Colombo – Kandy, 2nd class', lkr: [500, 1400], note: 'About Rs 500 unreserved at the station; about Rs 1,400 for a reserved seat.' },
     { item: 'Temple of the Tooth, Kandy (foreign adult)', lkr: [3000, 3000], note: 'Official fee from 1 July 2026; Rs 2,500 for SAARC, Thailand and Myanmar.' },
     { item: 'Sigiriya Rock (foreign adult)', usd: [30, 36], note: 'Sources differ between USD 30 and 36. Check at the ticket office.' }
