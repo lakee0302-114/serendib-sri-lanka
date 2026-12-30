@@ -143,9 +143,9 @@
 
             '<div class="launch-gate__body">' +
               '<div class="launch-gate__intro">' +
-                '<p class="launch-gate__overtitle">Complete Private Travel Care in Sri Lanka</p>' +
+                '<p class="launch-gate__overtitle">Your Private Sri Lanka Trip, Taken Care Of</p>' +
                 '<h1 class="launch-gate__title">Land in <em>Sri Lanka.</em> We Take Care of Everything.</h1>' +
-                '<p class="launch-gate__lead">From airport pickup to your flight home, our team looks after your whole holiday. We provide your private air-conditioned vehicle, personal licensed guide, hotel bookings, scenic train seats, and wildlife safaris so you can relax and enjoy Sri Lanka. Online booking opens very soon.</p>' +
+                '<p class="launch-gate__lead">From airport pickup to your flight home, our team takes care of your whole holiday. You get your own private air-conditioned vehicle, a friendly licensed guide, handpicked hotels, scenic train seats, and wildlife safaris &mdash; so you can simply relax and enjoy Sri Lanka. Online booking opens soon.</p>' +
 
                 '<div class="launch-gate__bar">' +
                   '<div class="launch-gate__contact">' +
@@ -158,22 +158,22 @@
               '</div>' +
 
               '<div class="launch-gate__features-wrap" aria-label="How we take care of your trip">' +
-                '<p class="launch-gate__features-label">Everything we provide &amp; what is coming on our website</p>' +
+                '<p class="launch-gate__features-label">What we include on every trip &amp; what is coming soon</p>' +
                 '<div class="launch-gate__ledger">' +
                   '<div class="launch-gate__ledger-item">' +
                     '<span class="launch-gate__item-tag">Vehicles &amp; Guide</span>' +
                     '<strong>Private Vehicle &amp; Personal Guide</strong>' +
-                    '<span>Your own clean A/C sedan, SUV, van, or mini-coach with a licensed guide in your preferred language, from arrival to departure.</span>' +
+                    '<span>Your own clean A/C car, SUV, van, or mini-coach with a licensed guide in your language, from arrival to departure.</span>' +
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +
                     '<span class="launch-gate__item-tag">Full Trip Care</span>' +
                     '<strong>Stays, Trains &amp; Safaris Handled</strong>' +
-                    '<span>Flight-tracked airport pickup, curated hotels and villas, Ella scenic train seats with luggage transfer, and private 4x4 safaris.</span>' +
+                    '<span>Flight-tracked airport pickup, handpicked hotels and villas, Ella train seats with luggage transfer, and private 4x4 safaris.</span>' +
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +
                     '<span class="launch-gate__item-tag">41 Places</span>' +
                     '<strong>41 Island Places &amp; Live Prices</strong>' +
-                    '<span>Sigiriya, Ella, Ambuluwawa Tower, Galle, Yala, and surf coasts — pick stops on our map or plan by chat, with prices in your currency.</span>' +
+                    '<span>Explore Sigiriya, Ella, Ambuluwawa Tower, Galle, Yala, and surf beaches &mdash; pick stops on our map or plan by chat in your own currency.</span>' +
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +
                     '<span class="launch-gate__item-tag">24/7 Support</span>' +
