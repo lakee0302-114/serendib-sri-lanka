@@ -35,9 +35,9 @@
     },
     "hero": {
       "coord": "SEYLOM TRAVELS & TOURS · SRI LANKA",
-      "titleStart": "Arrive in Sri Lanka.",
-      "titleEm": "Leave Every Detail to Us.",
-      "subtitle": "From airport touchdown to your flight home: your private air-conditioned vehicle, dedicated licensed guide, handpicked stays, scenic hill train seats, and private wildlife safaris — all seamlessly arranged.",
+      "titleStart": "Experience Sri Lanka,",
+      "titleEm": "Effortlessly Curated.",
+      "subtitle": "From private airport welcome to your flight home: your dedicated A/C vehicle, licensed personal guide, handpicked boutique retreats, scenic highland rail seats, and private wildlife safaris — seamlessly orchestrated.",
       "ctaPrimary": "Explore Destinations",
       "ctaSecondary": "Weather by Month",
       "plate": "SIGIRIYA",
@@ -84,10 +84,10 @@
       ]
     },
     "atlas": {
-      "eyebrow": "DESTINATIONS",
-      "titleStart": "Places to see across",
+      "eyebrow": "ISLAND ATLAS",
+      "titleStart": "Discover iconic corners of",
       "titleEm": "the island",
-      "subcopy": "Open any destination for drive times, dining notes, and season tips.",
+      "subcopy": "Explore any destination for drive times, curated dining notes, and ideal season windows.",
       "filters": {
         "all": "All 41",
         "surf": "Surfing",
@@ -110,10 +110,10 @@
       "resetBtn": "Show All Places"
     },
     "compass": {
-      "eyebrow": "SEASONS",
-      "titleStart": "When to go,",
+      "eyebrow": "CLIMATE COMPASS",
+      "titleStart": "The island’s seasons,",
       "titleEm": "month by month",
-      "subcopy": "Two monsoons hit opposite sides of the island. Pick your month below to see where it's actually sunny.",
+      "subcopy": "Dual monsoons bless opposite coasts year-round. Select your travel month below to discover where sunshine awaits.",
       "seasonKey": "WEATHER GUIDE",
       "legendOptimal": "Dry & sunny",
       "legendGood": "Mostly dry",
@@ -130,10 +130,10 @@
       "exploreJump": "Explore places"
     },
     "itineraries": {
-      "eyebrow": "TRIPS",
-      "titleStart": "Sample trips",
-      "titleEm": "you can customize",
-      "subcopy": "Load any route into the planner and swap stops as you go.",
+      "eyebrow": "SIGNATURE JOURNEYS",
+      "titleStart": "Curated itineraries",
+      "titleEm": "tailored to you",
+      "subcopy": "Load any signature route into our studio and refine every stop, pace, and stay to suit your style.",
       "adoptBtn": "Use This Route"
     },
     "journal": {
@@ -152,10 +152,10 @@
       "sub2Copy": "Ancient man-made tanks still water rice fields across the dry zone."
     },
     "fieldNotes": {
-      "eyebrow": "TIPS",
-      "titleStart": "Travel answers",
-      "titleEm": "from our guides",
-      "subcopy": "Straight answers from our licensed chauffeur-guides and Sri Lanka trip coordinators."
+      "eyebrow": "INSIDER GUIDANCE",
+      "titleStart": "Insider perspectives",
+      "titleEm": "from our specialists",
+      "subcopy": "Candid guidance from our licensed chauffeur-guides and Sri Lanka travel specialists."
     },
     "contact": {
       "eyebrow": "BESPOKE PRIVATE JOURNEY",

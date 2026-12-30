@@ -143,14 +143,14 @@
 
             '<div class="launch-gate__body">' +
               '<div class="launch-gate__intro">' +
-                '<p class="launch-gate__overtitle">Bespoke Private Journeys &middot; Sri Lanka</p>' +
-                '<h1 class="launch-gate__title">Arrive in <em>Sri Lanka.</em> Leave Every Detail to Us.</h1>' +
-                '<p class="launch-gate__lead">From the moment you touch down to your flight home, your entire island journey is effortlessly taken care of. Travel in a private air-conditioned vehicle with your dedicated licensed guide, handpicked boutique stays, scenic hill-country train seats, and private wildlife safaris. Online reservations open soon.</p>' +
+                '<p class="launch-gate__overtitle">Private Luxury &amp; Bespoke Journeys &middot; Sri Lanka</p>' +
+                '<h1 class="launch-gate__title">Experience <em>Sri Lanka,</em> Effortlessly Curated.</h1>' +
+                '<p class="launch-gate__lead">From private airport reception to your departure lounge, our island specialists orchestrate every moment of your stay. Journey in a private air-conditioned vehicle with your dedicated licensed chauffeur-guide, handpicked boutique retreats, scenic highland rail seats, and private wildlife safaris. Online reservations open shortly.</p>' +
 
                 '<div class="launch-gate__bar">' +
                   '<div class="launch-gate__contact">' +
                     '<a class="launch-gate__cta-primary" href="mailto:travels@seylomlk.com?subject=Private%20Sri%20Lanka%20Journey%20Enquiry">' +
-                      '<span>Enquire Now: travels@seylomlk.com</span>' +
+                      '<span>Private Enquiries: travels@seylomlk.com</span>' +
                     '</a>' +
                     '<button type="button" class="launch-gate__copy-btn" id="lg-copy-email">Copy email</button>' +
                   '</div>' +
@@ -158,27 +158,27 @@
               '</div>' +
 
               '<div class="launch-gate__features-wrap" aria-label="How we take care of your trip">' +
-                '<p class="launch-gate__features-label">What awaits on every Seylom journey</p>' +
+                '<p class="launch-gate__features-label">Signature inclusions &amp; what awaits on our new platform</p>' +
                 '<div class="launch-gate__ledger">' +
                   '<div class="launch-gate__ledger-item">' +
                     '<span class="launch-gate__item-tag">Private Fleet &amp; Guide</span>' +
-                    '<strong>Dedicated Vehicle &amp; Personal Guide</strong>' +
-                    '<span>Your own private A/C sedan, SUV, van, or mini-coach with a licensed guide fluent in your language, from touchdown to departure.</span>' +
+                    '<strong>Dedicated Chauffeur-Guide</strong>' +
+                    '<span>Travel seamlessly in a private A/C sedan, SUV, luxury van, or mini-coach with a licensed guide fluent in your language, from touchdown to departure.</span>' +
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +
-                    '<span class="launch-gate__item-tag">End-to-End Care</span>' +
-                    '<strong>Stays, Scenic Rail &amp; Safaris</strong>' +
-                    '<span>Flight-tracked airport welcome, handpicked hotels &amp; villas, Ella train seats with luggage transfer, and private 4x4 safaris.</span>' +
+                    '<span class="launch-gate__item-tag">Concierge Care</span>' +
+                    '<strong>Boutique Stays, Rail &amp; Safaris</strong>' +
+                    '<span>Flight-tracked airport welcome, handpicked luxury hotels &amp; villas, scenic Ella rail seats with luggage transfer, and private 4x4 safaris.</span>' +
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +
                     '<span class="launch-gate__item-tag">41 Destinations</span>' +
-                    '<strong>41 Island Gems &amp; Live Pricing</strong>' +
-                    '<span>Discover Sigiriya, Ella, Ambuluwawa Tower, Galle, Yala, and surf coasts &mdash; tailor your route on our interactive map in your currency.</span>' +
+                    '<strong>41 Curated Gems &amp; Live Rates</strong>' +
+                    '<span>Explore Sigiriya, Ella, Ambuluwawa Tower, Galle, Yala, and southern surf breaks &mdash; tailor your bespoke route on our map in your currency.</span>' +
                   '</div>' +
                   '<div class="launch-gate__ledger-item">' +
                     '<span class="launch-gate__item-tag">24/7 Concierge</span>' +
-                    '<strong>Local Concierge &amp; Travel Tools</strong>' +
-                    '<span>Instant Sinhala &amp; Tamil allergy cards, live regional weather, offline island guides, and our team on call anytime.</span>' +
+                    '<strong>On-Island Support &amp; Travel Suite</strong>' +
+                    '<span>Instant Sinhala &amp; Tamil dining-allergy cards, live regional weather, offline island guides, and our Colombo concierge desk on call 24/7.</span>' +
                   '</div>' +
                 '</div>' +
               '</div>' +
