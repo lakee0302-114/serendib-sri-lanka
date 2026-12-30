@@ -490,7 +490,7 @@
     var daysHtml = Array.isArray(trip.schedule) && trip.schedule.length
       ? trip.schedule.map(function (entry) {
           var meta = findDestMeta(entry.stopId);
-          var thumb = (meta && meta.image) || './assets/images/sigiriya.jpg';
+          var thumb = (meta && meta.image) || './assets/images/hero-sigiriya.jpg';
           return (
             '<article class="trip-day-card is-clickable" data-open-stop="' + escapeHtml(entry.stopId) + '" role="button" tabindex="0">' +
             '<img class="trip-day-card__img" src="' + escapeHtml(thumb) + '" alt="' + escapeHtml(entry.stopName) + '" loading="lazy" />' +
@@ -569,7 +569,7 @@
     dom.placesGrid.innerHTML = state.savedStopIds.map(function (id) {
       var meta = findDestMeta(id) || {};
       var name = getDestLocaleName(id);
-      var img = meta.image || './assets/images/sigiriya.jpg';
+      var img = meta.image || './assets/images/hero-sigiriya.jpg';
       var region = meta.region || 'Sri Lanka';
       var nights = meta.nights || 2;
       return (
