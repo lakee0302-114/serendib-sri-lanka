@@ -58,6 +58,9 @@
         "northeast": "Trincomalee & Nilaveli"
       },
       "paceOptions": {
+        "express-3d": "3 Days · Cultural Express",
+        "signature-7d": "7 Days · Signature Escape",
+        "grand-island-30d": "30 Days · Grand Odyssey",
         "classic-arc": "9 Days · Classic Loop",
         "wild-south": "11 Days · Wild South",
         "east-north-sun": "10 Days · East & North"
@@ -1714,8 +1717,106 @@
     }
   },
   "itineraries": {
+    "express-3d": {
+      "number": "PACKAGE 01",
+      "title": "3 Days: Cultural & Highland Express",
+      "duration": "03D / 02N",
+      "season": "Year-Round · Short Escape",
+      "pace": "Private Chauffeur",
+      "routeLine": "Airport → Sigiriya → Dambulla → Kandy → Ambuluwawa → Airport",
+      "summary": "Crafted for short stays and luxury stopovers. Experience Sri Lanka's greatest UNESCO rock citadel, golden cave temples, Kandy's sacred heritage, and the misty spiral of Ambuluwawa Tower in three effortless days.",
+      "days": [
+        {
+          "day": "Day 1",
+          "stop": "Airport Pickup & Sigiriya",
+          "note": "Private airport welcome at CMB, scenic drive into the Cultural Triangle, and sunset views of Lion Rock with a relaxed evening at your hotel or villa."
+        },
+        {
+          "day": "Day 2",
+          "stop": "Sigiriya, Dambulla & Kandy",
+          "note": "Early morning ascent of Sigiriya Rock Fortress, visit the ancient Dambulla Cave Temple, and arrive in Kandy for the evening ceremony at the Temple of the Tooth."
+        },
+        {
+          "day": "Day 3",
+          "stop": "Ambuluwawa Tower & Departure",
+          "note": "Morning panoramic climb at Ambuluwawa Tower above the Gampola clouds, a Ceylon spice & tea tasting, and smooth private transfer back to Bandaranaike Airport."
+        }
+      ]
+    },
+    "signature-7d": {
+      "number": "PACKAGE 02",
+      "title": "7 Days: The Signature Island Escape",
+      "duration": "07D / 06N",
+      "season": "Dec–Apr · Most Popular",
+      "pace": "Private Car + Scenic Train",
+      "routeLine": "Sigiriya → Kandy → Ella → Yala Safari → Galle Fort",
+      "summary": "Our flagship one-week private journey uniting every iconic face of Sri Lanka: ancient royal fortresses, sacred Kandy, the legendary highland train into Ella, a private 4x4 Yala leopard safari, and sunset over Galle Fort.",
+      "days": [
+        {
+          "day": "Day 1",
+          "stop": "Sigiriya Rock Fortress",
+          "note": "Private airport reception, drive into the emerald Cultural Triangle, and sunset over Pidurangala or Sigiriya's royal water gardens."
+        },
+        {
+          "day": "Day 2",
+          "stop": "Dambulla & Kandy",
+          "note": "Climb Sigiriya at dawn, pause at Dambulla's painted rock caves, and reach Kandy in time for cultural drumming and the Temple of the Tooth."
+        },
+        {
+          "day": "Day 3–4",
+          "stop": "Scenic Highland Train & Ella",
+          "note": "Ride the panoramic hill-country train while your chauffeur transfers your luggage by road. Walk Nine Arch Bridge at sunrise and hike Little Adam's Peak."
+        },
+        {
+          "day": "Day 5",
+          "stop": "Yala Leopard Safari",
+          "note": "Descend from the misty hills to Sri Lanka's premier wildlife sanctuary for a private 4x4 game drive in search of leopards, elephants, and sloth bears."
+        },
+        {
+          "day": "Day 6–7",
+          "stop": "Galle Fort & Airport Transfer",
+          "note": "Stroll the golden 17th-century Dutch ramparts of Galle Fort, enjoy coastal dining, and take the southern expressway directly to your flight home."
+        }
+      ]
+    },
+    "grand-island-30d": {
+      "number": "PACKAGE 03",
+      "title": "30 Days: The Grand Sri Lanka Odyssey",
+      "duration": "30D / 29N",
+      "season": "Year-Round · Complete Island",
+      "pace": "Unrushed Full-Island",
+      "routeLine": "Negombo → Anuradhapura → Sigiriya → Jaffna & Trinco → Kandy & Ambuluwawa → Nuwara Eliya → Ella → Arugam Bay → Yala → Mirissa → Galle → Colombo",
+      "summary": "The ultimate one-month private exploration of the entire island. Journey from ancient northern kingdoms and untouched east-coast coral bays to misty tea estates, Ambuluwawa Tower, surf lagoons, leopard country, and southern heritage.",
+      "days": [
+        {
+          "day": "Day 1–5",
+          "stop": "Negombo, Anuradhapura & Sigiriya",
+          "note": "Unwind by the lagoon on arrival, then immerse yourself in 2,000-year-old stupas in Anuradhapura, Sigiriya Lion Rock, and Polonnaruwa's ancient ruins."
+        },
+        {
+          "day": "Day 6–10",
+          "stop": "Jaffna, Trincomalee & Nilaveli",
+          "note": "Discover Jaffna's vibrant Tamil culinary heritage and island fortresses before slowing down on Trincomalee's turquoise bays and snorkeling Pigeon Island."
+        },
+        {
+          "day": "Day 11–18",
+          "stop": "Kandy, Ambuluwawa, Nuwara Eliya & Ella",
+          "note": "Ascend into the cool Central Highlands: sacred Kandy, 360-degree views from Ambuluwawa Tower, colonial tea bungalows in Nuwara Eliya, and the iconic hill train to Ella."
+        },
+        {
+          "day": "Day 19–23",
+          "stop": "Arugam Bay & Yala National Park",
+          "note": "Unwind along the laid-back surf coves of Arugam Bay and Kumana wetlands, then track wild leopards and tuskers on private 4x4 safaris in Yala."
+        },
+        {
+          "day": "Day 24–30",
+          "stop": "Mirissa, Galle Fort & Colombo",
+          "note": "Settle into palm-fringed southern beaches, whale watching off Mirissa, sunset walks inside UNESCO Galle Fort, and a stylish final chapter in Colombo's dining & design scene."
+        }
+      ]
+    },
     "classic-arc": {
-      "number": "ROUTE 01",
+      "number": "PACKAGE 04",
       "title": "9 Days: Ancient Cities, Tea Hills & Galle",
       "duration": "09D / 08N",
       "season": "Dec–Apr · Best First Trip",
@@ -1746,7 +1847,7 @@
       ]
     },
     "wild-south": {
-      "number": "ROUTE 02",
+      "number": "PACKAGE 05",
       "title": "11 Days: Tea Estates, Yala Leopards & Coast",
       "duration": "11D / 10N",
       "season": "Jan–Apr · Wildlife & Villas",
@@ -1777,7 +1878,7 @@
       ]
     },
     "east-north-sun": {
-      "number": "ROUTE 03",
+      "number": "PACKAGE 06",
       "title": "10 Days: Summer Dry Season Up North & East",
       "duration": "10D / 09N",
       "season": "May–Sep · Dry Coast",

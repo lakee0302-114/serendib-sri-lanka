@@ -48,7 +48,7 @@
     cultureFoodExpanded: false,
     cultureHeritageExpanded: false,
     activeMonth: CURRENT_MONTH,
-    activeItineraryId: 'classic-arc',
+    activeItineraryId: 'signature-7d',
     savedStopIds: loadSavedStops(),
     activeDossierId: null,
     catalogOverrides: {},

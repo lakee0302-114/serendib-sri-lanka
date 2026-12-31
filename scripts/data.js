@@ -457,6 +457,9 @@
   var MONTH_CODES = Object.keys(MONSOON_LEVELS);
 
   var ITINERARY_PRESETS = {
+    'express-3d': ['sigiriya', 'kandy'],
+    'signature-7d': ['sigiriya', 'kandy', 'ella', 'yala', 'galle'],
+    'grand-island-30d': ['negombo', 'anuradhapura', 'sigiriya', 'trinco-jaffna', 'nilaveli', 'kandy', 'ambuluwawa', 'nuwara-eliya', 'ella', 'arugam-bay', 'yala', 'mirissa', 'galle', 'colombo'],
     'classic-arc': ['sigiriya', 'kandy', 'nuwara-eliya', 'ella', 'galle'],
     'wild-south': ['colombo', 'nuwara-eliya', 'yala', 'rekawa-turtle', 'galle'],
     'east-north-sun': ['anuradhapura', 'trinco-jaffna', 'nilaveli', 'sigiriya']
@@ -464,6 +467,9 @@
 
   // Nights per stop, so each preset adds up to the length shown in its title.
   var ITINERARY_NIGHTS = {
+    'express-3d': { sigiriya: 1, kandy: 1 },
+    'signature-7d': { sigiriya: 1, kandy: 1, ella: 2, yala: 1, galle: 1 },
+    'grand-island-30d': { negombo: 1, anuradhapura: 2, sigiriya: 2, 'trinco-jaffna': 3, nilaveli: 2, kandy: 2, ambuluwawa: 1, 'nuwara-eliya': 2, ella: 3, 'arugam-bay': 3, yala: 2, mirissa: 2, galle: 2, colombo: 2 },
     'classic-arc': { sigiriya: 2, kandy: 2, 'nuwara-eliya': 1, ella: 1, galle: 2 },
     'wild-south': { colombo: 1, 'nuwara-eliya': 3, yala: 3, 'rekawa-turtle': 1, galle: 2 },
     'east-north-sun': { anuradhapura: 2, 'trinco-jaffna': 3, nilaveli: 3, sigiriya: 1 }
