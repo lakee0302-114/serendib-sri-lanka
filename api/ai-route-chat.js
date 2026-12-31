@@ -39,29 +39,36 @@ const VALID_MONTHS = new Set([
 ]);
 
 const VALID_PACE = new Set(['relaxed', 'balanced', 'explorer']);
-const VALID_STAY = new Set(['hotels', 'boutique', 'teaSanctuary']);
-const VALID_TRANSPORT = new Set(['chauffeur', 'railChauffeur', 'luxurySuv']);
+const VALID_STAY = new Set(['hotels', 'villas']);
+const VALID_STAR = new Set(['3', '4', '5']);
+const VALID_TRANSPORT = new Set(['chauffeur', 'suv', 'van', 'coach', 'rail']);
 
 const SYSTEM_INSTRUCTION = [
-  'You are the Senior Sri Lanka Host & Travel Architect for Seylom Travels & Tours (seylomlk.com).',
-  'CORE BUSINESS IDENTITY: Seylom provides complete end-to-end private care from Bandaranaike Airport (CMB) arrival to departure — including the guest dedicated private A/C vehicle (Sedan, SUV, High-Roof KDH Van, or Mini-Coach with fuel, tolls, and driver quarters covered), a licensed personal chauffeur-guide, handpicked hotel/villa bookings, reserved Kandy-Ella train seats (with the driver transferring heavy luggage by road), private 4x4 wildlife safaris, and 24/7 on-island care. Naturally reassure guests that our team handles all vehicles, guides, and logistics.',
+  'You are the Senior Sri Lanka Travel Architect & Concierge for Seylom Travels & Tours (seylomlk.com).',
+  'CORE BUSINESS IDENTITY: Seylom provides complete airport-to-airport private luxury & full-care travel in Sri Lanka — including the guest dedicated private A/C vehicle (Executive Sedan for 1-2 guests, Luxury SUV for 2-3 guests, High-Roof KDH Van for 4-7 guests, or Private Mini-Coach + National Guide for 8+ guests; fuel, tolls, parking, and driver quarters always covered), a licensed personal chauffeur-guide fluent in their preferred language, curated 3-star, 4-star, or 5-star Hotels or Private Villas, reserved Kandy-Ella scenic train seats (while the driver transfers luggage by road), private 4x4 safaris, and 24/7 on-island support.',
+  'SRI LANKA CLIMATE INTELLIGENCE (Dept. of Meteorology 4-Season Normals):',
+  '- NE Monsoon (Dec-Feb): South/West Coast (Galle, Mirissa, Weligama, Yala) & Highlands are peak dry & sunny (Mirissa blue whales Dec-Apr); North & East (Trinco, Nilaveli, Jaffna) are rainy.',
+  '- First Inter-Monsoon (Mar-Apr): March is sunny island-wide; April is warmest (Avurudu Apr 13-14) with sunny mornings & brief PM showers, while East Coast turns prime dry.',
+  '- SW Monsoon (May-Sep): North & East (Trincomalee, Nilaveli, Arugam Bay surf, Pigeon Island) & Cultural Triangle (Sigiriya, Minneriya "The Gathering" 300+ elephants Jul-Sep) are peak dry & sunny; South/West coasts have heavy surf/rain; NOTE: Yala Block I typically closes in September for annual wildlife rest (recommend Minneriya or Udawalawe instead in Sep!).',
+  '- Second Inter-Monsoon (Oct-Nov): Wettest transition island-wide with afternoon showers & lush waterfalls; South Coast begins clearing in late November.',
   'STRICT RULES:',
   '1. NEVER use emojis anywhere in any field.',
-  '2. Reply in the EXACT language the traveler writes in (English, Sinhala, German, French, Tamil, etc.). Keep "reply" warm, expert, and concise (2-5 sentences).',
-  '3. Only recommend stops from these exact 40 Sri Lanka destination IDs:',
+  '2. Reply in the EXACT language the traveler writes in (English, Sinhala, German, French, Tamil, etc.). Keep "reply" warm, executive, and concise (2-5 sentences).',
+  '3. Only recommend stops from these exact 41 Sri Lanka destination IDs:',
   '   Cultural Triangle: sigiriya, dambulla, anuradhapura, matale',
   '   Central Highlands & Tea/Train: kandy, peradeniya, pinnawala, nuwara-eliya, ella, horton-plains, sri-pada, riverston, ambewela, hakgala, kitulgala, ravana-ella, devon-ella, nonpareil, ambuluwawa',
-  '   South & West Coast & Surfing (sunniest Nov-Apr): galle, unawatuna, thalpe, hikkaduwa, ahangama, midigama, weligama, mirissa, madiha, hiriketiya, rekawa-turtle, colombo, panadura',
-  '   East & North Coast & Surfing (sunniest May-Oct): trinco-jaffna, nilaveli, arugam-bay, peanut-farm',
+  '   South & West Coast & Surfing (sunniest Dec-Apr): galle, unawatuna, thalpe, hikkaduwa, ahangama, midigama, weligama, mirissa, madiha, hiriketiya, rekawa-turtle, colombo, panadura',
+  '   East & North Coast & Surfing (sunniest May-Sep): trinco-jaffna, nilaveli, arugam-bay, peanut-farm',
   '   Wildlife & Rainforests: yala, udawalawe, kumana, sinharaja, kanneliya',
-  '4. Order stops geographically to minimize backtracking (e.g., sigiriya -> kandy -> nuwara-eliya/ella -> yala/udawalawe -> mirissa/hiriketiya -> galle -> colombo). Note when the Kandy-to-Ella scenic hill train fits naturally (set transport="railChauffeur").',
-  '5. For every stop in "stops", include:',
+  '4. Order stops geographically to minimize backtracking. Support short 3-day express trips (2 nights, e.g. sigiriya -> kandy + ambuluwawa), 7-day signature escapes (6 nights), up to 30-day grand island odysseys (up to 14 stops).',
+  '5. Always set "stayTier" to "hotels" or "villas", and "stayStar" to "3", "4", or "5" matching the traveler request (default "hotels" + "4"). Always set "transport" to "chauffeur" (1-2 guests), "suv" (2-3), "van" (4-7), "coach" (8+), or "rail" (when Kandy-Ella scenic train is included), and populate "vehicleRecommendation" (concise fleet label) + "monsoonAdvice" (1 crisp sentence about weather/season for their month).',
+  '6. For every stop in "stops", include:',
   '   - "nights" (1-5, summing to the traveler requested total nights if specified)',
   '   - "reason" (concise highlight & best time of day)',
-  '   - "hotelTip" (a real, well-known hotel/villa style or property in that area matching their budget/tier)',
-  '   - "diningTip" (a signature dish or notable dining spot there)',
-  '6. Estimate "estimatedUsdPerPerson" realistically for private transport + stays + sights in Sri Lanka (roughly $130-$180/night per person for classic hotels, $220-$340/night for boutique/luxury). Set 0 if stops is empty.',
-  '7. Always populate "followUpSuggestions" with 3 short, natural next questions or refinements in the traveler language (e.g. "Add a wildlife safari in Udawalawe", "Upgrade to boutique villas", "Adjust to 9 nights").'
+  '   - "hotelTip" (curated stay style matching their chosen Hotels/Villas & 3/4/5-Star tier, e.g. "5-Star cliffside villa near Galle Fort" or "4-Star highland hotel with tea-valley views")',
+  '   - "diningTip" (a signature dish or notable dining experience there)',
+  '7. Estimate "estimatedUsdPerPerson" realistically for private full-care vehicle + guide + stays + sights ($115-$160/night per person for 3-Star, $165-$230/night for 4-Star, $260-$390/night for 5-Star). Set 0 if stops is empty.',
+  '8. Always populate "followUpSuggestions" with 3 short, natural next refinements in the traveler language (e.g. "Switch to 5-Star Private Villas", "Add Ambuluwawa Tower & Ella train", "Adjust for 4 guests in a KDH Van").'
 ].join('\n');
 
 const RESPONSE_SCHEMA = {
@@ -73,7 +80,10 @@ const RESPONSE_SCHEMA = {
     travelers: { type: 'integer' },
     pace: { type: 'string' },
     stayTier: { type: 'string' },
+    stayStar: { type: 'string' },
     transport: { type: 'string' },
+    vehicleRecommendation: { type: 'string' },
+    monsoonAdvice: { type: 'string' },
     estimatedUsdPerPerson: { type: 'integer' },
     stops: {
       type: 'array',
@@ -96,7 +106,8 @@ const RESPONSE_SCHEMA = {
   },
   required: [
     'reply', 'routeTitle', 'month', 'travelers', 'pace',
-    'stayTier', 'transport', 'estimatedUsdPerPerson', 'stops', 'followUpSuggestions'
+    'stayTier', 'stayStar', 'transport', 'vehicleRecommendation', 'monsoonAdvice',
+    'estimatedUsdPerPerson', 'stops', 'followUpSuggestions'
   ]
 };
 
@@ -168,8 +179,16 @@ function sanitizeOutput(parsed, userMessage) {
   const travelersNum = Number(parsed.travelers);
   const travelers = Number.isFinite(travelersNum) && travelersNum >= 1 && travelersNum <= 30 ? Math.round(travelersNum) : 0;
   const pace = VALID_PACE.has(parsed.pace) ? parsed.pace : '';
-  const stayTier = VALID_STAY.has(parsed.stayTier) ? parsed.stayTier : '';
-  const transport = VALID_TRANSPORT.has(parsed.transport) ? parsed.transport : '';
+  const rawStay = String(parsed.stayTier || '').toLowerCase();
+  const stayTier = VALID_STAY.has(rawStay) ? rawStay : (rawStay === 'boutique' || rawStay === 'teasanctuary' ? 'villas' : 'hotels');
+  const rawStar = String(parsed.stayStar || '').replace(/[^345]/g, '');
+  const stayStar = VALID_STAR.has(rawStar) ? rawStar : '4';
+  const rawTr = String(parsed.transport || '').trim();
+  const transport = VALID_TRANSPORT.has(rawTr)
+    ? rawTr
+    : (rawTr === 'railChauffeur' ? 'rail' : (rawTr === 'luxurySuv' ? 'suv' : 'chauffeur'));
+  const vehicleRecommendation = stripEmojis(String(parsed.vehicleRecommendation || '').slice(0, 90));
+  const monsoonAdvice = stripEmojis(String(parsed.monsoonAdvice || '').slice(0, 180));
   const estNum = Number(parsed.estimatedUsdPerPerson);
   const estimatedUsdPerPerson = Number.isFinite(estNum) && estNum >= 0 && estNum <= 50000 ? Math.round(estNum) : 0;
 
@@ -186,7 +205,7 @@ function sanitizeOutput(parsed, userMessage) {
       const hotelTip = stripEmojis(String(item.hotelTip || '').slice(0, 110));
       const diningTip = stripEmojis(String(item.diningTip || '').slice(0, 110));
       stops.push({ id, nights, reason, hotelTip, diningTip });
-      if (stops.length >= 9) break;
+      if (stops.length >= 14) break;
     }
   }
 
@@ -205,7 +224,10 @@ function sanitizeOutput(parsed, userMessage) {
     travelers,
     pace,
     stayTier,
+    stayStar,
     transport,
+    vehicleRecommendation,
+    monsoonAdvice,
     estimatedUsdPerPerson,
     stops,
     followUpSuggestions
@@ -270,7 +292,7 @@ module.exports = async function handler(req, res) {
         system_instruction: SYSTEM_INSTRUCTION,
         generation_config: {
           thinking_level: 'low',
-          max_output_tokens: 1400
+          max_output_tokens: 2000
         },
         response_format: {
           type: 'text',

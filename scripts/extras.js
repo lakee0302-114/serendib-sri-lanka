@@ -1421,7 +1421,7 @@
   function initPwa() {
     if ('serviceWorker' in navigator && window.location.protocol.indexOf('http') === 0) {
       var hadController = Boolean(navigator.serviceWorker.controller);
-      navigator.serviceWorker.register('./sw.js?v=94', { updateViaCache: 'none' })
+      navigator.serviceWorker.register('./sw.js?v=95', { updateViaCache: 'none' })
         .then(function (reg) {
           if (reg && typeof reg.update === 'function') reg.update();
           if (reg && reg.waiting) reg.waiting.postMessage('SKIP_WAITING');
@@ -1442,8 +1442,8 @@
       navigator.serviceWorker.addEventListener('controllerchange', function () {
         if (!hadController) return;
         try {
-          if (sessionStorage.getItem('seylom_sw_reloaded_v94')) return;
-          sessionStorage.setItem('seylom_sw_reloaded_v94', '1');
+          if (sessionStorage.getItem('seylom_sw_reloaded_v95')) return;
+          sessionStorage.setItem('seylom_sw_reloaded_v95', '1');
         } catch (e) {}
         window.location.reload();
       });

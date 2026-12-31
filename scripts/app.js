@@ -5764,11 +5764,18 @@
           if (['relaxed', 'balanced', 'explorer'].indexOf(aiPrefs.pace) !== -1) {
             state.planner.pace = aiPrefs.pace;
           }
-          if (['hotels', 'boutique', 'teaSanctuary'].indexOf(aiPrefs.stayTier) !== -1) {
-            state.planner.stayTier = aiPrefs.stayTier;
+          if (['hotels', 'villas', 'boutique'].indexOf(aiPrefs.stayTier) !== -1) {
+            state.planner.stayTier = aiPrefs.stayTier === 'boutique' ? 'villas' : aiPrefs.stayTier;
           }
-          if (['chauffeur', 'railChauffeur', 'luxurySuv'].indexOf(aiPrefs.transport) !== -1) {
+          if (['3', '4', '5'].indexOf(String(aiPrefs.stayStar)) !== -1) {
+            state.planner.hotelStar = String(aiPrefs.stayStar);
+          }
+          if (['chauffeur', 'suv', 'van', 'coach', 'rail'].indexOf(aiPrefs.transport) !== -1) {
             state.planner.transport = aiPrefs.transport;
+          } else if (aiPrefs.transport === 'railChauffeur') {
+            state.planner.transport = 'rail';
+          } else if (aiPrefs.transport === 'luxurySuv') {
+            state.planner.transport = 'suv';
           }
           localStorage.removeItem('serendib_ai_prefs_v1');
         }

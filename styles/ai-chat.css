@@ -587,6 +587,47 @@ body.ai-page .seylom-ai-fab {
   cursor: not-allowed;
 }
 
+.seylom-ai-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+  margin: 0.45rem 0 0.35rem;
+}
+
+.seylom-ai-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(36, 92, 81, 0.11);
+  color: var(--accent-tea, #1e4d42);
+  border: 1px solid rgba(36, 92, 81, 0.22);
+}
+
+.seylom-ai-monsoon-note {
+  margin: 0.35rem 0 0.55rem;
+  padding: 0.48rem 0.68rem;
+  border-radius: 10px;
+  font-size: 0.77rem;
+  line-height: 1.48;
+  background: rgba(182, 134, 65, 0.1);
+  border-left: 3px solid var(--accent-terracotta, #b4532a);
+  color: var(--ink-secondary, #3a4641);
+}
+
+[data-theme="dark"] .seylom-ai-meta-pill {
+  background: rgba(124, 198, 179, 0.14);
+  color: #b7e8da;
+  border-color: rgba(124, 198, 179, 0.28);
+}
+
+[data-theme="dark"] .seylom-ai-monsoon-note {
+  background: rgba(212, 165, 92, 0.12);
+  color: #e4ded0;
+}
+
 @media (max-width: 920px) {
   .ai-studio {
     grid-template-columns: minmax(0, 1fr);
@@ -960,6 +1001,47 @@ body.ai-page .seylom-ai-fab {
   font-weight: 600;
   cursor: pointer;
   text-align: left;
+}
+
+.seylom-ai-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+  margin: 0.45rem 0 0.35rem;
+}
+
+.seylom-ai-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(36, 92, 81, 0.11);
+  color: var(--accent-tea, #1e4d42);
+  border: 1px solid rgba(36, 92, 81, 0.22);
+}
+
+.seylom-ai-monsoon-note {
+  margin: 0.35rem 0 0.55rem;
+  padding: 0.48rem 0.68rem;
+  border-radius: 10px;
+  font-size: 0.77rem;
+  line-height: 1.48;
+  background: rgba(182, 134, 65, 0.1);
+  border-left: 3px solid var(--accent-terracotta, #b4532a);
+  color: var(--ink-secondary, #3a4641);
+}
+
+[data-theme="dark"] .seylom-ai-meta-pill {
+  background: rgba(124, 198, 179, 0.14);
+  color: #b7e8da;
+  border-color: rgba(124, 198, 179, 0.28);
+}
+
+[data-theme="dark"] .seylom-ai-monsoon-note {
+  background: rgba(212, 165, 92, 0.12);
+  color: #e4ded0;
 }
 
 @media (max-width: 920px) {

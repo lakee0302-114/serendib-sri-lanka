@@ -130,9 +130,9 @@
         routeTitle: '',
         month: '',
         followUpSuggestions: [
-          '7 nights in March: train, safari & south coast',
-          '9 nights honeymoon in boutique villas',
-          'Best Sri Lanka places to visit in August?'
+          '3 days express: Sigiriya, Kandy & Ambuluwawa Tower',
+          '7 days in March: 5-star villas, Ella train & Yala safari',
+          '30 days grand Sri Lanka tour for 4 guests in 4-star hotels'
         ]
       }
     ];
@@ -257,8 +257,9 @@
       month: msg.month || '',
       travelers: Number(msg.travelers) > 0 ? Number(msg.travelers) : 0,
       pace: msg.pace || '',
-      stayTier: msg.stayTier || '',
-      transport: msg.transport || ''
+      stayTier: msg.stayTier || 'hotels',
+      stayStar: msg.stayStar || '4',
+      transport: msg.transport || 'chauffeur'
     };
 
     try {
@@ -273,12 +274,16 @@
   function copyRouteSummary(msg, btnEl) {
     if (!msg || !Array.isArray(msg.stops) || !msg.stops.length) return;
     var totalN = msg.stops.reduce(function (a, s) { return a + (Number(s.nights) || 1); }, 0);
+    var stayLabel = (msg.stayTier === 'villas' || msg.stayTier === 'boutique') ? 'Villas' : 'Hotels';
+    var starLabel = msg.stayStar ? (msg.stayStar + '-Star') : '4-Star';
     var lines = [
       'SEYLOM TRAVELS & TOURS — ' + (msg.routeTitle || (totalN + '-Night Sri Lanka Route')),
-      (msg.month ? 'Best Month: ' + msg.month + ' · ' : '') + totalN + ' Nights' +
+      (msg.month ? 'Best Month: ' + msg.month + ' · ' : '') + totalN + ' Nights · ' + stayLabel + ' (' + starLabel + ')' +
+        (msg.vehicleRecommendation ? ' · ' + msg.vehicleRecommendation : '') +
         (msg.estimatedUsdPerPerson ? ' · Est. ~' + formatEstUsd(msg.estimatedUsdPerPerson) + ' / guest' : ''),
+      (msg.monsoonAdvice ? 'Season Note: ' + msg.monsoonAdvice : ''),
       ''
-    ];
+    ].filter(function (v, idx) { return idx !== 2 || Boolean(v); });
     msg.stops.forEach(function (s, i) {
       lines.push((i + 1) + '. ' + resolveStopLabel(s.id) + ' (' + s.nights + 'N) — ' + (s.reason || ''));
       if (s.hotelTip) lines.push('   Stay: ' + s.hotelTip);
@@ -331,6 +336,18 @@
         '</div>'
       : '';
 
+    var stayTag = (m.stayTier === 'villas' || m.stayTier === 'boutique') ? 'Villas' : (m.stayTier ? 'Hotels' : '');
+    var starTag = m.stayStar ? ('★ ' + esc(m.stayStar) + '-Star') : '';
+    var metaPillsHtml = (stayTag || m.vehicleRecommendation)
+      ? '<div class="seylom-ai-meta-pills">' +
+        (stayTag ? '<span class="seylom-ai-meta-pill">' + esc(stayTag) + (starTag ? ' · ' + starTag : '') + '</span>' : '') +
+        (m.vehicleRecommendation ? '<span class="seylom-ai-meta-pill">' + esc(m.vehicleRecommendation) + '</span>' : '') +
+        '</div>'
+      : '';
+    var monsoonHtml = m.monsoonAdvice
+      ? '<div class="seylom-ai-monsoon-note"><strong>Season Insight:</strong> ' + esc(m.monsoonAdvice) + '</div>'
+      : '';
+
     return (
       '<div class="seylom-ai-route-card">' +
       '<div class="seylom-ai-route-card__head">' +
@@ -338,6 +355,8 @@
       '<span class="seylom-ai-route-card__meta">' + totalN + 'N' + (m.month ? ' · ' + esc(m.month) : '') + '</span>' +
       '</div>' +
       estBarHtml +
+      metaPillsHtml +
+      monsoonHtml +
       '<ul class="seylom-ai-route-stops">' +
       m.stops.map(function (s, sIdx) {
         return (
@@ -614,8 +633,11 @@
           month: data.month || '',
           travelers: data.travelers || 0,
           pace: data.pace || '',
-          stayTier: data.stayTier || '',
-          transport: data.transport || '',
+          stayTier: data.stayTier || 'hotels',
+          stayStar: data.stayStar || '4',
+          transport: data.transport || 'chauffeur',
+          vehicleRecommendation: data.vehicleRecommendation || '',
+          monsoonAdvice: data.monsoonAdvice || '',
           estimatedUsdPerPerson: data.estimatedUsdPerPerson || 0,
           stops: Array.isArray(data.stops) ? data.stops : [],
           followUpSuggestions: Array.isArray(data.followUpSuggestions) ? data.followUpSuggestions : []
