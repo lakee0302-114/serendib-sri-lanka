@@ -1418,300 +1418,300 @@
     "JAN": {
       "short": "JAN",
       "fullName": "January",
-      "headline": "Peak dry weather down south and in the hills",
-      "summary": "Great beach month around Galle and Mirissa, plus cool nights up in Nuwara Eliya. Expect showers if you head across to Trinco.",
-      "festival": "Duruthu Perahera · Thai Pongal harvest.",
+      "headline": "Peak sunshine in the south & crisp highland mornings",
+      "summary": "Prime beach season across Galle, Mirissa, and Weligama with calm turquoise seas, paired with clear skies and cool ~11°C nights in tea country. Northeast monsoon showers linger along the east coast.",
+      "festival": "Duruthu Perahera (Kelaniya) · Thai Pongal Harvest.",
       "verdicts": {
         "south": {
-          "status": "Dry & Sunny",
-          "note": "Ocean stays flat for swimming right from Unawatuna down to Mirissa."
+          "status": "Peak Dry & Sunny",
+          "note": "Calm, glassy waters for swimming, surfing in Weligama, and blue whale watching off Mirissa."
         },
         "highlands": {
-          "status": "Chilly Nights",
-          "note": "Sunny days on tea trails, though it drops to around 12 C after sunset."
+          "status": "Crisp & Clear",
+          "note": "Bright sunshine across Nuwara Eliya, Hatton, and Ella; pack a sweater for 10–12°C nights."
         },
         "cultural": {
-          "status": "Warm",
-          "note": "Pleasant until 11 AM around Sigiriya and Polonnaruwa."
+          "status": "Mostly Dry",
+          "note": "Tail-end northeast showers clear by mid-January, leaving lush green views around Sigiriya."
         },
         "northeast": {
-          "status": "Rainy",
-          "note": "East coast gets afternoon rain in January. Better to wait till May."
+          "status": "NE Monsoon",
+          "note": "Passing rain and rougher seas in Trincomalee and Nilaveli — best saved for May–September."
         }
       }
     },
     "FEB": {
       "short": "FEB",
       "fullName": "February",
-      "headline": "Dry almost everywhere on the island",
-      "summary": "February is easily the safest all-round month if you want beaches, hill country trains and ancient sites in one go.",
-      "festival": "Navam Perahera, Colombo · Independence Day.",
+      "headline": "Sri Lanka's driest, most reliable all-island month",
+      "summary": "Widely regarded as the finest all-round month of the year. Combine ancient cities, misty highland rail journeys, Yala leopards, and southern beaches under clear skies.",
+      "festival": "Navam Perahera (Colombo) · Independence Day (Feb 4).",
       "verdicts": {
         "south": {
-          "status": "Dry & Sunny",
-          "note": "Calm mornings for blue whale boats out of Mirissa."
+          "status": "Peak Dry & Sunny",
+          "note": "Prime beach weather from Bentota to Tangalle, with peak blue whale sightings off Mirissa."
         },
         "highlands": {
-          "status": "Clear Views",
-          "note": "Zero fog at World's End if you reach the gate by 6:30 AM."
+          "status": "Crystal Clear",
+          "note": "Best visibility of the year at World's End, Sri Pada (Adam's Peak), and Ambuluwawa Tower."
         },
         "cultural": {
-          "status": "Hot Midday",
-          "note": "Start Lion Rock early. Climbing stone steps after noon gets baking hot."
+          "status": "Dry & Sunny",
+          "note": "Clear dry days across Sigiriya and Polonnaruwa; climb Lion Rock early before midday warmth."
         },
         "northeast": {
           "status": "Clearing Up",
-          "note": "Nilaveli starts warming up and Trinco waves start settling down."
+          "note": "Northeast rains subside quickly as Trincomalee and Jaffna warm into calmer days."
         }
       }
     },
     "MAR": {
       "short": "MAR",
       "fullName": "March",
-      "headline": "Hot lowlands, clear mountains",
-      "summary": "Long dry spells down south. Wildlife crowds around waterholes in Yala and Udawalawe.",
-      "festival": "Maha Shivaratri vigil at Koneswaram cliff.",
+      "headline": "Island-wide sunshine & prime wildlife sightings",
+      "summary": "Long sunny days stretch across nearly every region of Sri Lanka. Low waterholes draw leopards and elephants into the open in Yala and Udawalawe, while east-coast seas turn calm.",
+      "festival": "Maha Shivaratri Vigil (Koneswaram, Trincomalee).",
       "verdicts": {
         "south": {
-          "status": "Sunny",
-          "note": "Warm water all along Unawatuna and Weligama bays."
+          "status": "Peak Dry & Sunny",
+          "note": "Warm, clear swimming bays and golden sunsets from Galle Fort to Hiriketiya."
         },
         "highlands": {
-          "status": "Warm Days",
-          "note": "Great month for the train from Nanu Oya through Haputale."
+          "status": "Clear & Pleasant",
+          "note": "Ideal weather for the Kandy–Ella scenic train and morning tea-estate walks."
         },
         "cultural": {
-          "status": "Hot",
-          "note": "Go out early morning; midday shade helps a lot."
+          "status": "Dry & Warm",
+          "note": "Low rainfall and bright skies; schedule ancient-city walks for early morning and sunset."
         },
         "northeast": {
-          "status": "Sunny",
-          "note": "Pigeon Island snorkeling starts getting clear."
+          "status": "Turning Prime",
+          "note": "Trincomalee and Pigeon Island coral reefs clear up ahead of the summer beach season."
         }
       }
     },
     "APR": {
       "short": "APR",
       "fullName": "April",
-      "headline": "Sinhala & Tamil New Year week",
-      "summary": "Half the island closes mid-April to visit family, so book your car well ahead. Warm everywhere with quick afternoon showers.",
-      "festival": "Sinhala & Tamil New Year (Apr 13–14).",
+      "headline": "First inter-monsoon warmth & New Year celebrations",
+      "summary": "Sri Lanka's warmest month brings vibrant Sinhala & Tamil New Year (Avurudu) festivities. Expect bright, sunny mornings followed by refreshing late-afternoon showers, while the east coast turns prime dry.",
+      "festival": "Sinhala & Tamil New Year / Avurudu (Apr 13–14).",
       "verdicts": {
         "south": {
-          "status": "Warm",
-          "note": "Great beach mornings before 3 PM showers roll in."
+          "status": "Warm · PM Showers",
+          "note": "Sunny beach mornings before brief afternoon tropical showers; book vehicles early for Avurudu week."
         },
         "highlands": {
-          "status": "Mild",
-          "note": "Spring flowers around Victoria Park in Nuwara Eliya."
+          "status": "Mild & Blooming",
+          "note": "Nuwara Eliya's spring season peaks with cool mornings and blooming gardens."
         },
         "cultural": {
-          "status": "Hot",
-          "note": "Humid afternoons; carry plenty of water."
+          "status": "Hot & Humid",
+          "note": "Warmest lowland temperatures (~33–35°C); explore Sigiriya at sunrise and relax poolside midday."
         },
         "northeast": {
-          "status": "Prime Dry",
-          "note": "East coast turns sunny while roads stay quiet."
+          "status": "Peak Dry & Sunny",
+          "note": "Trincomalee, Nilaveli, and Arugam Bay open into calm, sun-drenched beach weather."
         }
       }
     },
     "MAY": {
       "short": "MAY",
       "fullName": "May",
-      "headline": "Monsoon shifts west, east coast opens up",
-      "summary": "Time to switch coasts. Colombo and Galle turn windy and wet, while Trincomalee and Arugam Bay stay flat calm.",
-      "festival": "Vesak Full Moon lantern festival.",
+      "headline": "Southwest monsoon arrives; east coast shines",
+      "summary": "The classic Sri Lanka coast flip. As southwest rains and ocean swells reach Colombo, Galle, and the western hills, Trincomalee, Nilaveli, and Arugam Bay enter peak sunshine.",
+      "festival": "Vesak Full Moon Lantern Festival.",
       "verdicts": {
         "south": {
-          "status": "Monsoon",
-          "note": "Rough surf and red flags on swimming beaches down south."
+          "status": "SW Monsoon",
+          "note": "Heavy passing rain and rough surf along southwest beaches; best to shift beach days east."
         },
         "highlands": {
-          "status": "Misty",
-          "note": "Heavy mountain rain in pockets, though tea estates look bright green."
+          "status": "Misty & Wet",
+          "note": "Western hills (Nuwara Eliya, Hatton) see heavy rain, while eastern Ella stays noticeably drier."
         },
         "cultural": {
-          "status": "Warm & Dry",
-          "note": "Sigiriya and Polonnaruwa usually stay dry."
+          "status": "Dry & Warm",
+          "note": "Sigiriya, Anuradhapura, and Polonnaruwa sit in the rain shadow with reliable sunny days."
         },
         "northeast": {
-          "status": "Peak Sun",
-          "note": "Best beaches in Sri Lanka right now, head to Nilaveli or Arugam Bay."
+          "status": "Peak Dry & Sunny",
+          "note": "Glassy turquoise bays in Nilaveli and the start of world-class right-hand surf in Arugam Bay."
         }
       }
     },
     "JUN": {
       "short": "JUN",
       "fullName": "June",
-      "headline": "Sunny beaches in Trinco & Arugam Bay",
-      "summary": "Stick to the Cultural Triangle, east coast beaches and Nilaveli.",
-      "festival": "Poson Poya pilgrimage at Mihintale.",
+      "headline": "Peak east-coast beaches & breezy dry plains",
+      "summary": "Stick to the Cultural Triangle, Trincomalee, Nilaveli, and Arugam Bay for guaranteed blue skies, flat reef snorkeling, and prime surf while the southwest stays in monsoon season.",
+      "festival": "Poson Poya Pilgrimage (Anuradhapura & Mihintale).",
       "verdicts": {
         "south": {
-          "status": "Rainy",
-          "note": "South-west monsoon swells keep most swimmers ashore."
+          "status": "SW Monsoon",
+          "note": "Strong southwest swells keep most southern swimming beaches closed; Yala remains drier inland."
         },
         "highlands": {
-          "status": "Mixed",
-          "note": "Cool rain showers around Ceylon Green Garden, drier over near Ella."
+          "status": "Mixed · Rain West",
+          "note": "Showers and mist across Hatton and Nuwara Eliya, but bright hiking intervals around Ella."
         },
         "cultural": {
           "status": "Breezy & Dry",
-          "note": "Kite season wind cools down the dry plains."
+          "note": "Refreshing dry-zone winds keep Sigiriya, Polonnaruwa, and safari parks comfortable."
         },
         "northeast": {
-          "status": "Peak Sun",
-          "note": "Flat reef water for swimming at Nilaveli and Trincomalee."
+          "status": "Peak Dry & Sunny",
+          "note": "Flat crystal-clear water for Pigeon Island snorkeling and prime surf swells in Arugam Bay."
         }
       }
     },
     "JUL": {
       "short": "JUL",
       "fullName": "July",
-      "headline": "Esala Perahera & elephant gathering",
-      "summary": "Busy month for Kandy's street pageant and big elephant herds at Minneriya tank. East coast weather stays solid.",
-      "festival": "Esala pageant preparations in Kandy & Kataragama.",
+      "headline": "East-coast peak, Minneriya elephants & Esala season",
+      "summary": "Southwest rains ease into sunny intervals while the east coast and Cultural Triangle enjoy peak dry weather. Hundreds of wild elephants begin gathering around Minneriya's receding tank.",
+      "festival": "Kandy Esala Perahera & Kataragama Festival Season.",
       "verdicts": {
         "south": {
-          "status": "Mixed",
-          "note": "Decent sunny breaks between passing coastal squalls."
+          "status": "Mixed · Dry Yala",
+          "note": "Intermittent coastal showers and swells, while Yala National Park stays dry with strong leopard sightings."
         },
         "highlands": {
-          "status": "Pleasant",
-          "note": "Good walking weather in Ella and Knuckles hills."
+          "status": "Good in Ella",
+          "note": "Pleasant trekking around Ella and the Knuckles Range; light mist lingers on western tea peaks."
         },
         "cultural": {
-          "status": "Festival Month",
-          "note": "Book Kandy rooms months early if Perahera falls in July."
+          "status": "Peak Dry · Safaris",
+          "note": "Dry, sunny safari weather as 'The Gathering' elephant herds assemble at Minneriya and Kaudulla."
         },
         "northeast": {
-          "status": "Peak Sun",
-          "note": "Warm seas and right-hand surf breaks in Arugam Bay."
+          "status": "Peak Dry & Sunny",
+          "note": "Best month of the year for Trincomalee, Nilaveli beaches, and Arugam Bay surf."
         }
       }
     },
     "AUG": {
       "short": "AUG",
       "fullName": "August",
-      "headline": "Sunny dry summer & highland trails",
-      "summary": "Peak summer window for families. Elephant herds gather by the hundreds around Minneriya.",
-      "festival": "Kandy Esala Perahera · Nilaveli Calm Season.",
+      "headline": "Peak summer safaris, Esala Perahera & east-coast sun",
+      "summary": "Sri Lanka's premier summer holiday window. Witness Kandy's grand Esala Perahera, Asia's largest wild elephant gathering at Minneriya, and sun-drenched beaches from Nilaveli to Arugam Bay.",
+      "festival": "Kandy Esala Perahera · Peak Minneriya Gathering.",
       "verdicts": {
         "south": {
-          "status": "Okay",
-          "note": "Sheltered bays like Jungle Beach stay swimmable on calm days."
+          "status": "Mixed · Sunny Breaks",
+          "note": "Bright spells between light showers; sheltered bays and Galle Fort walks remain enjoyable."
         },
         "highlands": {
-          "status": "Good",
-          "note": "Tea valleys clear out nicely most mornings."
+          "status": "Good & Breezy",
+          "note": "Clear mornings across Ella, Kandy, and tea valleys with comfortable daytime temperatures."
         },
         "cultural": {
-          "status": "Dry",
-          "note": "Dry dusty tracks around jeep safaris up north-central."
+          "status": "Peak Dry & Sunny",
+          "note": "Prime dry season for Sigiriya and peak 300+ elephant sightings around Minneriya Tank."
         },
         "northeast": {
-          "status": "Peak Sun",
-          "note": "Last full month of prime weather in Trinco and Arugam Bay."
+          "status": "Peak Dry & Sunny",
+          "note": "Calm, warm seas in Trincomalee and Nilaveli alongside peak international surf in Arugam Bay."
         }
       }
     },
     "SEP": {
       "short": "SEP",
       "fullName": "September",
-      "headline": "Quiet shoulder weeks",
-      "summary": "Smaller crowds almost everywhere. East coast stays warm until late September.",
-      "festival": "Binara Poya temple observances.",
+      "headline": "Quiet shoulder season & late east-coast sun",
+      "summary": "Fewer crowds across the island while the east coast and Cultural Triangle stay warm and dry until late September. Note: Yala Block I typically closes in September for annual wildlife rest — ideal for Minneriya or Udawalawe.",
+      "festival": "Binara Poya Observances · Late Elephant Gathering.",
       "verdicts": {
         "south": {
-          "status": "Unsettled",
-          "note": "Occasional heavy rain bursts alternating with sun."
+          "status": "Unsettled · Showers",
+          "note": "Heavier late-monsoon rain bursts return to the southwest; Yala Block I usually closes this month."
         },
         "highlands": {
-          "status": "Good",
-          "note": "Quiet train carriages between Kandy and Ella."
+          "status": "Good · Quiet Trails",
+          "note": "Peaceful scenic train journeys between Kandy and Ella with lush green hillsides."
         },
         "cultural": {
-          "status": "Warm",
-          "note": "Easy safari driving with fewer tour vans around."
+          "status": "Dry & Warm",
+          "note": "Continued dry weather for ancient cities and late-season elephant herds at Minneriya."
         },
         "northeast": {
-          "status": "Warm",
-          "note": "Still good swimming at Nilaveli before October rains."
+          "status": "Warm & Sunny",
+          "note": "Final weeks of calm swimming in Nilaveli and Trincomalee before October rains arrive."
         }
       }
     },
     "OCT": {
       "short": "OCT",
       "fullName": "October",
-      "headline": "Inter-monsoon rain across the island",
-      "summary": "October brings unpredictable afternoon downpours nearly everywhere, along with huge discounts at boutique villas.",
-      "festival": "Deepavali oil-lamp celebrations.",
+      "headline": "Second inter-monsoon rains & emerald landscapes",
+      "summary": "Sri Lanka's wettest transition month island-wide as winds shift between monsoons. Expect sunny mornings with sudden afternoon downpours, roaring waterfalls, and attractive off-peak hotel rates.",
+      "festival": "Deepavali Festival of Lights · Vap Poya.",
       "verdicts": {
         "south": {
-          "status": "Wet",
-          "note": "Sudden afternoon storms pass fast, leaving wet evenings."
+          "status": "Inter-Monsoon Rain",
+          "note": "Short, intense afternoon thunderstorms pass quickly; pack a light rain layer."
         },
         "highlands": {
-          "status": "Misty",
-          "note": "Pack waterproof jackets and expect cloudy ridge views."
+          "status": "Misty & Wet",
+          "note": "Cloud-wrapped peaks and full waterfalls across Nuwara Eliya, Hatton, and Ella."
         },
         "cultural": {
-          "status": "Showers",
-          "note": "Muddy safari tracks; elephants disperse away from tanks."
+          "status": "Rainy Spells",
+          "note": "Heavier afternoon showers across Sigiriya and Anuradhapura; morning sightseeing is best."
         },
         "northeast": {
-          "status": "Showers",
-          "note": "East coast surf wraps up as northeast winds build."
+          "status": "Showers Building",
+          "note": "East-coast surf season wraps up as northeast monsoon clouds begin gathering."
         }
       }
     },
     "NOV": {
       "short": "NOV",
       "fullName": "November",
-      "headline": "South coast wakes back up late month",
-      "summary": "Everything turns vivid green after October rain. Early beach seekers start heading back to Weligama.",
-      "festival": "Il Poya & Bundala migratory birds arrive.",
+      "headline": "Northeast monsoon peaks; south coast clears late month",
+      "summary": "North, east, and central regions see peak inter-monsoon and northeast rains, turning the island vivid emerald. By late November, seas calm along Galle, Weligama, and Mirissa as the south wakes up.",
+      "festival": "Il Poya · Migratory Bird Season (Bundala & Mannar).",
       "verdicts": {
         "south": {
-          "status": "Improving",
-          "note": "Waves calm down week by week around Galle and Unawatuna."
+          "status": "Clearing Late Nov",
+          "note": "Showers fade week by week; surf and beach days around Galle and Weligama open up late month."
         },
         "highlands": {
-          "status": "Cool & Green",
-          "note": "Waterfalls run full after the rains."
+          "status": "Wet & Lush",
+          "note": "Dramatic waterfalls and vibrant green tea terraces, though afternoon rain is common."
         },
         "cultural": {
-          "status": "Mild",
-          "note": "Comfortable morning light over Anuradhapura stupas."
+          "status": "NE Monsoon Rain",
+          "note": "Peak Maha rainfall around Anuradhapura and Sigiriya; plan flexible indoor/morning stops."
         },
         "northeast": {
-          "status": "Monsoon",
-          "note": "Wettest season on the east coast, so avoid beach plans here."
+          "status": "Peak NE Monsoon",
+          "note": "Wettest month on the east coast — avoid Trincomalee and Nilaveli beach stays."
         }
       }
     },
     "DEC": {
       "short": "DEC",
       "fullName": "December",
-      "headline": "Holiday season down south",
-      "summary": "South beaches fill up fast from December 15 onward. Reserve drivers and hill trains well ahead.",
-      "festival": "Coastal Christmas · Unduvap Poya.",
+      "headline": "Peak south-coast holiday season & cool hill mornings",
+      "summary": "Blue skies, calm seas, and blue whale season return across Galle, Mirissa, and Yala. Reserve private vehicles, boutique stays, and Ella train seats well ahead for the festive rush from December 15 onward.",
+      "festival": "Unduvap Poya · Sri Pada Pilgrimage Opens · Festive Coast.",
       "verdicts": {
         "south": {
-          "status": "Sunny",
-          "note": "Blue skies down in Mirissa, Weligama and Galle Fort."
+          "status": "Peak Dry & Sunny",
+          "note": "Prime blue-sky beach weather from Galle Fort to Mirissa and Weligama, plus whale watching."
         },
         "highlands": {
-          "status": "Crisp",
-          "note": "Cool morning air up in Ceylon Green Garden and Nuwara Eliya."
+          "status": "Crisp & Cool",
+          "note": "Cool, fresh mornings in Nuwara Eliya, Hatton, and Kandy, with occasional mist on eastern slopes."
         },
         "cultural": {
-          "status": "Mild",
-          "note": "Short tropical showers still pop up occasionally."
+          "status": "Passing NE Showers",
+          "note": "Early-December northeast showers ease toward Christmas, leaving Sigiriya lush and green."
         },
         "northeast": {
-          "status": "Wet",
-          "note": "Rainy east coast winds continue through Christmas."
+          "status": "Peak NE Monsoon",
+          "note": "Heavy northeast monsoon rains and choppy seas continue across Trincomalee and Jaffna."
         }
       }
     }

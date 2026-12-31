@@ -439,19 +439,21 @@
     }
   ];
 
+  // Aligned with Sri Lanka Department of Meteorology 4-season climate normals:
+  // NE Monsoon (Dec–Feb), First Inter-Monsoon (Mar–Apr), SW Monsoon (May–Sep), Second Inter-Monsoon (Oct–Nov).
   var MONSOON_LEVELS = {
-    JAN: { south: 'optimal', highlands: 'optimal', cultural: 'optimal', northeast: 'caution' },
+    JAN: { south: 'optimal', highlands: 'optimal', cultural: 'good', northeast: 'caution' },
     FEB: { south: 'optimal', highlands: 'optimal', cultural: 'optimal', northeast: 'good' },
-    MAR: { south: 'optimal', highlands: 'optimal', cultural: 'good', northeast: 'optimal' },
+    MAR: { south: 'optimal', highlands: 'optimal', cultural: 'optimal', northeast: 'optimal' },
     APR: { south: 'good', highlands: 'good', cultural: 'good', northeast: 'optimal' },
     MAY: { south: 'caution', highlands: 'caution', cultural: 'optimal', northeast: 'optimal' },
-    JUN: { south: 'caution', highlands: 'good', cultural: 'optimal', northeast: 'optimal' },
-    JUL: { south: 'good', highlands: 'optimal', cultural: 'optimal', northeast: 'optimal' },
-    AUG: { south: 'good', highlands: 'optimal', cultural: 'optimal', northeast: 'optimal' },
-    SEP: { south: 'good', highlands: 'optimal', cultural: 'optimal', northeast: 'optimal' },
-    OCT: { south: 'caution', highlands: 'caution', cultural: 'good', northeast: 'caution' },
-    NOV: { south: 'optimal', highlands: 'good', cultural: 'good', northeast: 'caution' },
-    DEC: { south: 'optimal', highlands: 'optimal', cultural: 'good', northeast: 'caution' }
+    JUN: { south: 'caution', highlands: 'caution', cultural: 'optimal', northeast: 'optimal' },
+    JUL: { south: 'good', highlands: 'good', cultural: 'optimal', northeast: 'optimal' },
+    AUG: { south: 'good', highlands: 'good', cultural: 'optimal', northeast: 'optimal' },
+    SEP: { south: 'caution', highlands: 'good', cultural: 'optimal', northeast: 'optimal' },
+    OCT: { south: 'caution', highlands: 'caution', cultural: 'caution', northeast: 'caution' },
+    NOV: { south: 'good', highlands: 'caution', cultural: 'caution', northeast: 'caution' },
+    DEC: { south: 'optimal', highlands: 'good', cultural: 'good', northeast: 'caution' }
   };
 
   var MONTH_CODES = Object.keys(MONSOON_LEVELS);
