@@ -108,7 +108,6 @@
         <a href="#atlas" data-i18n="nav.atlas">Places</a>
         <a href="#compass" data-i18n="nav.compass">When to Go</a>
         <a href="#itineraries" data-i18n="nav.itineraries">Sample Trips</a>
-        <a href="#stays">Stays</a>
         <a href="#explore">Explore</a>
         <a href="./info" data-i18n="nav.travelInfo">Travel Info</a>
       </nav>
@@ -230,8 +229,7 @@
       <a href="#atlas"><em style="font-style:normal;" data-i18n="nav.atlas">Places</em> <span>02</span></a>
       <a href="#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>03</span></a>
       <a href="#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>04</span></a>
-      <a href="#stays"><em style="font-style:normal;">Stays</em> <span>05</span></a>
-      <a href="#explore"><em style="font-style:normal;">Explore Categories</em> <span>06</span></a>
+      <a href="#explore"><em style="font-style:normal;">Explore Categories</em> <span>05</span></a>
       <a href="./info"><em style="font-style:normal;" data-i18n="nav.travelInfo">Travel Info</em> <span>07</span></a>
       <a href="#contact" data-open-planner><em style="font-style:normal;" data-i18n="nav.planJourney">Plan Trip</em> <span>08</span></a>
       <a href="./profile" id="mobile-account-trigger"><em style="font-style:normal;" data-i18n="account.navAccountMobile">My Profile</em> <span>09</span></a>
@@ -695,81 +693,6 @@
       </div>
     </section>
 
-    <!-- Stays: Hotels & Private Villas -->
-    <section class="section" id="stays" aria-labelledby="stays-heading">
-      <div class="container">
-        <div class="section-header-split" data-reveal>
-          <div>
-            <h2 class="display-serif section-heading" id="stays-heading">
-              Where to <em>stay</em>
-            </h2>
-            <p class="section-sub-hint">Handpicked hotels and private villas near every major stop.</p>
-          </div>
-
-          <div class="stays-switcher" role="tablist" aria-label="Choose stay type">
-            <button type="button" class="stays-tab is-active" id="stays-tab-hotels" role="tab" aria-selected="true" aria-controls="hotels" data-stays-tab="hotels" data-i18n="nav.hotels">Hotels</button>
-            <button type="button" class="stays-tab" id="stays-tab-villas" role="tab" aria-selected="false" aria-controls="villas" data-stays-tab="villas" data-i18n="nav.villas">Villas</button>
-          </div>
-        </div>
-
-        <div id="hotels" role="tabpanel" aria-labelledby="stays-tab-hotels">
-          <div class="hotels-controls stays-controls-bar">
-            <div class="ux-search-wrap ux-search-wrap--compact" role="search">
-              <svg class="ux-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7.5"></circle>
-                <path d="M20 20l-4.2-4.2"></path>
-              </svg>
-              <input type="search" id="hotels-search" class="ux-search-input" data-i18n-placeholder="hotels.searchPlaceholder" placeholder="Search hotel or place..." aria-label="Search hotels" autocomplete="off" />
-              <button type="button" id="hotels-search-clear" class="ux-search-clear" aria-label="Clear hotel search" hidden>&times;</button>
-            </div>
-            <div class="filter-rail" id="hotels-filters" role="group" aria-label="Filter hotels by star rating">
-              <button type="button" class="filter-chip is-active" data-hotel-star="all" data-i18n="hotels.filterAll">All Stays</button>
-              <button type="button" class="filter-chip" data-hotel-star="5" data-i18n="hotels.filter5">5-Star</button>
-              <button type="button" class="filter-chip" data-hotel-star="4" data-i18n="hotels.filter4">4-Star</button>
-              <button type="button" class="filter-chip" data-hotel-star="3" data-i18n="hotels.filter3">3-Star</button>
-            </div>
-            <select id="hotels-dest-select" class="hotels-select" aria-label="Filter hotels by destination">
-              <option value="all">All Destinations</option>
-            </select>
-          </div>
-
-          <div class="hotels-grid" id="hotels-grid" aria-live="polite"></div>
-
-          <div class="atlas-expand-wrap" id="hotels-expand-wrap" hidden>
-            <button type="button" class="btn btn--outline atlas-expand-btn" id="hotels-expand-btn"></button>
-          </div>
-        </div>
-
-        <div id="villas" role="tabpanel" aria-labelledby="stays-tab-villas" hidden>
-          <div class="hotels-controls stays-controls-bar">
-            <div class="ux-search-wrap ux-search-wrap--compact" role="search">
-              <svg class="ux-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7.5"></circle>
-                <path d="M20 20l-4.2-4.2"></path>
-              </svg>
-              <input type="search" id="villas-search" class="ux-search-input" data-i18n-placeholder="villas.searchPlaceholder" placeholder="Search villa or place..." aria-label="Search villas" autocomplete="off" />
-              <button type="button" id="villas-search-clear" class="ux-search-clear" aria-label="Clear villa search" hidden>&times;</button>
-            </div>
-            <div class="filter-rail" id="villas-filters" role="group" aria-label="Filter villas by tier">
-              <button type="button" class="filter-chip is-active" data-villa-tier="all" data-i18n="villas.filterAll">All Villas</button>
-              <button type="button" class="filter-chip" data-villa-tier="luxury" data-i18n="villas.filterLuxury">Luxury</button>
-              <button type="button" class="filter-chip" data-villa-tier="semiLuxury" data-i18n="villas.filterSemi">Semi-Luxury</button>
-              <button type="button" class="filter-chip" data-villa-tier="budget" data-i18n="villas.filterBudget">Budget</button>
-            </div>
-            <select id="villas-dest-select" class="hotels-select" aria-label="Filter villas by destination">
-              <option value="all">All Destinations</option>
-            </select>
-          </div>
-
-          <div class="hotels-grid" id="villas-grid" aria-live="polite"></div>
-
-          <div class="atlas-expand-wrap" id="villas-expand-wrap" hidden>
-            <button type="button" class="btn btn--outline atlas-expand-btn" id="villas-expand-btn"></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Categorized Explore Hub -->
     <section class="section section--sand" id="explore" aria-labelledby="explore-heading">
       <div class="container">
@@ -894,11 +817,9 @@
         <!-- Panel 6: Interactive Island Map -->
         <div class="explore-panel" id="island-map" role="tabpanel" data-explore-panel="island-map" hidden>
           <div class="explore-panel__head">
-            <p class="explore-panel__desc">Switch between places, hotels, villas, or see your saved route on the map.</p>
+            <p class="explore-panel__desc">Explore all 41 Sri Lanka destinations or preview your saved route on the map.</p>
             <div class="filter-rail" id="island-map-filters" role="group" aria-label="Map layers">
               <button type="button" class="filter-chip is-active" data-map-layer="places">Places (41)</button>
-              <button type="button" class="filter-chip" data-map-layer="hotels">Hotels</button>
-              <button type="button" class="filter-chip" data-map-layer="villas">Villas</button>
               <button type="button" class="filter-chip" data-map-layer="route">My Route</button>
             </div>
           </div>
@@ -1003,7 +924,6 @@
             <li><a href="#atlas" data-i18n="nav.atlas">Places</a></li>
             <li><a href="#compass" data-i18n="nav.compass">When to Go</a></li>
             <li><a href="#itineraries" data-i18n="nav.itineraries">Sample Trips</a></li>
-            <li><a href="#stays">Stays</a></li>
             <li><a href="#explore">Explore Categories</a></li>
           </ul>
         </div>
@@ -1174,18 +1094,11 @@
             </div>
 
             <div class="planner-block">
-              <h3 class="planner-label" data-i18n="planner.stayHeading">Stay Collection</h3>
+              <h3 class="planner-label" data-i18n="planner.stayHeading">Preferred Accommodation Style</h3>
               <div class="stay-grid" id="planner-stay-grid"></div>
               <div class="planner-hotel-star-wrap" id="planner-hotel-star-wrap" hidden>
-                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;" data-i18n="planner.hotelStarLabel">HOTEL STAR RATING</span>
+                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;" data-i18n="planner.hotelStarLabel">SELECT STAR RATING</span>
                 <div class="planner-hotel-star-pills" id="planner-hotel-star-pills"></div>
-              </div>
-              <div class="planner-hotel-star-wrap" id="planner-villa-tier-wrap" hidden>
-                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;" data-i18n="planner.villaTierLabel">VILLA TIER</span>
-                <div class="planner-hotel-star-pills" id="planner-villa-tier-pills"></div>
-              </div>
-              <div class="planner-other-wrap" id="planner-stay-other-wrap" hidden>
-                <input type="text" id="pln-stay-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherStayPlaceholder" placeholder="e.g. Homestead, Airbnb, Ayurveda retreat..." aria-label="Custom stay preference" />
               </div>
             </div>
 
@@ -1480,9 +1393,9 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       <span>Plan</span>
     </button>
-    <a href="#stays" class="mobile-bottom-bar__item">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
-      <span>Stays</span>
+    <a href="./ai" class="mobile-bottom-bar__item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Chat</span>
     </a>
     <a href="./info" class="mobile-bottom-bar__item">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
@@ -1536,14 +1449,14 @@
   <script defer src="./scripts/data.js?v=21"></script>
   <script defer src="./scripts/extras-data.js?v=22"></script>
   <script defer src="./scripts/locales/index.js"></script>
-  <script defer src="./scripts/locales/en.js?v=27"></script>
+  <script defer src="./scripts/locales/en.js?v=28"></script>
   <script defer src="./scripts/locales/en-gb.js"></script>
-  <script defer src="./scripts/extras.js?v=37"></script>
+  <script defer src="./scripts/extras.js?v=38"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
-  <script defer src="./scripts/app.js?v=23"></script>
+  <script defer src="./scripts/app.js?v=24"></script>
   <script defer src="./scripts/ai-chat.js?v=23"></script>
 </body>
 </html>

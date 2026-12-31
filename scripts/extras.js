@@ -1364,18 +1364,15 @@
     var stayBtn = document.querySelector('#planner-stay-grid .is-active');
     var stayTier = (stayBtn && stayBtn.dataset.plnStay) || 'hotels';
     var starBtn = document.querySelector('#planner-hotel-star-pills .is-active');
-    var starKey = (starBtn && starBtn.dataset.plnHotelStar) || 'all';
-    var villaBtn = document.querySelector('#planner-villa-tier-pills .is-active');
-    var villaKey = (villaBtn && villaBtn.dataset.plnVillaTier) || 'all';
+    var starKey = (starBtn && starBtn.dataset.plnHotelStar) || '4';
     var trBtn = document.querySelector('#planner-transport-pills .is-active');
     var trKey = (trBtn && trBtn.dataset.plnTransport) || 'chauffeur';
 
     var R = EXTRAS.PRICE_RATES_USD;
-    var defaultNightlyUsd = stayTier === 'boutique'
-      ? (R.staysPerNightPerRoom.boutique[villaKey === 'semiLuxury' ? 'semi' : villaKey] || R.staysPerNightPerRoom.boutique.all)
-      : (stayTier === 'teaSanctuary'
-        ? R.staysPerNightPerRoom.teaSanctuary.all
-        : (R.staysPerNightPerRoom.hotels[starKey] || R.staysPerNightPerRoom.hotels.all));
+    var villaStarMap = { '3': 'budget', '4': 'semi', '5': 'luxury' };
+    var defaultNightlyUsd = (stayTier === 'villas' || stayTier === 'boutique')
+      ? (R.staysPerNightPerRoom.boutique[villaStarMap[starKey] || 'semi'] || R.staysPerNightPerRoom.boutique.all)
+      : (R.staysPerNightPerRoom.hotels[starKey] || R.staysPerNightPerRoom.hotels.all);
 
     // Read any specific hotels/villas selected by the user per stop in Step 2!
     var pickedByStop = {};
@@ -1424,7 +1421,7 @@
   function initPwa() {
     if ('serviceWorker' in navigator && window.location.protocol.indexOf('http') === 0) {
       var hadController = Boolean(navigator.serviceWorker.controller);
-      navigator.serviceWorker.register('./sw.js?v=91', { updateViaCache: 'none' })
+      navigator.serviceWorker.register('./sw.js?v=92', { updateViaCache: 'none' })
         .then(function (reg) {
           if (reg && typeof reg.update === 'function') reg.update();
           if (reg && reg.waiting) reg.waiting.postMessage('SKIP_WAITING');
@@ -1445,8 +1442,8 @@
       navigator.serviceWorker.addEventListener('controllerchange', function () {
         if (!hadController) return;
         try {
-          if (sessionStorage.getItem('seylom_sw_reloaded_v91')) return;
-          sessionStorage.setItem('seylom_sw_reloaded_v91', '1');
+          if (sessionStorage.getItem('seylom_sw_reloaded_v92')) return;
+          sessionStorage.setItem('seylom_sw_reloaded_v92', '1');
         } catch (e) {}
         window.location.reload();
       });

@@ -237,23 +237,16 @@
       "filterAll": "All (41)",
       "travelersLabel": "How many guests?",
       "nightsAutoHint": "Suggested length: {nights} nights",
-      "stayHeading": "Where would you like to stay?",
+      "stayHeading": "Preferred Accommodation Style",
+      "hotelStarLabel": "SELECT STAR RATING",
       "stays": {
         "hotels": {
-          "title": "Hotels (3★ / 4★ / 5★)",
-          "sub": "3, 4 & 5-star hotels near each place"
+          "title": "Hotels",
+          "sub": "3-star, 4-star & 5-star hotels curated by our team"
         },
-        "boutique": {
-          "title": "Villas (Luxury / Semi / Budget)",
-          "sub": "Private-pool, mid-range & budget villas"
-        },
-        "teaSanctuary": {
-          "title": "Tea & Safari Lodges",
-          "sub": "Highland estates & wildlife camps"
-        },
-        "honest": {
-          "title": "Cozy Boutiques",
-          "sub": "Charming eco & local stays"
+        "villas": {
+          "title": "Villas",
+          "sub": "3-star, 4-star & 5-star private villas curated by our team"
         }
       },
       "transportHeading": "Your Private Vehicle & Personal Guide (Provided by Us)",

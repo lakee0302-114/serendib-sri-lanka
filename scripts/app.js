@@ -2022,36 +2022,10 @@
                 '</div></li>';
             }).join('') + '</ul>'
           : '';
-        var hotelGroup = typeof data.getHotelsForDestination === 'function' ? data.getHotelsForDestination(dest.id) : { fiveStar: [], threeStar: [] };
-        var renderHotelGroup = function (list, label, cls) {
-          if (!list || !list.length) return '';
-          return '<div class="dossier-hotels-col">' +
-            '<span class="hotel-star-badge ' + cls + '" style="margin-bottom:0.4rem;">' + label + '</span>' +
-            list.map(function (h) {
-              var hUrls = getHotelMapUrls(h.name, dest);
-              return '<div class="dossier-hotel-item">' +
-                '<strong>' + escapeHtml(h.name) + '</strong>' +
-                '<span>' + escapeHtml(h.note) + '</span>' +
-                '<div class="dossier-nearby__links" style="margin-top:0.25rem;">' +
-                '<a class="dossier-nearby__link" href="./plan?dest=' + encodeURIComponent(dest.id) + '&amp;hotel=' + encodeURIComponent(h.name) + '">Include in Trip &rarr;</a>' +
-                '<a class="dossier-nearby__link" href="' + hUrls.googleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' +
-                '<a class="dossier-nearby__link" href="' + hUrls.appleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps</a>' +
-                '</div></div>';
-            }).join('') +
-            '</div>';
-        };
-        var hotelsHtml = (hotelGroup.fiveStar.length || (hotelGroup.fourStar && hotelGroup.fourStar.length) || hotelGroup.threeStar.length)
-          ? '<div class="dossier-hotels-box">' +
-            renderHotelGroup(hotelGroup.fiveStar, '\u2605 5-Star Hotels', 'hotel-star-badge--5') +
-            renderHotelGroup(hotelGroup.fourStar, '\u2605 4-Star Hotels', 'hotel-star-badge--4') +
-            renderHotelGroup(hotelGroup.threeStar, '\u2605 3-Star Hotels', 'hotel-star-badge--3') +
-            '</div>'
-          : '';
         return (
           '<div class="dossier-nearby">' +
-          '<h3 class="mono-label" style="color:var(--accent-terracotta); margin:0 0 0.5rem;">NEARBY FOOD &amp; STAYS</h3>' +
+          '<h3 class="mono-label" style="color:var(--accent-terracotta); margin:0 0 0.5rem;">NEARBY DINING</h3>' +
           diningHtml +
-          hotelsHtml +
           '<div class="dossier-nearby__grid">' +
           '<div class="dossier-nearby__card">' +
           '<div class="dossier-nearby__label">Food &amp; Drinks Nearby</div>' +
@@ -2059,14 +2033,6 @@
           '<a class="dossier-nearby__link" href="' + maps.foodGoogleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps &rarr;</a>' +
           '<a class="dossier-nearby__link" href="' + maps.foodAppleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps &rarr;</a>' +
           '</div></div>' +
-          '<div class="dossier-nearby__card">' +
-          '<div class="dossier-nearby__label">Places to Stay Nearby</div>' +
-          '<div class="dossier-nearby__links">' +
-          '<a class="dossier-nearby__link" href="' + maps.stayGoogleUrl + '" target="_blank" rel="noopener noreferrer">Google Maps &rarr;</a>' +
-          '<a class="dossier-nearby__link" href="' + maps.stayAppleUrl + '" target="_blank" rel="noopener noreferrer">Apple Maps &rarr;</a>' +
-          '</div>' +
-          '<button type="button" class="btn btn--outline dossier-hotel-jump" id="dossier-hotels-jump" data-hotel-dest-jump="' + escapeHtml(dest.id) + '">' + escapeHtml((state.locale.ui.hotels && state.locale.ui.hotels.browseNear ? state.locale.ui.hotels.browseNear.replace('{place}', dest.name) : ('Browse Hotels Near ' + dest.name))) + ' &rarr;</button>' +
-          '</div>' +
           '</div></div>' +
           '<div class="dossier-map">' +
           '<div class="dossier-map__header">' +
@@ -2690,19 +2656,14 @@
     if (!state.planner.stayTier) {
       return p.notSelected || '—';
     }
-    if (state.planner.stayTier === 'other') {
-      return state.planner.customStay.trim() || (p.otherOption || 'Other');
+    var star = ['3', '4', '5'].indexOf(String(state.planner.hotelStar)) !== -1 ? String(state.planner.hotelStar) : '4';
+    if (isVillasStaySelected()) {
+      return 'Villas (' + star + '\u2605)';
     }
     if (state.planner.stayTier === 'hotels') {
-      var starLabel = state.planner.hotelStar === 'all' ? '3★–5★' : (state.planner.hotelStar + '★');
-      return 'Hotels (' + starLabel + ')';
+      return 'Hotels (' + star + '\u2605)';
     }
-    if (isVillasStaySelected()) {
-      var vt = state.planner.villaTier || 'all';
-      var vtLabel = vt === 'luxury' ? 'Luxury' : (vt === 'semiLuxury' ? 'Semi-Luxury' : (vt === 'budget' ? 'Budget' : 'Luxury–Budget'));
-      return 'Villas (' + vtLabel + ')';
-    }
-    return (p.stays[state.planner.stayTier] || p.stays.boutique).title;
+    return (p.stays && p.stays[state.planner.stayTier] ? p.stays[state.planner.stayTier].title : state.planner.stayTier) + ' (' + star + '\u2605)';
   }
 
   var FALLBACK_TRANSPORTS = {
@@ -3382,13 +3343,16 @@
     }
     renderDateSuggestions(dateNights);
 
-    var stayOrder = ['hotels', 'boutique', 'teaSanctuary', 'honest', 'other'];
+    if (state.planner.stayTier === 'boutique') {
+      state.planner.stayTier = 'villas';
+    } else if (state.planner.stayTier && state.planner.stayTier !== 'hotels' && state.planner.stayTier !== 'villas') {
+      state.planner.stayTier = 'hotels';
+    }
+    var stayOrder = ['hotels', 'villas'];
     dom.plannerStayGrid.innerHTML = stayOrder.map(function (key) {
-      var item = key === 'other'
-        ? { title: p.otherOption || 'Other', sub: p.otherStaySub || 'Type your custom stay preference' }
-        : (key === 'hotels'
-          ? (p.stays.hotels || { title: 'Hotels (3\u2605 / 4\u2605 / 5\u2605)', sub: '3, 4 & 5-star hotels near each place' })
-          : p.stays[key]);
+      var item = key === 'hotels'
+        ? ((p.stays && p.stays.hotels) || { title: 'Hotels', sub: '3-star, 4-star & 5-star hotels arranged by our team' })
+        : ((p.stays && p.stays.villas) || { title: 'Villas', sub: '3-star, 4-star & 5-star private villas arranged by our team' });
       var active = state.planner.stayTier === key;
       return (
         '<button type="button" class="stay-card ' + (active ? 'is-active' : '') + '" data-pln-stay="' + key + '" aria-pressed="' + active + '">' +
@@ -3398,16 +3362,19 @@
       );
     }).join('');
     if (dom.plannerHotelStarWrap && dom.plannerHotelStarPills) {
-      dom.plannerHotelStarWrap.hidden = state.planner.stayTier !== 'hotels';
-      if (state.planner.stayTier === 'hotels') {
+      var hasStay = state.planner.stayTier === 'hotels' || state.planner.stayTier === 'villas';
+      dom.plannerHotelStarWrap.hidden = !hasStay;
+      if (hasStay) {
+        if (['3', '4', '5'].indexOf(String(state.planner.hotelStar)) === -1) {
+          state.planner.hotelStar = '4';
+        }
         var starOpts = [
-          { id: 'all', label: p.starAll || 'All (3\u2605\u20135\u2605)' },
-          { id: '5', label: p.star5 || '\u2605 5-Star' },
+          { id: '3', label: p.star3 || '\u2605 3-Star' },
           { id: '4', label: p.star4 || '\u2605 4-Star' },
-          { id: '3', label: p.star3 || '\u2605 3-Star' }
+          { id: '5', label: p.star5 || '\u2605 5-Star' }
         ];
         dom.plannerHotelStarPills.innerHTML = starOpts.map(function (opt) {
-          var isAct = state.planner.hotelStar === opt.id;
+          var isAct = String(state.planner.hotelStar) === opt.id;
           return '<button type="button" class="hub-pill ' + (isAct ? 'is-active' : '') + '" data-pln-hotel-star="' + opt.id + '" aria-pressed="' + isAct + '">' + opt.label + '</button>';
         }).join('');
         dom.plannerHotelStarPills.querySelectorAll('[data-pln-hotel-star]').forEach(function (btn) {
@@ -3418,43 +3385,20 @@
         });
       }
     }
-    if (dom.plannerVillaTierWrap && dom.plannerVillaTierPills) {
-      var showVillasTier = isVillasStaySelected();
-      dom.plannerVillaTierWrap.hidden = !showVillasTier;
-      if (showVillasTier) {
-        var villaOpts = [
-          { id: 'all', label: p.villaAll || 'All Villas' },
-          { id: 'luxury', label: p.villaLuxury || '\u2605 Luxury' },
-          { id: 'semiLuxury', label: p.villaSemi || '\u2605 Semi-Luxury' },
-          { id: 'budget', label: p.villaBudget || '\u2605 Budget' }
-        ];
-        dom.plannerVillaTierPills.innerHTML = villaOpts.map(function (opt) {
-          var isAct = (state.planner.villaTier || 'all') === opt.id;
-          return '<button type="button" class="hub-pill ' + (isAct ? 'is-active' : '') + '" data-pln-villa-tier="' + opt.id + '" aria-pressed="' + isAct + '">' + opt.label + '</button>';
-        }).join('');
-        dom.plannerVillaTierPills.querySelectorAll('[data-pln-villa-tier]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.planner.villaTier = btn.dataset.plnVillaTier;
-            renderPlannerModal();
-          });
-        });
-      }
+    if (dom.plannerVillaTierWrap) {
+      dom.plannerVillaTierWrap.hidden = true;
     }
-    if (dom.plannerStayOtherWrap && dom.plannerStayOtherInput) {
-      dom.plannerStayOtherWrap.hidden = state.planner.stayTier !== 'other';
-      dom.plannerStayOtherInput.value = state.planner.customStay || '';
+    if (dom.plannerStayOtherWrap) {
+      dom.plannerStayOtherWrap.hidden = true;
     }
     dom.plannerStayGrid.querySelectorAll('[data-pln-stay]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var wasVillas = isVillasStaySelected();
         state.planner.stayTier = btn.dataset.plnStay;
-        if (wasVillas !== isVillasStaySelected()) {
-          state.planner.hotelByStop = {};
+        if (['3', '4', '5'].indexOf(String(state.planner.hotelStar)) === -1) {
+          state.planner.hotelStar = '4';
         }
+        state.planner.hotelByStop = {};
         renderPlannerModal();
-        if (state.planner.stayTier === 'other' && dom.plannerStayOtherInput) {
-          dom.plannerStayOtherInput.focus();
-        }
       });
     });
 
@@ -3794,32 +3738,8 @@
       dom.plannerRouteBuilder.hidden = !schedule.items.length;
       dom.plannerRouteCards.innerHTML = buildNightsNoticeHtml() + schedule.items.map(function (entry, idx) {
         var totalStops = schedule.items.length;
-        var stopStayMeta = getStayChoicesForStop(entry.stop.id);
-        var hotelChoices = stopStayMeta.choices;
-        var pickedHotel = state.planner.hotelByStop[entry.stop.id] || '';
-        var pickedUrls = pickedHotel ? getHotelMapUrls(pickedHotel, entry.stop) : null;
-        var hotelPickerHtml = hotelChoices.length
-          ? '<div class="stop-hotel-picker">' +
-            '<div class="stop-hotel-picker__head">' +
-            '<span class="mono-label" style="color:var(--accent-tea);">' + escapeHtml(stopStayMeta.stopHeadPrefix + entry.stop.name.toUpperCase() + stopStayMeta.stopHeadSuffix) + '</span>' +
-            (pickedHotel ? '<span class="stop-hotel-picker__picked">\u2713 ' + escapeHtml(pickedHotel) + '</span>' : '') +
-            '</div>' +
-            '<div class="stop-hotel-chips">' +
-            hotelChoices.map(function (hc) {
-              var isSel = pickedHotel === hc.name;
-              return '<button type="button" class="stop-hotel-chip ' + (isSel ? 'is-picked' : '') + '" data-stop-hotel-id="' + escapeHtml(entry.stop.id) + '" data-stop-hotel-name="' + escapeHtml(hc.name) + '" title="' + escapeHtml(hc.note) + '">' +
-                '<span class="stop-hotel-chip__star">' + escapeHtml(hc.badge) + '</span> ' + escapeHtml(hc.name) +
-                '</button>';
-            }).join('') +
-            '</div>' +
-            (pickedUrls
-              ? '<div class="stop-hotel-book-bar">' +
-                '<span>Arranged by Seylom: <strong>' + escapeHtml(pickedHotel) + '</strong></span>' +
-                '<a href="' + pickedUrls.googleUrl + '" target="_blank" rel="noopener noreferrer">View on Google Maps &rarr;</a>' +
-                '</div>'
-              : '') +
-            '</div>'
-          : '';
+        var hotelPickerHtml = '';
+        var pickedHotel = '';
         return (
           (entry.legText ? '<div class="route-leg-connector">&#10132; ' + p.transferLabel + ': ' + entry.legText + '</div>' : '') +
           '<article class="itinerary-stop-card">' +
@@ -3840,9 +3760,7 @@
           '<button type="button" class="mini-ctrl-btn mini-ctrl-btn--rm" data-pln-remove="' + entry.stop.id + '" aria-label="Remove stop" title="Remove stop">&times;</button>' +
           '</div></div>' +
           '<details class="itinerary-stop-card__more" data-stop-more="' + escapeHtml(entry.stop.id) + '"' + (state.planner.openStops[entry.stop.id] ? ' open' : '') + '>' +
-          '<summary>' + escapeHtml(pickedHotel
-            ? (p.stopDetailsPicked || 'Things to see, food & change hotel')
-            : (p.stopDetailsToggle || 'Things to see, food & choose a hotel')) + '</summary>' +
+          '<summary>' + escapeHtml(p.stopDetailsToggle || 'Things to see & local dining') + '</summary>' +
           '<div class="itinerary-stop-card__more-body">' +
           '<div class="itinerary-stop-card__pillars">' +
           '<div class="pillar-box">' +

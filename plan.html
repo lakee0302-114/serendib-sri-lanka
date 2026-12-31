@@ -53,7 +53,6 @@
         <a href="./#atlas" data-i18n="nav.atlas">Places</a>
         <a href="./#compass" data-i18n="nav.compass">When to Go</a>
         <a href="./#itineraries" data-i18n="nav.itineraries">Sample Trips</a>
-        <a href="./#stays">Stays</a>
         <a href="./#explore">Explore</a>
         <a href="./info" data-i18n="nav.travelInfo">Travel Info</a>
       </nav>
@@ -173,8 +172,7 @@
       <a href="./#atlas"><em style="font-style:normal;" data-i18n="nav.atlas">Places</em> <span>01</span></a>
       <a href="./#compass"><em style="font-style:normal;" data-i18n="nav.compass">When to Go</em> <span>02</span></a>
       <a href="./#itineraries"><em style="font-style:normal;" data-i18n="nav.itineraries">Sample Trips</em> <span>03</span></a>
-      <a href="./#stays"><em style="font-style:normal;">Stays</em> <span>04</span></a>
-      <a href="./#explore"><em style="font-style:normal;">Explore Categories</em> <span>05</span></a>
+      <a href="./#explore"><em style="font-style:normal;">Explore Categories</em> <span>04</span></a>
       <a href="./info"><em style="font-style:normal;" data-i18n="nav.travelInfo">Travel Info</em> <span>06</span></a>
       <a href="./plan" aria-current="page"><em style="font-style:normal;" data-i18n="nav.planJourney">Plan Trip</em> <span>07</span></a>
       <a href="./profile" id="mobile-account-trigger"><em style="font-style:normal;" data-i18n="account.navAccountMobile">My Profile</em> <span>08</span></a>
@@ -289,18 +287,11 @@
 
             <!-- 5. Stay & Transport -->
             <div class="planner-block">
-              <h3 class="planner-label" data-i18n="planner.stayHeading">Stay Collection</h3>
+              <h3 class="planner-label" data-i18n="planner.stayHeading">Preferred Accommodation Style</h3>
               <div class="stay-grid" id="planner-stay-grid"></div>
               <div class="planner-hotel-star-wrap" id="planner-hotel-star-wrap" hidden>
-                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;" data-i18n="planner.hotelStarLabel">HOTEL STAR RATING</span>
+                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;" data-i18n="planner.hotelStarLabel">SELECT STAR RATING</span>
                 <div class="planner-hotel-star-pills" id="planner-hotel-star-pills"></div>
-              </div>
-              <div class="planner-hotel-star-wrap" id="planner-villa-tier-wrap" hidden>
-                <span class="mono-label" style="color:var(--ink-muted); display:block; margin-bottom:0.4rem;" data-i18n="planner.villaTierLabel">VILLA TIER</span>
-                <div class="planner-hotel-star-pills" id="planner-villa-tier-pills"></div>
-              </div>
-              <div class="planner-other-wrap" id="planner-stay-other-wrap" hidden>
-                <input type="text" id="pln-stay-other-input" class="planner-other-input" maxlength="80" data-i18n-placeholder="planner.otherStayPlaceholder" placeholder="e.g. Homestead, Airbnb, Ayurveda retreat..." aria-label="Custom stay preference" />
               </div>
             </div>
 
@@ -471,7 +462,6 @@
             <li><a href="./#atlas" data-i18n="nav.atlas">Places</a></li>
             <li><a href="./#compass" data-i18n="nav.compass">When to Go</a></li>
             <li><a href="./#itineraries" data-i18n="nav.itineraries">Sample Trips</a></li>
-            <li><a href="./#stays">Stays</a></li>
             <li><a href="./#explore">Explore</a></li>
           </ul>
         </div>
@@ -702,14 +692,14 @@
   <script defer src="./scripts/data.js?v=21"></script>
   <script defer src="./scripts/extras-data.js?v=22"></script>
   <script defer src="./scripts/locales/index.js"></script>
-  <script defer src="./scripts/locales/en.js?v=27"></script>
+  <script defer src="./scripts/locales/en.js?v=28"></script>
   <script defer src="./scripts/locales/en-gb.js"></script>
-  <script defer src="./scripts/extras.js?v=35"></script>
+  <script defer src="./scripts/extras.js?v=36"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" integrity="sha384-g5H2aNdtgRBYOBLsuOAuHvUXWnw4bswmU+tYjmGc1G3JfKxl79uWwV4sQarJsLwu" crossorigin="anonymous"></script>
   <script defer src="./scripts/firebase.js"></script>
-  <script defer src="./scripts/app.js?v=23"></script>
+  <script defer src="./scripts/app.js?v=24"></script>
   <script defer src="./scripts/ai-chat.js?v=23"></script>
 </body>
 </html>
